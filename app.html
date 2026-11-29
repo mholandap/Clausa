@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202611272000">
+<meta name="clausa-versao" content="202611291400">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -141,6 +141,16 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
 .cexpand{background:none;border:0;color:var(--orange);font:500 12px "Inter";cursor:pointer;padding:6px 0 0}
 
 .sumbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.resumo{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.resumo .rt,.lgpd summary{font:600 11px "Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.rl{display:flex;gap:10px;margin:9px 0 0;font-size:13.5px;line-height:1.45}.rl .ri{flex:none;width:20px;text-align:center}
+.rl p{margin:2px 0 0;color:var(--gray)}
+.lgpd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 14px}
+.lgpd summary{cursor:pointer;list-style:none}.lgpd summary::-webkit-details-marker{display:none}
+.lgpd summary b{color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px}
+.li{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.45}.li:first-of-type{margin-top:8px}
+.li .st{flex:none;width:18px;font-weight:700}.li .st.s{color:var(--ok)}.li .st.n{color:var(--alto)}
+.li p{margin:2px 0 0;color:var(--gray);font-size:12.5px}.li .fref{display:block;margin:2px 0 0}
 .stat{flex:1 1 84px;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
 .stat b{display:block;font:800 24px "Inter Tight","Inter",sans-serif;letter-spacing:-.02em}
 .stat.alto b{color:var(--alto)}.stat.medio b{color:var(--medio)}.stat.ok b{color:var(--ok)}.stat.apr b{color:var(--orange)}
@@ -564,6 +574,59 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
   function getConvo(id){for(var i=0;i<convos.length;i++)if(convos[i].id===id)return convos[i];return null}
 
   // ---------- Análise ----------
+  // ---------- Resumo em linguagem simples e checklist de LGPD (por regras, sem IA) ----------
+  var LGPD=[
+    ["Cita a LGPD (Lei 13.709/2018)",/lgpd|13\.709/i,"Deixa claro que o contrato segue a lei de proteção de dados.","Lei 13.709/2018"],
+    ["Define quem é controlador e quem é operador",/controlador|operador/i,"Cada papel tem responsabilidades diferentes na lei.","arts. 5º e 37 a 40"],
+    ["Diz para que os dados serão usados (finalidade)",/finalidade/i,"Os dados só podem ser usados para o fim combinado.","art. 6º, I"],
+    ["Indica a base legal do tratamento",/base(s)? lega(l|is)|consentimento|leg[íi]timo interesse/i,"Todo uso de dados pessoais precisa de uma base legal.","arts. 7º e 11"],
+    ["Exige medidas de segurança",/medidas (t[ée]cnicas|de seguran)|seguran[çc]a da informa|seguran[çc]a dos dados/i,"Protege contra vazamento e acesso indevido.","art. 46"],
+    ["Prevê aviso de incidente (vazamento), com prazo",/incidente|vazamento/i,"Em caso de vazamento, a outra parte precisa saber rápido.","art. 48"],
+    ["Trata de compartilhamento ou suboperadores",/suboperador|compartilh/i,"Mostra se os dados podem ir para terceiros.","art. 39"],
+    ["Trata de transferência internacional",/transfer[êe]ncia internacional|fora do (brasil|territ[óo]rio)/i,"Enviar dados para fora do país tem regras próprias.","art. 33"],
+    ["Diz o que acontece com os dados no fim do contrato",/elimina[çc][ãa]o|eliminar os dados|exclus[ãa]o dos dados|devolu[çc][ãa]o dos dados|devolver os dados|t[ée]rmino do tratamento/i,"Os dados devem ser devolvidos ou eliminados ao fim.","arts. 15 e 16"],
+    ["Garante os direitos dos titulares",/direitos? dos titulares|requisi[çc][õo]es dos titulares|solicita[çc][õo]es dos titulares/i,"O titular pode pedir acesso, correção e exclusão dos dados.","art. 18"],
+    ["Indica o encarregado (DPO)",/encarregado|\bdpo\b/i,"É o contato oficial para assuntos de dados pessoais.","art. 41"]];
+  function lgpdDe(text){
+    var aplica=/lgpd|13\.709|dados pessoais|prote[çc][ãa]o de dados|tratamento de dados|titulares? dos dados/i.test(text);
+    var seg=segmentos(text),ok=0;
+    var itens=LGPD.map(function(x){var g=null;for(var i=0;i<seg.length;i++){if(x[1].test(seg[i].s)){g=seg[i];break}}if(g)ok++;
+      return {nome:x[0],ok:!!g,ref:g?g.ref:"",trecho:g?g.s.trim():"",porque:x[2],art:x[3]}});
+    return {aplica:aplica,ok:ok,itens:itens};
+  }
+  function tipoPrazo(t){
+    if(/renova|prorroga/i.test(t))return "aviso para não renovar";
+    if(/rescis|rescindi|resili|denúncia/i.test(t))return "aviso para encerrar o contrato";
+    if(/incidente|vazamento/i.test(t))return "avisar incidente de dados";
+    if(/pagamento|vencimento|pagar/i.test(t))return "pagamento";
+    if(/vig[êe]ncia|vigorar/i.test(t))return "duração do contrato";
+    if(/sigilo|confidencial/i.test(t))return "sigilo depois do fim";
+    if(/garantia/i.test(t))return "garantia";
+    return "prazo";
+  }
+  function resumoDe(found,text){
+    var seg=segmentos(text),L=[];
+    var altos=found.filter(function(f){return f.sev==="alto"});
+    if(altos.length)L.push({ic:"⚠️",t:"Pede atenção redobrada",d:altos.map(function(f){return f.name+(f.outros&&f.outros.length?" ("+(f.outros.length+1)+" trechos)":"")}).join(" · ")});
+    var mul=found.filter(function(f){return f.id==="r1"})[0];
+    if(mul){var vals=[];[{s:mul.s,ref:mul.ref}].concat(mul.outros||[]).forEach(function(o){
+      var m=o.s.match(/R\$\s?[\d.]+(,\d{2})?/)||o.s.match(/\d+(,\d+)?\s?%/)||o.s.match(/\d+\s*\([^)]*\)\s*(remunera[çc][õo]es|parcelas|mensalidades|sal[áa]rios|vezes)[^,.;]*/i);
+      vals.push((m?m[0]:"valor no trecho")+(o.ref?" ("+o.ref+")":""))});
+      L.push({ic:"💰",t:"Multas",d:vals.join(" · ")})}
+    var pz=[],vis={};
+    seg.forEach(function(g){var t=g.s.trim(),m;
+      if(!/aviso|anteced|notifica|renova|prorroga|vig[êe]ncia|vigorar|rescis|rescindi|incidente|prazo|vencimento|ap[óo]s o t[ée]rmino/i.test(t))return;
+      var todos=[],rx=/(\d+)\s*(\([^)]*\)\s*)?(dias|meses|anos|horas)(\s+[úu]teis)?/gi,mm;while((mm=rx.exec(t)))todos.push(mm);
+      if(!todos.length)return;m=todos[0];
+      // "renovado por 12 meses, salvo aviso com 90 dias de antecedência": o prazo que importa é o do aviso
+      var ka=t.search(/anteced|aviso|notifica/i);if(ka>=0&&todos.length>1)m=todos.slice().sort(function(x,y){return Math.abs(x.index-ka)-Math.abs(y.index-ka)})[0];
+      var k=m[1]+m[3]+g.ref;if(vis[k])return;vis[k]=1;
+      pz.push(m[1]+" "+m[3].toLowerCase()+(m[4]||"")+": "+tipoPrazo(t)+(g.ref?" ("+g.ref+")":""))});
+    if(pz.length)L.push({ic:"📅",t:"Prazos para pôr na agenda",d:pz.slice(0,8).join(" · ")});
+    var lg=lgpdDe(text);
+    L.push({ic:"🔐",t:"Proteção de dados (LGPD)",d:lg.aplica?"O contrato trata de dados pessoais. Checklist de LGPD: "+lg.ok+" de "+lg.itens.length+" itens encontrados.":"O contrato não fala de dados pessoais. Se houver troca de dados de clientes ou funcionários, vale incluir uma cláusula de LGPD."});
+    return {linhas:L,lgpd:lg};
+  }
   function computeFindings(text){
     var seg=segmentos(text),found=[];
     rules.forEach(function(r){
@@ -861,6 +924,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
     }
     var cnt={alto:0,medio:0,ok:0};found.forEach(function(f){cnt[f.sev]++});
     var rest='<div class="aireveal" id="rest"><div class="sumbar"><div class="stat alto"><b>'+cnt.alto+'</b><span>Risco alto</span></div><div class="stat medio"><b>'+cnt.medio+'</b><span>Atenção</span></div><div class="stat ok"><b>'+cnt.ok+'</b><span>Sem alerta</span></div><div class="stat apr"><b id="aprn">0</b><span>Aprovadas</span></div></div>';
+    var RS=resumoDe(found,c.text);
+    rest+='<div class="resumo"><div class="rt">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<div class="rl"><span class="ri">'+l.ic+'</span><div><b>'+esc(l.t)+'</b><p>'+esc(l.d)+'</p></div></div>'}).join("")+'</div>';
+    if(RS.lgpd.aplica)rest+='<details class="lgpd"><summary>Checklist de LGPD<b>'+RS.lgpd.ok+' de '+RS.lgpd.itens.length+' itens encontrados ▾</b></summary>'+
+      RS.lgpd.itens.map(function(x){return '<div class="li"><span class="st '+(x.ok?"s":"n")+'">'+(x.ok?"✓":"✕")+'</span><div><b style="font-weight:600">'+esc(x.nome)+'</b>'+(x.ok&&x.ref?'<div class="fref">'+esc(x.ref)+'</div>':'')+'<p>'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+' ('+esc(x.art)+')</p></div></div>'}).join("")+'</details>';
     found.forEach(function(f,i){
       var dec=c.decisions[f.id];
       var block='<div class="find '+f.sev+(dec==="rej"?" rej":"")+'" id="find'+i+'"><div class="fh"><span class="sev '+f.sev+'">'+LB[f.sev]+'</span><span class="ft">'+esc(f.name)+'</span>'+(f.outros&&f.outros.length?'<span class="fn">'+(f.outros.length+1)+' trechos</span>':'')+'</div>'+
@@ -915,6 +982,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
     var lines=["RELATÓRIO DE REVISÃO — CLAUSA","Contrato: "+(c.title||""),"Gerado em "+new Date().toLocaleString("pt-BR"),"",
       "RESUMO: "+pl(cnt.alto,"risco alto","riscos altos")+" · "+pl(cnt.medio,"ponto de atenção","pontos de atenção")+" · "+cnt.ok+" sem alerta · "+pl(apr,"sugestão aprovada","sugestões aprovadas"),
       "----------------------------------------",""];
+    var RS=resumoDe(found,c.text);
+    lines.push("RESUMO EM LINGUAGEM SIMPLES");RS.linhas.forEach(function(l){lines.push("- "+l.t+": "+l.d)});lines.push("");
+    if(RS.lgpd.aplica){lines.push("CHECKLIST DE LGPD ("+RS.lgpd.ok+" de "+RS.lgpd.itens.length+")");RS.lgpd.itens.forEach(function(x){lines.push((x.ok?"[✓] ":"[ ] ")+x.nome+(x.ref?" ("+x.ref+")":"")+" — "+x.art)});lines.push("")}
+    lines.push("----------------------------------------","");
     found.forEach(function(f){var d=c.decisions[f.id];
       lines.push("["+LB[f.sev].toUpperCase()+"] "+f.name);
       lines.push("Trecho"+(f.ref?" ("+f.ref+")":"")+": "+f.s.trim());
@@ -957,6 +1028,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
       '.c4{bottom:-.6pt;right:-.6pt;border-bottom-width:1.6pt!important;border-right-width:1.6pt!important;border-bottom-right-radius:6pt}'+
       '.topo{display:flex;align-items:baseline;gap:7pt;margin-bottom:5pt}.n{font:700 8pt "JetBrains Mono";color:#E2590B}h3{margin:0;font:700 11pt/1.25 Inter;flex:1}'+
       '.sev{font:700 7pt "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;border:.8pt solid;border-radius:4pt;padding:1.5pt 6pt;white-space:nowrap}'+
+      '.resu{border:.6pt solid #E8D6C8;border-left:2.4pt solid #E2590B;border-radius:5pt;padding:8pt 11pt;margin:0 0 9pt;break-inside:avoid}.resu .k{font:700 7pt "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#E2590B;margin-bottom:4pt}.resu p{margin:3pt 0}'+
+      '.lg{width:100%;border-collapse:collapse}.lg td{padding:3pt 4pt;border-top:.5pt solid #F0E6DE;vertical-align:top;font-size:9.5pt}.lg td.s{width:14pt;font-weight:700}.lg .rf{font:600 6.5pt "JetBrains Mono";color:#E2590B;letter-spacing:.06em;text-transform:uppercase}.lg .pq{color:#66666C;font-size:8.8pt}'+
       '.ref{font:600 7pt "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:#E2590B;margin:4pt 0 2pt}blockquote{margin:0 0 5pt;padding:3pt 0 3pt 8pt;border-left:1.6pt solid;font-style:italic;color:#3A3A40}'+
       '.lin{display:grid;grid-template-columns:27mm 1fr;gap:6pt;margin:2pt 0}.k{font:700 7pt/1.9 "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#E2590B}'+
       '.st{display:flex;align-items:center;gap:5pt;margin-top:4pt;font:500 7.5pt "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:#77777D}.st span{width:5pt;height:5pt;border-radius:50%}'+
@@ -968,6 +1041,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
       '<div class="tag">Relatório de revisão<br>Ref. '+ref+' · '+data+'</div></div>'+
       '<h1>'+esc(c.title||"Contrato")+'</h1><p class="sub">'+found.length+' pontos para a sua atenção</p></div>'+
       '<div class="res"><div><b style="color:'+cores.alto+'">'+cnt.alto+'</b><span>Risco alto</span></div><div><b style="color:'+cores.medio+'">'+cnt.medio+'</b><span>Atenção</span></div><div><b style="color:'+cores.ok+'">'+cnt.ok+'</b><span>Sem alerta</span></div><div><b>'+apr+'</b><span>Aprovadas</span></div></div>'+
+      (function(){var RS=resumoDe(found,c.text);
+        var h='<section class="resu"><div class="k">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<p><b>'+esc(l.t)+':</b> '+esc(l.d)+'</p>'}).join("")+'</section>';
+        if(RS.lgpd.aplica)h+='<section class="resu"><div class="k">Checklist de LGPD · '+RS.lgpd.ok+' de '+RS.lgpd.itens.length+' itens</div><table class="lg">'+RS.lgpd.itens.map(function(x){return '<tr><td class="s" style="color:'+(x.ok?cores.ok:cores.alto)+'">'+(x.ok?"✓":"✕")+'</td><td><b>'+esc(x.nome)+'</b>'+(x.ref?' <span class="rf">'+esc(x.ref)+'</span>':'')+'<br><span class="pq">'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+' ('+esc(x.art)+')</span></td></tr>'}).join("")+'</table></section>';
+        return h})()+
       itens.join("")+
       '<h2>Anexo · contrato com os trechos marcados</h2><div class="contrato">'+corpo+'</div>'+
       '<div class="rod"><span>A Clausa aponta pontos de atenção por regras de leitura; não é parecer jurídico. A decisão é sempre do advogado.</span><span>mholandap.github.io/Clausa</span></div>'+
@@ -995,6 +1072,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
       corpo.push(par(run(c.title||"Contrato",{b:true,tam:32}),{depois:40}));
       corpo.push(par(run("Gerado em "+new Date().toLocaleString("pt-BR")+" · "+found.length+" pontos para a sua atenção",{tam:18,cor:"77777D"}),{depois:200}));
       corpo.push(par([run(cnt.alto+" risco alto",{b:true,cor:cores.alto}),run("   ·   "),run(cnt.medio+" atenção",{b:true,cor:cores.medio}),run("   ·   "),run(cnt.ok+" sem alerta",{b:true,cor:cores.ok}),run("   ·   "),run(apr+" aprovadas",{b:true})],{depois:300}));
+      var RS=resumoDe(found,c.text);
+      corpo.push(par(run("RESUMO EM LINGUAGEM SIMPLES",{b:true,tam:16,cor:"E2590B"}),{depois:60}));
+      RS.linhas.forEach(function(l){corpo.push(par([run(l.t+": ",{b:true}),run(l.d)],{depois:60,borda:"E2590B",recuo:120}))});
+      if(RS.lgpd.aplica){corpo.push(par(run("CHECKLIST DE LGPD · "+RS.lgpd.ok+" DE "+RS.lgpd.itens.length+" ITENS",{b:true,tam:16,cor:"E2590B"}),{antes:200,depois:60}));
+        RS.lgpd.itens.forEach(function(x){corpo.push(par([run((x.ok?"✓  ":"✕  "),{b:true,cor:x.ok?cores.ok:cores.alto}),run(x.nome,{b:true}),run(x.ref?"  ("+x.ref+")":"",{tam:17,cor:"E2590B"}),run("  —  "+(x.ok?"":"Não encontrado. ")+x.porque+" ("+x.art+")",{tam:18,cor:"6A6A70"})],{depois:40}))})}
       found.forEach(function(f,i){
         var d=c.decisions[f.id];
         corpo.push(par([run(String(i+1).padStart(2,"0")+"  ",{b:true,cor:"E2590B"}),run(f.name,{b:true,tam:24}),run("   "+rot[f.sev],{b:true,tam:16,cor:cores[f.sev]})],{antes:240,depois:80}));
