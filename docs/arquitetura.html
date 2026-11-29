@@ -1,0 +1,104 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clausa · Arquitetura técnica</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+@page{size:A4;margin:14mm 15mm 15mm}
+:root{--txt:#1A1A1C;--cinza:#5E5E63;--linha:#E6E2DD;--lar:#E2590B;--fundo:#FBF8F5}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font:400 9.6pt/1.5 Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.topo{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--lar);padding-bottom:6px;margin-bottom:12px}
+.topo b{font:800 15pt "Inter Tight"}.topo span{margin-left:auto;font:700 7pt "JetBrains Mono";letter-spacing:.14em;color:var(--lar);text-transform:uppercase}
+h1{font:800 19pt/1.1 "Inter Tight";letter-spacing:-.03em;margin:0 0 4px}.sub{color:var(--cinza);margin:0 0 6px}
+h2{font:800 11.5pt "Inter Tight";margin:14px 0 6px;display:flex;gap:7px;align-items:baseline;break-after:avoid}h2 small{font:700 7.5pt "JetBrains Mono";color:var(--lar)}
+p{margin:4px 0}code,.m{font:500 8.4pt "JetBrains Mono";background:#F4EFEA;border-radius:3px;padding:0 3px}
+table{width:100%;border-collapse:collapse;margin:4px 0;break-inside:avoid}th,td{text-align:left;vertical-align:top;padding:4px 6px;border-top:1px solid var(--linha);font-size:9pt}
+th{font:700 7.4pt "JetBrains Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--lar);border-top:0}
+ul{margin:3px 0;padding-left:15px}li{margin:2px 0}li::marker{color:var(--lar)}
+.caixa{border:1px solid var(--linha);border-left:3px solid var(--lar);border-radius:6px;padding:7px 10px;background:var(--fundo);margin:6px 0;break-inside:avoid}
+.ok{color:#2E7D5B;font-weight:700}.pend{color:#B7621A;font-weight:700}
+svg text{font-family:Inter,sans-serif}
+</style></head><body>
+<div class="topo"><b>Clausa</b><span>Documento técnico · v1 · 29/11/2026</span></div>
+<h1>Arquitetura técnica do Clausa</h1>
+<p class="sub">Para revisão técnica. Descreve como o sistema funciona hoje, como os dados são protegidos, como testamos e o que falta para um produto comercial maduro.</p>
+
+<h2><small>01</small>Visão geral</h2>
+<p>O Clausa é uma aplicação web (também instalável como PWA) que analisa contratos e aponta cláusulas de atenção. A arquitetura é <b>front-end estático + backend como serviço</b> (padrão conhecido como <i>Jamstack/serverless</i>): o código da aplicação é servido como arquivos estáticos e toda a parte de servidor (banco, autenticação, regras de acesso, funções) é gerenciada pelo <b>Supabase</b>, sobre <b>PostgreSQL</b>. Não há servidor próprio para manter.</p>
+<p>Decisão central de produto: <b>a análise do contrato roda no navegador</b>, por regras (expressões regulares em JavaScript). O texto do contrato não é enviado a nenhum servidor para ser analisado. Isso viabiliza o <b>modo sigilo</b> e reduz o custo por análise a zero.</p>
+
+<svg viewBox="0 0 720 210" width="100%" style="margin:6px 0 2px">
+  <defs><marker id="s" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E2590B"/></marker></defs>
+  <rect x="8" y="10" width="300" height="190" rx="10" fill="#FBF8F5" stroke="#E2590B"/>
+  <text x="22" y="32" font-size="12" font-weight="700" fill="#E2590B">NAVEGADOR DO USUÁRIO</text>
+  <text x="22" y="52" font-size="11" fill="#1A1A1C">app.html · HTML + CSS + JavaScript</text>
+  <text x="22" y="72" font-size="10" fill="#5E5E63">• Motor de regras (29 regras, regex)</text>
+  <text x="22" y="88" font-size="10" fill="#5E5E63">• pdf.js (PDF) · mammoth (Word)</text>
+  <text x="22" y="104" font-size="10" fill="#5E5E63">• Tesseract/WebAssembly (PDF escaneado)</text>
+  <text x="22" y="120" font-size="10" fill="#5E5E63">• Relatórios: PDF (impressão) e .docx (JSZip)</text>
+  <text x="22" y="136" font-size="10" fill="#5E5E63">• Resumo e checklist de LGPD</text>
+  <text x="22" y="152" font-size="10" fill="#5E5E63">• localStorage (contratos sem login / sigilo)</text>
+  <text x="22" y="172" font-size="10" fill="#5E5E63">• Service worker (PWA, aviso de versão)</text>
+  <text x="22" y="188" font-size="10" fill="#5E5E63">• supabase-js (cliente HTTPS)</text>
+  <rect x="412" y="10" width="300" height="122" rx="10" fill="#FFFFFF" stroke="#1A1A1C"/>
+  <text x="426" y="32" font-size="12" font-weight="700" fill="#1A1A1C">SUPABASE (gerenciado)</text>
+  <text x="426" y="52" font-size="10" fill="#5E5E63">• Auth: e-mail/senha e Google (OAuth)</text>
+  <text x="426" y="68" font-size="10" fill="#5E5E63">• PostgreSQL + Row Level Security</text>
+  <text x="426" y="84" font-size="10" fill="#5E5E63">• API REST automática (PostgREST)</text>
+  <text x="426" y="100" font-size="10" fill="#5E5E63">• Funções SQL (SECURITY DEFINER)</text>
+  <text x="426" y="116" font-size="10" fill="#5E5E63">• Edge Functions (Deno/TypeScript)</text>
+  <rect x="412" y="148" width="300" height="52" rx="10" fill="#FFFFFF" stroke="#9B9B9E"/>
+  <text x="426" y="170" font-size="12" font-weight="700" fill="#1A1A1C">GITHUB</text>
+  <text x="426" y="188" font-size="10" fill="#5E5E63">Repositório (Git) · Pages (hospedagem) · Actions</text>
+  <line x1="308" y1="70" x2="410" y2="70" stroke="#E2590B" stroke-width="2" marker-end="url(#s)"/>
+  <text x="318" y="62" font-size="9" fill="#E2590B">login, salvar contratos</text>
+  <text x="318" y="84" font-size="9" fill="#E2590B">(HTTPS + JWT)</text>
+  <line x1="410" y1="174" x2="310" y2="174" stroke="#9B9B9E" stroke-width="2" marker-end="url(#s)"/>
+  <text x="322" y="166" font-size="9" fill="#5E5E63">arquivos estáticos</text>
+</svg>
+
+<h2><small>02</small>Tecnologias</h2>
+<table><tr><th>Camada</th><th>Tecnologia</th><th>Onde no repositório</th></tr>
+<tr><td>Interface e lógica</td><td>HTML5, CSS3, JavaScript (ES5/ES2015+, sem framework)</td><td><code>app.html</code> (~1.400 linhas), <code>index.html</code>, <code>entrar.html</code></td></tr>
+<tr><td>Banco de dados</td><td>PostgreSQL (Supabase), regras em SQL</td><td><code>supabase/*.sql</code></td></tr>
+<tr><td>Autenticação</td><td>Supabase Auth (JWT), Google OAuth</td><td><code>entrar.html</code>, <code>js/clausa-config.js</code></td></tr>
+<tr><td>Funções de servidor</td><td>TypeScript em Deno (Supabase Edge Functions)</td><td><code>supabase/functions/</code></td></tr>
+<tr><td>Bibliotecas (CDN, versões fixas)</td><td>pdf.js 3.11, mammoth 1.6, Tesseract.js 5.1, JSZip 3.10, supabase-js 2.95</td><td>carregadas sob demanda</td></tr>
+<tr><td>Hospedagem e CI</td><td>GitHub Pages; GitHub Actions</td><td><code>.github/workflows/</code></td></tr>
+<tr><td>App instalável</td><td>PWA: manifest + service worker (network-first)</td><td><code>manifest.webmanifest</code>, <code>sw.js</code></td></tr></table>
+
+<h2><small>03</small>Dados e segurança</h2>
+<table><tr><th>Tabela</th><th>Conteúdo</th><th>Quem acessa (RLS)</th></tr>
+<tr><td><code>contracts</code></td><td>Contratos salvos (título, texto, decisões, etiquetas)</td><td>Só o próprio usuário (<code>user_id = auth.uid()</code>)</td></tr>
+<tr><td><code>escritorios</code>, <code>membros</code></td><td>Escritório, equipe, papel (admin/membro), código de convite</td><td>Só membros do mesmo escritório; alterações só pelo admin</td></tr>
+<tr><td><code>escritorio_regras</code></td><td>Regras de revisão compartilhadas</td><td>Leitura pela equipe; escrita só pelo admin</td></tr></table>
+<ul>
+<li><b>Chave pública no front-end:</b> a chave <i>publishable</i> do Supabase é feita para ficar no navegador. A proteção real está nas políticas de <b>Row Level Security</b> do PostgreSQL: sem login, as consultas voltam vazias.</li>
+<li><b>Funções sensíveis</b> (criar escritório, entrar por convite, gerar convite) são <code>SECURITY DEFINER</code>, conferem <code>auth.uid()</code> e não podem ser executadas pelo papel anônimo.</li>
+<li><b>Segredos</b> (ex.: chave de API de IA) ficam nos <i>secrets</i> do Supabase, nunca no código nem no repositório.</li>
+<li><b>Senhas</b> são guardadas pelo Supabase Auth (com hash); o Clausa nunca vê a senha.</li>
+<li><b>Modo sigilo:</b> o contrato fica só no <code>localStorage</code> do aparelho e não é enviado ao banco. Ao sair da conta, a cópia local é apagada.</li>
+<li><b>LGPD:</b> política de privacidade publicada; o usuário apaga contratos do aparelho e da conta quando quiser.</li></ul>
+
+<h2><small>04</small>Como testamos hoje</h2>
+<ul><li><b>Testes de interface</b> com Playwright (Chromium automatizado): cadastro e login simulados, análise de contratos, modo sigilo, conta de equipe com dois usuários, relatórios PDF/Word, celular e computador.</li>
+<li><b>Regras de segurança do banco</b> testadas num PostgreSQL 16 local com <code>auth.uid()</code> simulado: usuário de fora não vê nada, membro não publica regras nem gera convite, convite inválido é recusado, anônimo não executa as funções.</li>
+<li><b>Regressão do motor de regras:</b> contratos fictícios de referência (curto e longo, texto e PDF) comparados antes e depois de cada mudança.</li>
+<li>Toda mudança passa por <b>pull request</b> no GitHub antes de ir para produção.</li></ul>
+
+<h2><small>05</small>Limitações conhecidas e plano de melhoria</h2>
+<table><tr><th>#</th><th>Ponto</th><th>Por que importa</th><th>Proposta</th></tr>
+<tr><td>1</td><td><span class="pend">Esquema da tabela <code>contracts</code> fora do repositório</span> (criado no painel)</td><td>Reprodutibilidade e auditoria do banco</td><td>Exportar o esquema e passar a usar migrações versionadas (<code>supabase/migrations</code>)</td></tr>
+<tr><td>2</td><td><span class="pend">Testes não ficam salvos nem rodam sozinhos</span></td><td>Evitar regressões quando houver mais gente mexendo</td><td>Salvar os testes Playwright e os de RLS no repositório e rodar no GitHub Actions a cada PR</td></tr>
+<tr><td>3</td><td><span class="pend">App em um arquivo grande</span> (<code>app.html</code>)</td><td>Manutenção e trabalho em equipe</td><td>Separar em módulos (motor de regras, relatórios, conta/nuvem, interface); avaliar Vite + TypeScript</td></tr>
+<tr><td>4</td><td><span class="pend">Sem backup automático</span> (plano grátis)</td><td>Recuperação de dados de clientes</td><td>Supabase Pro (backups diários) ao ter clientes pagantes</td></tr>
+<tr><td>5</td><td><span class="pend">Hospedagem GitHub Pages</span></td><td>Os termos do GitHub Pages não são para produto comercial</td><td>Migrar para Cloudflare Pages com domínio próprio</td></tr>
+<tr><td>6</td><td><span class="pend">E-mail de autenticação limitado</span></td><td>O envio padrão do Supabase só entrega para a equipe do projeto</td><td>SMTP próprio (ex.: Resend) com domínio verificado</td></tr>
+<tr><td>7</td><td><span class="pend">Sem monitoramento de erros</span></td><td>Saber de falhas antes do cliente</td><td>Captura de erros no front-end (ex.: Sentry, plano grátis)</td></tr>
+<tr><td>8</td><td>Repositório público</td><td>Código e documentação visíveis</td><td>Avaliar tornar privado antes da cobrança (o GitHub Pages grátis exige repositório público, outro motivo para o item 5)</td></tr></table>
+
+<h2><small>06</small>Próximo passo de produto: assistente com IA</h2>
+<p>Planejado como <b>opcional</b>: uma Edge Function (TypeScript) recebe a pergunta do usuário autenticado, chama a API de IA com a chave guardada nos <i>secrets</i> e devolve a resposta citando cláusula e item. Teto de gasto por usuário e geral. <b>Desligado no modo sigilo</b>, para que o contrato nunca saia do aparelho nesse modo. Modelo de baixo custo para o grosso do uso e um modelo mais forte só para análise de risco e reescrita.</p>
+
+<h2><small>07</small>Custos hoje</h2>
+<p>Infraestrutura: <b>R$ 0/mês</b> (Supabase grátis, GitHub Pages, bibliotecas abertas). Com clientes pagantes, os primeiros custos previstos são o Supabase Pro (cerca de US$ 25/mês), o domínio (cerca de R$ 40/ano) e os créditos da IA, proporcionais ao uso.</p>
+<div class="caixa"><b>Resumo para revisão:</b> a base técnica (PostgreSQL com RLS, autenticação gerenciada, controle de versão, análise local) é adequada para o piloto e para os primeiros clientes. Os itens 1, 2 e 3 da seção 05 são o que mais aumenta a maturidade do projeto e podem ser feitos agora, sem custo.</div>
+</body></html>
