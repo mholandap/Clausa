@@ -35,6 +35,11 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 - App: **modo sigilo** (contrato não vai para a nuvem; botão na barra lateral e no menu ⋯) e leitura de contratos longos (todos os trechos, "Cláusula X · item Y"). Regras v10.
 - 27/11 (tarde): relatório em **Word**, **PDF escaneado** (Tesseract no aparelho) e **conta de equipe** (`supabase/escritorio.sql`, falta o Pedro rodar). Checklist de lançamento com os passos do Pedro: `LANCAMENTO.md`. Login: `escritorio.sql` rodado em 27/11; "Confirm email" DESLIGADO no Supabase (o envio padrão só entrega para a equipe do projeto) até haver SMTP próprio; modelos de e-mail em `supabase/emails/`. Cuidado: `esc()` é a função de escapar HTML no app.html; não usar `esc` como nome de variável.
 
+## Validação (29/11)
+- Um advogado que testou o app pediu resumo em linguagem simples e checklist de LGPD no relatório: feito em 29/11 (PR #87). Não citar quem testou em posts sem permissão.
+- O escritório do piloto vai receber a proposta depois do recesso.
+- Preços propostos e ideias de plano com IA: ver `LANCAMENTO.md`. Detalhes pessoais e de negócio ficam fora do repositório (ele é público).
+
 ## Pendente
 - **Jarvis (resumo diário automático):** tarefa agendada que lê o Gmail conectado (cadastros do site, alertas do Supabase, avisos de conta, respostas do LinkedIn), o Metricool (posts de ontem, agenda de hoje) e o status do banco, e manda notificação no celular. Nunca envia e-mail (só rascunho), nunca publica, nunca apaga. Pendente do Pedro: horário (sugestão 8h) e apontar o Formspree para o mesmo e-mail que está conectado.
 - **Jarvis automático: PAUSADO em 26/11 a pedido do Pedro.** "Jarvis: resumo diário do Clausa" (7h50, `trig_01LZVjbPb3kPFKoJBSvNhK6W`) está desligado; o das 7h37 também. Religar só quando ele pedir (e aí adicionar Gmail e Metricool pelo claude.ai).
