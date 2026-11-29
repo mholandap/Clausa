@@ -1,0 +1,14 @@
+# Testes automáticos
+
+Rodam sozinhos no GitHub (aba **Actions → Testes**) a cada pull request e a cada mudança na `main`.
+
+| Arquivo | O que confere |
+|---|---|
+| `app.test.js` | Abre o app num Chromium (Playwright): 25 apontamentos no contrato longo, todos os trechos com cláusula/item, abreviações, resumo e checklist de LGPD, PDFs de exemplo, relatório Word, modo sigilo (nada vai para a nuvem), login e celular sem rolagem lateral. |
+| `rls-escritorio.sql` | Regras de segurança da conta de equipe num PostgreSQL: quem é de fora não vê nada, membro não publica regras nem remove o admin, convite inválido é recusado, anônimo não executa as funções. |
+
+Rodar no computador:
+```bash
+cd tests && npm install && npx playwright install chromium && npm test
+psql -v ON_ERROR_STOP=1 -f tests/rls-escritorio.sql   # na raiz do repositório, num banco vazio
+```

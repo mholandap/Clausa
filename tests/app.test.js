@@ -1,0 +1,98 @@
+// Testes do app no navegador (Playwright + node:test).
+// Rodar: cd tests && npm install && npx playwright install chromium && npm test
+// Cada teste confere um comportamento que já quebrou ou que é essencial para o cliente.
+const test=require('node:test'),assert=require('node:assert/strict');
+const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path');
+const {iniciar}=require('./servidor');
+const LONGO=fs.readFileSync(path.join(__dirname,'contrato-longo.txt'),'utf8');
+const EXEMPLOS=path.resolve(__dirname,'..','exemplos');
+
+// "Supabase" falso: sessão opcional e registro do que seria salvo na nuvem
+const mock=(logado)=>`window.__salvos=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},
+  upsert(r){window.__salvos.push(...[].concat(r).map(x=>x.titulo));return b},delete(){return b},then(ok,er){return Promise.resolve({data:[],error:null}).then(ok,er)}};
+  return {auth:{getSession:async()=>({data:{session:${logado?"{user:{id:'u1',email:'teste@exemplo.com',user_metadata:{}},access_token:'t'}":'null'}}}),
+    signInWithPassword:async x=>x.password==='certa123'?{error:null}:{error:{message:'Invalid login credentials'}},signOut:async()=>({})},
+    from:()=>b,rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}}}};`;
+
+let srv,nav;
+test.before(async()=>{srv=await iniciar();nav=await chromium.launch()});
+test.after(async()=>{await nav.close();srv.fechar()});
+
+async function pagina(opc={},logado=false){
+  const c=await nav.newContext({viewport:{width:1300,height:900},acceptDownloads:true,...opc});
+  await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mock(logado)}));
+  const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p;
+}
+async function analisa(p,texto){
+  await p.goto(srv.url+'/app.html');await p.waitForTimeout(400);
+  await p.evaluate(t=>{document.getElementById('input').value=t},texto);await p.click('#send');
+  await p.waitForSelector('#rest.show',{timeout:20000});
+}
+const achados=p=>p.$$eval('.find',fs=>fs.map(f=>({nome:f.querySelector('.ft').textContent,ref:(f.querySelector(':scope > .fref')||{}).textContent||'',trechos:f.querySelectorAll('.otr').length+1})));
+
+test('contrato longo: 25 apontamentos, todos os trechos e cláusula/item',async()=>{
+  const p=await pagina();await analisa(p,LONGO);const a=await achados(p);
+  assert.equal(a.length,25);
+  const multa=a.find(x=>x.nome==='Multa e cláusula penal');assert.equal(multa.trechos,3);assert.equal(multa.ref,'Cláusula Sexta · item 6.2');
+  assert.ok(a.find(x=>x.nome==='Limitação de responsabilidade'),'limitação de responsabilidade precisa ser encontrada');
+  const outros=await p.$$eval('.find .otr .fref',x=>x.map(y=>y.textContent));assert.ok(outros.includes('Cláusula Sétima · item 7.2'));
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('resumo em linguagem simples e checklist de LGPD',async()=>{
+  const p=await pagina();await analisa(p,LONGO);
+  const r=await p.$eval('.resumo',x=>x.innerText);
+  assert.match(r,/90 dias: aviso para não renovar/);assert.match(r,/180 dias: aviso para encerrar/);assert.match(r,/R\$ 500\.000,00/);
+  assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/3 de 11/);
+  await p.context().close();
+});
+
+test('abreviações e numeração não quebram frases (Sr., Ltda., S.A., item 12.1)',async()=>{
+  const p=await pagina();await analisa(p,LONGO);const a=await achados(p);
+  const f=a.find(x=>x.nome==='Fiança / devedor solidário');assert.equal(f.ref,'Cláusula Décima Segunda · item 12.1');
+  const q=await p.$$eval('.find',fs=>fs.find(f=>f.querySelector('.ft').textContent==='Fiança / devedor solidário').querySelector('q').textContent);
+  assert.match(q,/Sr\. Fulano de Tal/);await p.context().close();
+});
+
+test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
+  const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
+  assert.equal((await achados(p)).length,11);await p.context().close();
+});
+
+for(const [arq,n] of [['contrato-servicos-ti-ficticio.pdf',25],['contrato-ficticio.pdf',21]]){
+  test(`PDF ${arq}: ${n} apontamentos`,async()=>{
+    const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);
+    await p.setInputFiles('#file',path.join(EXEMPLOS,arq));await p.waitForSelector('#rest.show',{timeout:30000});
+    assert.equal((await achados(p)).length,n);await p.context().close();
+  });
+}
+
+test('relatório em Word: gera .docx com resumo e checklist',async()=>{
+  const p=await pagina();await analisa(p,LONGO);
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click('#dlw')]);const f=await d.path();
+  const zip=fs.readFileSync(f);assert.equal(zip.slice(0,2).toString(),'PK','precisa ser um arquivo .docx (zip)');
+  assert.ok(fs.statSync(f).size>3000);await p.context().close();
+});
+
+test('modo sigilo: contrato não vai para a nuvem',async()=>{
+  const p=await pagina({},true);await p.goto(srv.url+'/app.html');await p.waitForTimeout(500);
+  await p.click('#fmbtn');await p.click('#sigilo');await p.click('#mok');await p.waitForTimeout(200);
+  await p.evaluate(t=>{document.getElementById('input').value=t},LONGO);await p.click('#send');await p.waitForSelector('#rest.show');await p.waitForTimeout(900);
+  assert.deepEqual(await p.evaluate(()=>window.__salvos),[]);
+  assert.equal(await p.isVisible('#selosig'),true);await p.context().close();
+});
+
+test('login: senha errada avisa em português; senha certa abre o app',async()=>{
+  const p=await pagina();await p.goto(srv.url+'/entrar.html');await p.waitForTimeout(300);
+  await p.fill('#e1','teste@exemplo.com');await p.click('#f-mail .btn');await p.fill('#p1','errada');await p.click('#f-in .btn');await p.waitForTimeout(300);
+  assert.equal(await p.textContent('#err-in'),'E-mail ou senha incorretos.');
+  await p.fill('#p1','certa123');await p.click('#f-in .btn');await p.waitForURL(/app\.html/);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('celular: sem rolagem para o lado no app, no login e no site',async()=>{
+  const p=await pagina({...devices['Pixel 7']});
+  for(const u of ['/app.html','/entrar.html','/index.html']){await p.goto(srv.url+u);await p.waitForTimeout(400);
+    const [w,iw]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w<=iw,`${u}: largura ${w} > ${iw}`)}
+  await p.context().close();
+});

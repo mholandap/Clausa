@@ -1,0 +1,49 @@
+# Testes automáticos do Clausa: rodam em todo pull request e em toda mudança na main.
+# - app: abre o app num Chromium de verdade (Playwright) e confere análise, relatórios, sigilo, login e celular.
+# - banco: roda as regras de segurança da conta de equipe num PostgreSQL 16 e confere quem vê o quê.
+name: Testes
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar o navegador de testes
+        working-directory: tests
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Testes do app
+        working-directory: tests
+        run: npm test
+
+  banco:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: teste
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regras de segurança da conta de equipe
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -v ON_ERROR_STOP=1 -f tests/rls-escritorio.sql

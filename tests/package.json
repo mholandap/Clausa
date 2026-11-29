@@ -1,0 +1,7 @@
+{
+  "name": "clausa-testes",
+  "private": true,
+  "description": "Testes automáticos do Clausa (app no navegador e regras de segurança do banco)",
+  "scripts": { "test": "node --test --test-concurrency=1 --test-reporter=spec app.test.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
