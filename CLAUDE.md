@@ -41,6 +41,14 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 - O escritório do piloto vai receber a proposta depois do recesso.
 - Preços propostos e ideias de plano com IA: ver `LANCAMENTO.md`. Detalhes pessoais e de negócio ficam fora do repositório (ele é público).
 
+## Plano de dezembro (aprovado em 30/11)
+- Metas até 30/12: 3 usuários ativos por semana + 1 piloto com data marcada; 3 posts por semana (seg, qua e sex, às 10h); banco versionado e decisão da API.
+- Sem 1 (30/11–06/12): religar o Instagram no Metricool (caiu em 30/11; o post de LGPD deu ERROR) e reagendar; versionar `contracts` (falta a consulta do Pedro); chamada com o advogado que deu feedback; Reel "Resumo em linguagem simples" na sexta.
+- Sem 2 (07–13/12): métrica de uso sem conteúdo ("análise feita"); oferta do plano fundador; **decisão sobre a IA na sex 11/12** (regra: ≥3 usuários semanais ou alguém topa pagar).
+- Sem 3 (14–20/12): IA beta (Haiku, opcional, desligada no sigilo) se aprovada; domínio + Cloudflare + SMTP se comprado.
+- Sem 4 (21–30/12, recesso forense): API (etapa B/C), modularizar `app.html`, CNPJ e conta de pagamento. Reunião do piloto em janeiro.
+- Posts planejados: multa (3 coisas), modo sigilo, foro de eleição. Cada um só com o "pode publicar".
+
 ## Pendente
 - **Jarvis (resumo diário automático):** tarefa agendada que lê o Gmail conectado (cadastros do site, alertas do Supabase, avisos de conta, respostas do LinkedIn), o Metricool (posts de ontem, agenda de hoje) e o status do banco, e manda notificação no celular. Nunca envia e-mail (só rascunho), nunca publica, nunca apaga. Pendente do Pedro: horário (sugestão 8h) e apontar o Formspree para o mesmo e-mail que está conectado.
 - **Jarvis automático: PAUSADO em 26/11 a pedido do Pedro.** "Jarvis: resumo diário do Clausa" (7h50, `trig_01LZVjbPb3kPFKoJBSvNhK6W`) está desligado; o das 7h37 também. Religar só quando ele pedir (e aí adicionar Gmail e Metricool pelo claude.ai).
