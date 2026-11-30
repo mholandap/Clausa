@@ -104,9 +104,13 @@ export const PAINEIS: Painel[] = [
 ];
 export const emPainel = (t: number, folga = 0) => PAINEIS.some(p => t > p.t0 - folga && t < p.t1 + folga);
 // palavra dita depois do último corte antigo (tempo do vídeo novo)
-export const EXTRA = {texto: 'sabe?', t: 0};
+export const EXTRA = {texto: 'sabe?', t: 63.51};
 export const FINAL = 100.1;
 export const ARROBA = '@PEDROM.HOLANDA';
 
 // lado do celular: troca passando por trás da cabeça. [tempo em que começa a atravessar, lado]
 export const LADO: [number, 'esq' | 'dir'][] = [[0, 'esq'], [64.9, 'esq']];
+
+// mapa: tempo do vídeo novo (sem cortes internos) -> tempo da linha do tempo acima
+export const MAPA: [number, number, number][] = [[0.269, 0.0, 5.323], [6.398, 5.323, 17.796], [24.032, 23.118, 25.538], [50.753, 48.656, 12.688], [63.495, 61.344, 17.957], [82.634, 79.301, 999]];
+export const paraAntigo = (t: number) => { let s = MAPA[0]; for (const m of MAPA) if (t >= m[0]) s = m; return s[1] + Math.max(0, Math.min(t - s[0], s[2])); };
