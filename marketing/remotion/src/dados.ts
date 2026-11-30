@@ -49,3 +49,8 @@ export const ATRAS = [
 export const PAINEL = {t0: 37.45, t1: 43.95};
 export const FINAL = 67.6;
 export const ARROBA = '@PEDROM.HOLANDA';
+
+// mapa: tempo do vídeo novo (sem cortes internos) -> tempo da linha do tempo acima
+export const MAPA: [number, number, number][] = [[0.054, 0.0, 15.815], [15.978, 15.815, 9.239], [25.707, 25.054, 6.576], [32.337, 31.63, 12.228], [44.978, 43.859, 5.348], [50.435, 49.207, 7.717], [58.478, 56.924, 999]];
+export const paraAntigo = (t: number) => { let s = MAPA[0]; for (const m of MAPA) if (t >= m[0]) s = m; return s[1] + Math.max(0, Math.min(t - s[0], s[2])); };
+export const paraNovo = (v: number) => { let s = MAPA[0]; for (const m of MAPA) if (v >= m[1]) s = m; return s[0] + (v - s[1]); };

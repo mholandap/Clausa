@@ -8,7 +8,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/oswald/500.css';
-import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase} from './dados';
+import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, paraAntigo, paraNovo} from './dados';
 
 // Cores do Clausa
 const L = '#FF8A33', L2 = '#E2590B', ESC = '#140A05', TXT = '#1A1A1A', CINZA = '#8E8E93';
@@ -16,7 +16,9 @@ const SANS = '"Inter Tight", sans-serif', SERIF = '"Instrument Serif", serif', M
 const FPS = 30;
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-const useT = () => useCurrentFrame() / FPS;
+// o vídeo novo tem pausas a mais: os efeitos seguem a linha do tempo de dados.ts
+const useT = () => paraAntigo(useCurrentFrame() / FPS);
+const useF = () => useT() * FPS;
 const entra = (t: number, t0: number, d = 0.35) => interpolate(t, [t0, t0 + d], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
 const mola = (f: number, t0: number, damping = 15) => spring({frame: f - Math.round(t0 * FPS), fps: FPS, config: {damping, mass: 0.8}});
 
@@ -102,7 +104,7 @@ const Arroba: React.FC = () => {
 
 // ---------- cartão de vidro ----------
 const Vidro: React.FC<{t0: number; t1: number; top?: number; children: React.ReactNode}> = ({t0, t1, top = 1250, children}) => {
-  const f = useCurrentFrame(); const t = f / FPS;
+  const f = useF(); const t = f / FPS;
   if (t < t0 - 0.1 || t > t1 + 0.4) return null;
   const e = mola(f, t0, 16);
   const s = interpolate(t, [t1, t1 + 0.3], [1, 0], cl);
@@ -227,7 +229,7 @@ const Fundo: React.FC = () => (
 );
 
 const Janela: React.FC<{src: string; url: string; t0: number; x: number; y: number; w: number; h: number; rot: number; rotulo: string; pos?: string}> = ({src, url, t0, x, y, w, h, rot, rotulo, pos = 'top'}) => {
-  const f = useCurrentFrame(); const t = f / FPS;
+  const f = useF(); const t = f / FPS;
   const e = mola(f, t0, 17);
   if (t < t0 - 0.05) return null;
   const r = entra(t, t0 + 0.45, 0.3);
@@ -257,7 +259,7 @@ const TITULOS = [
 const CHIPS = [{n: 'testes', t: 38.1}, {n: 'senha forte', t: 39.8}, {n: 'contas isoladas', t: 41.3}];
 
 const Painel: React.FC = () => {
-  const f = useCurrentFrame(); const t = f / FPS;
+  const f = useF(); const t = f / FPS;
   if (t < PAINEL.t0 - 0.05 || t > PAINEL.t1 + 0.5) return null;
   const e = interpolate(t, [PAINEL.t0, PAINEL.t0 + 0.45], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
   const s = interpolate(t, [PAINEL.t1, PAINEL.t1 + 0.45], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
@@ -266,7 +268,7 @@ const Painel: React.FC = () => {
   const ta = entra(t, tit.t0, 0.25);
   const ka = entra(t, tit.tk - 0.05, 0.35);
   return (
-    <AbsoluteFill style={{transform: `translateX(${x}px)`, filter: `blur(${(e + s) * 18}px)`}}>
+    <AbsoluteFill style={{transform: `translateX(${x}px)`, filter: `blur(${(e + s) * 6}px)`}}>
       <Fundo />
       <div style={{position: 'absolute', top: 200, left: 40, right: 40, textAlign: 'center'}}>
         <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 62, color: TXT, opacity: ta, filter: `blur(${(1 - ta) * 6}px)`}}>{tit.antes}</div>
@@ -303,7 +305,7 @@ const Gigante: React.FC<{texto: string; t0: number; t1: number}> = ({texto, t0, 
 };
 const Pessoa: React.FC<{de: number; ate: number}> = ({de, ate}) => {
   const f = useCurrentFrame();
-  const a = Math.round(de * FPS), b = Math.round(ate * FPS) - 1;
+  const a = Math.round(paraNovo(de) * FPS), b = Math.round(paraNovo(ate) * FPS) - 1;
   if (f < a || f > b) return null;
   return <Img src={staticFile(`pessoa/${String(f).padStart(5, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />;
 };
