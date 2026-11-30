@@ -8,12 +8,15 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/oswald/500.css';
+import '@fontsource/limelight/400.css';
 import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, paraAntigo, paraNovo} from './dados';
 
 // Cores do Clausa
 const L = '#FF8A33', L2 = '#E2590B', ESC = '#140A05', TXT = '#1A1A1A', CINZA = '#8E8E93';
-const SANS = '"Inter Tight", sans-serif', SERIF = '"Instrument Serif", serif', MONO = '"JetBrains Mono", monospace', COND = 'Oswald, sans-serif';
+const SANS = '"Inter Tight", sans-serif', SERIF = '"Instrument Serif", serif', DECO = 'Limelight, serif', MONO = '"JetBrains Mono", monospace', COND = 'Oswald, sans-serif';
 const FPS = 30;
+// tamanho que cabe na largura (Limelight é larga)
+const cabe = (txt: string, max: number, larg = 960) => Math.min(max, larg / (txt.length * 0.64));
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 // o vídeo novo tem pausas a mais: os efeitos seguem a linha do tempo de dados.ts
@@ -40,7 +43,7 @@ const Legenda: React.FC<{fr: Frase}> = ({fr}) => {
         })}
       </div>
       {k && (
-        <div style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 150, lineHeight: 0.95, color: L, marginTop: -4,
+        <div style={{fontFamily: DECO, fontSize: cabe(k[0], 120), lineHeight: 1.05, color: L, marginTop: 6, letterSpacing: 1,
           opacity: ka, filter: `blur(${(1 - ka) * 14}px)`, transform: `scale(${1.08 - 0.08 * ka})`,
           textShadow: `0 0 34px rgba(255,138,51,.45), 0 4px 22px rgba(0,0,0,.3)`}}>{k[0]}</div>
       )}
@@ -174,7 +177,7 @@ const CartaoPerguntas: React.FC = () => {
   return (
     <Vidro t0={23.0} t1={31.5} top={1220}>
       <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 40, color: TXT, marginBottom: 20, marginLeft: 6}}>
-        as perguntas do meu <span style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: 52, color: L2}}>pai</span>
+        as perguntas do meu <span style={{fontFamily: DECO, fontSize: 44, color: L2}}>pai</span>
       </div>
       <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16}}>
         {tile('quem vê os contratos?', 'ACESSO', OLHO, 23.3, true)}
@@ -272,9 +275,9 @@ const Painel: React.FC = () => {
       <Fundo />
       <div style={{position: 'absolute', top: 200, left: 40, right: 40, textAlign: 'center'}}>
         <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 62, color: TXT, opacity: ta, filter: `blur(${(1 - ta) * 6}px)`}}>{tit.antes}</div>
-        <div style={{display: 'inline-block', marginTop: 10, background: L, padding: '0px 30px 14px', borderRadius: 16, boxShadow: '0 10px 30px rgba(226,89,11,.3)',
+        <div style={{display: 'inline-block', marginTop: 10, background: L, padding: '6px 30px 10px', borderRadius: 16, boxShadow: '0 10px 30px rgba(226,89,11,.3)',
           opacity: ka, transform: `scale(${0.85 + 0.15 * ka}) rotate(-1.5deg)`, filter: `blur(${(1 - ka) * 8}px)`}}>
-          <span style={{fontFamily: SERIF, fontStyle: 'italic', fontSize: tit.chave.length > 10 ? 108 : 132, color: ESC, lineHeight: 1}}>{tit.chave}</span>
+          <span style={{fontFamily: DECO, fontSize: cabe(tit.chave, 112, 880), color: ESC, lineHeight: 1.15}}>{tit.chave}</span>
         </div>
         <div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 26}}>
           {CHIPS.map(c => {
@@ -298,8 +301,8 @@ const Gigante: React.FC<{texto: string; t0: number; t1: number}> = ({texto, t0, 
   const s = interpolate(t, [t1 - 0.3, t1], [1, 0], cl);
   const op = Math.min(a, s);
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic',
-      fontSize: texto.length > 8 ? 280 : 330, lineHeight: 1, color: L, letterSpacing: -4, opacity: op, filter: `blur(${(1 - op) * 16}px)`,
+    <div style={{position: 'absolute', left: 0, right: 0, top: 360, textAlign: 'center', fontFamily: DECO,
+      fontSize: cabe(texto, 260, 1040), lineHeight: 1, color: L, letterSpacing: 0, opacity: op, filter: `blur(${(1 - op) * 16}px)`,
       transform: `translateY(${(1 - a) * 60}px) scale(${1.1 - 0.1 * a})`, textShadow: '0 0 60px rgba(255,138,51,.35)'}}>{texto}</div>
   );
 };
