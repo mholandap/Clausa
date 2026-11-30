@@ -1,0 +1,4 @@
+{ "name":"clausa-remotion","private":true,
+  "scripts":{"estudio":"remotion studio","render":"remotion render"},
+  "dependencies":{"remotion":"4.0.548","@remotion/cli":"4.0.548","@remotion/media-utils":"4.0.548","react":"19.1.0","react-dom":"19.1.0"},
+  "devDependencies":{"typescript":"5.8.3","@types/react":"19.1.0"} }
