@@ -95,3 +95,8 @@ export const CHIPS = [{n: 'testes', t: 49.4}, {n: 'senha forte', t: 51.0}, {n: '
 export const JANELAS = [49.1, 50.8, 52.5];
 export const FINAL = 100.1;
 export const ARROBA = '@PEDROM.HOLANDA';
+
+// lado do celular: troca passando por trás da cabeça. [tempo em que começa a atravessar, lado]
+export const LADO: [number, 'esq' | 'dir'][] = [
+  [0, 'esq'], [4.8, 'esq'], [14.3, 'esq'], [33.6, 'esq'], [40.5, 'esq'], [60.7, 'esq'], [68.3, 'esq'], [78.9, 'esq'],
+];

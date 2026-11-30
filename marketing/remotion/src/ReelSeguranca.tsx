@@ -9,7 +9,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/oswald/500.css';
 import '@fontsource/limelight/400.css';
-import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, CELULAR, ZOOM, SOCOS, CARTOES, TITULOS, CHIPS, JANELAS} from './dados';
+import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, CELULAR, ZOOM, SOCOS, CARTOES, TITULOS, CHIPS, JANELAS, LADO} from './dados';
 
 // Cores do Clausa
 const L = '#FF8A33', L2 = '#E2590B', ESC = '#140A05', TXT = '#1A1A1A', CINZA = '#8E8E93';
@@ -340,12 +340,17 @@ const Celular: React.FC = () => {
   const s = interpolate(t, [fim, fim + 0.35], [1, 0], cl);
   const op = Math.min(e, s);
   const flut = Math.sin(t * 1.6) * 8;
+  // a cada troca de assunto: atravessa por trás da cabeça, troca a tela escondido e volta
+  let li = 0; for (let k = 0; k < LADO.length; k++) if (t >= LADO[k][0]) li = k;
+  const m = li === 0 ? 0 : interpolate(t, [LADO[li][0], LADO[li][0] + 1.5], [0, 1], {...cl, easing: Easing.inOut(Easing.sin)});
+  const ida = Math.sin(m * Math.PI);
+  const px = 105 + ida * 470, py = 560 - ida * 90, pr = -7 + ida * 12;
   const troca = tela ? entra(t, tela.t0, 0.25) : 1;
   const sobe = tela && tela.rolar ? interpolate(t, [tela.t0, tela.t1], [0, 1], cl) : 0;
   return (
-    <div style={{position: 'absolute', left: 105, top: 560 + flut, width: 260, height: 540, borderRadius: 42, background: '#0B0B0C', padding: 10,
+    <div style={{position: 'absolute', left: px, top: py + flut, width: 260, height: 540, borderRadius: 42, background: '#0B0B0C', padding: 10,
       boxShadow: '0 30px 60px rgba(0,0,0,.5), inset 0 0 0 2px #3a3a3e', opacity: op,
-      transform: `rotate(${-7 - (1 - e) * 10}deg) translateY(${(1 - e) * 120}px) scale(${0.85 + 0.15 * e})`}}>
+      transform: `rotate(${pr - (1 - e) * 10}deg) translateY(${(1 - e) * 120}px) scale(${0.85 + 0.15 * e})`}}>
       <div style={{width: '100%', height: '100%', borderRadius: 37, overflow: 'hidden', position: 'relative', background: '#111'}}>
         <div style={{position: 'absolute', inset: 0, opacity: troca, filter: `blur(${(1 - troca) * 8}px)`}}>
           {tela?.tipo === 'codigo' && <TelaCodigo t={t} />}
