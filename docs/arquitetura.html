@@ -17,7 +17,7 @@ ul{margin:3px 0;padding-left:15px}li{margin:2px 0}li::marker{color:var(--lar)}
 .ok{color:#2E7D5B;font-weight:700}.pend{color:#B7621A;font-weight:700}
 svg text{font-family:Inter,sans-serif}
 </style></head><body>
-<div class="topo"><b>Clausa</b><span>Documento técnico · v2 · 30/11/2026</span></div>
+<div class="topo"><b>Clausa</b><span>Documento técnico · v3 · 30/11/2026</span></div>
 <h1>Arquitetura técnica do Clausa</h1>
 <p class="sub">Para revisão técnica. Descreve como o sistema funciona hoje, como os dados são protegidos, como testamos e o que falta para um produto comercial maduro.</p>
 
@@ -87,7 +87,8 @@ svg text{font-family:Inter,sans-serif}
 
 <h2><small>05</small>Limitações conhecidas e plano de melhoria</h2>
 <table><tr><th>#</th><th>Ponto</th><th>Por que importa</th><th>Proposta</th></tr>
-<tr><td>1</td><td><span class="pend">Esquema da tabela <code>contracts</code> fora do repositório</span> (criado no painel)</td><td>Reprodutibilidade e auditoria do banco</td><td>Exportar o esquema e passar a usar migrações versionadas (<code>supabase/migrations</code>)</td></tr>
+<tr><td>1</td><td><span class="ok">✓ Resolvido (30/11):</span> esquema de <code>contracts</code> versionado</td><td>Reprodutibilidade e auditoria do banco</td><td><code>supabase/contracts.sql</code> (RLS conferida em produção) + teste no CI; próximo passo: migrações (<code>supabase/migrations</code>)</td></tr>
+<tr><td>1b</td><td><span class="ok">✓ Resolvido (30/11):</span> senhas fortes e limites contra abuso</td><td>Contas e banco protegidos</td><td>Supabase exige 10+ caracteres com maiúscula, minúscula, número e símbolo; app com sugestão de senha e espera após 5 erros; <code>supabase/limites.sql</code></td></tr>
 <tr><td>2</td><td><span class="ok">✓ Resolvido (30/11):</span> testes salvos e rodando no CI</td><td>Evitar regressões</td><td>10 testes de app (Playwright) + RLS da equipe + auditoria, a cada PR</td></tr>
 <tr><td>2b</td><td><span class="ok">✓ Resolvido (30/11):</span> log de auditoria</td><td>Rastreabilidade (quem fez o quê)</td><td><code>supabase/auditoria.sql</code>: gatilhos no banco, só metadados, 12 meses, com conferência de "tabelas sem RLS"</td></tr>
 <tr><td>3</td><td><span class="pend">App em um arquivo grande</span> (<code>app.html</code>)</td><td>Manutenção e trabalho em equipe</td><td>Separar em módulos (motor de regras, relatórios, conta/nuvem, interface); avaliar Vite + TypeScript</td></tr>
