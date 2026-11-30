@@ -321,7 +321,7 @@ const Gigante: React.FC<{texto: string; t0: number; t1: number}> = ({texto, t0, 
 };
 const Pessoa: React.FC = () => {
   const f = useCurrentFrame();
-  return <Img src={staticFile(`pessoa/${String(f).padStart(5, '0')}.webp`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />;
+  return <Img src={staticFile(`pessoa/${String(f).padStart(5, '0')}.webp`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} maxRetries={0} onError={() => undefined} />;
 };
 
 // ---------- celular pequeno atrás da pessoa ----------
