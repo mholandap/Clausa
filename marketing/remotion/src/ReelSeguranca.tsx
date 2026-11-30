@@ -9,7 +9,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/oswald/500.css';
 import '@fontsource/limelight/400.css';
-import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, paraAntigo, paraNovo} from './dados';
+import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, CELULAR, ZOOM, SOCOS, CARTOES, TITULOS, CHIPS, JANELAS} from './dados';
 
 // Cores do Clausa
 const L = '#FF8A33', L2 = '#E2590B', ESC = '#140A05', TXT = '#1A1A1A', CINZA = '#8E8E93';
@@ -19,9 +19,8 @@ const FPS = 30;
 const cabe = (txt: string, max: number, larg = 960) => Math.min(max, larg / (txt.length * 0.64));
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-// o vídeo novo tem pausas a mais: os efeitos seguem a linha do tempo de dados.ts
-const useT = () => paraAntigo(useCurrentFrame() / FPS);
-const useF = () => useT() * FPS;
+const useT = () => useCurrentFrame() / FPS;
+const useF = () => useCurrentFrame();
 const entra = (t: number, t0: number, d = 0.35) => interpolate(t, [t0, t0 + d], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
 const mola = (f: number, t0: number, damping = 15) => spring({frame: f - Math.round(t0 * FPS), fps: FPS, config: {damping, mass: 0.8}});
 
@@ -39,7 +38,13 @@ const Legenda: React.FC<{fr: Frase}> = ({fr}) => {
       <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, lineHeight: 1.18, color: '#fff', textShadow: '0 2px 18px rgba(0,0,0,.35)'}}>
         {fr.palavras.map(([w, wt], i) => {
           const a = entra(t, wt - 0.06, 0.22);
-          return <span key={i} style={{opacity: 0.18 + 0.82 * a, filter: `blur(${(1 - a) * 6}px)`, color: a > 0.6 ? '#fff' : '#d9d9d9'}}>{w} </span>;
+          const enf = w.startsWith('*'); const txt = enf ? w.slice(1) : w;
+          const u = enf ? entra(t, wt + 0.05, 0.35) : 0;
+          return <span key={i} style={{opacity: 0.18 + 0.82 * a, filter: `blur(${(1 - a) * 6}px)`, color: a > 0.6 ? '#fff' : '#d9d9d9'}}>
+            <span style={{position: 'relative', display: 'inline-block', margin: enf ? '0 10px' : undefined, fontWeight: enf ? 700 : 600, transform: enf ? `scale(${1 + 0.06 * u})` : undefined}}>{txt}
+              {enf && <span style={{position: 'absolute', left: -2, bottom: 2, height: 9, borderRadius: 5, width: `calc(${u * 100}% + 4px)`, background: L,
+                boxShadow: '0 0 14px rgba(255,138,51,.6)', zIndex: -1}} />}
+            </span>{' '}</span>;
         })}
       </div>
       {k && (
@@ -135,19 +140,19 @@ const CartaoPai: React.FC = () => {
       <Check on={a} />{txt}</div>;
   };
   return (
-    <Vidro t0={0.35} t1={6.1}>
+    <Vidro t0={CARTOES.pai[0]} t1={CARTOES.pai[1]}>
       <div style={{display: 'flex', gap: 30, alignItems: 'center'}}>
         <div style={{width: 230, height: 230, borderRadius: 28, overflow: 'hidden', boxShadow: '0 10px 26px rgba(0,0,0,.25)', transform: 'rotate(-3deg)', border: '6px solid #fff'}}>
           <Img src={staticFile('pai-quadrado.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         </div>
         <div style={{display: 'flex', flexDirection: 'column', gap: 12}}>
           <div style={{display: 'flex', gap: 12, alignItems: 'center'}}>
-            <span style={{fontFamily: MONO, fontSize: 20, letterSpacing: 3, color: CINZA}}>TI · 20+ ANOS</span>
+            <span style={{fontFamily: MONO, fontSize: 20, letterSpacing: 3, color: CINZA}}>TI · 15+ ANOS</span>
             <span style={{fontFamily: SANS, fontWeight: 700, fontSize: 20, background: L, color: ESC, padding: '4px 12px', borderRadius: 10}}>pai</span>
           </div>
           <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 56, color: TXT, lineHeight: 1}}>Meu pai</div>
-          {item('trabalha com TI', 1.9)}
-          {item('há 20, 21 anos', 3.0)}
+          {item('trabalha com TI', 1.85)}
+          {item('15, 17 anos de programação', 2.6)}
         </div>
       </div>
     </Vidro>
@@ -175,14 +180,14 @@ const CartaoPerguntas: React.FC = () => {
     </div>;
   };
   return (
-    <Vidro t0={23.0} t1={31.5} top={1220}>
+    <Vidro t0={CARTOES.perguntas[0]} t1={CARTOES.perguntas[1]} top={1220}>
       <div style={{fontFamily: SANS, fontWeight: 500, fontSize: 40, color: TXT, marginBottom: 20, marginLeft: 6}}>
         as perguntas do meu <span style={{fontFamily: DECO, fontSize: 44, color: L2}}>pai</span>
       </div>
       <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16}}>
-        {tile('quem vê os contratos?', 'ACESSO', OLHO, 23.3, true)}
-        {tile('quem fez o quê?', 'REGISTRO', LISTA, 25.5)}
-        {tile('e se invadirem?', 'SEGURANÇA', ESCUDO, 28.65)}
+        {tile('quem vê os contratos?', 'ACESSO', OLHO, 31.54, true)}
+        {tile('quem fez o quê?', 'REGISTRO', LISTA, 34.35)}
+        {tile('e se invadirem?', 'SEGURANÇA', ESCUDO, 37.39)}
       </div>
     </Vidro>
   );
@@ -191,7 +196,7 @@ const CartaoPerguntas: React.FC = () => {
 const CartaoTestes: React.FC = () => {
   const t = useT();
   const cmd = 'rodar os testes do Clausa';
-  const n = Math.floor(interpolate(t, [46.75, 47.4], [0, cmd.length], cl));
+  const n = Math.floor(interpolate(t, [57.2, 57.9], [0, cmd.length], cl));
   const linha = (nome: string, t0: number) => {
     const p = interpolate(t, [t0, t0 + 0.7], [0, 1], {...cl, easing: Easing.inOut(Easing.quad)});
     return <div style={{display: 'flex', alignItems: 'center', gap: 16, opacity: t > t0 - 0.1 ? 1 : 0.3}}>
@@ -200,9 +205,9 @@ const CartaoTestes: React.FC = () => {
       <div style={{flex: 1, height: 10, borderRadius: 5, background: '#D7D5D2', overflow: 'hidden'}}><div style={{width: `${p * 100}%`, height: '100%', background: L}} /></div>
     </div>;
   };
-  const ok = entra(t, 48.75, 0.3);
+  const ok = entra(t, 59.6, 0.3);
   return (
-    <Vidro t0={46.5} t1={49.2} top={1230}>
+    <Vidro t0={CARTOES.testes[0]} t1={CARTOES.testes[1]} top={1230}>
       <div style={{display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14}}>
         <div style={{width: 40, height: 40, borderRadius: 11, background: L, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
           <Img src={staticFile('simbolo-escuro.svg')} style={{width: 28}} />
@@ -213,9 +218,9 @@ const CartaoTestes: React.FC = () => {
       </div>
       <div style={{fontFamily: MONO, fontSize: 26, color: '#55524E', marginBottom: 18}}>› {cmd.slice(0, n)}<span style={{opacity: Math.floor(t * 3) % 2 ? 1 : 0}}>▍</span></div>
       <div style={{display: 'flex', flexDirection: 'column', gap: 14}}>
-        {linha('app', 47.3)}
-        {linha('banco · RLS', 47.65)}
-        {linha('auditoria', 48.0)}
+        {linha('app', 57.9)}
+        {linha('banco · RLS', 58.4)}
+        {linha('auditoria', 58.9)}
       </div>
     </Vidro>
   );
@@ -253,14 +258,6 @@ const Janela: React.FC<{src: string; url: string; t0: number; x: number; y: numb
   );
 };
 
-const TITULOS = [
-  {t0: 37.6, antes: 'eu fui fazendo o', chave: 'teste', tk: 38.34},
-  {t0: 39.5, antes: 'e sim, a gente encontrou', chave: 'erros', tk: 40.71},
-  {t0: 41.1, antes: 'todo aplicativo tem', chave: 'erro', tk: 42.0},
-  {t0: 42.4, antes: 'está em fase de', chave: 'desenvolvimento', tk: 42.97},
-];
-const CHIPS = [{n: 'testes', t: 38.1}, {n: 'senha forte', t: 39.8}, {n: 'contas isoladas', t: 41.3}];
-
 const Painel: React.FC = () => {
   const f = useF(); const t = f / FPS;
   if (t < PAINEL.t0 - 0.05 || t > PAINEL.t1 + 0.5) return null;
@@ -287,9 +284,9 @@ const Painel: React.FC = () => {
           })}
         </div>
       </div>
-      <Janela src="3-testes-github.jpg" url="github.com/mholandap/Clausa/actions" t0={37.9} x={70} y={690} w={940} h={900} rot={-2} rotulo="testes automáticos" />
-      <Janela src="2-senha-fraca-recusada.jpg" url="clausa · criar conta" t0={39.6} x={160} y={740} w={760} h={880} rot={2.5} rotulo="senha fraca recusada" pos="center 70%" />
-      <Janela src="1-segunda-conta-vazia.jpg" url="clausa · outra conta" t0={41.15} x={120} y={790} w={760} h={830} rot={-1.5} rotulo="outra conta não vê nada" />
+      <Janela src="3-testes-github.jpg" url="github.com/mholandap/Clausa/actions" t0={JANELAS[0]} x={70} y={690} w={940} h={900} rot={-2} rotulo="testes automáticos" />
+      <Janela src="2-senha-fraca-recusada.jpg" url="clausa · criar conta" t0={JANELAS[1]} x={160} y={740} w={760} h={880} rot={2.5} rotulo="senha fraca recusada" pos="center 70%" />
+      <Janela src="1-segunda-conta-vazia.jpg" url="clausa · outra conta" t0={JANELAS[2]} x={120} y={790} w={760} h={830} rot={-1.5} rotulo="outra conta não vê nada" />
     </AbsoluteFill>
   );
 };
@@ -306,11 +303,71 @@ const Gigante: React.FC<{texto: string; t0: number; t1: number}> = ({texto, t0, 
       transform: `translateY(${(1 - a) * 60}px) scale(${1.1 - 0.1 * a})`, textShadow: '0 0 60px rgba(255,138,51,.35)'}}>{texto}</div>
   );
 };
-const Pessoa: React.FC<{de: number; ate: number}> = ({de, ate}) => {
+const Pessoa: React.FC = () => {
   const f = useCurrentFrame();
-  const a = Math.round(paraNovo(de) * FPS), b = Math.round(paraNovo(ate) * FPS) - 1;
-  if (f < a || f > b) return null;
-  return <Img src={staticFile(`pessoa/${String(f).padStart(5, '0')}.png`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />;
+  return <Img src={staticFile(`pessoa/${String(f).padStart(5, '0')}.webp`)} style={{position: 'absolute', inset: 0, width: 1080, height: 1920}} />;
+};
+
+// ---------- celular pequeno atrás da pessoa ----------
+const CODIGO = ['const contrato = ler(arquivo);', 'for (const c of clausulas) {', '  if (risco(c)) marcar(c);', '}', 'salvar({sigilo: true});', '// RLS: cada um vê o seu', 'select * from contracts', '  where user_id = auth.uid();'];
+const TelaCodigo: React.FC<{t: number}> = ({t}) => (
+  <div style={{width: '100%', height: '100%', background: '#0F0F11', padding: '70px 22px', fontFamily: MONO, fontSize: 17, lineHeight: 1.9}}>
+    {CODIGO.map((l, i) => <div key={i} style={{opacity: entra(t, 0.8 + i * 0.4, 0.2), color: l.startsWith('//') ? '#6b6b70' : i % 3 === 0 ? L : i % 3 === 1 ? '#E0B65C' : '#e9e9ea', whiteSpace: 'pre'}}>{l}</div>)}
+  </div>
+);
+const LOG = [['14:02', 'INSERT', 'contracts'], ['14:05', 'UPDATE', 'contracts'], ['14:07', 'INSERT', 'membros'], ['14:11', 'DELETE', 'contracts'], ['14:12', 'INSERT', 'escritorio_regras']];
+const TelaAuditoria: React.FC<{t: number; t0: number}> = ({t, t0}) => (
+  <div style={{width: '100%', height: '100%', background: '#0F0F11', padding: '74px 20px', fontFamily: SANS}}>
+    <div style={{color: '#fff', fontWeight: 700, fontSize: 28}}>Auditoria</div>
+    <div style={{color: '#9B9B9E', fontSize: 16, margin: '4px 0 18px'}}>quem fez o quê, e quando</div>
+    {LOG.map((r, i) => <div key={i} style={{display: 'flex', gap: 10, alignItems: 'center', padding: '12px 10px', borderRadius: 12, background: '#18181A', marginBottom: 10,
+      opacity: entra(t, t0 + 0.3 + i * 0.35, 0.25), fontFamily: MONO, fontSize: 15, color: '#e9e9ea'}}>
+      <span style={{color: '#9B9B9E'}}>{r[0]}</span><span style={{color: L, fontWeight: 500}}>{r[1]}</span><span>{r[2]}</span></div>)}
+    <div style={{color: '#5FB58C', fontSize: 15, marginTop: 8, fontFamily: MONO}}>sem o texto do contrato ✓</div>
+  </div>
+);
+const Celular: React.FC = () => {
+  const t = useT();
+  const tela = CELULAR.find(c => t >= c.t0 - 0.05 && t <= c.t1 + 0.3);
+  const vis = CELULAR.some(c => t >= c.t0 - 0.4 && t <= c.t1 + 0.5) && !(t > PAINEL.t0 - 0.2 && t < PAINEL.t1 + 0.3) && t < FINAL;
+  const primeira = CELULAR.find(c => t >= c.t0 - 0.4 && t <= c.t1 + 0.5);
+  if (!vis || !primeira) return null;
+  // entra quando começa um bloco que não emenda no anterior; sai quando o próximo não emenda
+  const idx = CELULAR.indexOf(primeira);
+  let ini = primeira.t0; for (let k = idx; k > 0 && CELULAR[k].t0 - CELULAR[k - 1].t1 < 0.4; k--) ini = CELULAR[k - 1].t0;
+  let fim = primeira.t1; for (let k = idx; k < CELULAR.length - 1 && CELULAR[k + 1].t0 - CELULAR[k].t1 < 0.4; k++) fim = CELULAR[k + 1].t1;
+  const e = spring({frame: Math.round((t - ini) * FPS), fps: FPS, config: {damping: 14}});
+  const s = interpolate(t, [fim, fim + 0.35], [1, 0], cl);
+  const op = Math.min(e, s);
+  const flut = Math.sin(t * 1.6) * 8;
+  const troca = tela ? entra(t, tela.t0, 0.25) : 1;
+  const sobe = tela && tela.rolar ? interpolate(t, [tela.t0, tela.t1], [0, 1], cl) : 0;
+  return (
+    <div style={{position: 'absolute', left: 105, top: 560 + flut, width: 260, height: 540, borderRadius: 42, background: '#0B0B0C', padding: 10,
+      boxShadow: '0 30px 60px rgba(0,0,0,.5), inset 0 0 0 2px #3a3a3e', opacity: op,
+      transform: `rotate(${-7 - (1 - e) * 10}deg) translateY(${(1 - e) * 120}px) scale(${0.85 + 0.15 * e})`}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 37, overflow: 'hidden', position: 'relative', background: '#111'}}>
+        <div style={{position: 'absolute', inset: 0, opacity: troca, filter: `blur(${(1 - troca) * 8}px)`}}>
+          {tela?.tipo === 'codigo' && <TelaCodigo t={t} />}
+          {tela?.tipo === 'auditoria' && <TelaAuditoria t={t} t0={tela.t0} />}
+          {tela?.tipo === 'pai' && <Img src={staticFile('pai-quadrado.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
+          {tela?.tipo === 'img' && <Img src={staticFile(tela.src!)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `center ${sobe * 100}%`}} />}
+        </div>
+        <div style={{position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)', width: 92, height: 26, borderRadius: 13, background: '#000'}} />
+      </div>
+    </div>
+  );
+};
+
+// ---------- aproximações ----------
+const zoomEm = (t: number) => {
+  let i = 0; for (let k = 0; k < ZOOM.length; k++) if (t >= ZOOM[k][0]) i = k;
+  const [t0, z0, seco] = ZOOM[i]; const z = 1 + (z0 - 1) * 0.65;
+  const antes = i > 0 ? 1 + (ZOOM[i - 1][1] - 1) * 0.65 : z;
+  let base = seco ? z : interpolate(t, [t0, t0 + 0.8], [antes, z], {...cl, easing: Easing.inOut(Easing.cubic)});
+  base += (t - t0) * 0.006; // empurrão lento contínuo
+  let soco = 0; for (const k of SOCOS) { const d = t - k; if (d > -0.05 && d < 0.7) soco = Math.max(soco, 0.05 * Math.exp(-d * 5) * Math.min(1, (d + 0.05) * 12)); }
+  return base + soco;
 };
 
 // ---------- final ----------
@@ -347,11 +404,12 @@ export const ReelSeguranca: React.FC = () => {
   return (
     <AbsoluteFill style={{background: '#0B0B0C'}}>
       <Fontes />
-      <OffthreadVideo src={staticFile('base.mp4')} />
-      {ATRAS.map(g => <React.Fragment key={g.texto}>
-        {t >= g.t0 - 0.1 && t <= g.t1 && <Gigante texto={g.texto} t0={g.t0} t1={g.t1} />}
-        {t >= g.t0 - 0.1 && t <= g.t1 && <Pessoa de={g.pessoa[0]} ate={g.pessoa[1]} />}
-      </React.Fragment>)}
+      <AbsoluteFill style={{transform: `scale(${zoomEm(t)})`, transformOrigin: '50% 38%'}}>
+        <OffthreadVideo src={staticFile('base.mp4')} />
+        {ATRAS.map(g => t >= g.t0 - 0.1 && t <= g.t1 && <Gigante key={g.texto} texto={g.texto} t0={g.t0} t1={g.t1} />)}
+        <Celular />
+        <Pessoa />
+      </AbsoluteFill>
       <CartaoPai />
       <CartaoPerguntas />
       <CartaoTestes />
