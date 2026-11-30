@@ -47,3 +47,9 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -v ON_ERROR_STOP=1 -f tests/rls-escritorio.sql
+      - name: Log de auditoria (sem conteúdo dos contratos)
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database auditoria' && psql -d auditoria -v ON_ERROR_STOP=1 -f tests/auditoria.sql

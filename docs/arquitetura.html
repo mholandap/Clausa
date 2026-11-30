@@ -17,7 +17,7 @@ ul{margin:3px 0;padding-left:15px}li{margin:2px 0}li::marker{color:var(--lar)}
 .ok{color:#2E7D5B;font-weight:700}.pend{color:#B7621A;font-weight:700}
 svg text{font-family:Inter,sans-serif}
 </style></head><body>
-<div class="topo"><b>Clausa</b><span>Documento técnico · v1 · 29/11/2026</span></div>
+<div class="topo"><b>Clausa</b><span>Documento técnico · v2 · 30/11/2026</span></div>
 <h1>Arquitetura técnica do Clausa</h1>
 <p class="sub">Para revisão técnica. Descreve como o sistema funciona hoje, como os dados são protegidos, como testamos e o que falta para um produto comercial maduro.</p>
 
@@ -69,7 +69,8 @@ svg text{font-family:Inter,sans-serif}
 <table><tr><th>Tabela</th><th>Conteúdo</th><th>Quem acessa (RLS)</th></tr>
 <tr><td><code>contracts</code></td><td>Contratos salvos (título, texto, decisões, etiquetas)</td><td>Só o próprio usuário (<code>user_id = auth.uid()</code>)</td></tr>
 <tr><td><code>escritorios</code>, <code>membros</code></td><td>Escritório, equipe, papel (admin/membro), código de convite</td><td>Só membros do mesmo escritório; alterações só pelo admin</td></tr>
-<tr><td><code>escritorio_regras</code></td><td>Regras de revisão compartilhadas</td><td>Leitura pela equipe; escrita só pelo admin</td></tr></table>
+<tr><td><code>escritorio_regras</code></td><td>Regras de revisão compartilhadas</td><td>Leitura pela equipe; escrita só pelo admin</td></tr>
+<tr><td><code>auditoria</code></td><td>Log: quem, quando, ação, tabela, id do registro (<b>sem conteúdo</b>)</td><td>Cada um vê o próprio; admin vê o do escritório; ninguém grava/apaga via API (só gatilhos)</td></tr></table>
 <ul>
 <li><b>Chave pública no front-end:</b> a chave <i>publishable</i> do Supabase é feita para ficar no navegador. A proteção real está nas políticas de <b>Row Level Security</b> do PostgreSQL: sem login, as consultas voltam vazias.</li>
 <li><b>Funções sensíveis</b> (criar escritório, entrar por convite, gerar convite) são <code>SECURITY DEFINER</code>, conferem <code>auth.uid()</code> e não podem ser executadas pelo papel anônimo.</li>
@@ -82,12 +83,13 @@ svg text{font-family:Inter,sans-serif}
 <ul><li><b>Testes de interface</b> com Playwright (Chromium automatizado): cadastro e login simulados, análise de contratos, modo sigilo, conta de equipe com dois usuários, relatórios PDF/Word, celular e computador.</li>
 <li><b>Regras de segurança do banco</b> testadas num PostgreSQL 16 local com <code>auth.uid()</code> simulado: usuário de fora não vê nada, membro não publica regras nem gera convite, convite inválido é recusado, anônimo não executa as funções.</li>
 <li><b>Regressão do motor de regras:</b> contratos fictícios de referência (curto e longo, texto e PDF) comparados antes e depois de cada mudança.</li>
-<li>Toda mudança passa por <b>pull request</b> no GitHub antes de ir para produção.</li></ul>
+<li>Toda mudança passa por <b>pull request</b> e os testes (app, regras de segurança e auditoria) <b>rodam sozinhos no GitHub Actions</b> antes de ir para produção (<code>tests/</code>, <code>.github/workflows/testes.yml</code>).</li></ul>
 
 <h2><small>05</small>Limitações conhecidas e plano de melhoria</h2>
 <table><tr><th>#</th><th>Ponto</th><th>Por que importa</th><th>Proposta</th></tr>
 <tr><td>1</td><td><span class="pend">Esquema da tabela <code>contracts</code> fora do repositório</span> (criado no painel)</td><td>Reprodutibilidade e auditoria do banco</td><td>Exportar o esquema e passar a usar migrações versionadas (<code>supabase/migrations</code>)</td></tr>
-<tr><td>2</td><td><span class="pend">Testes não ficam salvos nem rodam sozinhos</span></td><td>Evitar regressões quando houver mais gente mexendo</td><td>Salvar os testes Playwright e os de RLS no repositório e rodar no GitHub Actions a cada PR</td></tr>
+<tr><td>2</td><td><span class="ok">✓ Resolvido (30/11):</span> testes salvos e rodando no CI</td><td>Evitar regressões</td><td>10 testes de app (Playwright) + RLS da equipe + auditoria, a cada PR</td></tr>
+<tr><td>2b</td><td><span class="ok">✓ Resolvido (30/11):</span> log de auditoria</td><td>Rastreabilidade (quem fez o quê)</td><td><code>supabase/auditoria.sql</code>: gatilhos no banco, só metadados, 12 meses, com conferência de "tabelas sem RLS"</td></tr>
 <tr><td>3</td><td><span class="pend">App em um arquivo grande</span> (<code>app.html</code>)</td><td>Manutenção e trabalho em equipe</td><td>Separar em módulos (motor de regras, relatórios, conta/nuvem, interface); avaliar Vite + TypeScript</td></tr>
 <tr><td>4</td><td><span class="pend">Sem backup automático</span> (plano grátis)</td><td>Recuperação de dados de clientes</td><td>Supabase Pro (backups diários) ao ter clientes pagantes</td></tr>
 <tr><td>5</td><td><span class="pend">Hospedagem GitHub Pages</span></td><td>Os termos do GitHub Pages não são para produto comercial</td><td>Migrar para Cloudflare Pages com domínio próprio</td></tr>
@@ -95,10 +97,26 @@ svg text{font-family:Inter,sans-serif}
 <tr><td>7</td><td><span class="pend">Sem monitoramento de erros</span></td><td>Saber de falhas antes do cliente</td><td>Captura de erros no front-end (ex.: Sentry, plano grátis)</td></tr>
 <tr><td>8</td><td>Repositório público</td><td>Código e documentação visíveis</td><td>Avaliar tornar privado antes da cobrança (o GitHub Pages grátis exige repositório público, outro motivo para o item 5)</td></tr></table>
 
-<h2><small>06</small>Próximo passo de produto: assistente com IA</h2>
+<h2><small>06</small>Proposta: separar API e front-end (sugestão da revisão)</h2>
+<p>Concordamos com a direção: regra de negócio no servidor, endpoints autenticados por JWT e logs. Proposta em etapas, sem parar o piloto:</p>
+<table><tr><th>Etapa</th><th>O que muda</th><th>Quando</th></tr>
+<tr><td><b>A · Endurecer</b> <span class="ok">(em andamento)</span></td><td>Testes no CI, auditoria, conferência de RLS; esquema de <code>contracts</code> versionado</td><td>Agora</td></tr>
+<tr><td><b>B · Camada de API</b></td><td>Edge Functions (TypeScript) para tudo que é regra de negócio: assinatura/pagamento, IA, operações de equipe. O front deixa de gravar direto nas tabelas sensíveis</td><td>Junto com IA e pagamento</td></tr>
+<tr><td><b>C · API própria</b></td><td>Serviço na stack escolhida pelo revisor; PostgreSQL privado (sem PostgREST exposto); JWT, logs estruturados, limite de requisições. Front fala só com a API</td><td>Clientes maiores / exigência de conformidade</td></tr></table>
+<p style="margin-top:6px"><b>Endpoints previstos</b> (iguais nas etapas B e C, para a troca ser transparente):</p>
+<table><tr><th>Endpoint</th><th>Faz</th><th>Guarda dados?</th></tr>
+<tr><td><code>POST /analises</code></td><td>Recebe o texto, roda regras + biblioteca + IA (se o plano permitir) e devolve os apontamentos</td><td><b>Não</b>: processa em memória; log só de metadados (usuário, tamanho, n.º de apontamentos, tempo)</td></tr>
+<tr><td><code>GET/PUT/DELETE /contratos/:id</code></td><td>Contratos salvos do usuário</td><td>Sim (fora do modo sigilo)</td></tr>
+<tr><td><code>POST /contratos/:id/perguntas</code></td><td>Assistente de IA sobre o contrato</td><td>Não (resposta devolvida; log sem conteúdo)</td></tr>
+<tr><td><code>/escritorios/*</code></td><td>Equipe, convites, regras do escritório</td><td>Sim</td></tr>
+<tr><td><code>POST /assinaturas/webhook</code></td><td>Eventos do provedor de pagamento (assinatura assinada pelo provedor)</td><td>Sim</td></tr></table>
+<p><b>Modo sigilo:</b> dois níveis. <i>Sigilo máximo</i>: análise por regras só no navegador (o texto não sai do computador). <i>Sigilo</i>: <code>POST /analises</code> sem armazenamento e sem log do corpo da requisição (inclusive em proxy e monitoramento de erros).</p>
+<p><b>Custo de IA</b> (3 escritórios × 10 advogados × 3–4 contratos/dia, 5–10 páginas): Haiku ≈ R$ 25–55/mês; Sonnet ≈ R$ 490–1.090/mês (+ ≈ R$ 370 com perguntas); híbrido Haiku + Sonnet + biblioteca de cláusulas por escritório (pg_trgm/pgvector, só cláusulas anonimizadas, nunca no modo sigilo) ≈ R$ 150–600/mês. Ollama local útil para anonimizar e gerar embeddings sem o dado sair do servidor; para análise principal não compensa nesse volume.</p>
+
+<h2><small>07</small>Próximo passo de produto: assistente com IA</h2>
 <p>Planejado como <b>opcional</b>: uma Edge Function (TypeScript) recebe a pergunta do usuário autenticado, chama a API de IA com a chave guardada nos <i>secrets</i> e devolve a resposta citando cláusula e item. Teto de gasto por usuário e geral. <b>Desligado no modo sigilo</b>, para que o contrato nunca saia do aparelho nesse modo. Modelo de baixo custo para o grosso do uso e um modelo mais forte só para análise de risco e reescrita.</p>
 
-<h2><small>07</small>Custos hoje</h2>
+<h2><small>08</small>Custos hoje</h2>
 <p>Infraestrutura: <b>R$ 0/mês</b> (Supabase grátis, GitHub Pages, bibliotecas abertas). Com clientes pagantes, os primeiros custos previstos são o Supabase Pro (cerca de US$ 25/mês), o domínio (cerca de R$ 40/ano) e os créditos da IA, proporcionais ao uso.</p>
-<div class="caixa"><b>Resumo para revisão:</b> a base técnica (PostgreSQL com RLS, autenticação gerenciada, controle de versão, análise local) é adequada para o piloto e para os primeiros clientes. Os itens 1, 2 e 3 da seção 05 são o que mais aumenta a maturidade do projeto e podem ser feitos agora, sem custo.</div>
+<div class="caixa"><b>Resumo para revisão:</b> a base técnica (PostgreSQL com RLS, autenticação gerenciada, controle de versão, análise local) é adequada para o piloto e para os primeiros clientes. Os itens 2 e 2b da seção 05 já foram feitos; o item 1 depende de uma consulta no painel do Supabase; a separação de API segue a seção 06.</div>
 </body></html>
