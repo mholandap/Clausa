@@ -60,16 +60,8 @@ export const ATRAS = [
 export type Tela = {t0: number; t1: number; tipo: 'img' | 'codigo' | 'auditoria' | 'pai'; src?: string; rolar?: boolean};
 export const CELULAR: Tela[] = [
   {t0: 0.6, t1: 5.4, tipo: 'codigo'},
-  {t0: 5.5, t1: 10.3, tipo: 'img', src: 'cel-inicio.jpg'},
-  {t0: 15.0, t1: 21.6, tipo: 'img', src: 'cel-analise.jpg', rolar: true},
-  {t0: 31.5, t1: 34.3, tipo: 'img', src: '1-segunda-conta-vazia.jpg'},
   {t0: 34.33, t1: 37.3, tipo: 'auditoria'},
-  {t0: 37.35, t1: 41.15, tipo: 'img', src: '2-senha-fraca-recusada.jpg', rolar: true},
-  {t0: 41.25, t1: 48.8, tipo: 'img', src: 'cel-testes.jpg', rolar: true},
-  {t0: 57.0, t1: 61.3, tipo: 'img', src: 'cel-analise.jpg', rolar: true},
-  {t0: 61.4, t1: 69.0, tipo: 'img', src: 'cel-revisao.jpg'},
-  {t0: 69.05, t1: 79.6, tipo: 'img', src: 'cel-analise.jpg', rolar: true},
-  {t0: 79.65, t1: 90.3, tipo: 'pai'},
+  {t0: 61.4, t1: 68.9, tipo: 'img', src: 'cel-analise.jpg', rolar: true},
 ];
 
 // aproximações da câmera: [tempo, zoom, corte seco (true) ou suave]
@@ -84,19 +76,37 @@ export const ZOOM: [number, number, boolean][] = [
 export const SOCOS = FRASES.filter(f => f.chave).map(f => f.chave![1]);
 
 export const CARTOES = {pai: [0.3, 5.35], perguntas: [31.4, 41.15], testes: [57.0, 61.3]};
-export const PAINEL = {t0: 48.85, t1: 56.95};
-export const TITULOS = [
-  {t0: 48.9, antes: 'e construindo cada', chave: 'etapa', tk: 49.67},
-  {t0: 50.35, antes: 'achando', chave: 'erros', tk: 50.74},
-  {t0: 51.45, antes: 'o aplicativo está em fase de', chave: 'desenvolvimento', tk: 52.83},
-  {t0: 53.85, antes: 'então erro agora é muito', chave: 'recorrente', tk: 55.71},
+// telas cheias (fundo claro com janelas)
+export type Janela = {src: string; url: string; t0: number; x: number; y: number; w: number; h: number; rot: number; rotulo: string; pos?: string};
+export type Painel = {t0: number; t1: number; titulos: {t0: number; antes: string; chave: string; tk: number}[]; chips: {n: string; t: number}[]; janelas: Janela[]; cel?: {src: string; t0: number}};
+export const PAINEIS: Painel[] = [
+  {t0: 5.45, t1: 8.4,
+    titulos: [{t0: 5.5, antes: 'quando eu mostrei o', chave: 'Clausa', tk: 6.4}, {t0: 7.36, antes: 'ele fez', chave: 'perguntas', tk: 7.84}],
+    chips: [],
+    janelas: [{src: 'tela-inicio.jpg', url: 'mholandap.github.io/Clausa', t0: 5.6, x: 50, y: 720, w: 980, h: 612, rot: -1.5, rotulo: 'o Clausa'}],
+    cel: {src: 'cel-analise.jpg', t0: 6.6}},
+  {t0: 48.85, t1: 56.95,
+    titulos: [
+      {t0: 48.9, antes: 'e construindo cada', chave: 'etapa', tk: 49.67},
+      {t0: 50.35, antes: 'achando', chave: 'erros', tk: 50.74},
+      {t0: 51.45, antes: 'o aplicativo está em fase de', chave: 'desenvolvimento', tk: 52.83},
+      {t0: 53.85, antes: 'então erro agora é muito', chave: 'recorrente', tk: 55.71}],
+    chips: [{n: 'testes', t: 49.4}, {n: 'senha forte', t: 51.0}, {n: 'contas isoladas', t: 52.7}],
+    janelas: [
+      {src: '3-testes-github.jpg', url: 'github.com/mholandap/Clausa/actions', t0: 49.1, x: 70, y: 690, w: 940, h: 900, rot: -2, rotulo: 'testes automáticos'},
+      {src: '2-senha-fraca-recusada.jpg', url: 'clausa · criar conta', t0: 50.8, x: 160, y: 740, w: 760, h: 880, rot: 2.5, rotulo: 'senha fraca recusada', pos: 'center 70%'},
+      {src: '1-segunda-conta-vazia.jpg', url: 'clausa · outra conta', t0: 52.5, x: 120, y: 790, w: 760, h: 830, rot: -1.5, rotulo: 'outra conta não vê nada'}]},
+  {t0: 71.3, t1: 77.1,
+    titulos: [{t0: 71.35, antes: 'o Clausa é um aplicativo que mexe com', chave: 'contratos', tk: 73.41}, {t0: 74.75, antes: 'o jurídico é uma parte', chave: 'essencial', tk: 76.1}],
+    chips: [{n: '25 apontamentos', t: 72.0}, {n: 'resumo simples', t: 72.9}, {n: 'checklist LGPD', t: 74.9}],
+    janelas: [{src: 'tela-revisao.jpg', url: 'mholandap.github.io/Clausa/app', t0: 71.5, x: 50, y: 760, w: 980, h: 612, rot: 1.5, rotulo: 'revisão do contrato'}],
+    cel: {src: 'cel-analise.jpg', t0: 72.6}},
 ];
-export const CHIPS = [{n: 'testes', t: 49.4}, {n: 'senha forte', t: 51.0}, {n: 'contas isoladas', t: 52.7}];
-export const JANELAS = [49.1, 50.8, 52.5];
+export const emPainel = (t: number, folga = 0) => PAINEIS.some(p => t > p.t0 - folga && t < p.t1 + folga);
+// palavra dita depois do último corte antigo (tempo do vídeo novo)
+export const EXTRA = {texto: 'sabe?', t: 0};
 export const FINAL = 100.1;
 export const ARROBA = '@PEDROM.HOLANDA';
 
 // lado do celular: troca passando por trás da cabeça. [tempo em que começa a atravessar, lado]
-export const LADO: [number, 'esq' | 'dir'][] = [
-  [0, 'esq'], [4.8, 'esq'], [14.3, 'esq'], [33.6, 'esq'], [40.5, 'esq'], [60.7, 'esq'], [68.3, 'esq'], [78.9, 'esq'],
-];
+export const LADO: [number, 'esq' | 'dir'][] = [[0, 'esq'], [64.9, 'esq']];

@@ -9,7 +9,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '@fontsource/oswald/500.css';
 import '@fontsource/limelight/400.css';
-import {FRASES, PARTES, ATRAS, PAINEL, FINAL, ARROBA, Frase, CELULAR, ZOOM, SOCOS, CARTOES, TITULOS, CHIPS, JANELAS, LADO} from './dados';
+import {FRASES, PARTES, ATRAS, PAINEIS, Painel as TPainel, emPainel, FINAL, ARROBA, Frase, CELULAR, ZOOM, SOCOS, CARTOES, LADO, paraAntigo, EXTRA} from './dados';
 
 // Cores do Clausa
 const L = '#FF8A33', L2 = '#E2590B', ESC = '#140A05', TXT = '#1A1A1A', CINZA = '#8E8E93';
@@ -19,8 +19,9 @@ const FPS = 30;
 const cabe = (txt: string, max: number, larg = 960) => Math.min(max, larg / (txt.length * 0.64));
 const cl = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
-const useT = () => useCurrentFrame() / FPS;
-const useF = () => useCurrentFrame();
+// o vídeo novo não tem cortes internos: os efeitos seguem a linha do tempo antiga (dados.ts)
+const useT = () => paraAntigo(useCurrentFrame() / FPS);
+const useF = () => useT() * FPS;
 const entra = (t: number, t0: number, d = 0.35) => interpolate(t, [t0, t0 + d], [0, 1], {...cl, easing: Easing.out(Easing.cubic)});
 const mola = (f: number, t0: number, damping = 15) => spring({frame: f - Math.round(t0 * FPS), fps: FPS, config: {damping, mass: 0.8}});
 
@@ -99,7 +100,7 @@ const Arroba: React.FC = () => {
     const d = t - p.t0;
     if (d >= 0 && d < 3) op = Math.max(op, d < 0.5 ? (Math.floor(d * 20) % 2 ? 1 : 0.25) : interpolate(d, [2.3, 3], [1, 0.0], cl));
   }
-  if (t > PAINEL.t0 && t < PAINEL.t1) op = 0;
+  if (emPainel(t)) op = 0;
   if (!op) return null;
   return (
     <div style={{position: 'absolute', right: 70, top: 410, opacity: op, display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10,
@@ -258,38 +259,53 @@ const Janela: React.FC<{src: string; url: string; t0: number; x: number; y: numb
   );
 };
 
-const Painel: React.FC = () => {
+const CelularPainel: React.FC<{src: string; t0: number}> = ({src, t0}) => {
   const f = useF(); const t = f / FPS;
-  if (t < PAINEL.t0 - 0.05 || t > PAINEL.t1 + 0.5) return null;
-  const e = interpolate(t, [PAINEL.t0, PAINEL.t0 + 0.45], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
-  const s = interpolate(t, [PAINEL.t1, PAINEL.t1 + 0.45], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
+  if (t < t0 - 0.05) return null;
+  const e = mola(f, t0, 15);
+  return (
+    <div style={{position: 'absolute', right: 60, top: 1080, width: 300, height: 620, borderRadius: 46, background: '#0B0B0C', padding: 10,
+      boxShadow: '0 30px 70px rgba(0,0,0,.35), inset 0 0 0 2px #3a3a3e', transform: `translateY(${(1 - e) * 300}px) rotate(${6 - 2 * e}deg)`, opacity: Math.min(1, e * 1.5)}}>
+      <div style={{width: '100%', height: '100%', borderRadius: 37, overflow: 'hidden', position: 'relative'}}>
+        <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: `center ${interpolate(t, [t0, t0 + 6], [0, 60], cl)}%`}} />
+        <div style={{position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)', width: 92, height: 26, borderRadius: 13, background: '#000'}} />
+      </div>
+    </div>
+  );
+};
+
+const UmPainel: React.FC<{p: TPainel}> = ({p}) => {
+  const f = useF(); const t = f / FPS;
+  if (t < p.t0 - 0.05 || t > p.t1 + 0.5) return null;
+  const e = interpolate(t, [p.t0, p.t0 + 0.45], [1, 0], {...cl, easing: Easing.out(Easing.cubic)});
+  const s = interpolate(t, [p.t1, p.t1 + 0.45], [0, 1], {...cl, easing: Easing.in(Easing.cubic)});
   const x = e * 1080 - s * 1080;
-  const tit = TITULOS.reduce((a, b) => (t >= b.t0 ? b : a), TITULOS[0]);
+  const tit = p.titulos.reduce((a, b) => (t >= b.t0 ? b : a), p.titulos[0]);
   const ta = entra(t, tit.t0, 0.25);
   const ka = entra(t, tit.tk - 0.05, 0.35);
   return (
     <AbsoluteFill style={{transform: `translateX(${x}px)`, filter: `blur(${(e + s) * 6}px)`}}>
       <Fundo />
       <div style={{position: 'absolute', top: 200, left: 40, right: 40, textAlign: 'center'}}>
-        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: 62, color: TXT, opacity: ta, filter: `blur(${(1 - ta) * 6}px)`}}>{tit.antes}</div>
+        <div style={{fontFamily: SANS, fontWeight: 600, fontSize: tit.antes.length > 28 ? 52 : 62, color: TXT, opacity: ta, filter: `blur(${(1 - ta) * 6}px)`}}>{tit.antes}</div>
         <div style={{display: 'inline-block', marginTop: 10, background: L, padding: '6px 30px 10px', borderRadius: 16, boxShadow: '0 10px 30px rgba(226,89,11,.3)',
           opacity: ka, transform: `scale(${0.85 + 0.15 * ka}) rotate(-1.5deg)`, filter: `blur(${(1 - ka) * 8}px)`}}>
           <span style={{fontFamily: DECO, fontSize: cabe(tit.chave, 112, 880), color: ESC, lineHeight: 1.15}}>{tit.chave}</span>
         </div>
-        <div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 26}}>
-          {CHIPS.map(c => {
+        {p.chips.length > 0 && <div style={{display: 'flex', justifyContent: 'center', gap: 14, marginTop: 26}}>
+          {p.chips.map(c => {
             const on = entra(t, c.t, 0.25);
             return <div key={c.n} style={{display: 'flex', alignItems: 'center', gap: 10, padding: '8px 18px 8px 8px', borderRadius: 30, background: 'rgba(255,255,255,.85)',
               fontFamily: MONO, fontSize: 22, color: on ? TXT : '#B5B2AE'}}><Check on={on} />{c.n}</div>;
           })}
-        </div>
+        </div>}
       </div>
-      <Janela src="3-testes-github.jpg" url="github.com/mholandap/Clausa/actions" t0={JANELAS[0]} x={70} y={690} w={940} h={900} rot={-2} rotulo="testes automáticos" />
-      <Janela src="2-senha-fraca-recusada.jpg" url="clausa · criar conta" t0={JANELAS[1]} x={160} y={740} w={760} h={880} rot={2.5} rotulo="senha fraca recusada" pos="center 70%" />
-      <Janela src="1-segunda-conta-vazia.jpg" url="clausa · outra conta" t0={JANELAS[2]} x={120} y={790} w={760} h={830} rot={-1.5} rotulo="outra conta não vê nada" />
+      {p.janelas.map(j => <Janela key={j.src} {...j} />)}
+      {p.cel && <CelularPainel src={p.cel.src} t0={p.cel.t0} />}
     </AbsoluteFill>
   );
 };
+const Painel: React.FC = () => <>{PAINEIS.map((p, i) => <UmPainel key={i} p={p} />)}</>;
 
 // ---------- palavra gigante atrás da pessoa ----------
 const Gigante: React.FC<{texto: string; t0: number; t1: number}> = ({texto, t0, t1}) => {
@@ -329,7 +345,7 @@ const TelaAuditoria: React.FC<{t: number; t0: number}> = ({t, t0}) => (
 const Celular: React.FC = () => {
   const t = useT();
   const tela = CELULAR.find(c => t >= c.t0 - 0.05 && t <= c.t1 + 0.3);
-  const vis = CELULAR.some(c => t >= c.t0 - 0.4 && t <= c.t1 + 0.5) && !(t > PAINEL.t0 - 0.2 && t < PAINEL.t1 + 0.3) && t < FINAL;
+  const vis = CELULAR.some(c => t >= c.t0 - 0.4 && t <= c.t1 + 0.5) && !emPainel(t, 0.3) && t < FINAL;
   const primeira = CELULAR.find(c => t >= c.t0 - 0.4 && t <= c.t1 + 0.5);
   if (!vis || !primeira) return null;
   // entra quando começa um bloco que não emenda no anterior; sai quando o próximo não emenda
@@ -398,6 +414,14 @@ const Final: React.FC = () => {
   );
 };
 
+const Extra: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  if (!EXTRA.t || t < EXTRA.t - 0.05 || t > EXTRA.t + 0.9) return null;
+  const a = entra(t, EXTRA.t - 0.05, 0.2), s = interpolate(t, [EXTRA.t + 0.6, EXTRA.t + 0.85], [1, 0], cl);
+  return <div style={{position: 'absolute', left: 60, right: 60, top: 330, textAlign: 'center', fontFamily: SANS, fontWeight: 600, fontSize: 56, color: '#fff',
+    opacity: Math.min(a, s), filter: `blur(${(1 - a) * 6}px)`, textShadow: '0 2px 18px rgba(0,0,0,.35)'}}>{EXTRA.texto}</div>;
+};
+
 const Fontes: React.FC = () => {
   const [h] = useState(() => delayRender('fontes'));
   useEffect(() => { document.fonts.ready.then(() => continueRender(h)); }, [h]);
@@ -419,6 +443,7 @@ export const ReelSeguranca: React.FC = () => {
       <CartaoPerguntas />
       <CartaoTestes />
       {FRASES.map((fr, i) => <Legenda key={i} fr={fr} />)}
+      <Extra />
       <Arroba />
       <Painel />
       <Final />
