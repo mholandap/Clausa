@@ -41,6 +41,12 @@ form{display:flex;flex-direction:column;gap:12px}
 .link{background:none;border:0;color:var(--orange);cursor:pointer;font:500 14px "Inter";padding:6px 8px}
 .link:hover{text-decoration:underline}
 .direita{text-align:right;margin-top:-4px}
+.regras{list-style:none;margin:-2px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;font-size:12.5px;color:var(--gray)}
+.regras li{display:flex;align-items:center;gap:6px}.regras li::before{content:"○";font-size:11px;width:12px;text-align:center}
+.regras li.ok{color:var(--ok)}.regras li.ok::before{content:"✓";font-weight:700}
+.forca{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:-4px}.forca i{display:block;height:100%;width:0;background:var(--alto);transition:width .2s,background .2s}
+.sugere{align-self:flex-start;background:none;border:1px dashed var(--line2);color:var(--ink);border-radius:999px;padding:7px 14px;font:500 13px Inter;cursor:pointer}
+.sugere:hover{border-color:var(--orange)}
 .ck{display:flex;gap:10px;font-size:13px;color:var(--gray);align-items:flex-start;line-height:1.5}
 .ck input{margin-top:3px;flex:none;accent-color:var(--orange-deep);width:16px;height:16px}
 .ck a{color:var(--ink)}
@@ -108,7 +114,10 @@ form{display:flex;flex-direction:column;gap:12px}
     <form id="f-up" novalidate>
       <div class="campo"><input class="inp" type="text" id="nm" placeholder=" " autocomplete="name"><label for="nm">Nome completo</label></div>
       <div class="campo"><input class="inp" type="email" id="e2" placeholder=" " autocomplete="email" inputmode="email"><label for="e2">Endereço de e-mail</label></div>
-      <div class="campo"><input class="inp" type="password" id="p2" placeholder=" " autocomplete="new-password"><label for="p2">Senha (mínimo 8 caracteres)</label><button type="button" class="olho" aria-label="Mostrar senha" data-olho><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="campo"><input class="inp" type="password" id="p2" placeholder=" " autocomplete="new-password"><label for="p2">Crie uma senha forte</label><button type="button" class="olho" aria-label="Mostrar senha" data-olho><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+      <div class="forca" aria-hidden="true"><i id="forca2"></i></div>
+      <ul class="regras" id="regras2"></ul>
+      <button type="button" class="sugere" data-sugere="p2">🔑 Sugerir uma senha forte</button>
       <label class="ck"><input type="checkbox" id="ag"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
       <div class="err" id="err-up"></div>
       <button class="btn" type="submit">Criar conta</button>
@@ -162,7 +171,9 @@ form{display:flex;flex-direction:column;gap:12px}
     if(msg.indexOf("signups not allowed")>=0||msg.indexOf("signup is disabled")>=0) return "Cadastro desativado no Supabase (ligue em Authentication → Providers → Email).";
     if(msg.indexOf("database error")>=0) return "Erro no banco ao criar o usuário — provavelmente o schema.sql não rodou. Rode o SQL no Supabase e tente de novo.";
     if(msg.indexOf("invalid api key")>=0||msg.indexOf("no api key")>=0||msg.indexOf("api key")>=0) return "Chave do Supabase inválida. Confira a URL e a chave pública.";
-    if(msg.indexOf("password")>=0) return "Senha inválida (mínimo 6 caracteres).";
+    if(msg.indexOf("weak")>=0||msg.indexOf("password should")>=0||msg.indexOf("password must")>=0||msg.indexOf("characters")>=0&&msg.indexOf("password")>=0) return "Senha fraca: use 10 caracteres ou mais, com letra maiúscula, minúscula, número e símbolo.";
+    if(msg.indexOf("same password")>=0||msg.indexOf("different from the old")>=0) return "A senha nova precisa ser diferente da anterior.";
+    if(msg.indexOf("password")>=0) return "Senha inválida.";
     return "Detalhe do erro: "+(raw||"desconhecido");
   }
 
@@ -184,19 +195,49 @@ form{display:flex;flex-direction:column;gap:12px}
     if(!okEmail(e)){erro("err-in","Digite um e-mail válido.");return}
     if(!p){erro("err-in","Digite sua senha.");return}
     if(!sb){semConfig("err-in");return}
+    var t=tentativas();if(t.ate>Date.now()){erro("err-in","Muitas tentativas. Espere "+Math.ceil((t.ate-Date.now())/1000)+" segundos e tente de novo.");return}
     info("err-in","Entrando…");
     sb.auth.signInWithPassword({email:e,password:p}).then(function(r){
-      if(r.error){erro("err-in",traduz(r.error.message));return}
+      if(r.error){var t2=tentativas();t2.n++;if(t2.n>=5){t2.ate=Date.now()+Math.min(300,30*Math.pow(2,t2.n-5))*1000}guardaTent(t2);
+        erro("err-in",traduz(r.error.message)+(t2.n>=5?" Por segurança, espere um pouco antes de tentar de novo.":""));return}
+      guardaTent({n:0,ate:0});
       location.href=APP;
     });
   };
+
+  // ---------- Regras de senha (o Supabase também confere do lado do servidor) ----------
+  var REGRAS=[["10 caracteres ou mais",function(p){return p.length>=10}],["Letra maiúscula",function(p){return /[A-Z]/.test(p)}],
+    ["Letra minúscula",function(p){return /[a-z]/.test(p)}],["Número",function(p){return /[0-9]/.test(p)}],["Símbolo (ex.: ! @ # $)",function(p){return /[^A-Za-z0-9]/.test(p)}]];
+  function faltando(p,extras){var f=REGRAS.filter(function(r){return !r[1](p)}).map(function(r){return r[0].toLowerCase()});
+    (extras||[]).forEach(function(x){x=(x||"").toLowerCase();if(x.length>=4&&p.toLowerCase().indexOf(x)>=0&&f.indexOf("não usar seu nome ou e-mail")<0)f.push("não usar seu nome ou e-mail")});return f}
+  function ligaRegras(inp,lista,barra,extras){
+    lista.innerHTML=REGRAS.map(function(r){return "<li>"+r[0]+"</li>"}).join("");
+    var atual=function(){var p=inp.value,ok=0;[].forEach.call(lista.children,function(li,k){var b=REGRAS[k][1](p);li.classList.toggle("ok",b);if(b)ok++});
+      var pct=Math.min(100,ok*20+(p.length>=14?10:0)-(faltando(p,extras()).length>REGRAS.length-ok?20:0));barra.style.width=Math.max(0,pct)+"%";
+      barra.style.background=ok<=2?"var(--alto)":ok<5?"#E0B65C":"var(--ok)"};
+    inp.addEventListener("input",atual);atual();return atual;
+  }
+  function gerarSenha(){ // 16 caracteres aleatórios, com todos os tipos
+    var M="ABCDEFGHJKLMNPQRSTUVWXYZ",m="abcdefghijkmnopqrstuvwxyz",N="23456789",S="!@#$%&*?-_+=",T=M+m+N+S,a=new Uint32Array(16),out=[];
+    crypto.getRandomValues(a);[M,m,N,S].forEach(function(c,k){out.push(c[a[k]%c.length])});for(var k=4;k<16;k++)out.push(T[a[k]%T.length]);
+    var b=new Uint32Array(16);crypto.getRandomValues(b);for(var k2=out.length-1;k2>0;k2--){var x=b[k2]%(k2+1),t=out[k2];out[k2]=out[x];out[x]=t}return out.join("");
+  }
+  function sugere(btn,inp,atual){btn.onclick=function(){inp.value=gerarSenha();inp.type="text";atual();inp.focus();
+    btn.textContent="✓ Senha sugerida. Guarde no seu gerenciador de senhas (ou anote em lugar seguro)."}}
+  var atual2=ligaRegras(byId("p2"),byId("regras2"),byId("forca2"),function(){return [byId("nm").value.split(" ")[0],byId("e2").value.split("@")[0]]});
+  sugere(document.querySelector('[data-sugere="p2"]'),byId("p2"),atual2);
+  byId("p2").addEventListener("input",function(){byId("err-up").textContent=""});
+
+  // limite de tentativas neste aparelho: 5 erros → espera 30 s, depois 60 s, 120 s… (até 5 min)
+  function tentativas(){try{return JSON.parse(localStorage.getItem("clausa-tent")||'{"n":0,"ate":0}')}catch(e){return {n:0,ate:0}}}
+  function guardaTent(t){try{localStorage.setItem("clausa-tent",JSON.stringify(t))}catch(e){}}
 
   // Criar conta
   fup.onsubmit=function(ev){ev.preventDefault();
     var nm=byId("nm").value.trim(),e=byId("e2").value.trim(),p=byId("p2").value;
     if(!nm){erro("err-up","Informe seu nome.");return}
     if(!okEmail(e)){erro("err-up","Digite um e-mail válido.");return}
-    if((p||"").length<8){erro("err-up","A senha deve ter ao menos 8 caracteres.");return}
+    var fl=faltando(p||"",[nm.split(" ")[0],e.split("@")[0]]);if(fl.length){erro("err-up","Senha fraca. Falta: "+fl.join(", ")+".");return}
     if(!byId("ag").checked){erro("err-up","Marque o aceite dos termos para continuar.");return}
     if(!sb){semConfig("err-up");return}
     info("err-up","Criando sua conta…");
@@ -241,12 +282,15 @@ form{display:flex;flex-direction:column;gap:12px}
   }
   // criar senha nova (vindo do e-mail "Esqueci minha senha")
   function telaNovaSenha(){
-    byId("card").innerHTML='<div class="done"><div class="ic aviso">🔑</div><h2>Crie uma senha nova</h2><p>Escolha uma senha com pelo menos 8 caracteres.</p>'+
+    byId("card").innerHTML='<div class="done"><div class="ic aviso">🔑</div><h2>Crie uma senha nova</h2><p>Use uma senha forte: ela protege os contratos da sua conta.</p>'+
       '<form id="f-nova" novalidate><div class="campo"><input class="inp" type="password" id="n1" placeholder=" " autocomplete="new-password"><label for="n1">Senha nova</label></div>'+
+      '<div class="forca" aria-hidden="true"><i id="forcan"></i></div><ul class="regras" id="regrasn"></ul><button type="button" class="sugere" id="sugeren">🔑 Sugerir uma senha forte</button>'+
       '<div class="campo"><input class="inp" type="password" id="n2" placeholder=" " autocomplete="new-password"><label for="n2">Repita a senha</label></div><div class="err" id="err-nova"></div>'+
       '<button class="btn" type="submit">Salvar senha nova</button></form></div>';
+    var atualn=ligaRegras(byId("n1"),byId("regrasn"),byId("forcan"),function(){return []});
+    sugere(byId("sugeren"),byId("n1"),function(){atualn();byId("n2").value=byId("n1").value});
     byId("f-nova").onsubmit=function(ev){ev.preventDefault();var a=byId("n1").value;
-      if(a.length<8){erro("err-nova","A senha deve ter ao menos 8 caracteres.");return}
+      var fl=faltando(a,[]);if(fl.length){erro("err-nova","Senha fraca. Falta: "+fl.join(", ")+".");return}
       if(a!==byId("n2").value){erro("err-nova","As senhas não coincidem.");return}
       info("err-nova","Salvando…");
       sb.auth.updateUser({password:a}).then(function(r){if(r.error){erro("err-nova",traduz(r.error.message));return}

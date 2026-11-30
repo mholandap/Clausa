@@ -53,3 +53,9 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -c 'create database auditoria' && psql -d auditoria -v ON_ERROR_STOP=1 -f tests/auditoria.sql
+      - name: Limites contra abuso
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database limites' && psql -d limites -v ON_ERROR_STOP=1 -f tests/limites.sql
