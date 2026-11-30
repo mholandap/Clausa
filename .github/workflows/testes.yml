@@ -47,6 +47,12 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -v ON_ERROR_STOP=1 -f tests/rls-escritorio.sql
+      - name: Proteção dos contratos (cada um só vê os seus)
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database contratos' && psql -d contratos -v ON_ERROR_STOP=1 -f tests/rls-contracts.sql
       - name: Log de auditoria (sem conteúdo dos contratos)
         env:
           PGHOST: localhost

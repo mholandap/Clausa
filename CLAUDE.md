@@ -43,7 +43,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 
 ## Plano de dezembro (aprovado em 30/11)
 - Metas até 30/12: 3 usuários ativos por semana + 1 piloto com data marcada; 3 posts por semana (seg, qua e sex, às 10h); banco versionado e decisão da API.
-- Sem 1 (30/11–06/12): religar o Instagram no Metricool (caiu em 30/11; o post de LGPD deu ERROR) e reagendar; versionar `contracts` (falta a consulta do Pedro); chamada com o advogado que deu feedback; Reel "Resumo em linguagem simples" na sexta.
+- Sem 1 (30/11–06/12): Instagram religado e LGPD publicado (30/11 ~12h20); `contracts` versionado, auditoria, limites e senha forte (10+ com maiúscula, minúscula, número e símbolo) ligados no Supabase em 30/11; chamada com o advogado que deu feedback; Reel "Resumo em linguagem simples" na sexta.
 - Sem 2 (07–13/12): métrica de uso sem conteúdo ("análise feita"); oferta do plano fundador; **decisão sobre a IA na sex 11/12** (regra: ≥3 usuários semanais ou alguém topa pagar).
 - Sem 3 (14–20/12): IA beta (Haiku, opcional, desligada no sigilo) se aprovada; domínio + Cloudflare + SMTP se comprado.
 - Sem 4 (21–30/12, recesso forense): API (etapa B/C), modularizar `app.html`, CNPJ e conta de pagamento. Reunião do piloto em janeiro.
