@@ -28,8 +28,8 @@
       .leg { position: absolute; left: 70px; right: 70px; text-align: center; opacity: 0; }
       .leg .linha { font-weight: 700; font-size: 50px; line-height: 1.2; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
       .leg .w { display: inline-block; opacity: 0.25; margin: 0 .11em; }
-      .leg .chave { font-weight: 900; letter-spacing: -0.035em; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); opacity: 0; }
-      .leg .chave.lar { color: var(--laranja); }
+      .chave { font-weight: 900; letter-spacing: -0.035em; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); opacity: 0; }
+      .chave.lar { color: var(--laranja); }
       .leg.meio { top: 1235px; }
       .leg.topo { top: 230px; }
       .leg.topo .linha { font-weight: 500; font-size: 48px; }
@@ -216,27 +216,31 @@
         [44.1, 46.3, "meio", "do@45.16 que@45.28 eu@45.36 pensava.@45.46", ["muito mais acima", 44.14, 130, true, true]],
       ];
       const box = document.getElementById("legendas");
+      // telas cheias (palavra-chave não invade)
+      const PAINEIS = [[5.45, 7.5], [10.35, 12.0], [14.5, 16.45], [16.45, 18.85], [22.38, 24.75], [27.68, 30.22], [30.22, 32.6], [32.6, 36.65], [46.0, 99]];
+      const CHAVES = FRASES.filter((f) => f[4]).map((f) => f[4][1]);
       FRASES.forEach(([t0, t1, pos, txt, ch]) => {
         const el = document.createElement("div");
         el.className = "leg " + pos;
-        if (ch && ch[4]) {
-          const k = document.createElement("div");
-          k.className = "chave" + (ch[3] ? " lar" : "");
-          k.style.fontSize = ch[2] + "px";
-          k.style.position = "absolute"; k.style.left = "-40px"; k.style.right = "-40px"; k.style.bottom = "100%"; k.style.marginBottom = "-10px";
-          k.textContent = ch[0];
-          el.appendChild(k);
-          tl.fromTo(k, { opacity: 0, scale: 0.7, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "back.out(2.2)" }, ch[1] - 0.04);
-        }
         const l = document.createElement("div");
         l.className = "linha";
         el.appendChild(l);
         palavras(l, txt);
         box.appendChild(el);
         tl.set(el, { opacity: 1 }, t0).set(el, { opacity: 0 }, t1);
+        if (ch) {
+          // palavra em destaque: entra devagar e fica pelo menos 2 s (até a próxima ou até uma tela cheia)
+          const k = document.createElement("div");
+          k.className = "chave" + (ch[3] ? " lar" : "");
+          k.style.cssText = "position:absolute;left:30px;right:30px;top:" + (335 - ch[2] / 2) + "px;font-size:" + ch[2] + "px;text-align:center";
+          k.textContent = ch[0];
+          box.appendChild(k);
+          const prox = Math.min(...CHAVES.filter((c) => c > ch[1] + 0.05), ...PAINEIS.map((p) => p[0]).filter((c) => c > ch[1]), 999);
+          const fim = Math.min(ch[1] + 2.4, prox - 0.08);
+          tl.fromTo(k, { opacity: 0, scale: 0.8, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, ch[1] - 0.08)
+            .to(k, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, fim - 0.3);
+        }
       });
-      // palavras-chave grandes ficam no alto (sobre a cabeça), como na referência
-      document.querySelectorAll(".leg.meio .chave").forEach((k) => { k.style.bottom = "auto"; k.style.top = "-900px"; });
 
       // ---------- @ do Instagram (aparece piscando) ----------
       tl.set("#ig", { opacity: 1 }, 0.35).set("#ig", { opacity: 0.2 }, 0.45).set("#ig", { opacity: 1 }, 0.55).set("#ig", { opacity: 0.3 }, 0.62).set("#ig", { opacity: 1 }, 0.7);
