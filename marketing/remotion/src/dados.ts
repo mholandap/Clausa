@@ -51,6 +51,7 @@ export const FRASES: Frase[] = [
 
 // palavra gigante atrás da pessoa
 export const ATRAS = [
+  {t0: 21.85, t1: 23.2, texto: 'perguntas'},
   {t0: 90.42, t1: 93.45, texto: 'qualidade'},
   {t0: 96.85, t1: 999, texto: 'meu pai'},
 ];
@@ -60,18 +61,20 @@ export type Tela = {t0: number; t1: number; tipo: 'img' | 'codigo' | 'auditoria'
 export const CELULAR: Tela[] = [
   {t0: 0.6, t1: 5.4, tipo: 'codigo'},
   {t0: 34.33, t1: 37.3, tipo: 'auditoria'},
+  {t0: 61.4, t1: 68.9, tipo: 'img', src: 'cel-analise.jpg', rolar: true},
 ];
 
 // aproximações da câmera: [tempo, zoom, corte seco (true) ou suave]
 export const ZOOM: [number, number, boolean][] = [
-  [0, 1.0, true], [2.5, 1.08, false], [5.32, 1.16, true], [7.36, 1.06, false], [10.4, 1.14, true], [15.05, 1.0, true],
-  [17.35, 1.1, false], [21.75, 1.0, true], [23.12, 1.12, true], [26.3, 1.2, false], [31.5, 1.0, true], [37.35, 1.15, true],
-  [41.2, 1.0, true], [44.85, 1.12, false], [57.0, 1.06, true], [61.34, 1.15, true], [64.25, 1.22, false], [65.5, 1.05, true],
-  [69.05, 1.12, true], [74.75, 1.0, true], [79.3, 1.14, true], [83.95, 1.24, true], [84.75, 1.08, false], [88.15, 1.0, true],
-  [90.95, 1.12, false], [96.4, 1.0, true], [99.2, 1.08, false],
+  [0, 1.0, false], [2.5, 1.08, false], [5.32, 1.16, false], [7.36, 1.06, false], [10.4, 1.14, false], [15.05, 1.0, false],
+  [17.35, 1.1, false], [21.75, 1.0, false], [23.12, 1.12, false], [26.3, 1.2, false], [31.5, 1.0, false], [37.35, 1.15, false],
+  [41.2, 1.0, false], [44.85, 1.12, false], [57.0, 1.06, false], [61.34, 1.15, false], [64.25, 1.22, false], [65.5, 1.05, false],
+  [69.05, 1.12, false], [74.75, 1.0, false], [79.3, 1.14, false], [83.95, 1.24, false], [84.75, 1.08, false], [88.15, 1.0, false],
+  [90.95, 1.12, false], [96.4, 1.0, false], [99.2, 1.08, false],
 ];
 // "soco" rápido de zoom nas palavras-chave
-export const SOCOS = FRASES.filter(f => f.chave).map(f => f.chave![1]);
+// sem "socos" de zoom: só aproximações lentas
+export const SOCOS: number[] = [];
 
 export const CARTOES = {pai: [0.3, 5.35], perguntas: [31.4, 41.15], testes: [57.0, 61.3]};
 // telas cheias (fundo claro com janelas)
@@ -83,7 +86,7 @@ export const PAINEIS: Painel[] = [
     chips: [],
     janelas: [{src: 'tela-inicio.jpg', url: 'mholandap.github.io/Clausa', t0: 5.6, x: 50, y: 720, w: 980, h: 612, rot: -1.5, rotulo: 'o Clausa'}],
     cel: {src: 'cel-analise.jpg', t0: 6.6}},
-  {t0: 48.85, t1: 53.05,
+  {t0: 48.85, t1: 56.95,
     titulos: [
       {t0: 48.9, antes: 'e construindo cada', chave: 'etapa', tk: 49.67},
       {t0: 50.35, antes: 'achando', chave: 'erros', tk: 50.74},
@@ -94,21 +97,21 @@ export const PAINEIS: Painel[] = [
       {src: '3-testes-github.jpg', url: 'github.com/mholandap/Clausa/actions', t0: 49.1, x: 70, y: 690, w: 940, h: 900, rot: -2, rotulo: 'testes automáticos'},
       {src: '2-senha-fraca-recusada.jpg', url: 'clausa · criar conta', t0: 50.8, x: 160, y: 740, w: 760, h: 880, rot: 2.5, rotulo: 'senha fraca recusada', pos: 'center 70%'},
       {src: '1-segunda-conta-vazia.jpg', url: 'clausa · outra conta', t0: 52.5, x: 120, y: 790, w: 760, h: 830, rot: -1.5, rotulo: 'outra conta não vê nada'}]},
-  {t0: 61.4, t1: 68.25,
-    titulos: [{t0: 61.45, antes: 'o resultado de tudo o que meu pai falou é que tudo faz', chave: 'sentido', tk: 64.63}, {t0: 65.5, antes: 'tudo o que ele falou foi', chave: 'essencial', tk: 66.29}],
-    chips: [{n: '25 apontamentos', t: 62.6}, {n: 'resumo simples', t: 63.6}, {n: 'checklist LGPD', t: 65.0}],
-    janelas: [{src: 'tela-revisao.jpg', url: 'mholandap.github.io/Clausa/app', t0: 61.6, x: 50, y: 760, w: 980, h: 612, rot: 1.5, rotulo: 'revisão do contrato'}],
-    cel: {src: 'cel-analise.jpg', t0: 62.8}},
+  {t0: 71.3, t1: 77.1,
+    titulos: [{t0: 71.35, antes: 'o Clausa é um aplicativo que mexe com', chave: 'contratos', tk: 73.41}, {t0: 74.75, antes: 'o jurídico é uma parte', chave: 'essencial', tk: 76.1}],
+    chips: [{n: '25 apontamentos', t: 72.0}, {n: 'resumo simples', t: 72.9}, {n: 'checklist LGPD', t: 74.9}],
+    janelas: [{src: 'tela-revisao.jpg', url: 'mholandap.github.io/Clausa/app', t0: 71.5, x: 50, y: 760, w: 980, h: 612, rot: 1.5, rotulo: 'revisão do contrato'}],
+    cel: {src: 'cel-analise.jpg', t0: 72.6}},
 ];
 export const emPainel = (t: number, folga = 0) => PAINEIS.some(p => t > p.t0 - folga && t < p.t1 + folga);
 // palavra dita depois do último corte antigo (tempo do vídeo novo)
-export const EXTRA = {texto: 'sabe?', t: 0}; // cortado na versão curta
+export const EXTRA = {texto: 'sabe?', t: 63.88};
 export const FINAL = 100.1;
 export const ARROBA = '@PEDROM.HOLANDA';
 
 // lado do celular: troca passando por trás da cabeça. [tempo em que começa a atravessar, lado]
-export const LADO: [number, 'esq' | 'dir'][] = [[0, 'esq']];
+export const LADO: [number, 'esq' | 'dir'][] = [[0, 'esq'], [64.9, 'esq']];
 
 // mapa: tempo do vídeo novo (sem cortes internos) -> tempo da linha do tempo acima
-export const MAPA: [number, number, number][] = [[0.0, 0.0, 5.323], [5.108, 5.323, 7.258], [12.151, 17.258, 4.301], [16.237, 23.118, 7.204], [23.226, 31.452, 17.097], [40.108, 48.871, 4.624], [44.516, 61.344, 7.312], [51.613, 79.624, 5.086], [56.484, 88.118, 4.946], [61.215, 96.344, 999]];
+export const MAPA: [number, number, number][] = [[0.269, 0.0, 5.323], [6.398, 5.323, 17.796], [24.409, 23.118, 25.538], [51.129, 48.656, 12.688], [64.247, 61.344, 17.957], [83.387, 79.301, 999]];
 export const paraAntigo = (t: number) => { let s = MAPA[0]; for (const m of MAPA) if (t >= m[0]) s = m; return s[1] + Math.max(0, Math.min(t - s[0], s[2])); };

@@ -385,8 +385,8 @@ const zoomEm = (t: number) => {
   let i = 0; for (let k = 0; k < ZOOM.length; k++) if (t >= ZOOM[k][0]) i = k;
   const [t0, z0, seco] = ZOOM[i]; const z = 1 + (z0 - 1) * 0.65;
   const antes = i > 0 ? 1 + (ZOOM[i - 1][1] - 1) * 0.65 : z;
-  let base = seco ? z : interpolate(t, [t0, t0 + 0.8], [antes, z], {...cl, easing: Easing.inOut(Easing.cubic)});
-  base += (t - t0) * 0.006; // empurrão lento contínuo
+  // só aproximações lentas e suaves, sem pulos
+  const base = interpolate(t, [t0, t0 + 1.6], [antes, z], {...cl, easing: Easing.inOut(Easing.sin)});
   let soco = 0; for (const k of SOCOS) { const d = t - k; if (d > -0.05 && d < 0.7) soco = Math.max(soco, 0.05 * Math.exp(-d * 5) * Math.min(1, (d + 0.05) * 12)); }
   return base + soco;
 };
