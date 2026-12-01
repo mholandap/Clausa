@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 800; src: url(fonts/inter-tight-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 900; src: url(fonts/inter-tight-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: Oswald; font-weight: 500; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+      :root { --laranja: #FF8A33; --laranja2: #E2590B; --escuro: #140A05; --grafite: #0B0B0C; --grafite2: #161617; --papel: #EEECE8; --txt: #141414; --cinza: #8E8E93; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--grafite); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+      .abs { position: absolute; }
+      #cena { position: absolute; inset: 0; transform-origin: 50% 40%; }
+
+      /* @ do Instagram */
+      #ig { position: absolute; right: 62px; top: 430px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0;
+        filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)); }
+      #ig span { font-family: Oswald, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 1px; color: #fff; }
+
+      /* legendas */
+      .leg { position: absolute; left: 70px; right: 70px; text-align: center; opacity: 0; }
+      .leg .linha { font-weight: 700; font-size: 50px; line-height: 1.2; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
+      .leg .w { display: inline-block; opacity: 0.25; margin: 0 .11em; }
+      .chave { font-weight: 900; letter-spacing: -0.035em; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); opacity: 0; }
+      .chave.lar { color: var(--laranja); }
+      .leg.meio { top: 1235px; }
+      .leg.topo { top: 230px; }
+      .leg.topo .linha { font-weight: 500; font-size: 48px; }
+      .clara .leg .linha, .clara .linha { color: var(--txt); text-shadow: none; }
+
+      /* telas cheias */
+      .painel { position: absolute; inset: 0; overflow: hidden; transform: translateY(100%); }
+      .painel.clara { background: var(--papel); }
+      .painel.escura { background: var(--grafite2); }
+      /* luz de janela (sombras diagonais) */
+      .janela { position: absolute; left: -400px; top: -300px; width: 1900px; height: 2600px; transform: rotate(-32deg); opacity: .55;
+        background: repeating-linear-gradient(90deg, transparent 0 150px, rgba(0,0,0,.10) 150px 190px), repeating-linear-gradient(0deg, transparent 0 260px, rgba(0,0,0,.10) 260px 300px);
+        filter: blur(14px); }
+      .escura .janela { opacity: .9; background: repeating-linear-gradient(90deg, transparent 0 150px, rgba(255,255,255,.035) 150px 190px), repeating-linear-gradient(0deg, transparent 0 260px, rgba(255,255,255,.035) 260px 300px); }
+      .escura .janela::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 40%, rgba(255,138,51,.10), transparent 60%); }
+      .p-leg { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 500; font-size: 46px; line-height: 1.25; }
+      .clara .p-leg { color: var(--txt); } .escura .p-leg { color: #fff; }
+      .p-leg b { font-weight: 800; }
+      .p-leg .w { opacity: .2; display: inline-block; margin: 0 .1em; }
+      .gig { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -0.045em; line-height: .9; }
+      .clara .gig { color: var(--txt); } .escura .gig { color: #fff; }
+      .contorno { color: transparent !important; -webkit-text-stroke: 3px var(--txt); }
+      .escura .contorno { -webkit-text-stroke: 3px rgba(255,255,255,.85); }
+
+      /* celular e notebook (maquetes) */
+      .cel { position: absolute; width: 330px; height: 690px; border-radius: 52px; background: #0B0B0C; padding: 11px; box-shadow: 0 40px 80px rgba(0,0,0,.35), inset 0 0 0 2px #3a3a3e; }
+      .cel .t { position: absolute; inset: 11px; border-radius: 42px; overflow: hidden; background: #111; }
+      .cel .t img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      .cel .ilha { position: absolute; top: 22px; left: 50%; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #000; }
+      .note { position: absolute; width: 860px; }
+      .note .tela { width: 860px; height: 540px; border-radius: 22px 22px 0 0; background: #0B0B0C; padding: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+      .note .tela img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 8px; }
+      .note .base { width: 960px; height: 30px; margin-left: -50px; border-radius: 0 0 26px 26px; background: linear-gradient(#cfcfd2, #8d8d92); }
+
+      /* janela de app (estilo "prompt") */
+      .app { position: absolute; left: 70px; right: 70px; border-radius: 26px; background: #fff; box-shadow: 0 40px 90px rgba(0,0,0,.18); overflow: hidden; }
+      .app .barra { height: 54px; background: #F1F0EE; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid #E2E0DC; }
+      .app .barra i { width: 15px; height: 15px; border-radius: 8px; display: block; }
+      .app .barra span { font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: 3px; color: var(--cinza); margin-left: 14px; }
+      .campo { margin: 34px 40px 0; border: 2px solid #E3E1DD; border-radius: 18px; padding: 18px 24px; }
+      .campo small { display: block; font-size: 22px; color: var(--cinza); }
+      .campo div { font-size: 40px; color: var(--txt); font-weight: 600; letter-spacing: .12em; min-height: 52px; }
+      .forca { margin: 16px 40px 0; height: 10px; border-radius: 5px; background: #E3E1DD; overflow: hidden; }
+      .forca i { display: block; height: 100%; width: 0; background: #F0625A; }
+      .erro { margin: 22px 40px 40px; font-size: 32px; font-weight: 700; color: #D9443B; opacity: 0; }
+      .botao { margin: 0 40px 40px; height: 84px; border-radius: 42px; background: var(--laranja2); color: #fff; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+
+      /* final */
+      #fim { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+      #fim span { font-family: Oswald, sans-serif; font-weight: 500; font-size: 34px; letter-spacing: 2px; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.44" data-width="1080" data-height="1920">
+      <div id="cena">
+        <video id="base" class="clip" data-start="0" data-duration="48.44" data-track-index="0" data-has-audio="true" playsinline
+          style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" src="media/base.mp4"></video>
+      </div>
+
+      <div id="legendas"></div>
+
+      <div id="ig">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="#fff" stroke="none"/></svg>
+        <span>@PEDROM.HOLANDA</span>
+      </div>
+
+      <!-- P1: 17 anos de profissão -->
+      <div class="painel clara" id="p1"><div class="janela"></div>
+        <div class="gig" id="p1g" style="top:300px;font-size:225px">17 ANOS</div>
+        <div class="cel" id="p1c" style="left:375px;top:560px;transform:rotate(-4deg)"><div class="t"><img src="media/pai-foto.jpg" style="object-position:center top" /></div><div class="ilha"></div></div>
+        <div class="gig contorno" id="p1o" style="top:1150px;font-size:150px">DE PROFISSÃO</div>
+        <div class="p-leg" id="p1l" style="top:1420px"></div>
+      </div>
+
+      <!-- P2: perguntas -->
+      <div class="painel clara" id="p2"><div class="janela"></div>
+        <div class="p-leg" id="p2l" style="top:760px"></div>
+        <div class="gig" id="p2g" style="top:860px;font-size:180px">PERGUNTAS</div>
+      </div>
+
+      <!-- P3: registro (escura, notebook com auditoria) -->
+      <div class="painel escura" id="p3"><div class="janela"></div>
+        <div class="p-leg" id="p3l" style="top:300px"></div>
+        <div class="note" id="p3n" style="left:110px;top:620px">
+          <div class="tela"><div style="width:100%;height:100%;background:#0F0F11;border-radius:8px;padding:34px 36px;font-family:'JetBrains Mono',monospace">
+            <div style="color:#fff;font-family:'Inter Tight';font-weight:800;font-size:40px">Auditoria</div>
+            <div style="color:#9B9B9E;font-size:20px;margin:6px 0 22px;font-family:'Inter Tight'">quem fez o quê, e quando · sem o texto do contrato</div>
+            <div class="lg" style="font-size:24px;color:#e9e9ea;padding:12px 0;border-bottom:1px solid #222"><span style="color:#9B9B9E">14:02</span> <span style="color:#FF8A33">INSERT</span> contracts · ana@…</div>
+            <div class="lg" style="font-size:24px;color:#e9e9ea;padding:12px 0;border-bottom:1px solid #222"><span style="color:#9B9B9E">14:05</span> <span style="color:#FF8A33">UPDATE</span> contracts · ana@…</div>
+            <div class="lg" style="font-size:24px;color:#e9e9ea;padding:12px 0;border-bottom:1px solid #222"><span style="color:#9B9B9E">14:07</span> <span style="color:#FF8A33">INSERT</span> membros · bruno@…</div>
+            <div class="lg" style="font-size:24px;color:#e9e9ea;padding:12px 0"><span style="color:#9B9B9E">14:11</span> <span style="color:#FF8A33">DELETE</span> contracts · ana@…</div>
+          </div></div>
+          <div class="base"></div>
+        </div>
+        <div class="gig" id="p3g" style="top:1300px;font-size:170px;color:var(--laranja)">contratos?</div>
+      </div>
+
+      <!-- P4: invadido (escura, texto entre colchetes) -->
+      <div class="painel escura" id="p4"><div class="janela"></div>
+        <div id="p4w" style="position:absolute;left:70px;right:70px;top:640px;font-weight:500;font-size:44px;color:#fff;letter-spacing:.08em">
+          <div style="display:flex;justify-content:space-between"><span class="pw">[E SE</span><span class="pw">O</span><span class="pw">SERVIDOR</span></div>
+          <div id="p4g" style="font-weight:900;font-size:210px;letter-spacing:-0.05em;line-height:1.05;text-align:center;margin:10px 0;opacity:0;
+            background:linear-gradient(100deg,#FFB15C 0%,#FF8A33 35%,#E2590B 55%,#FF8A33 75%,#FFD2A6 100%) 0% 50%/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">INVADIDO</div>
+          <div style="display:flex;justify-content:space-between"><span class="pw">FOI</span><span class="pw">ELE</span><span class="pw">AGUENTA?]</span></div>
+        </div>
+      </div>
+
+      <!-- P5: desenvolvimento (escura, notebook + celular) -->
+      <div class="painel escura" id="p5"><div class="janela"></div>
+        <div class="p-leg" id="p5l" style="top:270px"></div>
+        <div class="note" id="p5n" style="left:80px;top:560px"><div class="tela"><img src="media/tela-revisao.jpg" /></div><div class="base"></div></div>
+        <div class="cel" id="p5c" style="left:700px;top:800px;width:270px;height:560px;transform:rotate(4deg)"><div class="t"><img src="media/cel-analise.jpg" /></div><div class="ilha"></div></div>
+        <div class="gig" id="p5g" style="top:1440px;font-size:118px;color:var(--laranja)">desenvolvimento.</div>
+      </div>
+
+      <!-- P6: só os seus contratos -->
+      <div class="painel clara" id="p6"><div class="janela"></div>
+        <div class="gig" id="p6g" style="top:300px;font-size:172px">SÓ OS SEUS</div>
+        <div class="cel" id="p6c" style="left:375px;top:560px;transform:rotate(3deg)"><div class="t"><img src="media/1-segunda-conta-vazia.jpg" /></div><div class="ilha"></div></div>
+        <div class="gig contorno" id="p6o" style="top:1150px;font-size:160px">CONTRATOS</div>
+        <div class="p-leg" id="p6l" style="top:1420px"></div>
+      </div>
+
+      <!-- P7: senha fraca recusada (janela de app) -->
+      <div class="painel clara" id="p7"><div class="janela"></div>
+        <div class="p-leg" id="p7l" style="top:330px"></div>
+        <div class="app" id="p7a" style="top:620px">
+          <div class="barra"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><span>CLAUSA · CRIAR CONTA</span></div>
+          <div class="campo"><small>Crie uma senha</small><div id="senha"></div></div>
+          <div class="forca"><i id="forca"></i></div>
+          <div class="erro" id="erro">Senha fraca: recusada.</div>
+          <div class="botao">Criar conta</div>
+        </div>
+      </div>
+
+      <!-- P8: 10 caracteres -->
+      <div class="painel clara" id="p8"><div class="janela"></div>
+        <div class="gig" id="p8g" style="top:250px;font-size:240px">10</div>
+        <div class="gig" id="p8g2" style="top:470px;font-size:120px">CARACTERES</div>
+        <div class="cel" id="p8a" style="left:120px;top:700px;width:270px;height:560px;transform:rotate(-7deg)"><div class="t"><img src="media/2-senha-fraca-recusada.jpg" style="object-position:center 60%" /></div><div class="ilha"></div></div>
+        <div class="cel" id="p8b" style="left:405px;top:660px;width:270px;height:560px"><div class="t"><img src="media/2-senha-fraca-recusada.jpg" style="object-position:center 35%" /></div><div class="ilha"></div></div>
+        <div class="cel" id="p8c" style="left:690px;top:700px;width:270px;height:560px;transform:rotate(7deg)"><div class="t"><img src="media/1-segunda-conta-vazia.jpg" /></div><div class="ilha"></div></div>
+        <div class="gig contorno" id="p8o" style="top:1270px;font-size:150px">NO MÍNIMO</div>
+        <div class="p-leg" id="p8l" style="top:1460px"></div>
+      </div>
+
+      <div id="fim">
+        <svg id="figi" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="url(#grad)" stroke-width="2"><defs><linearGradient id="grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB15C"/><stop offset=".5" stop-color="#FF8A33"/><stop offset="1" stop-color="#E2590B"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="#FF8A33" stroke="none"/></svg>
+        <span>@PEDROM.HOLANDA</span>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // ---------- legenda: palavra por palavra ----------
+      function palavras(alvo, txt, cor) {
+        txt.split(" ").forEach((tok) => {
+          const [w, t] = tok.split("@");
+          const b = w.startsWith("*");
+          const s = document.createElement("span");
+          s.className = "w";
+          s.innerHTML = b ? "<b>" + w.slice(1) + "</b>" : w;
+          alvo.appendChild(s);
+          tl.to(s, { opacity: 1, duration: 0.12, ease: "none" }, +t - 0.03);
+        });
+      }
+      // [início, fim, posição, "palavra@tempo ...", [palavra-chave, tempo, tamanho, laranja?, acima?]]
+      const FRASES = [
+        [0.0, 1.5, "meio", "Ontem@0.0 eu@0.54 apresentei@0.80 o@1.22", ["Clausa", 1.38, 170, true, true]],
+        [1.5, 2.8, "meio", "para@1.54 o@1.70 meu@1.80 pai@1.94"],
+        [2.8, 3.86, "meio", "e@2.84 ao@2.9 invés@3.04 de@3.18 ele@3.34 me@3.40", ["elogiar", 3.54, 180, false, true]],
+        [3.86, 5.5, "meio", "como@3.88 eu@3.98 esperava@4.08 que@4.42 ele@4.56 fizesse,@4.76"],
+        [7.45, 8.9, "meio", "me@7.54 fez@7.72 perguntas@7.86", ["essenciais", 8.36, 150, true, true]],
+        [8.9, 10.4, "meio", "que@8.94 eu@9.06 não@9.14 tinha@9.30 pensado@9.46 nelas@10.02 ainda.@10.2"],
+        [12.0, 14.5, "meio", "quem@12.04 consegue@12.82", ["ver o quê?", 13.32, 160, false, true]],
+        [18.85, 20.8, "meio", "e@18.92 ontem@18.98 a@19.14 gente@19.24 foi@19.36 testando@19.58", ["um por um", 20.16, 160, true, true]],
+        [20.8, 22.38, "meio", "dos@20.84 erros@21.12 que@21.32 nós@21.46 encontramos,@21.74 né,@22.10"],
+        [24.7, 25.8, "meio", "e@24.74 sim,@25.06"],
+        [25.85, 27.68, "meio", "você@26.20 só@26.32 consegue@26.52 ver@26.80 os@27.04 seus@27.12 contratos,@27.30"],
+        [36.65, 39.45, "meio", "e@36.7 como@37.10 contrato@37.32 é@37.84 algo@37.96 extremamente@38.24", ["sigiloso,", 38.80, 170, true, true]],
+        [39.5, 41.8, "meio", "ter@40.20 alguém@40.22 exigente@40.52 do@40.96 meu@41.14 lado@41.30", ["exigente", 40.52, 190, false, true]],
+        [41.85, 44.1, "meio", "me@41.88 faz@42.32 crescer@42.88 o@43.42 nível@43.44 do@43.66 Clausa@43.88"],
+        [44.1, 46.3, "meio", "do@45.16 que@45.28 eu@45.36 pensava.@45.46", ["muito mais acima", 44.14, 130, true, true]],
+      ];
+      const box = document.getElementById("legendas");
+      // telas cheias (palavra-chave não invade)
+      const PAINEIS = [[5.45, 7.5], [10.35, 12.0], [14.5, 16.45], [16.45, 18.85], [22.38, 24.75], [27.68, 30.22], [30.22, 32.6], [32.6, 36.65], [46.0, 99]];
+      const CHAVES = FRASES.filter((f) => f[4]).map((f) => f[4][1]);
+      FRASES.forEach(([t0, t1, pos, txt, ch]) => {
+        const el = document.createElement("div");
+        el.className = "leg " + pos;
+        const l = document.createElement("div");
+        l.className = "linha";
+        el.appendChild(l);
+        palavras(l, txt);
+        box.appendChild(el);
+        tl.set(el, { opacity: 1 }, t0).set(el, { opacity: 0 }, t1);
+        if (ch) {
+          // palavra em destaque: entra devagar e fica pelo menos 2 s (até a próxima ou até uma tela cheia)
+          const k = document.createElement("div");
+          k.className = "chave" + (ch[3] ? " lar" : "");
+          k.style.cssText = "position:absolute;left:30px;right:30px;top:" + (335 - ch[2] / 2) + "px;font-size:" + ch[2] + "px;text-align:center";
+          k.textContent = ch[0];
+          box.appendChild(k);
+          const prox = Math.min(...CHAVES.filter((c) => c > ch[1] + 0.05), ...PAINEIS.map((p) => p[0]).filter((c) => c > ch[1]), 999);
+          const fim = Math.min(ch[1] + 2.4, prox - 0.08);
+          tl.fromTo(k, { opacity: 0, scale: 0.8, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, ch[1] - 0.08)
+            .to(k, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, fim - 0.3);
+        }
+      });
+
+      // ---------- @ do Instagram (aparece piscando) ----------
+      tl.set("#ig", { opacity: 1 }, 0.35).set("#ig", { opacity: 0.2 }, 0.45).set("#ig", { opacity: 1 }, 0.55).set("#ig", { opacity: 0.3 }, 0.62).set("#ig", { opacity: 1 }, 0.7);
+
+      // ---------- zoom: muda a cada corte (corte seco, como na referência) ----------
+      const CORTES = [0, 5.36, 7.45, 10.62, 11.95, 16.16, 18.54, 22.74, 24.73, 25.85, 27.72, 32.43, 36.68, 39.52, 42.66, 44.1];
+      CORTES.forEach((c, i) => tl.set("#cena", { scale: i % 2 ? 1.14 : 1.0 }, c));
+
+      // ---------- telas cheias: sobem de baixo e saem para cima ----------
+      function painel(id, t0, t1) {
+        tl.fromTo(id, { y: "100%" }, { y: "0%", duration: 0.38, ease: "power3.out" }, t0)
+          .to(id, { y: "-100%", duration: 0.34, ease: "power3.in" }, t1 - 0.34)
+          .set("#ig", { opacity: 0 }, t0 + 0.2).set("#ig", { opacity: 1 }, t1);
+      }
+      function surge(sel, t, d = 0.35, de = { opacity: 0, y: 60, scale: 0.9 }) {
+        tl.fromTo(sel, de, { opacity: 1, y: 0, scale: 1, duration: d, ease: "back.out(1.6)" }, t);
+      }
+      function legPainel(id, txt) { palavras(document.querySelector(id), txt); }
+
+      // P1 — 17 anos de profissão (5.45–7.5)
+      painel("#p1", 5.45, 7.5);
+      surge("#p1g", 6.10); surge("#p1c", 5.6, 0.5, { opacity: 0, y: 300, rotation: 12 }); surge("#p1o", 7.15, 0.3);
+      legPainel("#p1l", "ele,@5.62 com@5.74 seus@5.96 *17@6.14 *anos@6.66 de@6.92 profissão@7.20");
+
+      // P2 — e as perguntas foram (10.35–12.0)
+      painel("#p2", 10.35, 12.0);
+      legPainel("#p2l", "e@10.40 as@10.86 perguntas@11.06 foram@11.56");
+      tl.fromTo("#p2g", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 11.04);
+
+      // P3 — quem tem registro dos contratos? (14.5–16.45)
+      painel("#p3", 14.5, 16.45);
+      legPainel("#p3l", "quem@14.56 tem@14.64 *registro@14.86 dos@15.36");
+      surge("#p3n", 14.7, 0.5, { opacity: 0, y: 200, scale: 0.85 });
+      document.querySelectorAll("#p3 .lg").forEach((d, i) => tl.from(d, { opacity: 0, x: -30, duration: 0.2 }, 15.0 + i * 0.18));
+      surge("#p3g", 15.6, 0.3);
+
+      // P4 — [e se o servidor for invadido, ele aguenta?] (16.45–18.85)
+      painel("#p4", 16.45, 18.85);
+      const pw = document.querySelectorAll("#p4 .pw");
+      [16.48, 16.58, 16.66, 16.9, 17.68, 18.10].forEach((t, i) => tl.from(pw[i], { opacity: 0, duration: 0.12 }, t));
+      tl.fromTo("#p4g", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 17.08)
+        .to("#p4g", { backgroundPosition: "100% 50%", duration: 1.6, ease: "none" }, 17.4);
+
+      // P5 — porque o aplicativo está em fase de desenvolvimento (22.38–24.75)
+      painel("#p5", 22.38, 24.75);
+      legPainel("#p5l", "porque@22.42 o@22.86 aplicativo@23.14 está@23.46 em@23.60 fase@23.70 de@23.84");
+      surge("#p5n", 22.5, 0.5, { opacity: 0, y: 200, scale: 0.85 }); surge("#p5c", 22.85, 0.5, { opacity: 0, y: 300, rotation: 15 });
+      tl.fromTo("#p5g", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 24.12);
+
+      // P6 — você consegue gerir somente os seus contratos (27.68–30.22)
+      painel("#p6", 27.68, 30.22);
+      surge("#p6c", 27.8, 0.5, { opacity: 0, y: 300, rotation: -12 }); surge("#p6g", 28.95, 0.3); surge("#p6o", 29.7, 0.3);
+      legPainel("#p6l", "você@28.20 consegue@28.28 gerir@28.66 *somente@28.98 os@29.32 seus@29.50 contratos@29.68");
+
+      // P7 — e senha fraca dentro do Clausa é recusada (30.22–32.6)
+      painel("#p7", 30.22, 32.6);
+      legPainel("#p7l", "e@30.24 *senha@30.46 *fraca@30.82 dentro@31.04 do@31.26 Clausa@31.50 é@31.72 *recusado.@31.90");
+      surge("#p7a", 30.3, 0.45, { opacity: 0, y: 160, scale: 0.92 });
+      const sEl = document.getElementById("senha");
+      for (let i = 0; i < 6; i++) { const d = document.createElement("span"); d.textContent = "•"; d.style.opacity = 0; sEl.appendChild(d); tl.set(d, { opacity: 1 }, 30.7 + i * 0.12); }
+      tl.to("#forca", { width: "22%", duration: 0.5 }, 30.7).to("#erro", { opacity: 1, duration: 0.2 }, 31.9)
+        .fromTo("#p7a", { x: 0 }, { x: 16, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, 31.92);
+
+      // P8 — senha de pelo menos 10 caracteres (32.6–36.65)
+      painel("#p8", 32.6, 36.65);
+      surge("#p8a", 32.75, 0.5, { opacity: 0, y: 300, rotation: -20 }); surge("#p8b", 32.9, 0.5, { opacity: 0, y: 300 }); surge("#p8c", 33.05, 0.5, { opacity: 0, y: 300, rotation: 20 });
+      tl.fromTo("#p8g", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 33.95);
+      surge("#p8g2", 34.28, 0.3); surge("#p8o", 33.7, 0.3);
+      legPainel("#p8l", "é@32.66 exigido@32.78 uma@33.06 senha@33.30 de@33.48 pelo@33.62 menos@33.74 *10@33.98 *caracteres@34.30 para@34.78 você@34.94 poder@35.16 criar@35.44 sua@35.70 conta@35.90 dentro@36.16 dele.@36.40");
+
+      // ---------- final: tela preta com o @ ----------
+      tl.to("#fim", { opacity: 1, duration: 0.25 }, 46.0)
+        .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 46.15)
+        .to("#ig", { opacity: 0, duration: 0.1 }, 46.0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

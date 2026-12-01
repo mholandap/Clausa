@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: Limelight; src: url(fonts/limelight-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: Oswald; font-weight: 500; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); }
+      :root { --ground: #0B0B0C; --ink: #fff; --laranja: #FF8A33; --laranja2: #E2590B; --escuro: #140A05; --txt: #1A1A1A; --cinza: #8E8E93; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+      .full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #cena { position: absolute; inset: 0; transform-origin: 50% 42%; }
+      video { object-fit: cover; }
+
+      /* palavra gigante atrás da pessoa */
+      .gigante { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-family: Limelight, serif; color: var(--laranja);
+        font-size: 165px; line-height: 1; text-shadow: 0 0 60px rgba(255,138,51,.35); opacity: 0; }
+
+      /* celular atrás da pessoa */
+      #cel { position: absolute; left: 735px; top: 470px; width: 250px; height: 520px; border-radius: 40px; background: #0B0B0C; padding: 9px;
+        box-shadow: 0 30px 60px rgba(0,0,0,.45), inset 0 0 0 2px #3a3a3e; opacity: 0; }
+      #cel .tela { position: absolute; inset: 9px; border-radius: 32px; overflow: hidden; background: #111; }
+      #cel .tela > * { position: absolute; inset: 0; }
+      #cel img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      #cel .ilha { position: absolute; top: 18px; left: 50%; width: 84px; height: 24px; margin-left: -42px; border-radius: 12px; background: #000; }
+      .codigo { background: #0F0F11; padding: 64px 18px; font-family: "JetBrains Mono", monospace; font-size: 15px; line-height: 1.9; white-space: pre; opacity: 0; }
+      .codigo div { opacity: 0; }
+
+      /* pílula da parte */
+      #pilula { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 14px 26px 14px 14px;
+        border-radius: 40px; background: rgba(244,243,241,.92); box-shadow: 0 10px 30px rgba(0,0,0,.18); opacity: 0; }
+      #pilula .n { width: 62px; height: 62px; border-radius: 31px; background: var(--laranja); display: flex; align-items: center; justify-content: center;
+        font-weight: 700; font-size: 28px; color: var(--escuro); }
+      #pilula .n small { font-size: 17px; opacity: .6; margin-left: 2px; }
+      #pilula .rot { font-family: "JetBrains Mono", monospace; font-size: 17px; letter-spacing: 3px; color: var(--cinza); }
+      #pilula .tit { font-weight: 600; font-size: 32px; color: var(--txt); white-space: nowrap; }
+      #pilula .barras { display: flex; gap: 7px; margin-left: 14px; }
+      #pilula .barras div { width: 36px; height: 7px; border-radius: 4px; background: #D7D5D2; overflow: hidden; }
+      #pilula .barras i { display: block; height: 100%; width: 0; background: var(--txt); }
+
+      /* legenda palavra por palavra */
+      .leg { position: absolute; left: 60px; right: 60px; text-align: center; opacity: 0; }
+      .leg.topo { top: 215px; } .leg.baixo { top: 1310px; }
+      .leg .linha { font-weight: 600; font-size: 56px; line-height: 1.2; color: #fff; text-shadow: 0 2px 18px rgba(0,0,0,.4); }
+      .leg .w { display: inline-block; opacity: .18; filter: blur(6px); margin: 0 .12em; position: relative; }
+      .leg .w.enf { font-weight: 700; margin: 0 .3em; isolation: isolate; }
+      .leg .w.enf u { position: absolute; left: -2px; bottom: 2px; height: 9px; width: 0; border-radius: 5px; background: var(--laranja);
+        box-shadow: 0 0 14px rgba(255,138,51,.6); z-index: -1; text-decoration: none; }
+      .leg .chave { font-family: Limelight, serif; font-size: 120px; line-height: 1.05; color: var(--laranja); margin-top: 6px; opacity: 0; filter: blur(14px);
+        text-shadow: 0 0 34px rgba(255,138,51,.45), 0 4px 22px rgba(0,0,0,.3); }
+
+      /* cartão de vidro do pai */
+      #cartao { position: absolute; left: 48px; right: 48px; top: 1250px; padding: 26px; border-radius: 40px; background: rgba(236,235,233,.88);
+        box-shadow: 0 24px 60px rgba(0,0,0,.28); display: flex; gap: 26px; align-items: center; opacity: 0; }
+      #cartao .foto { width: 190px; height: 190px; border-radius: 26px; overflow: hidden; border: 6px solid #fff; transform: rotate(-3deg);
+        box-shadow: 0 10px 26px rgba(0,0,0,.25); flex-shrink: 0; }
+      #cartao .foto img { width: 100%; height: 100%; object-fit: cover; }
+      #cartao .rotulo { font-family: "JetBrains Mono", monospace; font-size: 19px; letter-spacing: 3px; color: var(--cinza); }
+      #cartao .rotulo b { font-family: "Inter Tight"; font-weight: 700; letter-spacing: 0; background: var(--laranja); color: var(--escuro); padding: 3px 11px; border-radius: 9px; margin-left: 8px; }
+      #cartao .nome { font-weight: 600; font-size: 52px; color: var(--txt); line-height: 1.05; margin: 6px 0 8px; }
+      #cartao .item { display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 33px; color: var(--txt); opacity: 0; }
+      #cartao .item span { width: 32px; height: 32px; border-radius: 16px; background: var(--laranja); color: var(--escuro); font-size: 20px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.93" data-width="1080" data-height="1920">
+      <div id="cena">
+        <video id="base" class="clip" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" playsinline src="media/base.mp4" data-start="0" data-duration="10.93" data-has-audio="true"></video>
+        <div class="gigante" id="g1">perguntas</div>
+        <div id="cel">
+          <div class="tela">
+            <img id="celApp" src="media/cel-analise.jpg" />
+            <div class="codigo" id="celCod"><div style="color:#FF8A33">const contrato = ler(arquivo);</div><div style="color:#E0B65C">for (const c of clausulas) {</div><div style="color:#e9e9ea">  if (risco(c)) marcar(c);</div><div style="color:#FF8A33">}</div><div style="color:#E0B65C">salvar({sigilo: true});</div><div style="color:#6b6b70">// cada um vê o seu</div><div style="color:#FF8A33">select * from contracts</div><div style="color:#E0B65C">  where user_id = auth.uid();</div></div>
+          </div>
+          <div class="ilha"></div>
+        </div>
+        <video id="pessoa" class="clip" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" playsinline src="media/pessoa.webm" data-start="0" data-duration="10.93" muted></video>
+      </div>
+
+      <div id="cartao">
+        <div class="foto"><img src="media/pai-quadrado.jpg" /></div>
+        <div>
+          <div class="rotulo">TI · 15 ANOS<b>pai</b></div>
+          <div class="nome">Meu pai</div>
+          <div class="item" id="ci1"><span>✓</span>trabalha com TI</div>
+          <div class="item" id="ci2"><span>✓</span>15 anos na área</div>
+        </div>
+      </div>
+
+      <div id="legendas"></div>
+
+      <div id="pilula">
+        <div class="n">1<small>/4</small></div>
+        <div><div class="rot">PARTE 01</div><div class="tit">meu pai e a TI</div></div>
+        <div class="barras"><div><i id="prog"></i></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+
+    <script>
+      // ---- legendas: [início, fim, posição, palavras "texto@tempo" (* = sublinhada), palavra-chave] ----
+      const FRASES = [
+        [0.05, 2.0, "topo", "Eu@0.11 apresentei@0.74 o@1.12 *Clausa@1.22 pro@1.45 meu@1.62 pai@1.79"],
+        [2.0, 4.3, "topo", "e@1.98 ele@2.11 tem@2.34 *15@2.76 *anos@3.14 de@3.43", ["TI", 3.68]],
+        [4.3, 5.85, "baixo", "e@4.37 ao@4.37 invés@4.54 de@4.71 ele@4.83 me@4.89", ["elogiar", 5.06]],
+        [5.88, 7.9, "baixo", "ele@5.91 disse@6.01 essas@6.87 coisas,@7.4"],
+        [7.95, 10.6, "baixo", "fez@7.99 essas@8.09"],
+      ];
+      const tl = gsap.timeline({ paused: true });
+      const box = document.getElementById("legendas");
+      FRASES.forEach(([t0, t1, pos, txt, chave], i) => {
+        const el = document.createElement("div");
+        el.className = "leg " + pos;
+        const linha = document.createElement("div");
+        linha.className = "linha";
+        txt.split(" ").forEach((tok) => {
+          const [w, t] = tok.split("@");
+          const enf = w.startsWith("*");
+          const s = document.createElement("span");
+          s.className = "w" + (enf ? " enf" : "");
+          s.textContent = enf ? w.slice(1) : w;
+          if (enf) s.appendChild(document.createElement("u"));
+          linha.appendChild(s);
+          tl.to(s, { opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out" }, +t - 0.06);
+          if (enf) tl.to(s.querySelector("u"), { width: "calc(100% + 4px)", duration: 0.35, ease: "power2.out" }, +t + 0.05)
+                     .fromTo(s, { scale: 1 }, { scale: 1.06, duration: 0.35, ease: "power2.out" }, +t + 0.05);
+        });
+        el.appendChild(linha);
+        if (chave) {
+          const k = document.createElement("div");
+          k.className = "chave";
+          k.textContent = chave[0];
+          el.appendChild(k);
+          tl.fromTo(k, { opacity: 0, filter: "blur(14px)", scale: 1.08 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.4, ease: "power3.out" }, chave[1] - 0.04);
+        }
+        box.appendChild(el);
+        tl.set(el, { opacity: 1 }, t0)
+          .to(el, { opacity: 0, filter: "blur(10px)", duration: 0.25 }, t1);
+      });
+
+      // ---- pílula ----
+      tl.fromTo("#pilula", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.1)
+        .fromTo("#prog", { width: "0%" }, { width: "100%", duration: 10.5, ease: "none" }, 0.1);
+
+      // ---- aproximações lentas ----
+      tl.fromTo("#cena", { scale: 1.0 }, { scale: 1.07, duration: 4.0, ease: "sine.inOut" }, 0)
+        .to("#cena", { scale: 1.12, duration: 3.5, ease: "sine.inOut" }, 5.0)
+        .to("#cena", { scale: 1.05, duration: 2.0, ease: "sine.inOut" }, 8.6);
+
+      // ---- celular: entra à direita com o Clausa, passa por trás da cabeça e volta com o código ----
+      tl.fromTo("#cel", { opacity: 0, y: 140, rotation: 18, scale: 0.85 }, { opacity: 1, y: 0, rotation: 7, scale: 1, duration: 0.7, ease: "back.out(1.6)" }, 1.15)
+        .to("#cel", { y: -10, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.9)
+        .to("#cel", { x: -440, y: -60, rotation: 0, duration: 0.75, ease: "sine.in" }, 3.2)
+        .set("#celApp", { opacity: 0 }, 3.95)
+        .set("#celCod", { opacity: 1 }, 3.95)
+        .to("#cel", { x: 0, y: 0, rotation: 7, duration: 0.75, ease: "sine.out" }, 3.95);
+      document.querySelectorAll("#celCod div").forEach((d, i) => tl.to(d, { opacity: 1, duration: 0.2 }, 4.2 + i * 0.18));
+      tl.to("#cel", { opacity: 0, y: 80, duration: 0.4, ease: "power2.in" }, 5.85);
+
+      // ---- cartão do pai ----
+      tl.fromTo("#cartao", { opacity: 0, y: 60, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.4)" }, 1.7)
+        .to("#ci1", { opacity: 1, duration: 0.3 }, 2.3)
+        .to("#ci2", { opacity: 1, duration: 0.3 }, 3.1)
+        .to("#cartao", { opacity: 0, y: 30, filter: "blur(10px)", duration: 0.35 }, 4.1);
+
+      // ---- palavra gigante atrás da pessoa ----
+      tl.fromTo("#g1", { opacity: 0, y: 60, scale: 1.1, filter: "blur(16px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 8.35);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
