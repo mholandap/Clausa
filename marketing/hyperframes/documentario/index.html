@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 900; src: url(fonts/inter-tight-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Great Vibes"; src: url(fonts/great-vibes-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: Oswald; font-weight: 500; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+      :root { --laranja: #FF8A33; --papel: #E9DFC9; --tinta: #2A1C10; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; background: #000; }
+      #janela { position: absolute; left: 0; top: 240px; width: 1080px; height: 1440px; overflow: hidden; }
+      #cena { position: absolute; inset: 0; transform-origin: 50% 35%; }
+      .card { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+      .kb { position: absolute; inset: 0; background-size: cover; background-position: center; }
+      .grao::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.7)); }
+      /* legenda curta no centro (como na referência) */
+      #leg { position: absolute; left: 60px; right: 60px; top: 1330px; text-align: center; font-weight: 600; font-size: 54px; line-height: 1.15; color: #fff;
+        text-shadow: 0 2px 4px rgba(0,0,0,.6), 0 4px 24px rgba(0,0,0,.6); }
+      #leg span { opacity: 0; display: inline-block; margin: 0 .12em; }
+      #leg .pill { display: inline-block; position: static !important; background: rgba(10,8,6,.62); border-radius: 18px; padding: 8px 22px; }
+      .cursiva { position: absolute; left: 0; right: 0; text-align: center; font-family: "Great Vibes", cursive; color: #fff; text-shadow: 0 4px 30px rgba(0,0,0,.6); opacity: 0; }
+      .grossa { position: absolute; left: 0; right: 0; text-align: center; font-family: Anton, sans-serif; color: #fff; letter-spacing: .01em; line-height: .92; text-shadow: 0 6px 30px rgba(0,0,0,.5); opacity: 0; }
+      #ig { position: absolute; right: 50px; top: 290px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; opacity: .85; filter: drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+      #ig span { font-family: Oswald; font-weight: 500; font-size: 22px; letter-spacing: 1px; color: #fff; }
+      /* pergaminho */
+      .papel { background: radial-gradient(ellipse at 50% 40%, #F1E7D0, #D9C8A4 70%, #B9A27A); }
+      .papel::before { content: ""; position: absolute; inset: 0; opacity: .35;
+        background: repeating-linear-gradient(17deg, rgba(120,90,50,.08) 0 2px, transparent 2px 9px), repeating-linear-gradient(-23deg, rgba(120,90,50,.06) 0 1px, transparent 1px 13px); }
+      /* termos (gancho) */
+      .termos { position: absolute; left: 110px; right: 110px; top: 520px; background: #F4F4F2; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,.6); font-family: "Inter Tight"; color: #222; overflow: hidden; }
+      .termos .bar { background: #2B2B33; color: #fff; font-weight: 700; font-size: 26px; padding: 16px 24px; }
+      .termos .txt { padding: 22px 26px; font-size: 19px; line-height: 1.5; color: #555; height: 420px; overflow: hidden; }
+      .termos .alma { background: rgba(255,138,51,.25); color: #1a1a1a; font-weight: 700; }
+      .termos .ok { display: flex; align-items: center; gap: 14px; padding: 18px 26px 26px; font-size: 26px; font-weight: 700; }
+      .termos .ok i { width: 36px; height: 36px; border: 3px solid #333; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-style: normal; color: #fff; }
+      .termos .btn { margin-left: auto; background: #2B6CF0; color: #fff; padding: 12px 30px; border-radius: 8px; }
+      /* folha com letras miúdas */
+      .folha { position: absolute; left: 140px; top: 260px; width: 800px; height: 1130px; background: #F7F3EA; box-shadow: 0 40px 90px rgba(0,0,0,.6); padding: 60px 54px; transform-origin: 50% 30%; }
+      .folha h3 { font-family: "Inter Tight"; font-weight: 900; font-size: 34px; color: #222; text-align: center; margin-bottom: 26px; letter-spacing: .08em; }
+      .folha p { font-family: "Inter Tight"; font-size: 9px; line-height: 1.35; color: #444; text-align: justify; }
+      /* celular */
+      .cel { position: absolute; left: 290px; top: 330px; width: 500px; height: 1040px; border-radius: 70px; background: #0B0B0C; padding: 16px; box-shadow: 0 40px 100px rgba(0,0,0,.7), inset 0 0 0 3px #3a3a3e; }
+      .cel .t { position: absolute; inset: 16px; border-radius: 56px; overflow: hidden; background: #fff; }
+      .cel .rola { position: absolute; left: 0; right: 0; top: 0; padding: 120px 34px; font-size: 18px; line-height: 1.5; color: #666; }
+      .cel .rola b { color: #222; font-size: 26px; display: block; margin-bottom: 16px; }
+      .cel .conc { position: absolute; left: 34px; right: 34px; bottom: 50px; height: 96px; border-radius: 48px; background: #2B6CF0; color: #fff; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+      .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.45); border: 3px solid #fff; left: 500px; top: 1300px; opacity: 0; }
+      /* app */
+      .app { position: absolute; left: 60px; right: 60px; top: 380px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 0 1px #2A2A2D; background: #111; }
+      .app .bar { height: 44px; background: #1C1C1E; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+      .app .bar i { width: 13px; height: 13px; border-radius: 7px; display: block; }
+      .app img { display: block; width: 100%; }
+      #fim { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="79.4" data-width="1080" data-height="1920">
+      <div id="janela">
+        <div id="cena">
+          <video id="base" class="clip" data-start="0" data-duration="79.4" data-track-index="0" data-has-audio="true" playsinline
+            style="position:absolute;left:0;top:0;width:1080px;height:1440px;object-fit:cover" src="media/base.mp4"></video>
+        </div>
+        <div id="escuro" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+        <div id="ig"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="#fff" stroke="none"/></svg><span>@PEDROM.HOLANDA</span></div>
+      </div>
+
+      <!-- cenas (tela inteira) -->
+      <div class="card" id="c-2010" style="background:#000"><div class="grossa" id="g-7500" style="top:700px;font-size:230px">7.500</div><div class="grossa" id="g-pessoas" style="top:930px;font-size:110px;color:var(--laranja)">PESSOAS</div></div>
+      <div class="card" id="c-termos" style="background:radial-gradient(circle at 50% 40%,#1b1b22,#050506)">
+        <div class="termos" id="termos"><div class="bar">Termos e condições de compra</div>
+          <div class="txt">1. Ao concluir a compra, o cliente declara ter lido e aceito todas as condições deste contrato. 2. Os preços podem ser alterados sem aviso prévio. 3. A loja não se responsabiliza por atrasos causados por terceiros. 4. As trocas seguem a política vigente na data da compra. 5. Os dados informados serão usados para processar o pedido. 6. Ao fazer um pedido, o cliente concede à loja <span class="alma" id="alma">uma opção, não transferível, de reivindicar sua alma imortal</span>, agora e para sempre. 7. Esta cláusula pode ser exercida a qualquer tempo, por notificação. 8. Fica eleito o foro da comarca...</div>
+          <div class="ok"><i id="chk">✓</i> Li e aceito <span class="btn">Comprar</span></div></div>
+        <div class="dedo" id="dedo1" style="left:150px;top:1040px"></div>
+      </div>
+      <div class="card grao" id="c-tabua"><div class="kb" id="kb-tabua" style="background-image:url(media/tabua2.jpg)"></div></div>
+      <div class="card grao" id="c-hamurabi"><div class="kb" id="kb-ham" style="background-image:url(media/hamurabi1.jpg)"></div><div class="grossa" id="g-semcontrato" style="top:1180px;font-size:150px">SEM CONTRATO</div></div>
+      <div class="card papel" id="c-pacta">
+        <div class="cursiva" id="cur-pacta" style="top:640px;font-size:170px;color:var(--tinta);text-shadow:none;line-height:1.05">Pacta sunt<br>servanda</div>
+        <div id="trad" style="position:absolute;left:0;right:0;top:1100px;text-align:center;font-family:'Inter Tight';font-weight:600;font-size:46px;color:var(--tinta);opacity:0">os acordos devem ser cumpridos</div>
+      </div>
+      <div class="card papel" id="c-selo">
+        <svg id="assin" width="700" height="260" viewBox="0 0 700 260" style="position:absolute;left:190px;top:820px" fill="none" stroke="#1E2A55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+          <path id="assinp" d="M20 170 C 60 60, 110 60, 120 150 S 170 230, 200 120 S 260 40, 270 150 C 280 220, 330 200, 350 130 C 365 80, 400 90, 395 150 C 390 210, 450 200, 470 140 C 490 80, 520 100, 530 160 C 540 220, 600 180, 680 120"/></svg>
+        <div id="selo" style="position:absolute;left:380px;top:420px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D2392F,#8E1C16 70%);box-shadow:0 20px 40px rgba(0,0,0,.45), inset 0 -10px 30px rgba(0,0,0,.35);opacity:0;display:flex;align-items:center;justify-content:center">
+          <div style="width:230px;height:230px;border-radius:50%;border:6px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-family:'Great Vibes';font-size:150px;color:rgba(255,220,200,.55)">C</div></div>
+        <div id="carimbo" style="position:absolute;left:250px;top:1190px;transform:rotate(-9deg);border:8px solid #9B1C1C;color:#9B1C1C;font-family:Anton;font-size:96px;padding:4px 30px;opacity:0;letter-spacing:.06em">CARTÓRIO</div>
+      </div>
+      <div class="card" id="c-folha" style="background:radial-gradient(circle at 50% 40%,#2a2420,#070605)">
+        <div class="folha" id="folha"><h3>CONTRATO DE ADESÃO</h3><p id="miuda"></p></div>
+      </div>
+      <div class="card" id="c-12" style="background:#000"><div class="grossa" id="g-tam" style="top:620px;font-size:150px">TAMANHO</div><div class="grossa" id="g-12" style="top:780px;font-size:420px;color:var(--laranja)">12</div>
+        <div id="lei12" style="position:absolute;left:0;right:0;top:1250px;text-align:center;font-family:'JetBrains Mono';font-size:28px;color:#aaa;opacity:0">CDC, art. 54, §3º</div></div>
+      <div class="card" id="c-cel" style="background:radial-gradient(circle at 50% 40%,#14161c,#030304)">
+        <div class="cel"><div class="t"><div class="rola" id="rola"><b>Termos de uso</b></div><div class="conc">Concordo</div></div></div>
+        <div class="dedo" id="dedo2"></div>
+        <div class="grossa" id="g-2s" style="top:140px;font-size:120px;color:var(--laranja)">2 SEGUNDOS</div>
+      </div>
+      <div class="card" id="c-app" style="background:radial-gradient(circle at 50% 40%,#2b1606,#050403)">
+        <div class="app" id="app"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><img src="media/app.png" /></div>
+      </div>
+
+      <div class="cursiva" id="cur-argila" style="top:470px;font-size:200px">argila</div>
+      <div class="cursiva" id="cur-ladrao" style="top:470px;font-size:200px">ladrão</div>
+      <div class="cursiva" id="cur-miudas" style="top:120px;font-size:150px">letras miúdas</div>
+      <div class="cursiva" id="cur-ler" style="top:460px;font-size:230px">ler</div>
+      <div class="grossa" id="g-alma" style="top:440px;font-size:250px">ALMA</div>
+      <div class="grossa" id="g-longo" style="top:460px;font-size:240px">LONGO</div>
+      <div class="grossa" id="g-clausa" style="top:430px;font-size:260px;color:var(--laranja)">CLAUSA</div>
+      <div class="grossa" id="g-4mil" style="top:440px;font-size:200px">4 MIL ANOS</div>
+
+      <div id="leg"></div>
+
+      <div id="fim">
+        <img src="media/simbolo.svg" style="width:150px" />
+        <div style="font-family:'Inter Tight';font-weight:900;font-size:100px;color:#fff;letter-spacing:-.04em;line-height:1">Clausa</div>
+        <div style="font-family:Oswald;font-size:32px;letter-spacing:2px;color:#ddd;margin-top:6px">@PEDROM.HOLANDA</div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // ---------- legenda curta (1 a 3 palavras), palavra por palavra ----------
+      const W = `Em@0.24 2010,@0.50 7.500@1.68 pessoas@2.38 venderam@2.86 a@3.46 própria@3.58 alma@3.98 para@4.22 uma@4.54 loja@4.70 de@5.02 videogame.@5.18 Tava@6.52 escrito@6.78 no@7.08 contrato.@7.30 Só@8.38 que@8.52 ninguém@8.66 leu.@8.90
+Não@9.70 começou@9.86 na@10.28 internet.@10.50 Há@11.12 mais@11.26 de@11.44 4@11.72 mil@11.90 anos,@12.08 na@12.48 Mesopotâmia,@12.50 um@13.32 acordo@13.48 era@13.86 escrito@14.18 em@14.46 argila.@14.68
+Hamurabi@15.66 foi@16.40 além.@16.80 Quem@17.74 comprasse@17.94 alguma@18.36 coisa@18.58 de@18.76 valor@18.94 sem@19.20 o@19.46 contrato@19.78 e@19.98 sem@20.18 testemunhas@20.32 presentes@20.78 poderia@21.12 ser@21.40 tratado@21.68 na@22.00 sociedade@22.18 como@22.76 um@23.14 ladrão.@23.38
+Muitos@24.10 séculos@24.30 depois,@24.50 uma@24.86 frase@24.98 em@25.30 latim@25.62 virou@25.74 a@26.06 base@26.24 de@26.42 tudo.@26.72 Pacta@27.62 sunt@28.18 servanda.@28.74 Os@30.18 acordos@30.32 devem@30.86 ser@31.22 cumpridos.@31.50 É@32.88 a@32.92 tradução@32.96 da@33.32 frase.@33.58
+O@34.34 contrato@34.42 ganhou@34.60 selo@34.80 de@35.14 cera,@35.36 assinatura,@36.22 cartório.@37.46 Ele@38.36 ficava@38.54 cada@38.80 vez@39.04 mais@39.24 seguro.@39.42 Só@40.10 que@40.26 também@40.44 ficava@40.72 cada@41.16 vez@41.56 mais@41.80 longo.@42.06
+Tão@42.62 longos@42.88 que@43.16 no@43.28 Brasil@43.40 a@43.78 lei@44.14 teve@44.28 que@44.50 mandar.@44.64 Surgiram@45.44 as@45.88 letras@46.06 miúdas.@46.30 No@47.08 contrato,@47.22 as@48.46 letras@48.60 são@48.78 tão@49.02 miúdas@49.22 que@49.58 o@49.68 Brasil@49.84 teve@49.98 que@50.26 pedir@50.44 e@50.86 colocar@51.38 uma@51.68 lei@51.88 dizendo@52.06 que@52.40 as@52.84 letras@53.52 têm@53.84 que@54.00 ser@54.22 uma@54.34 formatação@54.56 de@55.12 pelo@55.30 menos,@55.50 no@55.82 mínimo,@56.00 o@56.64 tamanho@56.70 12.@56.90
+Você@57.80 assina@58.04 um@58.38 contrato@58.72 pelo@59.02 celular@59.24 em@59.64 dois@59.94 segundos.@60.18 A@61.32 gente@61.40 nunca@61.50 assinou@61.76 tão@62.06 rápido.@62.26 E@63.14 nunca@63.26 entendeu@63.46 tão@63.80 pouco@64.14 do@64.54 que@64.76 assinou.@64.88
+Isso@65.84 que@66.02 eu@66.18 criei@66.30 o@66.46 Clausa.@66.60 Em@67.14 menos@67.26 de@67.44 segundos@67.74 ele@68.04 lê@68.32 o@68.48 seu@68.56 contrato.@68.88 Aponta@69.64 as@69.92 cláusulas@70.12 que@70.38 merecem@70.54 atenção@70.86 antes@71.40 mesmo@71.92 de@72.24 você@72.46 assinar.@72.68 4@73.68 mil@73.82 anos.@74.02 Talvez@75.10 seja@75.42 hora@75.58 de@75.76 voltar@75.90 a@76.20 ler.@76.36`
+        .split(/\s+/).map((t) => { const i = t.lastIndexOf("@"); return [t.slice(0, i), +t.slice(i + 1)]; });
+      // blocos curtos: até 3 palavras; quebra em pontuação ou pausa
+      const blocos = []; let cur = [];
+      W.forEach((p, i) => { cur.push(p); const prox = W[i + 1];
+        if (cur.length >= 3 || /[.,]$/.test(p[0]) || !prox || prox[1] - p[1] > 0.6) { blocos.push(cur); cur = []; } });
+      const leg = document.getElementById("leg");
+      // palavras que já aparecem grandes na tela: a legenda some nesses momentos
+      const ESCONDE = [[1.6, 3.4], [27.5, 33.9], [55.2, 57.7], [76.3, 79.4]];
+      blocos.forEach((b, k) => {
+        const t0 = b[0][1] - 0.05, t1 = k + 1 < blocos.length ? blocos[k + 1][0][1] - 0.06 : t0 + 1.2;
+        if (ESCONDE.some(([a, z]) => t0 >= a && t0 < z)) return;
+        const g = document.createElement("div"); g.style.cssText = "position:absolute;left:0;right:0;opacity:0";
+        const CLARO = [[34.3, 38.3], [45.3, 50.4], [57.7, 61.25], [27.5, 33.95]];
+        let alvo = g; if (CLARO.some(([a, z]) => t0 >= a - 0.1 && t0 < z)) { alvo = document.createElement("div"); alvo.className = "pill"; g.appendChild(alvo); }
+        b.forEach(([w, t]) => { const s = document.createElement("span"); s.textContent = w; alvo.appendChild(s);
+          tl.fromTo(s, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, t - 0.04); });
+        leg.appendChild(g); tl.set(g, { opacity: 1 }, t0).set(g, { opacity: 0 }, Math.min(t1, t0 + 2.6));
+      });
+
+      // ---------- auxiliares ----------
+      const card = (id, a, z) => tl.set(id, { opacity: 1 }, a).set(id, { opacity: 0 }, z);
+      const surge = (id, t, d = 1.6, de = { opacity: 0, scale: 1.15, filter: "blur(10px)" }) =>
+        tl.fromTo(id, de, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, t).to(id, { opacity: 0, duration: 0.25 }, t + d);
+      const kb = (id, a, z, s0, s1, x0 = 0, x1 = 0, y0 = 0, y1 = 0) => tl.fromTo(id, { scale: s0, x: x0, y: y0 }, { scale: s1, x: x1, y: y1, duration: z - a, ease: "none" }, a);
+
+      // aproximações lentas na câmera
+      [[0, 1.0, 1.08], [9.6, 1.12, 1.04], [19.9, 1.0, 1.1], [24.0, 1.1, 1.02], [38.2, 1.0, 1.1], [42.5, 1.12, 1.04], [50.3, 1.0, 1.1], [61.2, 1.0, 1.12], [65.7, 1.1, 1.0], [73.5, 1.0, 1.12]]
+        .forEach(([t, a, b], i, arr) => { const z = i + 1 < arr.length ? arr[i + 1][0] : 79.4; tl.fromTo("#cena", { scale: a }, { scale: b, duration: z - t, ease: "none" }, t); });
+
+      // 1) gancho
+      card("#c-2010", 1.6, 3.4); surge("#g-7500", 1.66, 1.7); surge("#g-pessoas", 2.36, 1.0);
+      surge("#g-alma", 3.95, 1.6);
+      card("#c-termos", 4.2, 6.45); kb("#termos", 4.2, 6.45, 0.95, 1.08);
+      tl.fromTo("#alma", { backgroundColor: "rgba(255,138,51,0)" }, { backgroundColor: "rgba(255,138,51,.55)", duration: 0.4 }, 4.9)
+        .set("#dedo1", { opacity: 1 }, 5.6).to("#dedo1", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 5.7).set("#chk", { backgroundColor: "#2B6CF0", borderColor: "#2B6CF0" }, 5.75).set("#dedo1", { opacity: 0 }, 6.2);
+      // 2) Mesopotâmia
+      card("#c-tabua", 11.1, 15.55); kb("#kb-tabua", 11.1, 15.55, 1.05, 1.35, 0, -40, 0, 30);
+      surge("#cur-argila", 14.66, 0.85);
+      // 3) Hamurabi
+      card("#c-hamurabi", 15.6, 20.2); kb("#kb-ham", 15.6, 20.2, 1.4, 1.1, 0, 0, 200, -40); surge("#g-semcontrato", 19.74, 0.45);
+      surge("#cur-ladrao", 23.36, 0.7);
+      // 4) pacta sunt servanda
+      card("#c-pacta", 27.5, 33.95);
+      tl.fromTo("#cur-pacta", { opacity: 0, filter: "blur(12px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8 }, 27.6).to("#trad", { opacity: 1, duration: 0.5 }, 30.15);
+      // 5) selo, assinatura, cartório
+      card("#c-selo", 34.3, 38.3);
+      const p = document.getElementById("assinp"), L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+      tl.fromTo("#selo", { opacity: 0, scale: 1.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.25, ease: "power4.in" }, 34.85)
+        .to("#assinp", { strokeDashoffset: 0, duration: 1.0, ease: "power1.inOut" }, 36.15)
+        .fromTo("#carimbo", { opacity: 0, scale: 1.8 }, { opacity: 0.9, scale: 1, duration: 0.18, ease: "power4.in" }, 37.42);
+      surge("#g-longo", 42.0, 0.6);
+      // 6) letras miúdas e tamanho 12
+      const m = document.getElementById("miuda"); m.textContent = ("CLÁUSULA PRIMEIRA. O CONTRATANTE declara, para todos os fins de direito, que leu, compreendeu e aceita integralmente as condições gerais aqui dispostas, renunciando expressamente a qualquer alegação de desconhecimento, inclusive quanto à renovação automática por iguais períodos, à multa rescisória, à cobrança de encargos, ao foro de eleição e às demais disposições, que poderão ser alteradas unilateralmente mediante simples comunicação. ").repeat(28);
+      card("#c-folha", 45.3, 50.4); kb("#folha", 45.3, 50.4, 2.6, 0.85, 0, 0, 500, 0); surge("#cur-miudas", 46.28, 3.0);
+      card("#c-12", 55.2, 57.7); surge("#g-tam", 56.62, 1.0); surge("#g-12", 56.86, 0.75, { opacity: 0, scale: 0.4 }); tl.to("#lei12", { opacity: 1, duration: 0.3 }, 57.0);
+      // 7) celular
+      card("#c-cel", 57.7, 61.25);
+      const r = document.getElementById("rola"); r.innerHTML += ("Ao utilizar o aplicativo você concorda com a coleta e o tratamento de dados, com a renovação automática da assinatura, com a cobrança recorrente e com a alteração destes termos a qualquer momento. ").repeat(30);
+      tl.fromTo("#rola", { y: 0 }, { y: -2600, duration: 2.2, ease: "power2.in" }, 57.9)
+        .set("#dedo2", { opacity: 1 }, 60.1).to("#dedo2", { scale: 0.8, duration: 0.1, yoyo: true, repeat: 1 }, 60.15).set("#dedo2", { opacity: 0 }, 60.6);
+      surge("#g-2s", 59.9, 1.2);
+      // 8) virada: escurece
+      tl.to("#escuro", { opacity: 0.55, duration: 1.2 }, 63.0).to("#escuro", { opacity: 0, duration: 0.3 }, 65.6);
+      // 9) Clausa
+      surge("#g-clausa", 66.55, 1.1, { opacity: 0, scale: 0.6 });
+      card("#c-app", 68.9, 73.55); kb("#app", 68.9, 73.55, 0.92, 1.12, 0, 0, 60, -40);
+      surge("#g-4mil", 73.62, 1.2);
+      surge("#cur-ler", 76.3, 2.0);
+      tl.to("#fim", { opacity: 1, duration: 0.5 }, 77.8).set("#ig", { opacity: 0 }, 77.8);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
