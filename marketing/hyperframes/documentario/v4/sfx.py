@@ -3,7 +3,7 @@ SR=48000;rng=np.random.default_rng(5)
 def ler(f):
     a=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
     return np.frombuffer(a,np.int16).astype(float)/32768
-voz=ler('voz.wav')
+voz=ler('base.mp4')
 import json
 MAPA=[[0,0,0]]
 def RM(t):
@@ -40,18 +40,21 @@ def subida(d=0.7):
     n=int(SR*d);t=np.arange(n)/SR;x=rng.standard_normal(n)
     y=np.array([0.0]*n);y=hpf(lpf(x,800+6000*(t/d)**2 if False else 4000),300)*(t/d)**2
     return nrm(y+0.3*np.sin(2*np.pi*(200+500*(t/d))*t)*(t/d)**2)
+voz=np.concatenate([voz,np.zeros(int(SR*2.6))])
 mix=np.zeros(len(voz)+SR*2)
 def put(s,t,g):
     i=int(t*SR)
     if i<0: s=s[-i:];i=0
     mix[i:i+len(s)]+=s[:len(mix)-i]*g
-W,Bm,Br,K,P=whoosh(),boom(),brilho(),clique(),papel()
-for t in [0.55,1.42,2.70,4.00,6.38]: put(W,t-0.15,0.22)
-for t in [0.60,1.44,8.45]: put(Bm,t-0.02,0.30)
-put(Br,3.58,0.09)
+W,Bm,Br,C,K,P,S=whoosh(),boom(),brilho(),carimbo(),clique(),papel(),subida()
+for t in [0.55,1.42,2.70,4.00,6.38,12.2,14.55,18.85,21.6,28.9,32.3,39.3,40.82,42.4,49.4,55.6,58.6,62.0,72.85,80.0,80.35,80.7,81.05]: put(W,t-0.15,0.22)
+for t in [0.60,1.44,8.45,12.76,19.05,23.14,44.3,47.5,61.4,64.55,68.9,71.15,80.05]: put(Bm,t-0.02,0.30)
+for t in [3.60,14.61,17.66,27.44,29.72,32.43,40.84,49.58,84.12]: put(Br,t-0.02,0.09)
 for i in range(30): put(K,1.46+i*0.03,0.05)
-put(K,7.0,0.3); put(P,6.38,0.12)
+put(K,7.0,0.3); put(K,64.7,0.3); put(C,42.55,0.4)
+put(P,6.38,0.12); put(P,28.9,0.1); put(P,49.4,0.14); put(P,55.6,0.1)
+put(S,70.5,0.12); put(Br,85.05,0.12); put(W,84.85,0.2)
 out=np.clip(voz+mix[:len(voz)],-1,1)
 with wave.open('mix.wav','wb') as w:
     w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes())
-print('ok')
+print('ok', len(out)/SR)
