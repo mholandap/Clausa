@@ -12,5 +12,14 @@ Domínio público / CC0 (uso livre):
 Exige crédito:
 - Código de Hamurabi (Louvre, Sb 8): foto de **Mbzt**, Wikimedia Commons, **CC BY 3.0**.
 
-Desenhado no HyperFrames (sem material de terceiros): 2010, 7.500 pessoas, controle de videogame, termos de compra, pergaminho, selo de cera, contrato de adesão, tamanho 12, celular, tela final.
-Efeitos sonoros: `sfx_doc.py` (gerados por código). Sem música.
+Fotos CC0 / domínio público (Openverse):
+- Multidão à noite — "Crowd of People at Night with Hands Raised", Image Catalog (Flickr, CC0).
+- Feira de fliperamas — "California Extreme 2010", Mjr Kool (Flickr, marca de domínio público).
+- Mãos digitando no notebook — Image Catalog (Flickr, CC0).
+- Carta com selo de cera — rawpixel (CC0).
+- Contrato sendo assinado — rawpixel (CC0).
+- Lupa — "Magnifying History", cogdogblog (Flickr, CC0).
+- Celular nas mãos — "Using a Smartphone", Image Catalog (Flickr, CC0).
+
+Tela do app: print real do Clausa. Tela final: símbolo do Clausa.
+Fontes: Cinzel, Anton, Inter Tight (licença OFL). Efeitos sonoros: `sfx_doc.py` (gerados por código). Sem música.
