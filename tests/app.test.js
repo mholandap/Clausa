@@ -43,7 +43,16 @@ test('resumo em linguagem simples e checklist de LGPD',async()=>{
   const p=await pagina();await analisa(p,LONGO);
   const r=await p.$eval('.resumo',x=>x.innerText);
   assert.match(r,/90 dias: aviso para não renovar/);assert.match(r,/180 dias: aviso para encerrar/);assert.match(r,/R\$ 500\.000,00/);
-  assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/3 de 11/);
+  assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/3 de 12/);
+  await p.context().close();
+});
+
+test('checklist de LGPD reconhece o prazo de retenção (arts. 15 e 16)',async()=>{
+  const p=await pagina();
+  await analisa(p,LONGO+'\nCLÁUSULA 30. Os dados pessoais serão mantidos pelo prazo de 5 (cinco) anos após o término do contrato, conforme a Lei 13.709/2018.');
+  const itens=await p.$$eval('.lgpd .li',l=>l.map(x=>x.textContent));
+  const r=itens.find(x=>/retenção/.test(x));assert.ok(r,'item de retenção precisa existir');assert.match(r,/15 e 16/);assert.match(r,/✓/);
+  assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/de 12/);
   await p.context().close();
 });
 
