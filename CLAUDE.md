@@ -15,6 +15,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 - **Gosto do Pedro:** ler a seção 10 de `marketing/GUIA-DA-MARCA.md` antes de criar qualquer peça (vertical 1080×1920 para Reels, sem vazio, nada desfocado/opaco, sem "cara de Claude", música leve e contínua).
 
 ## Ferramentas
+- Vídeo com efeitos: **HyperFrames** (`marketing/hyperframes/`, HTML + GSAP) é o padrão desde 30/11; Remotion (`marketing/remotion/`) também instalado. Gosto do Pedro: seguir a referência dele à risca, só cortes simples (sem transições entre falas), cortar silêncios e ruídos, palavras em destaque grandes e ficando ~2 s, voz limpa e nítida. Vídeos brutos e fotos pessoais nunca no repositório.
 - Metricool: marca `8184609`, fuso `America/Sao_Paulo`. Mídia via URL pública `raw.githubusercontent.com/mholandap/Clausa/main/...`.
 - Drive: pastas "Clausa — Vídeos" → `0 - Referências`, `1 - Brutos`, `Marca`. Baixar com `drive.usercontent.google.com/download?id=...&export=download&confirm=t` depois que ele compartilhar.
 - Vídeo: `marketing/anuncio-tela/render.js` (quadro a quadro, `LARG=1080 ALT=1920` para vertical), ffmpeg, Whisper (`marketing/ferramentas/transcrever.py`), máquina de vídeo em `marketing/maquina/`.
@@ -28,6 +29,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 - Sex 27/11 10h: Reel "3 palavras".
 - Sáb 28/11 10h: vídeo de demonstração do app (`marketing/demo-app/demo-clausa.mp4`, sem música), postado pelo Pedro. Legenda sugerida na conversa de 27/11 (avisa que o contrato é fictício).
 - Seg 30/11 10h05: carrossel "Checklist de LGPD" (`marketing/carrossel-lgpd/`, 8 slides, artigos da LGPD como fonte). Aprovado pelo Pedro para 10h; saiu 10h05 porque às 10h o horário já tinha passado.
+- Seg 30/11 ~21h: Reel "segurança" (as 3 perguntas de segurança, testes e correções), postado pelo Pedro no celular; passou de 200 curtidas na primeira noite. Feito no HyperFrames (`marketing/hyperframes/reel-final/`) no estilo da referência dele, com cores do Clausa, corte de silêncios, efeitos sonoros próprios.
 - Qua 02/12 10h: carrossel "Renovação automática".
 - Rascunho (não sai): anúncio com voz do Matheus "Comecei a construir uma coisa".
 
