@@ -15,6 +15,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 - **Gosto do Pedro:** ler a seção 10 de `marketing/GUIA-DA-MARCA.md` antes de criar qualquer peça (vertical 1080×1920 para Reels, sem vazio, nada desfocado/opaco, sem "cara de Claude", música leve e contínua).
 
 ## Ferramentas
+- B-roll: servidor MCP **broll** (`.mcp.json`, edigeh/broll-mcp fixado no commit d8fda0a) busca, mostra e recorta vídeos de domínio público do archive.org e guarda a procedência de cada trecho (`get_provenance`). Conferir a licença de cada clipe antes de usar.
 - Vídeo com efeitos: **HyperFrames** (`marketing/hyperframes/`, HTML + GSAP) é o padrão desde 30/11; Remotion (`marketing/remotion/`) também instalado. Gosto do Pedro: seguir a referência dele à risca, só cortes simples (sem transições entre falas), cortar silêncios e ruídos, palavras em destaque grandes e ficando ~2 s, voz limpa e nítida. Vídeos brutos e fotos pessoais nunca no repositório.
 - Metricool: marca `8184609`, fuso `America/Sao_Paulo`. Mídia via URL pública `raw.githubusercontent.com/mholandap/Clausa/main/...`.
 - Drive: pastas "Clausa — Vídeos" → `0 - Referências`, `1 - Brutos`, `Marca`. Baixar com `drive.usercontent.google.com/download?id=...&export=download&confirm=t` depois que ele compartilhar.
