@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clausa — Segurança e privacidade</title>
+<meta name="description" content="Como o Clausa protege os seus contratos: onde a análise acontece, criptografia, quem pode ver, por quanto tempo fica guardado e como apagar.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#0B0B0C;--ink:#FAFAFA;--gray:#9B9B9E;--card:#161617;--line:#2A2A2D;--orange:#FF8A33;--orange-deep:#E2590B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 "Inter",system-ui,sans-serif;position:relative;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 40% at 50% 0%,rgba(255,122,26,.16),transparent 70%),radial-gradient(45% 40% at 90% 100%,rgba(226,89,11,.12),transparent 70%)}
+.nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,12,.9);backdrop-filter:blur(8px);z-index:10}
+.nav .wrap{max-width:780px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px}
+.logo .d{color:var(--orange)}
+.logo svg{width:22px;height:22px;color:var(--orange)}
+.back{margin-left:auto;font-size:14px;color:var(--gray);text-decoration:none}
+.back:hover{color:var(--ink)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+main{padding:40px 0 70px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,42px);margin:0 0 6px;line-height:1.15}
+.upd{color:var(--gray);font-size:14px;margin:0 0 10px}
+.aviso{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:14px 18px;margin:22px 0 10px;color:var(--gray);font-size:14.5px}
+.aviso b{color:var(--ink)}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:22px;margin:34px 0 10px}
+p,li{color:#D6D6D9}
+a{color:var(--orange)}
+ul{padding-left:22px;margin:10px 0}
+li{margin:6px 0}
+.foot{border-top:1px solid var(--line);margin-top:50px;padding:26px 0 0;color:var(--gray);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--gray);text-decoration:none}.foot a:hover{color:var(--ink)}
+.res{display:grid;gap:12px;margin:24px 0 8px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.res b{color:var(--ink)}
+.res .i{flex:0 0 26px;height:26px;border-radius:13px;background:rgba(255,138,51,.15);color:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.nao{border-left-color:#9B9B9E}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B0B0C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clausa">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png">
+<script src="js/instalar.js" defer></script>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="index.html"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg><span>Clausa<span class="d">.</span></span></a>
+  <a class="back" href="index.html">← Voltar ao site</a>
+</div></nav>
+
+<main class="wrap">
+  <h1>Segurança e privacidade</h1>
+  <p class="upd">Última atualização: 1º de dezembro de 2026</p>
+
+  <div class="aviso">🔒 Contrato é documento sigiloso. Esta página explica, sem juridiquês, o que acontece com o seu contrato no Clausa. Ela complementa a <a href="privacidade.html">Política de Privacidade</a>.</div>
+
+  <div class="res">
+    <div><span class="i">1</span><span><b>A análise acontece no seu navegador.</b> O Clausa funciona por regras, sem inteligência artificial. O texto do contrato não é enviado a nenhum serviço para ser analisado.</span></div>
+    <div><span class="i">2</span><span><b>No modo sigilo, o contrato não sai do seu aparelho.</b> Ele não é enviado para a nuvem.</span></div>
+    <div><span class="i">3</span><span><b>Fora do modo sigilo, só você vê os seus contratos.</b> A conexão é protegida (HTTPS) e o banco de dados é criptografado.</span></div>
+    <div><span class="i">4</span><span><b>Você apaga quando quiser.</b> Excluir um contrato no app apaga ele da nuvem.</span></div>
+  </div>
+
+  <h2>Onde o contrato é analisado</h2>
+  <ul>
+    <li>A leitura das cláusulas é feita <b>no seu próprio navegador</b>, por regras. Não usamos inteligência artificial e o texto não passa por nenhum serviço de análise.</li>
+    <li>PDF escaneado é lido <b>no seu aparelho</b> (reconhecimento de texto feito no navegador).</li>
+  </ul>
+
+  <h2>Modo sigilo</h2>
+  <ul>
+    <li>Com o modo sigilo ligado (botão na barra lateral ou no menu ⋯ do app), o contrato <b>não é enviado para a nuvem</b>: fica guardado só no navegador do aparelho em que foi aberto.</li>
+    <li>Por isso ele não aparece em outros aparelhos e some se você limpar os dados do navegador.</li>
+  </ul>
+
+  <h2>Quando o contrato é salvo na nuvem</h2>
+  <ul>
+    <li>Fora do modo sigilo, o contrato é salvo na sua conta para você abrir em outros aparelhos. Usamos o <b>Supabase</b> (banco de dados e login).</li>
+    <li><b>Na transmissão:</b> o site e o banco só aceitam conexão segura (HTTPS, TLS 1.2 ou 1.3).</li>
+    <li><b>No armazenamento:</b> segundo o Supabase, os dados guardados são criptografados com AES-256 (<a href="https://supabase.com/security" rel="noopener">supabase.com/security</a>).</li>
+  </ul>
+
+  <h2>Quem pode ver</h2>
+  <ul>
+    <li><b>Só você.</b> O banco tem uma regra de acesso por linha: cada conta só lê, altera e apaga os próprios contratos. Essa regra é testada automaticamente a cada mudança no código, inclusive tentando ler o contrato de outra conta.</li>
+    <li><b>Na conta de equipe (escritório):</b> os colegas <b>não</b> veem os seus contratos. A equipe compartilha só as regras de revisão, e cada membro vê o e-mail dos colegas.</li>
+    <li><b>Administração técnica:</b> como em qualquer serviço online, a pessoa responsável pelo Clausa tem acesso administrativo à infraestrutura para manutenção. Esse acesso não é usado para ler contratos.</li>
+  </ul>
+
+  <h2>Registro de atividade</h2>
+  <ul>
+    <li>Guardamos por até <b>12 meses</b> quem fez cada ação e quando (por exemplo: contrato salvo, regras do escritório atualizadas).</li>
+    <li>Esse registro <b>não guarda o conteúdo</b> do contrato, nem o título. Você vê o seu histórico; o administrador do escritório vê o histórico do escritório.</li>
+    <li>Com a conta conectada, também contamos <b>que uma análise foi feita</b> (data e quantidade de apontamentos), para saber quantas pessoas usam o Clausa. <b>Nunca o texto, o título ou as cláusulas.</b></li>
+  </ul>
+
+  <h2>Proteção da conta</h2>
+  <ul>
+    <li>Senha com pelo menos <b>10 caracteres</b>, com letra maiúscula, minúscula, número e símbolo. Senha fraca é recusada pelo servidor.</li>
+    <li>O app pausa o login depois de várias tentativas seguidas com senha errada.</li>
+    <li>Limites de tamanho e quantidade no banco evitam uso abusivo.</li>
+  </ul>
+
+  <h2>Por quanto tempo fica guardado e como apagar</h2>
+  <ul>
+    <li>O contrato fica guardado enquanto você quiser. No app, use o menu do contrato → <b>Excluir</b>: ele é apagado da nuvem.</li>
+    <li>Para excluir a conta inteira e todos os dados, peça pelo e-mail <b>maiaholandap2@gmail.com</b>.</li>
+  </ul>
+
+  <h2>O que ainda não temos</h2>
+  <div class="aviso nao">Preferimos ser claros:
+    <ul>
+      <li>A criptografia do banco protege os dados guardados, mas <b>não é criptografia de ponta a ponta</b>: o servidor guarda o contrato para que você o abra em outros aparelhos. Se não quiser isso, use o modo sigilo.</li>
+      <li>A exclusão da conta ainda é feita por e-mail, não por um botão no app.</li>
+      <li>O Clausa está em desenvolvimento; esta página é atualizada sempre que algo muda.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <a href="index.html">Clausa</a>
+    <a href="privacidade.html">Política de Privacidade</a>
+    <a href="termos.html">Termos de Uso</a>
+    <a href="index.html">Voltar ao site</a>
+  </div>
+</main>
+</body>
+</html>

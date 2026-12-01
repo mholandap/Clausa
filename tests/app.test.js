@@ -8,8 +8,8 @@ const LONGO=fs.readFileSync(path.join(__dirname,'contrato-longo.txt'),'utf8');
 const EXEMPLOS=path.resolve(__dirname,'..','exemplos');
 
 // "Supabase" falso: sessão opcional e registro do que seria salvo na nuvem
-const mock=(logado)=>`window.__salvos=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},
-  upsert(r){window.__salvos.push(...[].concat(r).map(x=>x.titulo));return b},delete(){return b},then(ok,er){return Promise.resolve({data:[],error:null}).then(ok,er)}};
+const mock=(logado)=>`window.__salvos=[];window.__eventos=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},
+  upsert(r){window.__salvos.push(...[].concat(r).map(x=>x.titulo));return b},insert(r){window.__eventos.push(r);return b},delete(){return b},then(ok,er){return Promise.resolve({data:[],error:null}).then(ok,er)}};
   return {auth:{getSession:async()=>({data:{session:${logado?"{user:{id:'u1',email:'teste@exemplo.com',user_metadata:{}},access_token:'t'}":'null'}}}),
     signInWithPassword:async x=>x.password==='certa123'?{error:null}:{error:{message:'Invalid login credentials'}},signOut:async()=>({})},
     from:()=>b,rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}}}};`;
@@ -82,6 +82,14 @@ test('modo sigilo: contrato não vai para a nuvem',async()=>{
   assert.equal(await p.isVisible('#selosig'),true);await p.context().close();
 });
 
+test('contagem de uso: registra a análise sem nenhum conteúdo do contrato',async()=>{
+  const p=await pagina({},true);await analisa(p,LONGO);await p.waitForTimeout(1800);
+  const ev=await p.evaluate(()=>window.__eventos);
+  assert.equal(ev.length,1);assert.deepEqual(Object.keys(ev[0]).sort(),['apontamentos','tipo']);
+  assert.equal(ev[0].tipo,'analise');assert.equal(ev[0].apontamentos,25);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('login: senha errada avisa em português; senha certa abre o app',async()=>{
   const p=await pagina();await p.goto(srv.url+'/entrar.html');await p.waitForTimeout(300);
   await p.fill('#e1','teste@exemplo.com');await p.click('#f-mail .btn');await p.fill('#p1','errada');await p.click('#f-in .btn');await p.waitForTimeout(300);
@@ -92,7 +100,7 @@ test('login: senha errada avisa em português; senha certa abre o app',async()=>
 
 test('celular: sem rolagem para o lado no app, no login e no site',async()=>{
   const p=await pagina({...devices['Pixel 7']});
-  for(const u of ['/app.html','/entrar.html','/index.html']){await p.goto(srv.url+u);await p.waitForTimeout(400);
+  for(const u of ['/app.html','/entrar.html','/index.html','/seguranca.html']){await p.goto(srv.url+u);await p.waitForTimeout(400);
     const [w,iw]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w<=iw,`${u}: largura ${w} > ${iw}`)}
   await p.context().close();
 });

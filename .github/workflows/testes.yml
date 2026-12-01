@@ -65,3 +65,9 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -c 'create database limites' && psql -d limites -v ON_ERROR_STOP=1 -f tests/limites.sql
+      - name: Contagem de uso (sem conteúdo)
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database eventos' && psql -d eventos -v ON_ERROR_STOP=1 -f tests/eventos.sql
