@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clausa — Advogado fundador</title>
+<meta name="description" content="Programa Advogado Fundador do Clausa: use grátis até 31/01/2027 e ajude a construir a ferramenta que aponta as cláusulas de atenção em contratos.">
+<meta property="og:title" content="Clausa — Advogado fundador">
+<meta property="og:description" content="Use grátis até 31/01/2027, com 50% de desconto no primeiro ano quando os planos pagos começarem.">
+<meta property="og:image" content="https://mholandap.github.io/Clausa/marketing/logo.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#FAFAFA;--paper:#0B0B0C;--card:#161617;--card2:#1C1C1E;--seal:#E2590B;--teal:#FF8A33;--gray:#9B9B9E;--line:#2A2A2D;--ok:#5FB58C;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,rgba(255,122,26,.16),transparent 70%),radial-gradient(45% 40% at 90% 100%,rgba(226,89,11,.10),transparent 70%)}
+h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav .wrap{display:flex;align-items:center;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 21px "Inter Tight","Inter",sans-serif;letter-spacing:-.03em}
+.logo svg{width:22px;height:22px;color:var(--teal)}
+.nav .ir{margin-left:auto}
+.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
+.btn:hover{background:#F06A1C;transform:translateY(-1px)}
+.btn.sm{padding:9px 15px;font-size:14px;border-radius:9px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.hero{padding:56px 0 30px;text-align:center}
+.selo{display:inline-flex;align-items:center;gap:8px;font:600 13px "Inter";color:var(--teal);border:1px solid rgba(255,138,51,.35);background:rgba(255,138,51,.08);border-radius:30px;padding:6px 14px;margin-bottom:22px;letter-spacing:.02em}
+.hero h1{font-size:clamp(34px,7vw,60px);max-width:16ch;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.lead{color:#C9C9CC;font-size:clamp(17px,2.2vw,19px);max-width:52ch;margin:20px auto 28px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:34px 0}
+.eyebrow{font:600 13px "Inter";color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
+.sub{color:var(--gray);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card h3{font-size:18px;margin:0 0 6px}
+.card p{margin:0;color:#C9C9CC;font-size:15px}
+.card .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,138,51,.12);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.troca{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.troca{grid-template-columns:1fr}}
+.troca .card{padding:22px}
+.troca h3{font-size:20px;margin-bottom:12px}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;gap:10px;margin:10px 0;color:#D6D6D9;font-size:15.5px}
+.lista li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(95,181,140,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FB58C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.lista.voce li::before{background:rgba(255,138,51,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
+.aviso{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:14px 18px;color:#C9C9CC;font-size:15px}
+.aviso b{color:var(--ink)}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
+label.t{font:600 14px "Inter";color:#D6D6D9;display:grid;gap:6px}
+input,select{font:400 16px "Inter",sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:focus,select:focus{border-color:var(--teal);outline:none}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--gray)}
+.ck input{width:18px;height:18px;margin-top:2px;flex:0 0 18px}
+#msg{min-height:22px;font-size:15px;color:var(--teal)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--teal);font-weight:700}
+details[open] summary::after{content:"–"}
+details p{color:#C9C9CC;margin:10px 0 0;font-size:15px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--gray);font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--gray);text-decoration:none}footer a:hover{color:var(--ink)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0B0B0C">
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Clausa — página inicial">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a>
+  <a class="btn sm ir" href="#inscricao">Quero participar</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="selo">Programa Advogado Fundador</span>
+  <h1>Ajude a construir o Clausa e <em>use grátis</em>.</h1>
+  <p class="lead">O Clausa lê o contrato e aponta as cláusulas que merecem atenção: multa, renovação automática, foro, fiança, LGPD e outras. Estamos reunindo um grupo pequeno de advogados para usar no dia a dia e dizer, com sinceridade, o que falta.</p>
+  <div class="ctas"><a class="btn" href="#inscricao">Quero ser fundador</a><a class="btn ghost" href="app.html">Testar agora</a></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">O que o Clausa faz hoje</p>
+  <h2>Do contrato ao relatório, em minutos.</h2>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Aponta o que importa</h3><p>Verifica 28 tipos de cláusula e mostra cada ponto por gravidade, com o trecho e a localização ("Cláusula X · item Y"), inclusive em contratos longos.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Lê PDF, Word e escaneado</h3><p>Cole o texto ou envie o arquivo. PDF escaneado é lido no próprio aparelho.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Resumo e checklist de LGPD</h3><p>Resumo em linguagem simples e um checklist de LGPD com o artigo da lei em cada item.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><h3>Relatório em Word e PDF</h3><p>Pronto para anexar, ajustar e enviar ao cliente.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Modo sigilo</h3><p>O contrato não vai para a nuvem: a análise acontece no seu navegador. Ideal para documentos de clientes.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.2 1.4-4 3-4s3 1.8 3 4"/></svg></div><h3>Conta de equipe</h3><p>Para escritórios: todos revisando do mesmo jeito.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">A proposta</p>
+  <h2>Uma troca simples.</h2>
+  <div class="troca">
+    <div class="card"><h3>Você recebe</h3><ul class="lista">
+      <li>Uso gratuito e completo até 31/01/2027.</li>
+      <li>50% de desconto no primeiro ano, quando os planos pagos começarem.</li>
+      <li>Contato direto com quem constrói: o que você pedir entra na fila de prioridades.</li>
+      <li>Seu nome entre os fundadores, só se você autorizar.</li>
+    </ul></div>
+    <div class="card"><h3>Pedimos em troca</h3><ul class="lista voce">
+      <li>Usar o Clausa nos contratos do dia a dia por duas semanas (com o modo sigilo para dados de clientes).</li>
+      <li>Uma conversa de 15 minutos, por vídeo ou telefone, contando o que funcionou e o que não funcionou.</li>
+      <li>Sinceridade: crítica ajuda mais do que elogio.</li>
+    </ul></div>
+  </div>
+  <p class="aviso" style="margin-top:16px"><b>Importante:</b> o Clausa aponta pontos de atenção para a sua revisão. Ele não substitui a análise do advogado nem presta consultoria jurídica. Hoje funciona por regras definidas, sem inteligência artificial.</p>
+</div></section>
+
+<section id="inscricao"><div class="wrap">
+  <p class="eyebrow">Inscrição</p>
+  <h2>Quero ser advogado fundador.</h2>
+  <p class="sub">Leva um minuto. Respondemos pessoalmente, por e-mail ou WhatsApp.</p>
+  <form id="f" novalidate>
+    <label class="t">Nome<input type="text" name="nome" id="nm" autocomplete="name" required></label>
+    <label class="t">E-mail<input type="email" name="email" id="e" autocomplete="email" placeholder="nome@escritorio.com.br" required></label>
+    <label class="t">WhatsApp (opcional)<input type="tel" name="whatsapp" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+    <label class="t">Principal área de atuação<select name="area"><option>Empresarial / societário</option><option>Imobiliário</option><option>Consumidor</option><option>Trabalhista</option><option>Civil em geral</option><option>Tecnologia / LGPD</option><option>Outra</option></select></label>
+    <label class="t">Você trabalha<select name="tamanho"><option>Sozinho(a)</option><option>Em escritório de 2 a 10 advogados</option><option>Em escritório de 11 a 30 advogados</option><option>Em escritório com mais de 30 advogados</option><option>No jurídico de uma empresa</option></select></label>
+    <label class="t">Quantos contratos você revisa por semana, mais ou menos?<select name="volume"><option>Até 2</option><option>3 a 5</option><option>6 a 15</option><option>Mais de 15</option></select></label>
+    <label class="ck"><input type="checkbox" id="ok" name="consentimento" value="sim"><span>Concordo com o uso dos meus dados para esse contato, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <input type="hidden" name="_subject" value="Clausa — inscrição Advogado Fundador">
+    <input type="hidden" name="origem" value="advogados.html">
+    <button class="btn" type="submit">Enviar inscrição</button>
+    <div id="msg" role="status"></div>
+  </form>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Perguntas</p>
+  <h2>Antes de entrar.</h2>
+  <details><summary>Posso usar com contratos reais de clientes?</summary><p>Sim. Para documentos de clientes, recomendamos o modo sigilo: a análise acontece no seu navegador e o contrato não é enviado para a nuvem. Veja a página de <a href="seguranca.html">segurança</a>.</p></details>
+  <details><summary>O Clausa usa inteligência artificial?</summary><p>Ainda não. Hoje ele funciona por regras definidas. Se um dia houver IA, ela será opcional e desligada no modo sigilo.</p></details>
+  <details><summary>Quanto vai custar depois?</summary><p>Os preços ainda não estão definidos, e a sua opinião vai ajudar nessa decisão. Até 31/01/2027 o uso é gratuito; depois, os fundadores têm 50% de desconto no primeiro ano. Ninguém é cobrado sem aceitar um plano.</p></details>
+  <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona no navegador do computador ou do celular, e também pode ser instalado como app.</p></details>
+  <details><summary>Posso sair quando quiser?</summary><p>Pode. Não há fidelidade nem compromisso.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Clausa</span><a href="index.html">Início</a><a href="app.html">Testar</a><a href="seguranca.html">Segurança</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a>
+</div></footer>
+
+<script>
+(function(){
+  var ENDPOINT="https://formspree.io/f/xnppqyve";
+  var fm=document.getElementById("f");
+  fm.onsubmit=function(ev){ev.preventDefault();var m=document.getElementById("msg"),val=document.getElementById("e").value.trim();
+    if(!document.getElementById("nm").value.trim()){m.textContent="Informe o seu nome.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){m.textContent="Digite um e-mail válido, como nome@escritorio.com.br.";return}
+    if(!document.getElementById("ok").checked){m.textContent="Marque a caixa de consentimento para enviar.";return}
+    m.textContent="Enviando…";
+    fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(fm)}).then(function(r){if(!r.ok)throw 0;m.textContent="Inscrição recebida! Vamos falar com você em breve.";fm.reset()}).catch(function(){m.textContent="Não foi possível enviar agora. Tente novamente em instantes."})};
+})();
+</script>
+</body>
+</html>
