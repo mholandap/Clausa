@@ -40,9 +40,9 @@ def subida(d=0.7):
     n=int(SR*d);t=np.arange(n)/SR;x=rng.standard_normal(n)
     y=np.array([0.0]*n);y=hpf(lpf(x,800+6000*(t/d)**2 if False else 4000),300)*(t/d)**2
     return nrm(y+0.3*np.sin(2*np.pi*(200+500*(t/d))*t)*(t/d)**2)
-voz=np.concatenate([voz,np.zeros(int(SR*51.4)-len(voz))])[:int(SR*51.4)]
+voz=np.concatenate([voz,np.zeros(int(SR*50.5)-len(voz))])[:int(SR*50.5)]
 mix=np.zeros(len(voz)+SR*2)
-OLD=[0,5.66,14.51,20.64,23.51,29.46,33.14,35.14,45.31];NEW=[0,6.1667,15.8333,22.5,25.6667,32.1667,36.2,38.4333,49.5333]
+OLD=[0,5.66,14.51,20.64,23.51,29.46,33.14,35.14,45.31];NEW=[0,6.1667,15.8333,22.5,24.8333,31.3333,35.3667,37.6,48.7]
 def put(s,t,g):
     t=float(np.interp(t,OLD,NEW));g=g*0.55
     i=int(t*SR)
