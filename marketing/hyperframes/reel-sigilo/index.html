@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 500; src: url(fonts/inter-tight-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 800; src: url(fonts/inter-tight-latin-800-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 900; src: url(fonts/inter-tight-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: Oswald; font-weight: 500; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+      :root { --laranja: #FF8A33; --laranja2: #E2590B; --escuro: #140A05; --grafite: #0B0B0C; --grafite2: #161617; --papel: #EEECE8; --txt: #141414; --cinza: #8E8E93; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--grafite); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; }
+      .abs { position: absolute; }
+      #cena { position: absolute; inset: 0; transform-origin: 50% 40%; }
+
+      /* @ do Instagram */
+      #ig { position: absolute; right: 62px; top: 430px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; opacity: 0;
+        filter: drop-shadow(0 2px 10px rgba(0,0,0,.4)); }
+      #ig span { font-family: Oswald, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: 1px; color: #fff; }
+
+      /* legendas */
+      .leg { position: absolute; left: 70px; right: 70px; text-align: center; opacity: 0; }
+      .leg .linha { font-weight: 700; font-size: 50px; line-height: 1.2; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.55); }
+      .leg .w { display: inline-block; opacity: 0.25; margin: 0 .11em; }
+      .chave { font-weight: 900; letter-spacing: -0.035em; line-height: .95; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,.45); opacity: 0; }
+      .chave.lar { color: var(--laranja); }
+      .leg.meio { top: 1235px; }
+      .leg.topo { top: 230px; }
+      .leg.topo .linha { font-weight: 500; font-size: 48px; }
+      .clara .leg .linha, .clara .linha { color: var(--txt); text-shadow: none; }
+
+      /* telas cheias */
+      .painel { position: absolute; inset: 0; overflow: hidden; transform: translateY(100%); }
+      .painel.clara { background: var(--papel); }
+      .painel.escura { background: var(--grafite2); }
+      /* luz de janela (sombras diagonais) */
+      .janela { position: absolute; left: -400px; top: -300px; width: 1900px; height: 2600px; transform: rotate(-32deg); opacity: .55;
+        background: repeating-linear-gradient(90deg, transparent 0 150px, rgba(0,0,0,.10) 150px 190px), repeating-linear-gradient(0deg, transparent 0 260px, rgba(0,0,0,.10) 260px 300px);
+        filter: blur(14px); }
+      .escura .janela { opacity: .9; background: repeating-linear-gradient(90deg, transparent 0 150px, rgba(255,255,255,.035) 150px 190px), repeating-linear-gradient(0deg, transparent 0 260px, rgba(255,255,255,.035) 260px 300px); }
+      .escura .janela::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 40%, rgba(255,138,51,.10), transparent 60%); }
+      .p-leg { position: absolute; left: 60px; right: 60px; text-align: center; font-weight: 500; font-size: 46px; line-height: 1.25; }
+      .clara .p-leg { color: var(--txt); } .escura .p-leg { color: #fff; }
+      .p-leg b { font-weight: 800; }
+      .p-leg .w { opacity: .2; display: inline-block; margin: 0 .1em; }
+      .gig { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: -0.045em; line-height: .9; }
+      .clara .gig { color: var(--txt); } .escura .gig { color: #fff; }
+      .contorno { color: transparent !important; -webkit-text-stroke: 3px var(--txt); }
+      .escura .contorno { -webkit-text-stroke: 3px rgba(255,255,255,.85); }
+
+      /* celular e notebook (maquetes) */
+      .cel { position: absolute; width: 330px; height: 690px; border-radius: 52px; background: #0B0B0C; padding: 11px; box-shadow: 0 40px 80px rgba(0,0,0,.35), inset 0 0 0 2px #3a3a3e; }
+      .cel .t { position: absolute; inset: 11px; border-radius: 42px; overflow: hidden; background: #111; }
+      .cel .t img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      .cel .ilha { position: absolute; top: 22px; left: 50%; width: 100px; height: 28px; margin-left: -50px; border-radius: 14px; background: #000; }
+      .note { position: absolute; width: 860px; }
+      .note .tela { width: 860px; height: 540px; border-radius: 22px 22px 0 0; background: #0B0B0C; padding: 16px; box-shadow: 0 40px 80px rgba(0,0,0,.45); }
+      .note .tela img { width: 100%; height: 100%; object-fit: cover; object-position: left top; border-radius: 8px; }
+      .note .base { width: 960px; height: 30px; margin-left: -50px; border-radius: 0 0 26px 26px; background: linear-gradient(#cfcfd2, #8d8d92); }
+
+      /* janela de app (estilo "prompt") */
+      .app { position: absolute; left: 70px; right: 70px; border-radius: 26px; background: #fff; box-shadow: 0 40px 90px rgba(0,0,0,.18); overflow: hidden; }
+      .app .barra { height: 54px; background: #F1F0EE; display: flex; align-items: center; gap: 10px; padding: 0 22px; border-bottom: 1px solid #E2E0DC; }
+      .app .barra i { width: 15px; height: 15px; border-radius: 8px; display: block; }
+      .app .barra span { font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: 3px; color: var(--cinza); margin-left: 14px; }
+      .campo { margin: 34px 40px 0; border: 2px solid #E3E1DD; border-radius: 18px; padding: 18px 24px; }
+      .campo small { display: block; font-size: 22px; color: var(--cinza); }
+      .campo div { font-size: 40px; color: var(--txt); font-weight: 600; letter-spacing: .12em; min-height: 52px; }
+      .forca { margin: 16px 40px 0; height: 10px; border-radius: 5px; background: #E3E1DD; overflow: hidden; }
+      .forca i { display: block; height: 100%; width: 0; background: #F0625A; }
+      .erro { margin: 22px 40px 40px; font-size: 32px; font-weight: 700; color: #D9443B; opacity: 0; }
+      .botao { margin: 0 40px 40px; height: 84px; border-radius: 42px; background: var(--laranja2); color: #fff; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+
+      /* final */
+      #fim { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+      #fim span { font-family: Oswald, sans-serif; font-weight: 500; font-size: 34px; letter-spacing: 2px; color: #fff; }
+      .cel.g { width: 580px; height: 1036px; border-radius: 78px; padding: 14px; }
+      .cel.g .t { inset: 14px; border-radius: 64px; } .cel.g .ilha { top: 30px; width: 140px; height: 38px; margin-left: -70px; border-radius: 19px; }
+      .cel .t video { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+      .lista3 .gig { position: absolute; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.0" data-width="1080" data-height="1920">
+      <div id="cena">
+        <video id="base" class="clip" data-start="0" data-duration="45.3" data-track-index="0" data-has-audio="true" playsinline
+          style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" src="media/base.mp4"></video>
+      </div>
+      <div id="legendas"></div>
+      <div id="ig">
+        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="#fff" stroke="none"/></svg>
+        <span>@PEDROM.HOLANDA</span>
+      </div>
+
+      <!-- P1: nome, CPF, valor, segredo -->
+      <div class="painel clara" id="p1"><div class="janela"></div>
+        <div class="p-leg" id="p1l" style="top:250px"></div>
+        <div class="gig" id="p1a" style="top:520px;font-size:190px">NOME</div>
+        <div class="gig contorno" id="p1b" style="top:720px;font-size:190px">CPF</div>
+        <div class="gig" id="p1c" style="top:920px;font-size:190px;color:var(--laranja)">VALOR</div>
+        <div class="gig contorno" id="p1d" style="top:1120px;font-size:150px">SEGREDO</div>
+        <div class="gig" id="p1e" style="top:1290px;font-size:105px">DE NEGÓCIO</div>
+      </div>
+
+      <!-- P2: liga o modo sigilo (celular com a tela do app) -->
+      <div class="painel escura" id="p2"><div class="janela"></div>
+        <div class="p-leg" id="p2l" style="top:150px"></div>
+        <div class="cel g" id="p2c" style="left:250px;top:400px;transform:rotate(-3deg)"><div class="t">
+          <video id="v-ligar" class="clip" data-start="17.0" data-duration="3.7" data-track-index="1" muted playsinline src="media/tela-ligar.mp4"></video></div><div class="ilha"></div></div>
+        <div class="gig" id="p2g" style="top:1530px;font-size:110px;color:var(--laranja)">SÓ NO SEU<br>APARELHO</div>
+      </div>
+
+      <!-- P3: sem IA, no navegador -->
+      <div class="painel clara" id="p3"><div class="janela"></div>
+        <div class="gig" id="p3g" style="top:150px;font-size:200px">SEM IA</div>
+        <div class="cel g" id="p3c" style="left:250px;top:410px;transform:rotate(3deg)"><div class="t">
+          <video id="v-analise" class="clip" data-start="23.0" data-duration="3.37" data-track-index="2" muted playsinline src="media/tela-analise.mp4"></video></div><div class="ilha"></div></div>
+        <div class="p-leg" id="p3l" style="top:1530px"></div>
+      </div>
+
+      <!-- P4: cópia da nuvem apagada -->
+      <div class="painel escura" id="p4"><div class="janela"></div>
+        <div class="p-leg" id="p4l" style="top:190px"></div>
+        <div class="cel g" id="p4c" style="left:250px;top:390px;transform:rotate(-3deg)"><div class="t"><img src="media/tela-lista.jpg" /></div><div class="ilha"></div></div>
+        <div class="gig" id="p4g" style="top:1510px;font-size:200px;color:var(--laranja)">APAGADO</div>
+      </div>
+
+      <!-- P5: página de segurança -->
+      <div class="painel clara" id="p5"><div class="janela"></div>
+        <div class="p-leg" id="p5l" style="top:150px"></div>
+        <div class="cel g" id="p5c" style="left:250px;top:390px;transform:rotate(3deg)"><div class="t"><img src="media/seguranca.jpg" /></div><div class="ilha"></div></div>
+        <div class="gig" id="p5g" style="top:1520px;font-size:170px">SEGURANÇA</div>
+      </div>
+
+      <div id="fim">
+        <svg id="figi" width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="url(#grad)" stroke-width="2"><defs><linearGradient id="grad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB15C"/><stop offset=".5" stop-color="#FF8A33"/><stop offset="1" stop-color="#E2590B"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.4" r="1" fill="#FF8A33" stroke="none"/></svg>
+        <span>@PEDROM.HOLANDA</span>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      function palavras(alvo, txt) {
+        txt.split(" ").forEach((tok) => {
+          const [w, t] = tok.split("@");
+          const b = w.startsWith("*");
+          const s = document.createElement("span");
+          s.className = "w";
+          s.innerHTML = b ? "<b>" + w.slice(1) + "</b>" : w;
+          alvo.appendChild(s);
+          tl.to(s, { opacity: 1, duration: 0.12, ease: "none" }, +t - 0.03);
+        });
+      }
+      const FRASES = [
+        [0.30, 2.82, "meio", "Cara,@0.38 advogado@0.62 não@1.08 pode@1.2 colar@1.74 contrato@2.24"],
+        [2.82, 4.0, "meio", "de@2.82 cliente@2.86 em@3.26", ["qualquer site", 3.3, 150, true, true]],
+        [4.0, 5.72, "meio", "E@4.06 eu@4.4 entendo@4.42 exatamente@4.66 porquê.@5.06"],
+        [10.9, 12.15, "meio", "E@10.92 se@11.06 isso@11.16 vaza,@11.32 mano,@11.76", ["VAZOU?", 11.32, 210, true, true]],
+        [12.15, 14.45, "meio", "isso@12.2 é@12.56 problema@12.62 seu@12.9 e@13.32 do@13.58 teu@13.84 cliente.@14.04"],
+        [14.48, 16.9, "meio", "Por@14.52 isso@14.68 que@14.78 eu@14.94 desenvolvi@14.98 o@15.42 modo@15.48 sigilo@15.6 no@16.1 Clausa.@16.24", ["modo sigilo", 15.48, 170, true, true]],
+        [20.66, 23.0, "meio", "O@20.7 contrato@20.84 acontece@21.32 aí@21.5 mesmo,@21.92 no@22.32 teu@22.46 navegador.@22.54", ["no navegador", 22.4, 150, false, true]],
+        [26.36, 29.42, "meio", "Seu@26.4 contrato@26.54 não@26.92 vai@27.02 sair@27.2 do@27.54 modo@27.96 sigilo@28.14 e@28.58 não@28.66 vai@28.74 entrar@28.96 na@29.2 nuvem.@29.34", ["nuvem", 29.2, 200, true, true]],
+        [29.44, 31.45, "meio", "Se@29.46 você@29.62 já@29.74 tinha@29.82 ligado@29.96 o@30.38 contrato@30.44 na@30.9 conta,@30.98"],
+        [31.45, 32.95, "meio", "aí@31.48 tu@31.78 ativa@31.9 o@32.28 sigilo@32.32 nele,@32.68"],
+        [37.64, 40.5, "meio", "Se@37.68 você@38.0 é@38.18 um@38.3 advogado@38.3 e@38.9 quer@38.96 testar@39.06 com@39.38 o@39.46", ["contrato de verdade", 39.54, 115, false, true]],
+        [40.5, 41.85, "meio", "seu,@40.18 na@40.58 sua@40.66 liberdade,@40.82"],
+        [41.85, 42.62, "meio", "o@41.4 link@41.92 tá@42.1 na@42.26 bio.@42.38", ["LINK NA BIO", 41.92, 150, true, true]],
+        [42.62, 45.3, "meio", "No@42.64 Instagram@42.92 você@43.24 pode@43.5 entrar@43.7 e@44.02 ir@44.34 lá@44.42 testar@44.5 com@44.8 o@44.88 seu@44.92 contrato.@44.98"],
+      ];
+      const box = document.getElementById("legendas");
+      const PAINEIS = [[5.75, 10.9], [16.95, 20.66], [23.0, 26.36], [32.95, 35.02], [35.02, 37.64], [45.3, 99]];
+      const CHAVES = FRASES.filter((f) => f[4]).map((f) => f[4][1]);
+      FRASES.forEach(([t0, t1, pos, txt, ch]) => {
+        const el = document.createElement("div"); el.className = "leg " + pos;
+        const l = document.createElement("div"); l.className = "linha"; el.appendChild(l);
+        palavras(l, txt); box.appendChild(el);
+        tl.set(el, { opacity: 1 }, t0).set(el, { opacity: 0 }, t1);
+        if (ch) {
+          const k = document.createElement("div");
+          k.className = "chave" + (ch[3] ? " lar" : "");
+          k.style.cssText = "position:absolute;left:30px;right:30px;top:" + (335 - ch[2] / 2) + "px;font-size:" + ch[2] + "px;text-align:center";
+          k.textContent = ch[0]; box.appendChild(k);
+          const prox = Math.min(...CHAVES.filter((c) => c > ch[1] + 0.05), ...PAINEIS.map((p) => p[0]).filter((c) => c > ch[1]), 999);
+          const fim = Math.min(ch[1] + 2.4, prox - 0.08);
+          tl.fromTo(k, { opacity: 0, scale: 0.8, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.7)" }, ch[1] - 0.08)
+            .to(k, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, fim - 0.3);
+        }
+      });
+      tl.set("#ig", { opacity: 1 }, 0.35).set("#ig", { opacity: 0.2 }, 0.45).set("#ig", { opacity: 1 }, 0.55).set("#ig", { opacity: 0.3 }, 0.62).set("#ig", { opacity: 1 }, 0.7);
+      // zoom muda a cada corte e em pontos de ênfase
+      const CORTES = [0, 2.82, 5.66, 10.9, 12.15, 14.51, 15.48, 20.64, 22.4, 26.36, 29.46, 31.45, 37.64, 39.54, 41.85, 42.62];
+      CORTES.forEach((c, i) => tl.set("#cena", { scale: i % 2 ? 1.14 : 1.0 }, c));
+      function painel(id, t0, t1) {
+        tl.fromTo(id, { y: "100%" }, { y: "0%", duration: 0.38, ease: "power3.out" }, t0)
+          .to(id, { y: "-100%", duration: 0.34, ease: "power3.in" }, t1 - 0.34)
+          .set("#ig", { opacity: 0 }, t0 + 0.2).set("#ig", { opacity: 1 }, t1);
+      }
+      function surge(sel, t, d = 0.35, de = { opacity: 0, y: 60, scale: 0.9 }) {
+        tl.fromTo(sel, de, { opacity: 1, y: 0, scale: 1, duration: d, ease: "back.out(1.6)" }, t);
+      }
+      function legPainel(id, txt) { palavras(document.querySelector(id), txt); }
+
+      painel("#p1", 5.75, 10.9);
+      legPainel("#p1l", "Contrato@5.8 tem@6.16 nome,@6.36 tem@6.82 CPF,@6.94 tem@7.74 valor,@7.9 tem@8.38 segredo@8.5 de@9.12 negócio@9.2 e@9.46 um@9.76 monte@9.82 de@10.14 outras@10.28 coisas.@10.42");
+      surge("#p1a", 6.3, 0.3); surge("#p1b", 6.9, 0.3); surge("#p1c", 7.86, 0.3); surge("#p1d", 8.46, 0.3); surge("#p1e", 9.1, 0.3);
+
+      painel("#p2", 16.95, 20.66);
+      legPainel("#p2l", "Você@16.97 coloca@17.08 o@17.34 seu@17.48 contrato,@17.56 ele@18.1 *não@18.22 *vai@18.42 *pra@18.6 *nuvem,@18.78 fica@19.08 somente@19.22 no@19.78 seu@19.92 dispositivo.@20.04");
+      surge("#p2c", 17.05, 0.5, { opacity: 0, y: 300, rotation: -12 });
+      tl.fromTo("#p2g", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 19.2);
+
+      painel("#p3", 23.0, 26.36);
+      tl.fromTo("#p3g", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 23.1);
+      surge("#p3c", 23.2, 0.5, { opacity: 0, y: 300, rotation: 12 });
+      legPainel("#p3l", "o@23.76 *PDF@23.82 *escaneado,@24.0 até@24.54 isso@24.8 ele@25.08 faz@25.22 somente@25.38 no@25.84 navegador.@25.94");
+
+      painel("#p4", 32.95, 35.02);
+      legPainel("#p4l", "o@33.04 contrato@33.34 que@33.78 tá@33.86 na@33.9 nuvem@34.04 é@34.36 *apagado.@34.48");
+      surge("#p4c", 33.0, 0.5, { opacity: 0, y: 300, rotation: -12 });
+      tl.fromTo("#p4g", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 34.46)
+        .fromTo("#p4c", { x: 0 }, { x: 14, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 34.66);
+
+      painel("#p5", 35.02, 37.64);
+      legPainel("#p5l", "Tudo@35.06 isso@35.26 que@35.38 eu@35.46 falei@35.52 aqui@35.68 tá@35.84 escrito@36.02 lá@36.3 na@36.52 nossa@36.64 *página@36.8 *de@37.12 *segurança.@37.3");
+      surge("#p5c", 35.1, 0.5, { opacity: 0, y: 300, rotation: 12 });
+      tl.fromTo("#p5c .t img", { y: 0 }, { y: -180, duration: 2.0, ease: "power1.inOut" }, 35.5);
+      tl.fromTo("#p5g", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 36.8);
+
+      tl.to("#fim", { opacity: 1, duration: 0.25 }, 45.3)
+        .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 45.45)
+        .to("#ig", { opacity: 0, duration: 0.1 }, 45.3);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
