@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Inter Tight"; font-weight: 600; src: url(fonts/inter-tight-latin-600-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 700; src: url(fonts/inter-tight-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter Tight"; font-weight: 900; src: url(fonts/inter-tight-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: Cinzel; font-weight: 900; src: url(fonts/cinzel-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: Cinzel; font-weight: 700; src: url(fonts/cinzel-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: Anton; src: url(fonts/anton-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: Oswald; font-weight: 500; src: url(fonts/oswald-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: "JetBrains Mono"; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
+      :root { --laranja: #FF8A33; --tinta: #2A1C10; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inter Tight", sans-serif; background: #000; }
+      #cena { position: absolute; inset: 0; transform-origin: 50% 40%; }
+      .b { position: absolute; inset: 0; opacity: 0; overflow: hidden; background: #000; }
+      .b .img { position: absolute; inset: -4%; background-size: cover; background-position: center; filter: sepia(.25) contrast(1.12) brightness(.85); }
+      .b .contem { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
+      .b::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.75)); }
+      .grao { position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+        background: repeating-radial-gradient(circle at 30% 40%, #fff 0 1px, transparent 1px 3px), repeating-radial-gradient(circle at 70% 60%, #000 0 1px, transparent 1px 4px); }
+      #leg { position: absolute; left: 50px; right: 50px; top: 1480px; text-align: center; font-weight: 700; font-size: 56px; line-height: 1.12; color: #fff;
+        text-shadow: 0 2px 3px rgba(0,0,0,.8), 0 0 26px rgba(0,0,0,.7); }
+      #leg span { opacity: 0; display: inline-block; margin: 0 .11em; }
+      .cur { position: absolute; left: 30px; right: 30px; text-align: center; font-family: Cinzel, serif; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: #F3E9D2; text-shadow: 0 4px 28px rgba(0,0,0,.8), 0 0 2px rgba(0,0,0,.6); opacity: 0; line-height: 1.02; transform-origin: 50% 50%; }
+      .gro { position: absolute; left: 0; right: 0; text-align: center; font-family: Anton, sans-serif; color: #fff; line-height: .9; text-shadow: 0 6px 30px rgba(0,0,0,.6); opacity: 0; }
+      #ig { position: absolute; right: 54px; top: 430px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; filter: drop-shadow(0 2px 8px rgba(0,0,0,.7)); }
+      #ig span { font-family: Oswald; font-weight: 500; font-size: 22px; letter-spacing: 1px; color: #fff; }
+      #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+      .papel { background: radial-gradient(ellipse at 50% 40%, #F1E7D0, #D9C8A4 70%, #B9A27A) !important; }
+      .termos { position: absolute; left: 90px; right: 90px; top: 520px; background: #F4F4F2; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.7); color: #222; overflow: hidden; }
+      .termos .bar { background: #2B2B33; color: #fff; font-weight: 700; font-size: 28px; padding: 18px 26px; }
+      .termos .txt { padding: 24px 28px; font-size: 21px; line-height: 1.5; color: #555; }
+      .termos .alma { color: #1a1a1a; font-weight: 700; }
+      .termos .ok { display: flex; align-items: center; gap: 14px; padding: 18px 28px 28px; font-size: 28px; font-weight: 700; }
+      .termos .ok i { width: 38px; height: 38px; border: 3px solid #333; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-style: normal; color: #fff; }
+      .termos .btn { margin-left: auto; background: #2B6CF0; color: #fff; padding: 12px 30px; border-radius: 8px; }
+      .folha { position: absolute; left: 140px; top: 300px; width: 800px; height: 1130px; background: #F7F3EA; box-shadow: 0 40px 90px rgba(0,0,0,.6); padding: 60px 54px; transform-origin: 50% 30%; }
+      .folha h3 { font-weight: 900; font-size: 34px; color: #222; text-align: center; margin-bottom: 26px; letter-spacing: .08em; }
+      .folha p { font-size: 9px; line-height: 1.35; color: #444; text-align: justify; }
+      .cel { position: absolute; left: 290px; top: 380px; width: 500px; height: 1040px; border-radius: 70px; background: #0B0B0C; padding: 16px; box-shadow: 0 40px 100px rgba(0,0,0,.7), inset 0 0 0 3px #3a3a3e; }
+      .cel .t { position: absolute; inset: 16px; border-radius: 56px; overflow: hidden; background: #fff; }
+      .cel .rola { position: absolute; left: 0; right: 0; top: 0; padding: 120px 34px; font-size: 18px; line-height: 1.5; color: #666; }
+      .cel .rola b { color: #222; font-size: 26px; display: block; margin-bottom: 16px; }
+      .cel .conc { position: absolute; left: 34px; right: 34px; bottom: 50px; height: 96px; border-radius: 48px; background: #2B6CF0; color: #fff; font-weight: 700; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+      .dedo { position: absolute; width: 90px; height: 90px; border-radius: 50%; background: rgba(255,255,255,.45); border: 3px solid #fff; opacity: 0; }
+      .app { position: absolute; left: 50px; right: 50px; top: 470px; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 100px rgba(0,0,0,.7), 0 0 0 1px #2A2A2D; background: #111; }
+      .app .bar { height: 44px; background: #1C1C1E; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+      .app .bar i { width: 13px; height: 13px; border-radius: 7px; display: block; }
+      .app img { display: block; width: 100%; }
+      #fim { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+      .pessoas { position: absolute; left: 90px; right: 90px; top: 380px; display: grid; grid-template-columns: repeat(20, 1fr); gap: 10px; }
+      .pessoas i { display: block; height: 34px; border-radius: 50% 50% 6px 6px; background: rgba(255,255,255,.85); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="98" data-width="1080" data-height="1920">
+      <div class="b" id="b-2010"><div class="img" style="background-image:url(media/expo2010.jpg);background-position:50% 50%"></div><div class="gro" id="g-2010" style="top:700px;font-size:330px">2010</div></div>
+      <div class="b" id="b-7500"><div class="img" style="background-image:url(media/multidao2.jpg);background-position:50% 50%"></div><div class="gro" id="g-7500" style="top:780px;font-size:260px">7.500</div></div>
+      <div class="b" id="b-mef"><div class="img" style="background-image:url(media/mefisto.jpg);background-position:50% 25%"></div></div>
+      <div class="b" id="b-game"><div class="img" style="background-image:url(media/expo2010.jpg);background-position:70% 60%"></div></div>
+      <div class="b" id="b-termos"><div class="img" style="background-image:url(media/digitando.jpg);background-position:60% 50%"></div></div>
+      <div class="b" id="b-ass"><div class="img" style="background-image:url(media/assirio.jpg);background-position:50% 20%"></div></div>
+      <div class="b" id="b-tab"><div class="img" style="background-image:url(media/tabua2.jpg);background-position:center"></div></div>
+      <div class="b" id="b-ham"><div class="img" style="background-image:url(media/hamurabi1.jpg);background-position:50% 30%"></div></div>
+      <div class="b" id="b-ham2"><div class="img" style="background-image:url(media/hamurabi1.jpg);background-position:50% 18%;background-size:260%"></div></div>
+      <div class="b" id="b-lat"><div class="img" style="background-image:url(media/latim.jpg);background-position:center"></div></div>
+      <div class="b" id="b-pacta"><div class="img" style="background-image:url(media/latim.jpg);background-position:50% 40%"></div><div class="cur" id="cur-pacta" style="top:650px;font-size:120px;line-height:1.1">Pacta sunt<br>servanda</div><div id="trad" style="position:absolute;left:0;right:0;top:1000px;text-align:center;font-weight:700;font-size:46px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9);opacity:0">os acordos devem ser cumpridos</div></div>
+      <div class="b" id="b-selo"><div class="img" style="background-image:url(media/selocera.jpg);background-position:45% 50%"></div></div>
+      <div class="b" id="b-dec"><div class="img" style="background-image:url(media/declaracao.jpg);background-position:center"></div></div>
+      <div class="b" id="b-not"><div class="img" style="background-image:url(media/notario.jpg);background-position:50% 30%"></div><div id="carimbo" style="position:absolute;left:230px;top:1250px;transform:rotate(-9deg);border:10px solid #C4271F;color:#C4271F;font-family:Anton;font-size:120px;padding:4px 34px;opacity:0;letter-spacing:.06em;background:rgba(255,240,230,.15)">CARTÓRIO</div></div>
+      <div class="b" id="b-folha"><div class="img" style="background-image:url(media/lupa2.jpg);background-position:60% 50%"></div></div>
+      <div class="b" id="b-hog"><div class="img" style="background-image:url(media/hogarth.jpg);background-position:center"></div></div>
+      <div class="b" id="b-12"><div class="img" style="background-image:url(media/assinando.jpg);background-position:40% 50%"></div><div class="gro" id="g-tam" style="top:620px;font-size:160px">TAMANHO</div><div class="gro" id="g-12" style="top:790px;font-size:460px;color:var(--laranja)">12</div><div id="lei12" style="position:absolute;left:0;right:0;top:1300px;text-align:center;font-family:JetBrains Mono;font-size:30px;color:#eee;text-shadow:0 2px 8px #000;opacity:0">CDC, art. 54, §3º</div></div>
+      <div class="b" id="b-cel"><div class="img" style="background-image:url(media/celular.jpg);background-position:50% 40%"></div><div class="gro" id="g-2s" style="top:170px;font-size:140px;color:var(--laranja)">2 SEGUNDOS</div></div>
+      <div class="b" id="b-app" style="background:radial-gradient(circle at 50% 40%,#2b1606,#050403)"><div class="app" id="app"><div class="bar"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div><img src="media/app.png" /></div></div>
+      <div class="b" id="b-net"><div class="img" style="background-image:url(media/internet.jpg);background-position:40% 50%"></div></div>
+      <div class="b" id="b-test"><div class="img" style="background-image:url(media/declaracao.jpg);background-position:30% 40%"></div></div>
+      <div class="b" id="b-soc"><div class="img" style="background-image:url(media/multidao.jpg);background-position:50% 70%"></div></div>
+      <div class="b" id="b-gavel"><div class="img" style="background-image:url(media/gavel.jpg);background-position:25% 60%"></div></div>
+      <div class="b" id="b-selo2"><div class="img" style="background-image:url(media/selocera.jpg);background-position:60% 40%;background-size:180%"></div></div>
+      <div class="b" id="b-pap"><div class="img" style="background-image:url(media/papeis.jpg);background-position:50% 50%"></div></div>
+      <div class="b" id="b-gavel2"><div class="img" style="background-image:url(media/gavel.jpg);background-position:70% 40%"></div></div>
+      <div class="b" id="b-lap"><div class="img" style="background-image:url(media/laptop.jpg);background-position:62% 45%"></div></div>
+      <div class="b" id="b-logo" style="background:radial-gradient(circle at 50% 40%,#2b1606,#050403)"><img src="media/simbolo.svg" id="logo-g" style="position:absolute;left:390px;top:780px;width:300px" /></div>
+      <div class="b" id="b-leit"><div class="img" style="background-image:url(media/leitura.jpg);background-position:50% 50%"></div></div>
+      <div class="b" id="m1"><div class="img" style="background-image:url(media/tabua2.jpg)"></div></div>
+      <div class="b" id="m2"><div class="img" style="background-image:url(media/hamurabi1.jpg);background-position:50% 30%"></div></div>
+      <div class="b" id="m3"><div class="img" style="background-image:url(media/latim.jpg)"></div></div>
+      <div class="b" id="m4"><div class="img" style="background-image:url(media/declaracao.jpg)"></div></div>
+
+      <div class="cur" id="c-alma" style="top:420px;font-size:200px">alma</div>
+      <div class="gro" id="g-ninguem" style="top:400px;font-size:200px">NINGUÉM LEU</div>
+      <div class="cur" id="c-meso" style="top:470px;font-size:105px">Mesopotâmia</div>
+      <div class="gro" id="g-4000" style="top:420px;font-size:210px">4.000 ANOS</div>
+      <div class="cur" id="c-argila" style="top:470px;font-size:170px">argila</div>
+      <div class="cur" id="c-test" style="top:420px;font-size:105px">testemunhas</div>
+      <div class="gro" id="g-ham" style="top:380px;font-size:230px">HAMURABI</div>
+      <div class="gro" id="g-sem" style="top:900px;font-size:190px">SEM CONTRATO</div>
+      <div class="cur" id="c-ladrao" style="top:430px;font-size:160px">ladrão</div>
+      <div class="cur" id="c-latim" style="top:450px;font-size:170px">latim</div>
+      <div class="cur" id="c-ass" style="top:380px;font-size:110px">assinatura</div>
+      <div class="gro" id="g-seguro" style="top:420px;font-size:230px">SEGURO</div>
+      <div class="gro" id="g-longo" style="top:420px;font-size:260px">LONGO</div>
+      <div class="cur" id="c-miudas" style="top:140px;font-size:110px">letras miúdas</div>
+      <div class="gro" id="g-pouco" style="top:420px;font-size:200px">TÃO POUCO</div>
+      <div class="gro" id="g-clausa" style="top:420px;font-size:290px;color:var(--laranja)">CLAUSA</div>
+      <div class="gro" id="g-4mil" style="top:420px;font-size:220px">4 MIL ANOS</div>
+      <div class="cur" id="c-ler" style="top:420px;font-size:220px">ler</div>
+      <div id="leg"></div>
+      <div class="grao"></div>
+      <div id="flash"></div>
+      <div id="fim">
+        <img src="media/simbolo.svg" style="width:150px" />
+        <div style="font-weight:900;font-size:100px;color:#fff;letter-spacing:-.04em;line-height:1">Clausa</div>
+        <div style="font-family:Oswald;font-size:32px;letter-spacing:2px;color:#ddd;margin-top:6px">@PEDROM.HOLANDA</div>
+      </div>
+    </div>
+    <script>
+      const tlr = gsap.timeline({ paused: true });
+      const W = [["Em", 0.34], ["2010,", 0.37], ["7.500", 1.39], ["pessoas", 2.83], ["venderam", 3.41], ["a", 4.09], ["própria", 4.13], ["alma", 4.49], ["para", 6.02], ["uma", 6.11], ["loja", 6.29], ["de", 6.65], ["videogame.", 6.75], ["Estava", 8.12], ["escrito", 9.07], ["no", 9.35], ["contrato,", 9.63], ["só", 11.81], ["que", 11.91], ["ninguém", 12.11], ["leu.", 12.33], ["Mas", 13.72], ["essa", 13.82], ["história", 14.02], ["não", 14.46], ["começou", 14.8], ["na", 15.26], ["internet.", 15.52], ["Há", 16.65], ["mais", 16.98], ["de", 17.12], ["4", 17.3], ["mil", 17.48], ["anos,", 17.84], ["na", 18.4], ["Mesopotâmia,", 18.58], ["um", 19.44], ["acordo", 19.78], ["era", 20.14], ["gravado", 20.42], ["em", 20.94], ["argila,", 21.02], ["selado", 22.04], ["e", 22.64], ["feito", 22.9], ["diante", 23.4], ["de", 23.94], ["testemunhas.", 24.06], ["Com", 25.53], ["Hamurábi,", 25.58], ["a", 26.3], ["lei", 26.7], ["foi", 26.98], ["além.", 27.2], ["Quem", 28.55], ["comprasse", 28.84], ["algo", 29.42], ["de", 29.64], ["valor", 29.84], ["sem", 30.1], ["contrato", 30.5], ["e", 31.3], ["sem", 31.4], ["testemunhas", 31.66], ["podia", 33.22], ["ser", 33.8], ["tratado", 34.1], ["como", 34.66], ["ladrão.", 34.82], ["Séculos", 36.19], ["depois,", 36.59], ["uma", 37.25], ["frase", 37.77], ["em", 38.17], ["latim", 38.31], ["virou", 38.79], ["a", 39.15], ["base", 39.21], ["de", 39.57], ["tudo.", 39.75], ["Pacta", 41.31], ["sunt", 41.65], ["servanda.", 41.87], ["Os", 43.19], ["acordos", 43.52], ["devem", 44.21], ["ser", 44.65], ["cumpridos.", 44.75], ["O", 46.24], ["contrato", 46.27], ["ganhou", 46.77], ["selo", 47.07], ["de", 47.45], ["cera,", 47.49], ["assinatura,", 48.32], ["cartório.", 49.13], ["Ficou", 50.2], ["cada", 50.59], ["vez", 50.93], ["mais", 51.29], ["seguro", 51.73], ["e", 52.17], ["cada", 53.03], ["vez", 53.37], ["mais", 53.77], ["longo.", 54.29], ["Tão", 55.79], ["longo", 55.91], ["que", 56.29], ["surgiram", 56.55], ["as", 57.05], ["letras", 57.17], ["miúdas.", 57.57], ["E", 58.79], ["elas", 59.35], ["ficaram", 59.55], ["tão", 60.03], ["miúdas", 60.38], ["que", 61.05], ["no", 62.07], ["Brasil", 62.19], ["a", 62.55], ["lei", 62.83], ["teve", 63.01], ["que", 63.21], ["mandar.", 63.37], ["Em", 64.09], ["contrato", 64.37], ["de", 64.95], ["adesão,", 65.03], ["a", 65.51], ["letra", 65.79], ["não", 66.23], ["pode", 66.47], ["ser", 66.85], ["menor", 67.11], ["que", 67.45], ["tamanho", 67.67], ["12.", 67.85], ["Hoje,", 69.29], ["você", 69.87], ["assina", 70.01], ["um", 70.39], ["contrato", 70.41], ["pelo", 70.95], ["celular", 71.09], ["em", 71.51], ["dois", 71.75], ["segundos.", 72.03], ["Nunca", 73.17], ["assinamos", 73.55], ["tão", 73.95], ["rápido", 74.29], ["e", 74.77], ["nunca", 75.47], ["entendemos", 75.87], ["tão", 76.53], ["pouco", 77.17], ["o", 77.37], ["que", 77.47], ["assinamos.", 77.59], ["Foi", 79.03], ["para", 79.1], ["isso", 79.28], ["que", 79.58], ["nasceu", 79.84], ["o", 80.24], ["Clausa.", 80.28], ["Em", 81.08], ["segundos,", 81.36], ["ele", 82.08], ["lê", 82.46], ["o", 82.78], ["seu", 82.78], ["contrato", 82.94], ["e", 83.58], ["aponta", 83.76], ["as", 84.28], ["cláusulas", 84.36], ["que", 84.94], ["merecem", 85.08], ["atenção,", 85.54], ["antes", 86.88], ["de", 87.1], ["você", 87.36], ["assinar.", 87.54], ["Quatro", 89.03], ["mil", 89.31], ["anos", 89.53], ["assinando", 89.83], ["sem", 90.61], ["ler.", 90.89], ["Talvez", 92.81], ["seja", 93.31], ["a", 93.61], ["hora", 93.73], ["de", 93.99], ["voltar", 94.11], ["a", 94.29], ["ler.", 94.53]];
+      const ESCONDE = [[0.3, 3.4], [12.0, 13.6], [17.2, 19.5], [25.5, 26.9], [41.2, 46.1], [67.6, 69.2], [71.7, 72.9], [80.2, 81.0], [89.0, 90.5], [94.4, 98]];
+      const blocos = []; let cur = [];
+      W.forEach((p, i) => { cur.push(p); const prox = W[i + 1];
+        if (cur.length >= 3 || /[.,]$/.test(p[0]) || !prox || prox[1] - p[1] > 0.55) { blocos.push(cur); cur = []; } });
+      const leg = document.getElementById("leg");
+      blocos.forEach((b, k) => {
+        const t0 = b[0][1], t1 = k + 1 < blocos.length ? blocos[k + 1][0][1] - 0.02 : t0 + 1.2;
+        if (ESCONDE.some(([a, z]) => t0 >= a && t0 < z)) return;
+        const g = document.createElement("div"); g.style.cssText = "position:absolute;left:0;right:0;opacity:0";
+        b.forEach(([w, t]) => { const s = document.createElement("span"); s.textContent = w; g.appendChild(s);
+          tlr.fromTo(s, { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.16, ease: "power2.out" }, t); });
+        leg.appendChild(g); tlr.set(g, { opacity: 1 }, t0).set(g, { opacity: 0 }, Math.min(t1, t0 + 2.4));
+      });
+      const B = (id, a, z, zoom = [1.0, 1.12], pan = [0, 0, 0, 0]) => {
+        tlr.set(id, { opacity: 1 }, a).set(id, { opacity: 0 }, z).fromTo("#flash", { opacity: 0.35 }, { opacity: 0, duration: 0.18, immediateRender: false }, a);
+        const alvo = document.querySelector(id + " .img");
+        tlr.fromTo(alvo, { scale: zoom[0], x: pan[0], y: pan[1] }, { scale: zoom[1], x: pan[2], y: pan[3], duration: z - a, ease: "none" }, a);
+      };
+      const pop = (id, t, d, from = { opacity: 0, scale: 1.25, filter: "blur(14px)" }) => {
+        tlr.fromTo(id, from, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "power3.out" }, t).to(id, { opacity: 0, filter: "blur(8px)", duration: 0.22 }, t + d); };
+
+            // 1) gancho
+      B("#b-2010", 0, 1.39); tlr.fromTo("#g-2010", { opacity: 0, scale: 1.4, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35 }, 0.37);
+      B("#b-7500", 1.39, 3.41, [1.0, 1.18]); pop("#g-7500", 1.39, 1.6);
+      B("#b-mef", 3.41, 6.0, [1.0, 1.28], [0, 0, 0, 70]); pop("#c-alma", 4.49, 0.9);
+      B("#b-game", 6.0, 8.0, [1.3, 1.6], [0, 0, -100, 0]);
+      B("#b-termos", 8.0, 13.6, [1.0, 1.4]); pop("#g-ninguem", 12.11, 1.3);
+      // 2) Mesopotâmia
+      B("#b-net", 13.6, 16.6, [1.05, 1.3], [0, 0, 40, 0]);
+      B("#b-ass", 16.6, 20.4, [1.05, 1.35], [0, 40, 0, -30]); pop("#g-4000", 17.3, 1.05); pop("#c-meso", 18.58, 0.95);
+      B("#b-tab", 20.4, 22.9, [1.1, 1.45], [30, 0, -30, 20]); pop("#c-argila", 21.02, 0.95);
+      B("#b-test", 22.9, 25.45, [1.1, 1.35], [0, 0, 50, 0]); pop("#c-test", 24.06, 1.1);
+      // 3) Hamurábi
+      B("#b-ham", 25.45, 28.5, [1.0, 1.2]); pop("#g-ham", 25.58, 1.3);
+      B("#b-ham2", 28.5, 33.1, [1.0, 1.3], [0, 0, 0, 90]); pop("#g-sem", 30.1, 1.5);
+      B("#b-soc", 33.1, 34.7, [1.1, 1.3], [0, 30, 0, -30]);
+      B("#b-gavel", 34.7, 36.1, [1.0, 1.15]); pop("#c-ladrao", 34.82, 1.1);
+      // 4) latim
+      B("#b-lat", 36.1, 41.2, [1.05, 1.5], [0, 60, 0, -60]); pop("#c-latim", 38.31, 1.3);
+      B("#b-pacta", 41.2, 46.1, [1.1, 1.45]);
+      tlr.fromTo("#cur-pacta", { opacity: 0, filter: "blur(14px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.8 }, 41.31).to("#trad", { opacity: 1, duration: 0.4 }, 43.19);
+      // 5) selo, assinatura, cartório
+      B("#b-selo", 46.1, 48.3, [1.0, 1.3]);
+      B("#b-dec", 48.3, 49.1, [1.1, 1.25]); pop("#c-ass", 48.32, 0.7);
+      B("#b-not", 49.1, 50.2, [1.0, 1.12]); tlr.fromTo("#carimbo", { opacity: 0, scale: 2 }, { opacity: 0.95, scale: 1, duration: 0.16, ease: "power4.in" }, 49.13);
+      B("#b-selo2", 50.2, 52.9, [1.0, 1.2]); pop("#g-seguro", 51.73, 1.0);
+      B("#b-pap", 52.9, 55.7, [1.0, 1.35], [0, 60, 0, -60]); pop("#g-longo", 54.29, 1.2);
+      // 6) letras miúdas
+      B("#b-folha", 55.7, 58.7, [1.0, 1.5], [0, 0, -60, 0]); pop("#c-miudas", 57.17, 1.4);
+      B("#b-gavel2", 58.7, 64.0, [1.0, 1.35], [0, 0, -50, 0]);
+      B("#b-hog", 64.0, 65.5, [1.15, 1.3], [0, 0, 40, 0]);
+      B("#b-12", 65.5, 69.2, [1.1, 1.3]); tlr.fromTo("#g-tam", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 67.67);
+      tlr.fromTo("#g-12", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 67.85).to("#lei12", { opacity: 1, duration: 0.3 }, 68.0);
+      // 7) celular
+      B("#b-cel", 69.2, 73.1, [1.05, 1.3]); pop("#g-2s", 71.75, 1.1);
+      B("#b-lap", 73.1, 78.9, [1.0, 1.38], [0, 0, -40, 0]); pop("#g-pouco", 76.53, 1.1);
+      // 8) Clausa
+      B("#b-logo", 78.9, 81.0); tlr.fromTo("#logo-g", { opacity: 0, scale: 0.6 }, { opacity: 0.9, scale: 1, duration: 0.5, ease: "power3.out" }, 79.0);
+      pop("#g-clausa", 80.28, 0.7, { opacity: 0, scale: 0.5, filter: "blur(10px)" });
+      B("#b-app", 81.0, 88.9); tlr.fromTo("#app", { scale: 0.92, y: 60 }, { scale: 1.12, y: -40, duration: 7.9, ease: "none" }, 81.0);
+      // 9) final
+      B("#m1", 88.9, 89.3, [1.2, 1.3]); B("#m2", 89.3, 89.7, [1.0, 1.1]); B("#m3", 89.7, 90.1, [1.2, 1.3]); B("#m4", 90.1, 90.5, [1.2, 1.3]);
+      pop("#g-4mil", 89.03, 1.4);
+      B("#b-leit", 90.5, 98.0, [1.05, 1.4], [0, 0, 0, -40]);
+      pop("#c-ler", 94.53, 1.0);
+      tlr.to("#fim", { opacity: 1, duration: 0.5 }, 95.8);
+      window.__timelines["main"] = tlr;
+      tlr.seek(0);
+    </script>
+  </body>
+</html>
