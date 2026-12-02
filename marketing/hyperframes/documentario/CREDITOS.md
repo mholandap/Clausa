@@ -23,3 +23,11 @@ Fotos CC0 / domínio público (Openverse):
 
 Tela do app: print real do Clausa. Tela final: símbolo do Clausa.
 Fontes: Cinzel, Anton, Inter Tight (licença OFL). Efeitos sonoros: `sfx_doc.py` (gerados por código). Sem música.
+
+Imagens adicionadas na versão sem rosto (02/12):
+- Teclado iluminado — "Backlit computer keyboard", freestocks.org (Flickr, CC0).
+- Martelo de juiz — "Courtroom One Gavel", Joe Gratz (Flickr, CC0).
+- Pilha de papéis — "Paper Outbox", public.resource.org (Flickr, CC0).
+- Notebook no escuro — "Gmail on Laptop in Dark", Image Catalog (Flickr, CC0).
+- Berthe Morisot, *Reading* (1873) — Cleveland Museum of Art, Open Access (CC0).
+- Gravura japonesa de cidade (multidão) — Openverse (domínio público), já usada nas versões anteriores.

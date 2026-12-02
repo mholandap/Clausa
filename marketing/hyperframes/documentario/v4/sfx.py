@@ -3,7 +3,7 @@ SR=48000;rng=np.random.default_rng(5)
 def ler(f):
     a=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout
     return np.frombuffer(a,np.int16).astype(float)/32768
-voz=ler('base.mp4')
+voz=ler('voz2/final.wav')
 import json
 MAPA=[[0,0,0]]
 def RM(t):
