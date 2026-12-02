@@ -16,7 +16,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app
 
 ## Ferramentas
 - B-roll: servidor MCP **broll** (`.mcp.json`, edigeh/broll-mcp fixado no commit d8fda0a) busca, mostra e recorta vídeos de domínio público do archive.org e guarda a procedência de cada trecho (`get_provenance`). Conferir a licença de cada clipe antes de usar.
-- Vídeo com efeitos: **HyperFrames** (`marketing/hyperframes/`, HTML + GSAP) é o padrão desde 30/11; Remotion (`marketing/remotion/`) também instalado. Gosto do Pedro: seguir a referência dele à risca, só cortes simples (sem transições entre falas), cortar silêncios e ruídos, palavras em destaque grandes e ficando ~2 s, voz limpa e nítida. Vídeos brutos e fotos pessoais nunca no repositório.
+- Vídeo com efeitos: **HyperFrames** (`marketing/hyperframes/`, HTML + GSAP) é o padrão desde 30/11; Remotion (`marketing/remotion/`) também instalado. Gosto do Pedro: seguir a referência dele à risca, só cortes simples (sem transições entre falas), cortar silêncios e ruídos, palavras em destaque grandes e ficando ~2 s, voz limpa e nítida. Vídeos brutos e fotos pessoais nunca no repositório. Ao entregar vídeo, mandar só a versão em qualidade máxima (nada de versão "leve" para conferir).
 - Metricool: marca `8184609`, fuso `America/Sao_Paulo`. Mídia via URL pública `raw.githubusercontent.com/mholandap/Clausa/main/...`.
 - Drive: pastas "Clausa — Vídeos" → `0 - Referências`, `1 - Brutos`, `Marca`. Baixar com `drive.usercontent.google.com/download?id=...&export=download&confirm=t` depois que ele compartilhar.
 - Vídeo: `marketing/anuncio-tela/render.js` (quadro a quadro, `LARG=1080 ALT=1920` para vertical), ffmpeg, Whisper (`marketing/ferramentas/transcrever.py`), máquina de vídeo em `marketing/maquina/`.
