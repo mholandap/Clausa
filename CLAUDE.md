@@ -1,6 +1,6 @@
 # Clausa: onde paramos (leia antes de começar)
 
-Projeto do Pedro (GitHub `mholandap`, Instagram `@pedrom.holanda`). Clausa = app que aponta cláusulas de atenção em contratos. Hoje funciona **por regras, sem IA**.
+Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfil da marca `@clausa.app`, que se chamava @clausaia e foi renomeado em 03/12 porque o Clausa não usa IA). Pessoal é o principal; a marca entra como colaboradora (Collab) nos Reels. Clausa = app que aponta cláusulas de atenção em contratos. Hoje funciona **por regras, sem IA**.
 - Site: https://mholandap.github.io/Clausa/ · App: `app.html` · Login: Supabase (`js/clausa-config.js`).
 - Responder sempre em português do Brasil, linguagem simples.
 
