@@ -33,7 +33,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - Seg 30/11 ~21h: Reel "segurança" (as 3 perguntas de segurança, testes e correções), postado pelo Pedro no celular; passou de 200 curtidas na primeira noite e de 5.042 visualizações em 02/12 (melhor post até agora: rosto do Pedro + bastidores). Feito no HyperFrames (`marketing/hyperframes/reel-final/`) no estilo da referência dele, com cores do Clausa, corte de silêncios, efeitos sonoros próprios.
 - Qua 02/12 10h: carrossel "Renovação automática".
 - Sex 04/12 10h: Reel documentário "4.000 anos assinando sem ler" (narração ElevenLabs "Victor Power", só imagens de acervo; `marketing/hyperframes/documentario/narrado/`), postado pelo Pedro no celular com música da biblioteca do Instagram (Poderoso Chefão em harpa) e rótulo de IA. Legenda com fontes e crédito do Hamurábi (Mbzt, CC BY 3.0).
-- Seg 07/12 10h: Reel "modo sigilo" (Pedro falando + telas do app; `marketing/hyperframes/reel-sigilo/`, versão v5), postado pelo Pedro. Voz real (sem rótulo de IA). Link da bio para `advogados.html`.
+- Seg 07/12 21h (mudou de 10h para 21h em 05/12; o Reel segurança, o melhor resultado, saiu numa segunda ~21h): Reel "modo sigilo" (Pedro falando + telas do app; `marketing/hyperframes/reel-sigilo/`, versão v5), postado pelo Pedro. Voz real (sem rótulo de IA). Link da bio para `advogados.html`.
 - Rascunho (não sai): anúncio com voz do Matheus "Comecei a construir uma coisa".
 
 ## Escritórios (27/11)
