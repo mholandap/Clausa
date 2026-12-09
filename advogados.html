@@ -10,28 +10,28 @@
 <meta property="og:image" content="https://mholandap.github.io/Clausa/marketing/logo.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#FAFAFA;--paper:#0B0B0C;--card:#161617;--card2:#1C1C1E;--seal:#E2590B;--teal:#FF8A33;--gray:#9B9B9E;--line:#2A2A2D;--ok:#5FB58C;color-scheme:dark}
+:root{--ink:#EEE9DF;--paper:#0A1322;--card:#111D31;--card2:#16243B;--seal:#B9A27A;--teal:#C9B183;--gray:#9AA3B2;--line:#22314A;--ok:#5FB58C;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative;z-index:0}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,rgba(255,122,26,.16),transparent 70%),radial-gradient(45% 40% at 90% 100%,rgba(226,89,11,.10),transparent 70%)}
-h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,rgba(185,162,122,.16),transparent 70%),radial-gradient(45% 40% at 90% 100%,rgba(185,162,122,.10),transparent 70%)}
+h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;font-weight:600;letter-spacing:-.01em;line-height:1.04}
 a{color:var(--teal)}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .nav{position:sticky;top:0;z-index:10;background:rgba(11,11,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
 .nav .wrap{display:flex;align-items:center;height:60px;gap:12px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 21px "Inter Tight","Inter",sans-serif;letter-spacing:-.03em}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:600 25px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em}
 .logo svg{width:22px;height:22px;color:var(--teal)}
 .nav .ir{margin-left:auto}
-.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
+.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#0A1322;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
 .btn:hover{background:#F06A1C;transform:translateY(-1px)}
 .btn.sm{padding:9px 15px;font-size:14px;border-radius:9px}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .hero{padding:56px 0 30px;text-align:center}
-.selo{display:inline-flex;align-items:center;gap:8px;font:600 13px "Inter";color:var(--teal);border:1px solid rgba(255,138,51,.35);background:rgba(255,138,51,.08);border-radius:30px;padding:6px 14px;margin-bottom:22px;letter-spacing:.02em}
+.selo{display:inline-flex;align-items:center;gap:8px;font:600 13px "Inter";color:var(--teal);border:1px solid rgba(201,177,131,.35);background:rgba(201,177,131,.08);border-radius:30px;padding:6px 14px;margin-bottom:22px;letter-spacing:.02em}
 .hero h1{font-size:clamp(34px,7vw,60px);max-width:16ch;margin:0 auto}
 .hero h1 em{font-style:normal;color:var(--teal)}
 .lead{color:#C9C9CC;font-size:clamp(17px,2.2vw,19px);max-width:52ch;margin:20px auto 28px}
@@ -44,7 +44,7 @@ h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .card h3{font-size:18px;margin:0 0 6px}
 .card p{margin:0;color:#C9C9CC;font-size:15px}
-.card .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,138,51,.12);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .ic{width:34px;height:34px;border-radius:9px;background:rgba(201,177,131,.12);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .troca{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:640px){.troca{grid-template-columns:1fr}}
 .troca .card{padding:22px}
@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
 .lista{list-style:none;margin:0;padding:0}
 .lista li{display:flex;gap:10px;margin:10px 0;color:#D6D6D9;font-size:15.5px}
 .lista li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(95,181,140,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FB58C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
-.lista.voce li::before{background:rgba(255,138,51,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
+.lista.voce li::before{background:rgba(201,177,131,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
 .aviso{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:14px 18px;color:#C9C9CC;font-size:15px}
 .aviso b{color:var(--ink)}
 form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
@@ -73,7 +73,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
 footer a{color:var(--gray);text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#0A1322">
 </head>
 <body>
 

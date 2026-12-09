@@ -10,18 +10,18 @@
 <meta property="og:image" content="https://mholandap.github.io/Clausa/img/app-revisao.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-:root{--ink:#FAFAFA;--paper:#0B0B0C;--paper2:#101012;--card:#161617;--card2:#1C1C1E;--seal:#E2590B;--teal:#FF8A33;--gray:#9B9B9E;--line:#2A2A2D;--line2:#232326;
---hi-high:#4A2B2B;--hi-mid:#4A4420;--hi-ok:#20423B;--c-alto:#F0625A;--c-medio:#E0B65C;--c-ok:#5FB58C;--text:#FAFAFA;--nav:rgba(11,11,12,.82);
---shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);--shadow-lg:0 30px 80px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.4);--glow:rgba(255,122,26,.20);color-scheme:dark}
-:root[data-theme="light"]{--ink:#141414;--paper:#F4F4F6;--paper2:#ECECF0;--card:#FFFFFF;--card2:#F7F7F9;--teal:#C2560A;--gray:#5A5A5E;--line:#DCDCE2;--line2:#E6E6EB;
---hi-high:#F3DCD8;--hi-mid:#F4EBCF;--hi-ok:#D7E7E0;--c-alto:#C23A32;--c-medio:#9A7314;--c-ok:#2E8A5F;--text:#141414;--nav:rgba(244,244,246,.85);
---shadow:0 1px 2px rgba(20,20,20,.05),0 10px 30px rgba(20,20,20,.08);--shadow-lg:0 30px 70px rgba(20,20,20,.18),0 8px 20px rgba(20,20,20,.08);--glow:rgba(255,122,26,.22);color-scheme:light}
+:root{--ink:#EEE9DF;--paper:#0A1322;--paper2:#0D1829;--card:#111D31;--card2:#16243B;--seal:#B9A27A;--teal:#C9B183;--gray:#9AA3B2;--line:#22314A;--line2:#1B2940;
+--hi-high:#4A2B2B;--hi-mid:#4A4420;--hi-ok:#20423B;--c-alto:#F0625A;--c-medio:#E0B65C;--c-ok:#5FB58C;--text:#EEE9DF;--nav:rgba(11,11,12,.82);
+--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);--shadow-lg:0 30px 80px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.4);--glow:rgba(70,104,160,.18);color-scheme:dark}
+:root[data-theme="light"]{--ink:#0E1A2E;--paper:#F4F1EA;--paper2:#E9E4DA;--card:#FFFFFF;--card2:#FAF8F3;--teal:#8C6F3E;--gray:#5A5A5E;--line:#DAD3C4;--line2:#E5DFD3;
+--hi-high:#F3DCD8;--hi-mid:#F4EBCF;--hi-ok:#D7E7E0;--c-alto:#C23A32;--c-medio:#9A7314;--c-ok:#2E8A5F;--text:#0E1A2E;--nav:rgba(244,244,246,.85);
+--shadow:0 1px 2px rgba(20,20,20,.05),0 10px 30px rgba(20,20,20,.08);--shadow-lg:0 30px 70px rgba(20,20,20,.18),0 8px 20px rgba(20,20,20,.08);--glow:rgba(185,162,122,.14);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;font-weight:600;letter-spacing:-.01em;line-height:1.04}
 a{color:inherit}
 img{max-width:100%;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
@@ -32,14 +32,14 @@ select,input,textarea{max-width:100%}
 #bar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--teal);z-index:40}
 .nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line2);padding-top:env(safe-area-inset-top,0px)}
 .nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
-.logo{font:800 21px "Inter Tight","Inter",sans-serif;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo{font:600 25px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;display:flex;align-items:center;gap:8px;text-decoration:none}
 .logo svg{width:22px;height:22px;color:var(--teal)}
 .links{display:flex;gap:24px;font-size:14.5px}
 .links a{text-decoration:none;color:var(--gray);transition:color .2s}
 .links a:hover,.links a.act{color:var(--text)}
 .nav-r{display:flex;gap:8px;align-items:center;margin-left:auto}
-.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s ease,box-shadow .25s ease,background .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(226,89,11,.35)}
+.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#0A1322;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s ease,box-shadow .25s ease,background .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(185,162,122,.35)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--gray);box-shadow:none}
 .btn.sm{padding:9px 15px;font-size:14px;border-radius:9px}
@@ -50,7 +50,7 @@ select,input,textarea{max-width:100%}
 .hero{position:relative;padding:88px 0 0;text-align:center;overflow:hidden}
 .hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none;z-index:-1}
 .badge{display:inline-flex;align-items:center;gap:8px;font:500 13px "Inter";color:var(--gray);border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 14px 6px 10px;margin-bottom:26px}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(255,138,51,.18)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(201,177,131,.18)}
 .hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch;margin:0 auto}
 .hero h1 em{font-style:normal;color:var(--teal)}
 .hero .lead{color:var(--gray);font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:56ch;margin:24px auto 34px}
@@ -80,7 +80,7 @@ section h2{font-size:clamp(32px,4.2vw,50px);max-width:18ch}
 .card:hover{border-color:var(--line);transform:translateY(-2px)}
 .card h3{font-size:21px;letter-spacing:-.02em;margin:18px 0 8px}
 .card p{margin:0;color:var(--gray);font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,138,51,.12);color:var(--teal);border:1px solid rgba(255,138,51,.22)}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,177,131,.12);color:var(--teal);border:1px solid rgba(201,177,131,.22)}
 
 /* demo do topo (cláusulas clicáveis) */
 .split{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
@@ -117,7 +117,7 @@ section h2{font-size:clamp(32px,4.2vw,50px);max-width:18ch}
 .tp{display:none;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.tp.show{display:grid}
 .tp h3{font-size:30px;margin-bottom:14px}
 .tp ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:var(--gray)}
-.tp li{display:flex;gap:10px}.tp li::before{content:"";width:18px;height:18px;flex:none;margin-top:4px;border-radius:50%;background:rgba(255,138,51,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+.tp li{display:flex;gap:10px}.tp li::before{content:"";width:18px;height:18px;flex:none;margin-top:4px;border-radius:50%;background:rgba(201,177,131,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
 .mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 22px;box-shadow:var(--shadow)}
 .row button{font:500 13px "Inter";border:1px solid var(--line);background:transparent;color:var(--text);border-radius:7px;padding:5px 11px;cursor:pointer}
 .row.done span:first-child{text-decoration:line-through;opacity:.5}
@@ -128,7 +128,7 @@ section h2{font-size:clamp(32px,4.2vw,50px);max-width:18ch}
 .demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
 .lb{display:block;font-weight:600;margin-bottom:10px;font-size:14px}
 textarea{width:100%;min-height:300px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:400 15px/1.6 "Inter",sans-serif;resize:vertical}
-textarea:focus,input:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(255,138,51,.18)}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(201,177,131,.18)}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 #rs{padding:20px 24px;max-height:420px;overflow:auto;margin-top:30px}
 .mut{color:var(--gray);margin:0}.small{font-size:13.5px;margin-top:18px}
@@ -143,7 +143,7 @@ textarea:focus,input:focus,select:focus{outline:0;border-color:var(--teal);box-s
 .calc input[type=range]{width:100%;accent-color:var(--seal)}
 .out{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px;box-shadow:var(--shadow)}
 .out small{color:var(--gray);display:block}
-.out strong{display:block;font:800 clamp(40px,5vw,58px)/1.1 "Inter Tight";letter-spacing:-.03em;margin:10px 0;color:var(--text)}
+.out strong{display:block;font:600 clamp(44px,5.5vw,64px)/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.01em;margin:10px 0;color:var(--text)}
 
 /* faq + formulário */
 .faq{max-width:780px;margin:0 auto}
@@ -202,7 +202,7 @@ footer{border-top:1px solid var(--line2);padding:56px 0 40px;color:var(--gray);f
 }
 </style>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#0A1322">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clausa">
