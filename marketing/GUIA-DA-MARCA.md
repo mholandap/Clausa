@@ -16,38 +16,44 @@ Referência para qualquer pessoa (ou sessão do Claude) que for criar conteúdo,
 6. **Voz sintética (ElevenLabs etc.):** marcar "conteúdo gerado por IA" no Instagram. Plano grátis do ElevenLabs não permite uso comercial.
 7. **Publicação:** posts novos só saem com o **aval do Pedro**. Mudanças no site/app podem ser publicadas direto (e depois relatadas).
 
-## 3. Cores
+## 3. Cores (paleta "marinho e dourado", desde 09/12/2026)
+
+Escolhida pelo Pedro em 09/12: mais nobre e sóbria, com cara de escritório tradicional. Substitui o grafite + laranja.
 
 | Uso | Nome | Hex |
 |---|---|---|
-| Fundo principal (escuro) | Grafite | `#0B0B0C` |
-| Cartões / painéis | Grafite claro | `#161617` |
-| Bordas | Linha | `#2A2A2D` |
-| Texto principal | Branco | `#FAFAFA` |
-| Texto secundário | Cinza | `#9B9B9E` |
-| **Destaque / marca** | **Laranja Clausa** | **`#FF8A33`** |
-| Botões / laranja profundo | Selo | `#E2590B` |
+| Fundo principal (escuro) | Marinho profundo | `#0A1322` |
+| Painéis | Marinho | `#0C1626` |
+| Cartões | Marinho claro | `#111D31` / `#16243B` |
+| Bordas | Linha | `#22314A` |
+| Texto principal | Marfim | `#EEE9DF` |
+| Texto secundário | Cinza azulado | `#9AA3B2` |
+| **Destaque / marca** | **Dourado Clausa** | **`#C9B183`** |
+| Botões / dourado profundo | Selo | `#B9A27A` |
+| Dourado sobre fundo branco (relatórios, proposta) | Dourado escuro | `#8C6F3E` |
 | Risco alto | Vermelho | `#F0625A` |
 | Atenção | Amarelo | `#E0B65C` |
 | Sem alerta | Verde | `#5FB58C` |
 
-Tema claro do site: fundo `#EAEAEE`, texto `#1A1A1A`, laranja `#C2560A`.
+Tema claro do site: fundo `#F4F1EA`, texto `#0E1A2E`, dourado `#8C6F3E`.
 
-**Texto sobre laranja:** usar quase-preto `#140A05`, nunca branco.
+**Texto sobre dourado:** marinho `#0A1322`, nunca branco.
+Nada de brilho laranja; o fundo pode ter um degradê muito suave de marinho (`#0A1322` → `#16253D`).
 
 ## 4. Tipografia (todas gratuitas, Google Fonts, licença OFL)
-- **Site e app:** títulos em **Inter Tight** (700/800, espaçamento −0,03em), texto em **Inter** (400–600). Sem serifa: a mesma família dos vídeos.
+- **Títulos e nome da marca:** **Cormorant Garamond** (600/700; itálico 500/600 para a segunda linha de destaque), números alinhados (`font-variant-numeric: lining-nums`).
+- **Interface e texto:** **Inter** (400–600) e **Inter Tight** (700) em títulos pequenos de cartões e botões.
+- **Rótulos pequenos:** Inter 600 em caixa alta com espaçamento largo (.2–.34em), em dourado.
 - **Imagens do site:** capturas reais do app (`img/`), em moldura de navegador e celular. Nada de banco de imagens genérico.
-- **Vídeos, carrosséis e Stories:** títulos em **Inter Tight Black (900)**, espaçamento apertado (−0,045em); texto em **Inter**.
-  Motivo: título em serifa + laranja + fundo escuro lembrava a identidade do Claude; o sans pesado dá cara própria e de rede social.
-- Links: https://fonts.google.com/specimen/Inter · https://fonts.google.com/specimen/Inter+Tight
+- Combinação proibida continua: serifa + **laranja** + brilho escuro (lembra o Claude). Serifa + dourado + marinho é a identidade nova.
+- Links: https://fonts.google.com/specimen/Cormorant+Garamond · https://fonts.google.com/specimen/Inter
 
 ## 5. Logo
-- Símbolo: **balança** com haste fina, bolinha no topo, travessão reto com as pontas descendo, pratos em arco raso e base curta. Traço laranja `#FF8A33`, pontas arredondadas.
-- Ícone de app: o símbolo sobre um quadrado grafite de cantos arredondados, com um brilho alaranjado suave no centro (é o favicon do site).
-- Arquivos (vetor, servem em qualquer tamanho): `clausa-logo-app.svg` (ícone completo) e `clausa-simbolo-laranja.svg` (só o símbolo, fundo transparente). Original em PNG: `favicon.png` na raiz do repositório.
-- Nome escrito: **Clausa** (C maiúsculo, resto minúsculo).
+- Símbolo: **balança** com haste fina, bolinha no topo, travessão reto com as pontas descendo, pratos em arco raso e base curta. Traço **dourado** `#C9B183`, pontas arredondadas.
+- Ícone de app: o símbolo dourado sobre marinho (`#0A1322`, com um leve clarão `#16253D` no centro). É o `favicon.png` e os ícones em `img/icones/`.
+- Nome escrito: **Clausa** em Cormorant Garamond 600 (C maiúsculo, resto minúsculo).
 - Não esticar, não trocar a cor do símbolo, não pôr sombra.
+- Peças de referência da paleta nova: capa do LinkedIn e imagem dos relatórios (09/12).
 
 ## 6. Estilo dos vídeos
 - **Formato:** 1080×1920, 9:16. Reels de 15–35 s. Volume em −14 LUFS.
@@ -87,7 +93,7 @@ Aprendido com as aprovações e reprovações dele. Antes de mostrar qualquer v�
 - Nada de espaço vazio sobrando na tela.
 
 **Visual**
-- Sem "cara de Claude": nada de título em serifa + laranja + brilho escuro.
+- Sem "cara de Claude": nada de título em serifa + laranja + brilho escuro. Desde 09/12 a marca é marinho + dourado + marfim, com títulos em Cormorant Garamond ("mais nobre e refinado").
 - Sem estilo "papel bege". Preferiu a versão escura e limpa.
 - Pessoa, cabelo e celular **sempre nítidos**: nada de desfocado, opaco ou transparente.
 - Texto principal **centralizado** quando é a frase de abertura. Texto gigante no canto inferior esquerdo funciona nas cenas seguintes.

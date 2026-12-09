@@ -12,6 +12,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - Não mudar compartilhamento de arquivos no Drive: ele mesmo coloca "Qualquer pessoa com o link".
 - Voz sintética (ElevenLabs/Matheus) → marcar `isAiGenerated` no Instagram. Música só própria (`marketing/anuncio-tela/musica.py`).
 - Não mostrar dados de terceiros (nomes, perfis, mensagens) sem desfocar.
+- **Marca (09/12):** paleta marinho `#0A1322` + dourado `#C9B183` + marfim `#EEE9DF`, títulos em Cormorant Garamond (seções 3 a 5 do guia). Nada de laranja em peças novas.
 - **Gosto do Pedro:** ler a seção 10 de `marketing/GUIA-DA-MARCA.md` antes de criar qualquer peça (vertical 1080×1920 para Reels, sem vazio, nada desfocado/opaco, sem "cara de Claude", música leve e contínua).
 
 ## Ferramentas

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Entrar · Clausa</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter+Tight:wght@800&family=Inter:wght@400;500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.js"></script>
 <script src="js/clausa-config.js"></script>
 <style>
-:root{--bg:#0B0B0C;--campo:#141416;--ink:#F5F5F6;--gray:#9B9B9E;--line:#2C2C30;--line2:#3A3A3F;--orange:#FF8A33;--orange-deep:#E2590B;--alto:#F0625A;--ok:#5FB58C;color-scheme:dark}
+:root{--bg:#0A1322;--campo:#101B2E;--ink:#EEE9DF;--gray:#9AA3B2;--line:#24334C;--line2:#2E3F5A;--orange:#C9B183;--orange-deep:#B9A27A;--alto:#F0625A;--ok:#5FB58C;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Inter",system-ui,sans-serif;display:flex;flex-direction:column;min-height:100%;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,rgba(226,89,11,.13),transparent 70%)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 40% at 50% 0%,rgba(185,162,122,.13),transparent 70%)}
 .topo{display:flex;align-items:center;padding:20px 24px}
-.logo{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:800 21px "Inter Tight",Inter,sans-serif;letter-spacing:-.4px}
+.logo{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:600 25px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em}
 .logo svg{width:24px;height:24px;color:var(--orange)}
 main{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 20px 28px}
 .card{width:100%;max-width:360px}
-h1{font:800 30px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.8px;text-align:center;margin:0 0 8px}
+h1{font:600 36px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.2px;text-align:center;margin:0 0 8px}
 .sub{text-align:center;color:var(--gray);font-size:14.5px;margin:0 0 26px}
 .gbtn{width:100%;height:52px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--ink);font:500 15px "Inter";cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;transition:background .15s}
 .gbtn:hover{background:#18181B}
@@ -28,13 +28,13 @@ h1{font:800 30px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.8px;text-a
 form{display:flex;flex-direction:column;gap:12px}
 .campo{position:relative}
 .inp{width:100%;height:52px;padding:20px 16px 6px;border:1px solid var(--line2);border-radius:14px;background:var(--campo);color:var(--ink);font:400 15.5px "Inter";transition:border-color .15s,box-shadow .15s}
-.inp:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,138,51,.16)}
+.inp:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(201,177,131,.16)}
 .campo label{position:absolute;left:17px;top:15px;color:var(--gray);font-size:15px;pointer-events:none;transition:all .15s}
 .inp:focus+label,.inp:not(:placeholder-shown)+label{top:6px;font-size:11.5px;color:var(--gray)}
 .inp:focus+label{color:var(--orange)}
 .campo .olho{position:absolute;right:8px;top:8px;width:36px;height:36px;border:0;background:none;color:var(--gray);cursor:pointer;border-radius:8px;display:grid;place-items:center}
 .campo .olho:hover{color:var(--ink)}.campo .olho svg{width:19px;height:19px}
-.btn{width:100%;height:52px;border:0;border-radius:999px;background:var(--orange-deep);color:#fff;font:600 15.5px "Inter";cursor:pointer;transition:filter .15s}
+.btn{width:100%;height:52px;border:0;border-radius:999px;background:var(--orange-deep);color:#0A1322;font:600 15.5px "Inter";cursor:pointer;transition:filter .15s}
 .btn:hover{filter:brightness(1.08)}.btn:disabled{opacity:.6;cursor:default}
 .emailbox{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 16px;border:1px solid var(--line2);border-radius:14px;background:var(--campo)}
 .emailbox span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -59,18 +59,18 @@ form{display:flex;flex-direction:column;gap:12px}
 [hidden]{display:none!important}
 .done{text-align:center}
 .done .ic{width:56px;height:56px;border-radius:50%;background:rgba(95,181,140,.14);border:1px solid rgba(95,181,140,.4);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:var(--ok);font-size:26px}
-.done .ic.aviso{background:rgba(255,138,51,.12);border-color:rgba(255,138,51,.4);color:var(--orange)}
-.done h2{font:800 26px/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.6px;margin:0 0 10px}
+.done .ic.aviso{background:rgba(201,177,131,.12);border-color:rgba(201,177,131,.4);color:var(--orange)}
+.done h2{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.2px;margin:0 0 10px}
 .done p{color:var(--gray);font-size:14.5px;margin:0 0 22px}
 .done form{text-align:left;margin:0 0 8px}
-.alink{display:flex;align-items:center;justify-content:center;height:52px;text-decoration:none;background:var(--orange-deep);color:#fff;border-radius:999px;font:600 15.5px "Inter"}
+.alink{display:flex;align-items:center;justify-content:center;height:52px;text-decoration:none;background:var(--orange-deep);color:#0A1322;border-radius:999px;font:600 15.5px "Inter"}
 .vem{animation:vem .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes vem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vem{animation:none}}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#0A1322">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Clausa">
