@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612011400">
+<meta name="clausa-versao" content="202612092130">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -373,7 +373,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
   var DEFAULTS=[
     {id:"r1",on:true,sev:"alto",name:"Multa e cláusula penal",pat:"multa|penalidade|cl[áa]usula penal",excl:"atraso|morat|\\bmora\\b",reason:"Penalidades podem ser elevadas; confira o percentual, a base de cálculo e a proporcionalidade.",sugg:"Rever o valor da multa e vinculá-la à gravidade do descumprimento, evitando percentuais sobre o saldo total."},
     {id:"r2",on:true,sev:"medio",name:"Rescisão",pat:"rescis|resili|distrat",reason:"Verifique as hipóteses de rescisão, prazos de aviso e consequências para cada parte.",sugg:"Equilibrar as hipóteses de rescisão entre as partes e prever prazo de aviso razoável."},
-    {id:"r3",on:true,sev:"alto",name:"Exclusividade",pat:"exclusividade|\\bexclusiv[oa]s?\\b|car[áa]ter exclusivo",reason:"Restringe a atuação de uma das partes; confira duração, alcance e exceções.",sugg:"Delimitar a exclusividade por território, segmento e prazo, com exceções previstas."},
+    {id:"r3",on:true,sev:"alto",name:"Exclusividade",pat:"exclusividade|\\bexclusiv[oa]s?\\b|car[áa]ter exclusivo",excl:"(titularidade|propriedade|responsabilidade|culpa|crit[ée]rio|conta|[ôo]nus|iniciativa) exclusiv|exclusiv[oa] (crit[ée]rio|responsabilidade|culpa|conta|[ôo]nus|iniciativa)",reason:"Restringe a atuação de uma das partes; confira duração, alcance e exceções.",sugg:"Delimitar a exclusividade por território, segmento e prazo, com exceções previstas."},
     {id:"r4",on:true,sev:"medio",name:"Renovação / prorrogação",pat:"renov|prorrog",reason:"Renovação automática faz o contrato se estender sozinho; controle a data de aviso.",sugg:"Registrar a data-limite de aviso e avaliar um prazo de renovação mais curto."},
     {id:"r23",on:true,sev:"alto",name:"Não concorrência",pat:"n[ãa]o concorr|non.?compete|n[ãa]o poder[áa][^.;]{0,40}(concorr|atuar no mesmo|exercer atividade)",reason:"Proíbe uma das partes de atuar no mesmo ramo; pode limitar o trabalho por anos depois do fim do contrato.",sugg:"Limitar a não concorrência em prazo, território e atividade, e prever compensação por ela."},
     {id:"r24",on:true,sev:"alto",name:"Fiança / devedor solidário",pat:"fiador|fian[çc]a|devedor solid|solidariamente respons",reason:"Alguém passa a responder com o próprio patrimônio pela dívida de outra pessoa.",sugg:"Conferir quem é o fiador ou devedor solidário, até quando vale a garantia e se há renúncia ao benefício de ordem."},
@@ -453,7 +453,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
     var first=(v.split("\n")[0]||"").replace(/^\s*cl[áa]usula\s+\S+\s*[.:–-]?\s*/i,"").trim();
     return first?(first.length>42?first.slice(0,42)+"…":first):("Contrato · "+dt);
   }
-  var RULES_VERSION=10;
+  var RULES_VERSION=11;
   var rules;
   var savedV=load("clausa-rules-v"), savedRules=load("clausa-rules");
   if(savedV===RULES_VERSION){rules=savedRules||clone(DEFAULTS)}
@@ -472,6 +472,9 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:800;
     // v10: contratos longos (limitação de responsabilidade mais ampla, vigência, objeto) — só em regras não editadas
     var velhos10={r5:"limita[^.;]{0,50}responsab|responsab[^.;]{0,60}limitad|isen[çc][ãa]o de responsab",r10:"vig[êe]ncia|prazo determinad|prazo indeterminad|prazo de vig",r15:"objeto do (contrato|presente)|objeto desta|tem por objeto|presente instrumento"};
     rules.forEach(function(r){if(velhos10[r.id]&&r.pat===velhos10[r.id])r.pat=DEFAULTS.filter(function(x){return x.id===r.id})[0].pat});
+    // v11: "titularidade exclusiva", "exclusivo critério" etc. não são exclusividade comercial — só se a pessoa não editou a regra
+    var d3=DEFAULTS.filter(function(x){return x.id==="r3"})[0];
+    rules.forEach(function(r){if(r.id==="r3"&&r.pat===d3.pat&&!r.excl)r.excl=d3.excl});
     DEFAULTS.forEach(function(d){if(!rules.some(function(r){return r.id===d.id}))rules.push(clone(d))});
     save("clausa-rules",rules);save("clausa-rules-v",RULES_VERSION)}
   else{rules=clone(DEFAULTS);save("clausa-rules",rules);save("clausa-rules-v",RULES_VERSION)}

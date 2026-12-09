@@ -63,6 +63,15 @@ test('abreviações e numeração não quebram frases (Sr., Ltda., S.A., item 12
   assert.match(q,/Sr\. Fulano de Tal/);await p.context().close();
 });
 
+test('exclusividade: aponta a comercial, ignora "titularidade exclusiva" e "exclusivo critério"',async()=>{
+  const p=await pagina();
+  await analisa(p,'CLÁUSULA 1. O software é de titularidade exclusiva da CONTRATADA.\nCLÁUSULA 2. A CONTRATADA poderá suspender o acesso a seu exclusivo critério.\nCLÁUSULA 3. O pagamento será mensal.');
+  assert.ok(!(await achados(p)).find(x=>x.nome==='Exclusividade'),'não deveria apontar exclusividade');
+  await analisa(p,'CLÁUSULA 1. A DISTRIBUIDORA atuará em caráter exclusivo no território.\nCLÁUSULA 2. O pagamento será mensal.');
+  assert.ok((await achados(p)).find(x=>x.nome==='Exclusividade'),'deveria apontar exclusividade');
+  await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
