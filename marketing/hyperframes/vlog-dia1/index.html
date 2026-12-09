@@ -26,13 +26,12 @@
 #fim .d{font-weight:900;font-size:330px;color:#FF8A33;letter-spacing:-.05em;line-height:.9}
 #fim .a{font-weight:500;font-size:52px;color:#fff;letter-spacing:-.01em}#fim .sep{width:120px;height:3px;background:#FF8A33;margin:18px 0 8px}#fim .i{font-family:Oswald;font-weight:500;font-size:34px;letter-spacing:2px;color:#9B9B9E;margin-top:40px}
 </style></head><body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="39.23" data-width="1080" data-height="1920">
-<div id="cena"><video id="base" class="clip" data-start="0" data-duration="39.23" data-track-index="0" data-has-audio="true" playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" src="media/base.mp4"></video></div>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.83" data-width="1080" data-height="1920">
+<div id="cena"><video id="base" class="clip" data-start="0" data-duration="35.83" data-track-index="0" data-has-audio="true" playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" src="media/base.mp4"></video></div>
 <div id="topo" style="position:absolute;left:0;right:0;top:0;height:620px;background:linear-gradient(180deg,rgba(11,11,12,.78) 0%,rgba(11,11,12,.45) 55%,rgba(11,11,12,0) 100%);opacity:0"></div>
 <div id="linha"><i></i><span style="left:0">08H</span><span style="right:0">23H</span></div>
 <div id="legendas"></div>
 <div class="hora" id="h0"><div class="h">11:46</div><div class="t">Mão na massa</div><div class="s">organizando o dia</div></div>
-<div class="hora" id="h1"><div class="h">11:48</div><div class="t">Prospectando advogados no LinkedIn</div><div class="s">com uma IA me ajudando no navegador</div></div>
 <div class="hora" id="h3"><div class="h">12:32</div><div class="t">Convidando advogados fundadores</div><div class="s">a mensagem sai, mas quem aperta enviar sou eu</div></div>
 <div class="hora" id="h2"><div class="h">MAIS TARDE</div><div class="t">Construindo o Clausa</div><div class="s">o código de verdade e os testes automáticos</div></div>
 <div class="rod" id="r2">✔ 12 testes passando</div>
@@ -49,17 +48,15 @@ FR.forEach(([t0,t1,txt,ch])=>{const el=document.createElement("div");el.classNam
   tl.fromTo(k,{opacity:0,scale:.8,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.7)"},ch[1]-.08).to(k,{opacity:0,y:-20,duration:.3,ease:"power2.in"},fim-.3)}});
 tl.fromTo("#cena",{scale:1.0},{scale:1.08,duration:10.00,ease:"none"},0);
 tl.fromTo("#cena",{scale:1.0},{scale:1.06,duration:7.63,ease:"none",immediateRender:false},10.00);
-tl.fromTo("#cena",{scale:1.0},{scale:1.06,duration:6.50,ease:"none",immediateRender:false},17.63);
-tl.fromTo("#cena",{scale:1.0},{scale:1.12,duration:8.87,ease:"none",immediateRender:false},27.96);
+tl.set("#cena",{scale:1.0},17.63);
+tl.fromTo("#cena",{scale:1.0},{scale:1.12,duration:8.87,ease:"none",immediateRender:false},24.57);
 const surge=(s,t)=>tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},t);
 surge("#h0",10.15);tl.to("#h0",{opacity:0,duration:.2},17.48);
-surge("#h1",17.78);tl.to("#h1",{opacity:0,duration:.2},23.98);
-surge("#h2",28.11);tl.to("#h2",{opacity:0,duration:.2},36.63);
-tl.fromTo("#r2",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},34.46).to("#r2",{opacity:0,duration:.2},36.63);
-tl.to("#fim",{opacity:1,duration:.3},36.83).fromTo("#fim .d",{scale:.6},{scale:1,duration:.5,ease:"back.out(2)"},36.88);
-tl.fromTo("#linha",{opacity:0},{opacity:1,duration:.4},10.0).fromTo("#linha i",{width:"5%"},{width:"100%",duration:26.8,ease:"none"},10.0).to("#linha",{opacity:0,duration:.3},36.63);
-tl.fromTo("#topo",{opacity:0},{opacity:1,duration:.3},10.0).to("#topo",{opacity:0,duration:.2},36.73);
-tl.fromTo("#cena",{scale:1.0},{scale:1.05,duration:3.83,ease:"none",immediateRender:false},24.13);
-surge("#h3",24.28);tl.to("#h3",{opacity:0,duration:.2},27.81);
+surge("#h3",17.78);tl.to("#h3",{opacity:0,duration:.2},24.42);
+surge("#h2",24.72);tl.to("#h2",{opacity:0,duration:.2},33.23);
+tl.fromTo("#r2",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},31.07).to("#r2",{opacity:0,duration:.2},33.23);
+tl.to("#fim",{opacity:1,duration:.3},33.43).fromTo("#fim .d",{scale:.6},{scale:1,duration:.5,ease:"back.out(2)"},33.48);
+tl.fromTo("#linha",{opacity:0},{opacity:1,duration:.4},10.0).fromTo("#linha i",{width:"5%"},{width:"100%",duration:23.43,ease:"none"},10.0).to("#linha",{opacity:0,duration:.3},33.23);
+tl.fromTo("#topo",{opacity:0},{opacity:1,duration:.3},10.0).to("#topo",{opacity:0,duration:.2},33.33);
 window.__timelines["main"]=tl;tl.seek(0);
 </script></body></html>
