@@ -48,12 +48,12 @@ def put(s,t,g):
     if i<0: s=s[-i:];i=0
     mix[i:i+len(s)]+=s[:len(mix)-i]*g
 W,Bm,Br,K=whoosh(),boom(),brilho(),clique()
-for t in [10.0,17.63,24.13,33.0]: put(W,t-0.18,0.10)
+for t in [10.0,17.63,24.13,27.96,36.83]: put(W,t-0.18,0.10)
 put(Br,18.3,0.07)
-t=24.6
-while t<31.8:
+t=28.4
+while t<35.6:
     put(K,t,0.05+0.04*random.random()); t+=random.choice([0.07,0.09,0.11,0.13,0.18,0.3])
-put(Bm,33.05,0.22)
+put(Bm,36.88,0.22)
 out=np.clip(voz+mix[:len(voz)],-1,1)
 with wave.open('mix.wav','wb') as w:
     w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes())
