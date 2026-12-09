@@ -1,0 +1,62 @@
+<!doctype html><html lang="pt-BR" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>
+@font-face{font-family:"Inter Tight";font-weight:500;src:url(fonts/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:700;src:url(fonts/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:"Inter Tight";font-weight:900;src:url(fonts/inter-tight-latin-900-normal.woff2)}
+@font-face{font-family:JB;src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
+@font-face{font-family:Oswald;font-weight:500;src:url(fonts/oswald-latin-500-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0B0C}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Inter Tight",sans-serif}
+#cena{position:absolute;inset:0;transform-origin:50% 40%}
+.leg{position:absolute;left:70px;right:70px;top:1330px;text-align:center;opacity:0}
+.leg .linha{font-weight:700;font-size:50px;line-height:1.2;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.w{display:inline-block;opacity:.25;margin:0 .11em}
+.chave{position:absolute;left:30px;right:30px;text-align:center;font-weight:900;letter-spacing:-.04em;line-height:.95;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.5);opacity:0}
+.chave.lar{color:#FF8A33}
+.hora{position:absolute;left:64px;top:205px;opacity:0}
+.hora .h{display:inline-flex;align-items:center;gap:14px;font-family:JB;font-size:30px;color:#fff;letter-spacing:.06em;background:rgba(11,11,12,.55);border:1px solid rgba(255,255,255,.18);padding:10px 18px;border-radius:40px;backdrop-filter:none}
+.hora .h::before{content:"";width:12px;height:12px;border-radius:50%;background:#FF8A33;box-shadow:0 0 14px #FF8A33}
+.hora .t{font-weight:700;font-size:58px;line-height:1.04;color:#fff;letter-spacing:-.025em;margin-top:22px;text-shadow:0 3px 22px rgba(0,0,0,.65);max-width:900px}
+.hora .s{font-weight:500;font-size:30px;color:rgba(255,255,255,.82);margin-top:10px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#linha{position:absolute;left:64px;right:64px;top:120px;height:4px;background:rgba(255,255,255,.18);border-radius:2px}
+#linha i{position:absolute;left:0;top:0;bottom:0;width:0;background:#FF8A33;border-radius:2px;box-shadow:0 0 10px rgba(255,138,51,.7)}
+#linha span{position:absolute;top:14px;font-family:JB;font-size:22px;color:rgba(255,255,255,.7);letter-spacing:.05em}
+.rod{position:absolute;left:60px;right:60px;bottom:330px;text-align:center;font-family:JB;font-size:46px;color:#5FB58C;opacity:0}
+#fim{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;background:radial-gradient(60% 40% at 50% 45%,rgba(255,138,51,.12),transparent 70%)}
+#fim .d{font-weight:900;font-size:330px;color:#FF8A33;letter-spacing:-.05em;line-height:.9}
+#fim .a{font-weight:500;font-size:52px;color:#fff;letter-spacing:-.01em}#fim .sep{width:120px;height:3px;background:#FF8A33;margin:18px 0 8px}#fim .i{font-family:Oswald;font-weight:500;font-size:34px;letter-spacing:2px;color:#9B9B9E;margin-top:40px}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="35.4" data-width="1080" data-height="1920">
+<div id="cena"><video id="base" class="clip" data-start="0" data-duration="35.4" data-track-index="0" data-has-audio="true" playsinline style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover" src="media/base.mp4"></video></div>
+<div id="topo" style="position:absolute;left:0;right:0;top:0;height:620px;background:linear-gradient(180deg,rgba(11,11,12,.78) 0%,rgba(11,11,12,.45) 55%,rgba(11,11,12,0) 100%);opacity:0"></div>
+<div id="linha"><i></i><span style="left:0">08H</span><span style="right:0">23H</span></div>
+<div id="legendas"></div>
+<div class="hora" id="h0"><div class="h">11:46</div><div class="t">Mão na massa</div><div class="s">organizando o dia</div></div>
+<div class="hora" id="h1"><div class="h">11:48</div><div class="t">Prospectando advogados no LinkedIn</div><div class="s">com uma IA me ajudando no navegador</div></div>
+<div class="hora" id="h2"><div class="h">MAIS TARDE</div><div class="t">Construindo o Clausa</div><div class="s">o código de verdade e os testes automáticos</div></div>
+<div class="rod" id="r2">✔ 12 testes passando</div>
+<div id="fim"><div class="d">DIA 1</div><div class="sep"></div><div class="a">Amanhã tem mais.</div><div class="i">@PEDROM.HOLANDA</div></div>
+</div><script>
+const tl=gsap.timeline({paused:true});
+function palavras(alvo,txt){txt.split(" ").forEach(tok=>{const[w,t]=tok.split("@");const s=document.createElement("span");s.className="w";s.textContent=w;alvo.appendChild(s);tl.to(s,{opacity:1,duration:.12,ease:"none"},+t-.03)})}
+const FR=[[0.0, 1.26, "Eu@0.0 tenho@0.26 17@0.38 anos@0.7", ["17 ANOS", 0.38, 200, true]], [1.26, 2.44, "e@1.26 esse@1.4 é@1.54 o@1.68 dia@1.68 1@1.84 da@2.04 série@2.18", ["DIA 1", 1.68, 240, false]], [2.44, 4.1, "tentando@2.44 fazer@2.86 a@3.04 minha@3.14 empresa@3.22 dar@3.5 certo.@3.68"], [4.1, 5.86, "Eu@4.18 estou@4.52 construindo@4.6 uma@5.0 startup@5.08 jurídica@5.32", ["STARTUP JURÍDICA", 5.08, 120, true]], [5.86, 7.1, "para@5.86 advogados@5.98"], [7.1, 10.0, "e@7.16 eu@7.5 quero@7.68 que@7.86 você@7.92 veja@8.08 como@8.32 é@8.46 meu@8.56 dia@8.64 de@8.78 trabalho.@8.9"]];
+const box=document.getElementById("legendas");const CH=FR.filter(f=>f[3]).map(f=>f[3][1]);
+FR.forEach(([t0,t1,txt,ch])=>{const el=document.createElement("div");el.className="leg";const l=document.createElement("div");l.className="linha";el.appendChild(l);palavras(l,txt);box.appendChild(el);
+ tl.set(el,{opacity:1},t0).set(el,{opacity:0},t1);
+ if(ch){const k=document.createElement("div");k.className="chave"+(ch[3]?" lar":"");k.style.cssText="top:"+(360-ch[2]/2)+"px;font-size:"+ch[2]+"px";k.textContent=ch[0];box.appendChild(k);
+  const prox=Math.min(...CH.filter(c=>c>ch[1]+.05),10.00);const fim=Math.min(ch[1]+2.4,prox-.08);
+  tl.fromTo(k,{opacity:0,scale:.8,y:40},{opacity:1,scale:1,y:0,duration:.45,ease:"back.out(1.7)"},ch[1]-.08).to(k,{opacity:0,y:-20,duration:.3,ease:"power2.in"},fim-.3)}});
+tl.fromTo("#cena",{scale:1.0},{scale:1.08,duration:10.00,ease:"none"},0);
+tl.fromTo("#cena",{scale:1.0},{scale:1.06,duration:7.63,ease:"none",immediateRender:false},10.00);
+tl.fromTo("#cena",{scale:1.0},{scale:1.06,duration:6.50,ease:"none",immediateRender:false},17.63);
+tl.fromTo("#cena",{scale:1.0},{scale:1.12,duration:8.87,ease:"none",immediateRender:false},24.13);
+const surge=(s,t)=>tl.fromTo(s,{opacity:0,y:40},{opacity:1,y:0,duration:.4,ease:"power3.out"},t);
+surge("#h0",10.15);tl.to("#h0",{opacity:0,duration:.2},17.48);
+surge("#h1",17.78);tl.to("#h1",{opacity:0,duration:.2},23.98);
+surge("#h2",24.28);tl.to("#h2",{opacity:0,duration:.2},32.80);
+tl.fromTo("#r2",{opacity:0,scale:.8},{opacity:1,scale:1,duration:.35,ease:"back.out(2)"},30.63).to("#r2",{opacity:0,duration:.2},32.80);
+tl.to("#fim",{opacity:1,duration:.3},33.00).fromTo("#fim .d",{scale:.6},{scale:1,duration:.5,ease:"back.out(2)"},33.05);
+tl.fromTo("#linha",{opacity:0},{opacity:1,duration:.4},10.0).fromTo("#linha i",{width:"5%"},{width:"100%",duration:23,ease:"none"},10.0).to("#linha",{opacity:0,duration:.3},32.8);
+tl.fromTo("#topo",{opacity:0},{opacity:1,duration:.3},10.0).to("#topo",{opacity:0,duration:.2},32.9);
+window.__timelines["main"]=tl;tl.seek(0);
+</script></body></html>
