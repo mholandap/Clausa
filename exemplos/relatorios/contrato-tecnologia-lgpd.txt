@@ -1,0 +1,38 @@
+CONTRATO DE LICENÇA DE SOFTWARE (SaaS) E TRATAMENTO DE DADOS (FICTÍCIO, PARA DEMONSTRAÇÃO)
+
+De um lado, NUVEM EXEMPLO TECNOLOGIA LTDA., inscrita no CNPJ sob o nº 44.444.444/0001-44, doravante denominada CONTRATADA, e, de outro, CLÍNICA MODELO LTDA., inscrita no CNPJ sob o nº 55.555.555/0001-55, doravante denominada CONTRATANTE, têm entre si justo e contratado o seguinte:
+
+CLÁUSULA 1 – DO OBJETO
+1.1. O presente contrato tem por objeto o licenciamento, na modalidade de software como serviço, do sistema de agendamento e prontuário da CONTRATADA.
+
+CLÁUSULA 2 – DO PAGAMENTO E DO REAJUSTE
+2.1. A CONTRATANTE pagará o valor mensal de R$ 1.200,00 (mil e duzentos reais), por boleto, com vencimento no dia 10 de cada mês.
+2.2. O valor será reajustado anualmente pela variação do IGP-M ou do IPCA, o que for maior.
+
+CLÁUSULA 3 – DO PRAZO E DA FIDELIDADE
+3.1. O contrato tem vigência de 12 (doze) meses e será renovado automaticamente por iguais períodos.
+3.2. Há prazo mínimo de permanência de 12 (doze) meses. O cancelamento antes desse prazo obriga a CONTRATANTE a pagar multa de 50% (cinquenta por cento) das mensalidades restantes.
+3.3. O cancelamento após o prazo mínimo depende de aviso prévio de 60 (sessenta) dias.
+
+CLÁUSULA 4 – DA PROTEÇÃO DE DADOS PESSOAIS
+4.1. Para os fins da Lei nº 13.709/2018 (LGPD), a CONTRATANTE é a controladora e a CONTRATADA é a operadora dos dados pessoais inseridos no sistema, inclusive dados de saúde dos pacientes.
+4.2. A CONTRATADA tratará os dados pessoais apenas para a prestação do serviço, conforme as instruções da CONTRATANTE.
+4.3. A CONTRATADA poderá utilizar subcontratados e realizar transferência internacional dos dados para servidores fora do Brasil.
+4.4. Em caso de incidente de segurança, a CONTRATADA comunicará a CONTRATANTE em prazo razoável.
+
+CLÁUSULA 5 – DA PROPRIEDADE INTELECTUAL
+5.1. O software, suas atualizações e a documentação são de titularidade exclusiva da CONTRATADA, protegidos pela Lei nº 9.609/1998 e pela legislação de direitos autorais.
+
+CLÁUSULA 6 – DA DISPONIBILIDADE E DA RESPONSABILIDADE
+6.1. A CONTRATADA envidará esforços para manter o sistema disponível, sem garantia de funcionamento ininterrupto.
+6.2. A responsabilidade total da CONTRATADA fica limitada ao valor pago nos últimos 3 (três) meses, não respondendo por lucros cessantes, perda de dados ou danos indiretos.
+
+CLÁUSULA 7 – DA CONFIDENCIALIDADE
+7.1. As partes manterão sigilo sobre as informações confidenciais a que tiverem acesso durante a vigência do contrato.
+
+CLÁUSULA 8 – DA RESCISÃO
+8.1. O contrato poderá ser rescindido por qualquer das partes em caso de descumprimento não sanado em 15 (quinze) dias após notificação.
+8.2. A CONTRATADA poderá suspender o acesso ao sistema em caso de atraso no pagamento superior a 5 (cinco) dias.
+
+CLÁUSULA 9 – DO FORO
+9.1. Fica eleito o foro da Comarca de Florianópolis/SC, com renúncia a qualquer outro.
