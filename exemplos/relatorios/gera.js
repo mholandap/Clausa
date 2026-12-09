@@ -12,7 +12,7 @@ for(const n of ['imobiliario','empresarial','tecnologia-lgpd','servicos-consumid
   await p.click('#send');await p.waitForSelector('#rest.show',{timeout:20000});
   const nomes=await p.$$eval('.find .ft',x=>x.map(y=>y.textContent));
   const [pop]=await Promise.all([c.waitForEvent('page'),p.click('#dl')]);
-  await pop.waitForLoadState('load');await pop.evaluate(()=>document.fonts.ready);await pop.waitForTimeout(800);
+  await pop.waitForLoadState('load');await pop.waitForLoadState('networkidle');await pop.evaluate(async()=>{await Promise.all(['800 17pt "Inter Tight"','400 10pt Inter','500 8pt "JetBrains Mono"'].map(f=>document.fonts.load(f)));await document.fonts.ready});await pop.waitForTimeout(1500);
   await pop.emulateMedia({media:'print'});
   await pop.pdf({path:path.join(D,'clausa-exemplo-'+n+'.pdf'),format:'A4',printBackground:true,preferCSSPageSize:true});
   console.log(n,nomes.length,nomes.join(' | '));await c.close();
