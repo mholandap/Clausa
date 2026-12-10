@@ -39,7 +39,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 
 ## Escritórios (27/11)
 - Possível piloto num escritório de ~30 advogados (contato: advogada conhecida do Pedro, vai falar com a chefe). Proposta de 1 página: `marketing/proposta/proposta-clausa-escritorios.pdf` (piloto grátis de 30 dias; sem preço definido ainda). Demo: `exemplos/contrato-servicos-ti-ficticio.pdf` (16 cláusulas, 25 apontamentos).
-- App: **modo sigilo** (contrato não vai para a nuvem; botão na barra lateral e no menu ⋯) e leitura de contratos longos (todos os trechos, "Cláusula X · item Y"). Regras v11 (09/12: exclusividade sem falso positivo em "titularidade exclusiva").
+- App: **modo sigilo** (contrato não vai para a nuvem; botão na barra lateral e no menu ⋯) e leitura de contratos longos (todos os trechos, "Cláusula X · item Y"). Regras v11 (09/12: exclusividade sem falso positivo em "titularidade exclusiva"). Checklist de LGPD (10/12) reconhece finalidade e subcontratados sem a palavra exata. Roteiro de demo de 20 min: `marketing/proposta/roteiro-demo-20min.pdf`.
 - 27/11 (tarde): relatório em **Word**, **PDF escaneado** (Tesseract no aparelho) e **conta de equipe** (`supabase/escritorio.sql`, falta o Pedro rodar). Checklist de lançamento com os passos do Pedro: `LANCAMENTO.md`. Login: `escritorio.sql` rodado em 27/11; "Confirm email" DESLIGADO no Supabase (o envio padrão só entrega para a equipe do projeto) até haver SMTP próprio; modelos de e-mail em `supabase/emails/`. Cuidado: `esc()` é a função de escapar HTML no app.html; não usar `esc` como nome de variável.
 
 ## Validação (29/11)

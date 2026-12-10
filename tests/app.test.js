@@ -56,6 +56,15 @@ test('checklist de LGPD reconhece o prazo de retenção (arts. 15 e 16)',async()
   await p.context().close();
 });
 
+test('checklist de LGPD reconhece finalidade e subcontratados sem a palavra exata',async()=>{
+  const p=await pagina();
+  await analisa(p,fs.readFileSync(path.join(EXEMPLOS,'relatorios','contrato-tecnologia-lgpd.txt'),'utf8'));
+  const itens=await p.$$eval('.lgpd .li',l=>l.map(x=>x.textContent));
+  assert.match(itens.find(x=>/finalidade/.test(x)),/✓/);assert.match(itens.find(x=>/suboperadores/.test(x)),/✓/);
+  assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/6 de 12/);
+  await p.context().close();
+});
+
 test('abreviações e numeração não quebram frases (Sr., Ltda., S.A., item 12.1)',async()=>{
   const p=await pagina();await analisa(p,LONGO);const a=await achados(p);
   const f=a.find(x=>x.nome==='Fiança / devedor solidário');assert.equal(f.ref,'Cláusula Décima Segunda · item 12.1');
