@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612100000">
+<meta name="clausa-versao" content="202612101200">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -587,11 +587,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   var LGPD=[
     ["Cita a LGPD (Lei 13.709/2018)",/lgpd|13\.709/i,"Deixa claro que o contrato segue a lei de proteção de dados.","Lei 13.709/2018"],
     ["Define quem é controlador e quem é operador",/controlador|operador/i,"Cada papel tem responsabilidades diferentes na lei.","arts. 5º e 37 a 40"],
-    ["Diz para que os dados serão usados (finalidade)",/finalidade/i,"Os dados só podem ser usados para o fim combinado.","art. 6º, I"],
+    ["Diz para que os dados serão usados (finalidade)",/finalidade|(tratar|tratará|utilizar|utilizará|usar|usará)[^.;]{0,40}dados[^.;]{0,40}(apenas|exclusivamente|somente|unicamente) para|dados[^.;]{0,60}(apenas|exclusivamente|somente|unicamente) para (a |o )?(presta[çc][ãa]o|execu[çc][ãa]o|cumprimento)/i,"Os dados só podem ser usados para o fim combinado.","art. 6º, I"],
     ["Indica a base legal do tratamento",/base(s)? lega(l|is)|consentimento|leg[íi]timo interesse/i,"Todo uso de dados pessoais precisa de uma base legal.","arts. 7º e 11"],
     ["Exige medidas de segurança",/medidas (t[ée]cnicas|de seguran)|seguran[çc]a da informa|seguran[çc]a dos dados/i,"Protege contra vazamento e acesso indevido.","art. 46"],
     ["Prevê aviso de incidente (vazamento), com prazo",/incidente|vazamento/i,"Em caso de vazamento, a outra parte precisa saber rápido.","art. 48"],
-    ["Trata de compartilhamento ou suboperadores",/suboperador|compartilh/i,"Mostra se os dados podem ir para terceiros.","art. 39"],
+    ["Trata de compartilhamento ou suboperadores",/suboperador|compartilh|subcontrat[^.;]{0,80}dados|dados[^.;]{0,80}subcontrat/i,"Mostra se os dados podem ir para terceiros.","art. 39"],
     ["Trata de transferência internacional",/transfer[êe]ncia internacional|fora do (brasil|territ[óo]rio)/i,"Enviar dados para fora do país tem regras próprias.","art. 33"],
     ["Diz o que acontece com os dados no fim do contrato",/elimina[çc][ãa]o|eliminar os dados|exclus[ãa]o dos dados|devolu[çc][ãa]o dos dados|devolver os dados|t[ée]rmino do tratamento/i,"Os dados devem ser devolvidos ou eliminados ao fim.","arts. 15 e 16"],
     ["Define por quanto tempo os dados ficam guardados (retenção)",/prazo de (reten[çc][ãa]o|guarda|armazenamento|conserva[çc][ãa]o)|reten[çc][ãa]o (dos|de) dados|(mantidos|armazenados|conservados|guardados) (pelo prazo|por um per[íi]odo|durante|por at[ée])/i,"Os dados só podem ficar guardados pelo tempo necessário; depois devem ser eliminados.","arts. 15 e 16"],
