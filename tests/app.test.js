@@ -8,11 +8,11 @@ const LONGO=fs.readFileSync(path.join(__dirname,'contrato-longo.txt'),'utf8');
 const EXEMPLOS=path.resolve(__dirname,'..','exemplos');
 
 // "Supabase" falso: sessão opcional e registro do que seria salvo na nuvem
-const mock=(logado)=>`window.__salvos=[];window.__eventos=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},
+const mock=(logado)=>`window.__salvos=[];window.__eventos=[];window.__rpc=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},
   upsert(r){window.__salvos.push(...[].concat(r).map(x=>x.titulo));return b},insert(r){window.__eventos.push(r);return b},delete(){return b},then(ok,er){return Promise.resolve({data:[],error:null}).then(ok,er)}};
   return {auth:{getSession:async()=>({data:{session:${logado?"{user:{id:'u1',email:'teste@exemplo.com',user_metadata:{}},access_token:'t'}":'null'}}}),
     signInWithPassword:async x=>x.password==='certa123'?{error:null}:{error:{message:'Invalid login credentials'}},signOut:async()=>({})},
-    from:()=>b,rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}}}};`;
+    from:()=>b,rpc:async(n,a)=>{window.__rpc.push({n,a});if(n==='contar_analise')throw new Error('função ainda não existe');return {data:null}},functions:{invoke:async()=>({data:null})}}}};`;
 
 let srv,nav;
 test.before(async()=>{srv=await iniciar();nav=await chromium.launch()});
@@ -111,9 +111,18 @@ test('modo sigilo: contrato não vai para a nuvem',async()=>{
 
 test('contagem de uso: registra a análise sem nenhum conteúdo do contrato',async()=>{
   const p=await pagina({},true);await analisa(p,LONGO);await p.waitForTimeout(1800);
-  const ev=await p.evaluate(()=>window.__eventos);
-  assert.equal(ev.length,1);assert.deepEqual(Object.keys(ev[0]).sort(),['apontamentos','tipo']);
-  assert.equal(ev[0].tipo,'analise');assert.equal(ev[0].apontamentos,25);
+  const ev=await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'));
+  assert.equal(ev.length,1);assert.deepEqual(Object.keys(ev[0].a),['apontamentos']);assert.equal(ev[0].a.apontamentos,25);
+  assert.ok(!JSON.stringify(ev[0].a).includes('CLÁUSULA'),'não pode mandar texto do contrato');
+  assert.deepEqual(await p.evaluate(()=>window.__eventos),[],'não grava direto na tabela');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('contagem de uso: sem login também conta, e o app não quebra se o banco recusar',async()=>{
+  const p=await pagina();await analisa(p,LONGO);await p.waitForTimeout(1800);
+  const ev=await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'));
+  assert.equal(ev.length,1);assert.deepEqual(ev[0].a,{apontamentos:25});
+  assert.equal((await achados(p)).length,25);
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
