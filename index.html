@@ -482,5 +482,7 @@ footer{border-top:1px solid var(--line2);padding:56px 0 40px;color:var(--gray);f
     fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(fm)}).then(function(r){if(!r.ok)throw 0;m.textContent="Recebemos o seu pedido. Entraremos em contato por e-mail.";fm.reset()}).catch(function(){m.textContent="Não foi possível enviar agora. Tente novamente em instantes."})};
 })();
 </script>
+<!-- Contagem de visitas sem cookies (Cloudflare Web Analytics) -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7350fce00844458a021bb36e7585a6b"}'></script>
 </body>
 </html>
