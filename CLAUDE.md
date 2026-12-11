@@ -22,7 +22,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - Drive: pastas "Clausa — Vídeos" → `0 - Referências`, `1 - Brutos`, `Marca`. Baixar com `drive.usercontent.google.com/download?id=...&export=download&confirm=t` depois que ele compartilhar.
 - Vídeo: `marketing/anuncio-tela/render.js` (quadro a quadro, `LARG=1080 ALT=1920` para vertical), ffmpeg, Whisper (`marketing/ferramentas/transcrever.py`), máquina de vídeo em `marketing/maquina/`.
 - Visitas do site: Cloudflare Web Analytics (sem cookies, conta do Pedro, token no fim das páginas públicas; fora do `app.html`). Ver no painel: dash.cloudflare.com → Web Analytics.
-- Banco: tarefa `.github/workflows/manter-banco-ativo.yml` evita a pausa do Supabase grátis.
+- Banco: tarefa `.github/workflows/manter-banco-ativo.yml` roda todo dia (grava em `batimento` via `supabase/manter-ativo.sql`, que o Pedro precisa rodar; testa também o login) e abre um aviso no GitHub se falhar. O projeto pausou de 08/12 a 11/12 mesmo com leitura a cada 3 dias.
 - App instalável (PWA): `manifest.webmanifest`, `sw.js`, `js/instalar.js`. **Ao mudar `app.html`, atualize `<meta name="clausa-versao">` (AAAAMMDDhhmm):** é ela que faz o app avisar "Tem uma versão nova" no celular.
 
 ## Agenda do Instagram (atualizado em 30/11/2026)

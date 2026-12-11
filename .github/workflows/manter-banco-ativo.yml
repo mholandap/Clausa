@@ -11,22 +11,46 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   ping:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Consulta simples ao banco
+      - name: Grava o batimento diário no banco
         env:
           SUPABASE_URL: https://vrmsbxdwuanfvkuyqqzv.supabase.co
           SUPABASE_ANON_KEY: sb_publishable_xdhQvk60-LGISTNtlzUT7A__qvZd9dt
         run: |
-          code=$(curl -s -o /tmp/r.txt -w "%{http_code}" --retry 3 --retry-delay 10 \
-            "$SUPABASE_URL/rest/v1/contracts?select=id&limit=1" \
+          # 1) Gravação diária (supabase/manter-ativo.sql). Enquanto o SQL não for rodado, cai na leitura antiga.
+          code=$(curl -s -o /tmp/r.txt -w "%{http_code}" --retry 3 --retry-delay 10 -X POST \
+            "$SUPABASE_URL/rest/v1/rpc/manter_ativo" -H "Content-Type: application/json" -d '{}' \
             -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
-          echo "Resposta do banco: HTTP $code"
-          if [ "$code" != "200" ]; then
-            echo "::error::O banco não respondeu (HTTP $code). Pode ter sido pausado: entre no painel do Supabase e clique em Restore."
-            cat /tmp/r.txt; exit 1
+          echo "Gravação: HTTP $code"; cat /tmp/r.txt; echo
+          if [ "$code" = "404" ]; then
+            code=$(curl -s -o /tmp/r.txt -w "%{http_code}" --retry 3 --retry-delay 10 \
+              "$SUPABASE_URL/rest/v1/contracts?select=id&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+            echo "Leitura (função ainda não criada): HTTP $code"
+          fi
+          # 2) O login também precisa responder.
+          auth=$(curl -s -o /dev/null -w "%{http_code}" --retry 3 --retry-delay 10 \
+            "$SUPABASE_URL/auth/v1/health" -H "apikey: $SUPABASE_ANON_KEY")
+          echo "Login: HTTP $auth"
+          if [ "$code" != "200" ] || [ "$auth" != "200" ]; then
+            echo "::error::O banco ou o login não responderam (banco $code, login $auth). Pode ter sido pausado: painel do Supabase → Restore."
+            exit 1
+          fi
+
+      - name: Avisa o Pedro (abre um aviso no GitHub, que manda e-mail)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          aberto=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "Banco do Clausa fora do ar in:title" --json number --jq 'length' 2>/dev/null || echo 0)
+          if [ "$aberto" = "0" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Banco do Clausa fora do ar" \
+              -f body="A verificação diária falhou em $(date -u +%d/%m/%Y) às $(date -u +%H:%M) UTC. Login e cadastro do app podem estar parados. Entre em https://supabase.com/dashboard/project/vrmsbxdwuanfvkuyqqzv e clique em Restore project. Depois feche este aviso. Execução: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              -f "assignees[]=mholandap"
           fi
