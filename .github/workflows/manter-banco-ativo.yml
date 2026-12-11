@@ -1,12 +1,12 @@
 # Mantém o banco do Clausa (Supabase, plano grátis) ativo.
 # O plano grátis pausa o projeto depois de alguns dias sem uso; esta tarefa faz uma consulta
-# simples a cada 3 dias. A chave usada é a pública (a mesma que já está no site), e a proteção
+# simples todo dia. A chave usada é a pública (a mesma que já está no site), e a proteção
 # por linha (RLS) faz a consulta voltar vazia: nenhum dado de usuário é lido.
 name: Manter banco ativo
 
 on:
   schedule:
-    - cron: "17 9 */3 * *"   # a cada 3 dias, 06:17 em Brasília
+    - cron: "17 9 * * *"     # todo dia, 06:17 em Brasília (a cada 3 dias não bastou: pausou em 08/12)
   workflow_dispatch: {}        # permite rodar na mão pela aba Actions
 
 permissions:
