@@ -40,4 +40,44 @@ reset role;
 
 do $$ begin if (select count(*) from information_schema.columns where table_schema='public' and table_name='eventos') <> 5 then raise exception 'FALHOU: a tabela ganhou colunas (conteúdo?)'; end if; end $$;
 \echo 'ok  a tabela só tem quem, quando, tipo e quantidade'
+
+-- Análises sem login (supabase/eventos-anonimos.sql)
+\i supabase/eventos-anonimos.sql
+\i supabase/eventos-anonimos.sql
+\echo 'ok  o SQL das análises sem login roda duas vezes sem erro'
+
+set role anon;
+select set_config('t.uid','',false) \gset
+select public.contar_analise(9999);
+do $$ begin
+  begin perform count(*) from public.eventos; raise exception 'FALHOU: anônimo leu a tabela';
+  exception when insufficient_privilege then null; end;
+  begin insert into public.eventos (tipo) values ('analise'); raise exception 'FALHOU: anônimo inseriu direto na tabela';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$ begin
+  if (select count(*) from public.eventos where user_id is null and apontamentos = 500) <> 1 then raise exception 'FALHOU: análise sem login não foi contada (ou não limitou a 500)'; end if;
+end $$;
+\echo 'ok  sem login conta pela função, com user_id vazio, e não lê nem insere direto'
+
+set role authenticated;
+select set_config('t.uid','33333333-3333-3333-3333-333333333333',false) \gset
+select public.contar_analise(-5);
+reset role;
+do $$ begin
+  if (select apontamentos from public.eventos where user_id = '33333333-3333-3333-3333-333333333333') <> 0 then raise exception 'FALHOU: logado não contou pela função'; end if;
+end $$;
+\echo 'ok  logado conta pela função, com o próprio id'
+
+insert into public.eventos (user_id, tipo, apontamentos, criado_em) select null, 'analise', 1, now() from generate_series(1, 5000 - (select count(*) from public.eventos where user_id is null));
+set role anon;
+select set_config('t.uid','',false) \gset
+do $$ begin
+  begin perform public.contar_analise(1); raise exception 'FALHOU: passou do limite de 5000 anônimos por dia';
+  exception when sqlstate '54000' then null; end;
+end $$;
+reset role;
+\echo 'ok  no máximo 5000 análises sem login por dia'
+
 \echo 'TODOS OS TESTES DE EVENTOS PASSARAM'

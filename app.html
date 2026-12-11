@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612101200">
+<meta name="clausa-versao" content="202612111326">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -918,10 +918,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     }else{appendAssistant(inner,c,false);byId("scroll").scrollTop=byId("scroll").scrollHeight}
   }
   function aiScales(){return SCALES.replace('class="scales"','class="scales" style="width:18px;height:18px"')}
-  // contagem de uso sem conteúdo: só "uma análise foi feita" e quantos apontamentos (supabase/eventos.sql)
+  // contagem de uso sem conteúdo: só "uma análise foi feita" e quantos apontamentos, com ou sem login
+  // (supabase/eventos.sql + supabase/eventos-anonimos.sql). Se a função ainda não existir no banco, falha em silêncio.
   function registraAnalise(n){
-    if(!sb||!user)return;
-    try{sb.from("eventos").insert({tipo:"analise",apontamentos:Math.min(n,500)}).then(function(){},function(){})}catch(e){}
+    if(!sb)return;
+    try{sb.rpc("contar_analise",{apontamentos:Math.min(n,500)}).then(function(){},function(){})}catch(e){}
   }
   function appendAssistant(inner,c,typeIt){
     var found=computeFindings(c.text);
