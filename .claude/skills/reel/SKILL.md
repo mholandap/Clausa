@@ -1,0 +1,51 @@
+---
+name: reel
+description: Edita ou cria um Reel/vídeo vertical do Clausa ou do perfil do Pedro no padrão que ele aprova (1080×1920, cortes simples, sem silêncio, voz limpa, legendas em serifa reta, câmera estabilizada). Use quando o Pedro pedir para editar vídeo, montar Reel, cortar brutos do Drive, pôr legenda ou estabilizar.
+---
+
+# /reel: vídeo no padrão do Pedro
+
+Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 10 de `marketing/GUIA-DA-MARCA.md` (gosto do Pedro) e as regras do `CLAUDE.md`.
+
+## 1. Entender antes de editar
+- Qual a história em 1 frase? Qual o gancho dos primeiros 2 segundos? Tem a voz dele? (Vídeo sem a voz dele rende menos: os melhores posts foram ele falando para a câmera.)
+- Referências: olhe a pasta do Drive "0 - Referências" (`1Z3R6faQYulOxUd5hLZnkYVdgJV9ORtot`) e os vídeos passados em `marketing/hyperframes/`. Siga a referência à risca.
+- Se o material bruto for fraco (tudo na mão, tremido, sem fala), diga isso ANTES de gastar horas, e sugira regravar com o celular apoiado.
+
+## 2. Baixar os brutos
+- Pasta "1 - Brutos": `1G_0V0XSEMpmyRWLCPgagB7U5UGKySDHr`. Listar: `curl -sL "https://drive.google.com/embeddedfolderview?id=PASTA"` e extrair `id="entry-..."` + `flip-entry-title">NOME<`.
+- Baixar: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`, cada um numa pasta nova do scratchpad. Arquivo com 0 byte = upload falhou: avise o Pedro.
+- Brutos e fotos pessoais NUNCA vão para o repositório (é público).
+- Faça folhas de contato (`ffmpeg -vf "fps=2,scale=-1:200,tile=..."`) e olhe antes de escolher.
+
+## 3. Cortar
+- Só a cena acontecendo: corte preparação, silêncios, respiração, ruídos. Cortes simples, sem transição entre falas.
+- Descarte takes constrangedores (ex.: abaixando de costas) e qualquer coisa que exponha terceiros.
+- Dados de terceiros (nomes, fotos, mensagens): desfocar (`gblur` forte, sigma ≥ 19, e conferir em tamanho real que não dá para ler), a não ser que a pessoa tenha autorizado expressamente.
+
+## 4. Estabilizar (o Pedro odeia tremido)
+- Formato: `scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1`.
+- Padrão: vidstab em 2 passadas, `vidstabdetect=shakiness=10:accuracy=15:stepsize=4` e `vidstabtransform=smoothing=90:optzoom=1:zoom=2:interpol=bicubic,unsharp=5:5:0.5`. Acompanha bem de leve, sem "ir atrás do rosto".
+- Cena difícil (pessoa se mexendo na frente): `python3 -I marketing/ferramentas/estabilizar.py entrada saida 0` (trava pelo fundo; junte o áudio depois). Em tela clara sem textura ele pode errar: aí use vidstab e/ou escolha um trecho sem tranco.
+- `tripod=1` do vidstab piorou cenas com gente se mexendo: evite.
+- MEÇA o tremido que sobrou (vidstabdetect + `vidstabtransform=relative=1:debug=1`, ler `global_motions.trf`): média < 1 px por quadro é firme. Diga os números ao Pedro.
+- Nunca acelerar cena tremida (aumenta o tremido). Abertura: cortes rápidos em velocidade normal.
+- Não escurecer o dia para fingir noite (reprovado).
+
+## 5. Áudio
+- Voz: `highpass=f=90,afftdn=nr=24:nf=-40,agate=threshold=0.02:ratio=4:attack=5:release=200,loudnorm`.
+- Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
+- Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
+
+## 6. Legendas
+- Source Serif 4, peso 600, branca, ~64 px (título de abertura ~116 px, peso 700, no centro), frases curtas inteiras, entram/saem em 0,12 s.
+- Sombra curta só (`0 2px 3px rgba(0,0,0,.5)`). SEM aura, SEM itálico, SEM dourado em fundo claro, SEM relógio, SEM laranja.
+- Posição padrão ~y 1370 de 1920; se o fundo ali for claro, desça para a parte escura ou escureça só o trecho (ex.: `drawbox ... black@0.45` na abertura).
+- Render: HTML transparente + Playwright (`screenshot({omitBackground:true})`, 30 fps), script temporário em `tests/` e apagado no fim; depois `overlay` no ffmpeg.
+- Só verdade nas legendas: nada de número, cliente ou "com IA" inventado.
+
+## 7. Entregar
+- Saída: `libx264 -crf 12 -preset slow`, `aac 256k`, `+faststart`. Só a versão em qualidade máxima.
+- Antes de enviar, olhe quadros-chave em tamanho real (legibilidade, desfoque, nada constrangedor).
+- Envie com SendUserFile e diga em lista curta: o que mudou, o que falta e o que depende dele (ex.: regravar uma cena, autorização de alguém).
+- Aprendeu algo novo sobre o gosto dele? Atualize a seção 10 do `GUIA-DA-MARCA.md` e esta skill.

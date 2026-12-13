@@ -16,6 +16,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - **Gosto do Pedro:** ler a seção 10 de `marketing/GUIA-DA-MARCA.md` antes de criar qualquer peça (vertical 1080×1920 para Reels, sem vazio, nada desfocado/opaco, sem "cara de Claude", música leve e contínua).
 
 ## Ferramentas
+- **Skills do projeto (13/12):** `/reel` (vídeo no padrão dele), `/post` (Instagram com as regras), `/prospectar` (clientes no LinkedIn), `/semana` (relatório de sexta). Ficam em `.claude/skills/`; ao aprender algo novo do gosto dele, atualizar a skill.
 - B-roll: servidor MCP **broll** (`.mcp.json`, edigeh/broll-mcp fixado no commit d8fda0a) busca, mostra e recorta vídeos de domínio público do archive.org e guarda a procedência de cada trecho (`get_provenance`). Conferir a licença de cada clipe antes de usar.
 - Vídeo com efeitos: **HyperFrames** (`marketing/hyperframes/`, HTML + GSAP) é o padrão desde 30/11; Remotion (`marketing/remotion/`) também instalado. Gosto do Pedro: seguir a referência dele à risca, só cortes simples (sem transições entre falas), cortar silêncios e ruídos, palavras em destaque grandes e ficando ~2 s, voz limpa e nítida. Vídeos brutos e fotos pessoais nunca no repositório. Ao entregar vídeo, mandar só a versão em qualidade máxima (nada de versão "leve" para conferir).
 - Metricool: marca `8184609`, fuso `America/Sao_Paulo`. Mídia via URL pública `raw.githubusercontent.com/mholandap/Clausa/main/...`.
