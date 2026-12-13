@@ -107,8 +107,15 @@ Aprendido com as aprovações e reprovações dele. Antes de mostrar qualquer v�
 - Música nem "de ninar" nem cheia de impactos e pausas nos cortes. Leve, animada e contínua, seguindo o curso natural.
 - Voz sintética do Kokoro foi reprovada (estranha). ElevenLabs (Matheus) aprovada.
 
-**Legendas**
-- Laranja, fonte grossa. Algumas atrás da pessoa, outras na frente. Fontes "deco" do Instagram (Limelight/Federo atrás, Poiret One nas legendas simples) aprovadas no vídeo de bastidores.
+**Legendas** (atualizado em 13/12, vídeo "17 anos")
+- Serifa reta, séria e profissional: Source Serif 4, peso 600, branca, frases curtas inteiras, entrada e saída rápidas (0,12 s).
+- Reprovado: aura/brilho em volta, itálico "elegante", dourado em cima de fundo claro ou da camisa amarela (some), relógio na tela, laranja.
+- Sombra só curta (0 2px 3px preto a 50%). Se o fundo for claro, descer a legenda para a parte escura ou escurecer a cena só no trecho do título.
+
+**Câmera**
+- Tremido incomoda muito. Gravar com o celular apoiado. Na edição: estabilizar pelo fundo (`marketing/ferramentas/estabilizar.py`), acompanhando bem de leve; nada de imagem "indo atrás do rosto".
+- Nada de escurecer o dia para parecer noite (reprovado). Nada de take constrangedor (ex.: abaixando de costas).
+- Vídeo só com imagens + texto, sem a voz dele, rende menos: os melhores posts têm ele falando para a câmera.
 
 **Como afinar**
 - Referências que ele gostar vão para o Drive, pasta "0 - Referências". Estudar o padrão antes de criar.
