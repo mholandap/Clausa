@@ -40,6 +40,8 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
 - Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
 
+- Ruído: nunca filtrar a voz. Para tirar ruído, abaixar só as pausas (sem fala, guardando 60 ms antes e 250 ms depois de cada som) uns 15 dB. Tomadas gravadas em outro dia vêm mais baixas: igualar o volume (o Pedro prefere o final um pouco mais alto).
+- Velocidade aprovada (14/12): fala 0,95 e depois tudo mais 2% (`VEL=0.98` no render.js + `atempo=0.98`).
 - Nunca congelar a imagem no fim (14/12: "você me travou do nada"). Quando a fala acaba, a tela preta entra logo depois.
 
 ## 6. Legendas
