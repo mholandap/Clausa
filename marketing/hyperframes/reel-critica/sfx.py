@@ -18,13 +18,13 @@ def carimbo(d=0.4):
 def pop(d=0.12):
     n=int(SR*d);t=np.arange(n)/SR;return nrm(np.sin(2*np.pi*(700-2500*t)*t)*np.exp(-t*40))
 voz=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','voz-total.wav','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.int16).astype(float)/32768
-N=int(37.9*SR);out=np.zeros(N);out[:len(voz)]=voz[:N]
+N=int(36.9*SR);out=np.zeros(N);out[:len(voz)]=voz[:N]
 def add(t,s,g):
     i=int(t*SR);j=min(N,i+len(s));out[i:j]+=s[:j-i]*g
 for t in [1.57, 8.81, 10.97, 15.53, 17.42, 23.24, 25.91]: add(t-0.05,whoosh(),0.16)
 for t in [4.76, 6.63, 8.11, 14.65, 19.35, 22.05]: add(t,pop(),0.10)   # palavras-chave
 for t in [29.15,33.49,34.77]: add(t,pop(),0.10)
 add(9.09,boom(),0.30); add(16.76,boom(),0.30); add(11.66,carimbo(),0.22); add(26.75,carimbo(),0.18)
-add(16.95,brilho(),0.10); add(27.36,brilho(),0.10); add(36.2,whoosh(0.5),0.14); add(36.36,brilho(),0.12)
+add(16.95,brilho(),0.10); add(27.36,brilho(),0.10); add(35.2,whoosh(0.5),0.14); add(35.36,brilho(),0.12)
 out=np.clip(out,-1,1)
 with wave.open('audio.wav','wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype(np.int16).tobytes())

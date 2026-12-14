@@ -19,3 +19,6 @@ Palavrão aparece como "p***a" na legenda. 30 fps, 37,9 s (1136 quadros).
 - "Boy in Court" (1940), Willard Pictures — https://archive.org/details/BoyinCou1940 — 250–254 s (homem de terno lendo), 231–235 s (rapaz confuso).
 - "On Guard! The Story of SAGE" (1956), IBM — https://archive.org/details/OnGuard1956 — 435–439 s (arquivo de fichas), 405–409 s (relógio), 110–114 s (homem no computador), 162–166 s (cartão perfurado).
 Licença: Public Domain (CC PD dedication); atribuição não obrigatória.
+
+
+v7 (14/12): sem imagem congelada no fim (tela preta em 35,2 s, logo depois do "crescer"; vídeo com 36,9 s) e áudio mais alto (compressor leve + loudnorm -11 LUFS, pico -1 dB).

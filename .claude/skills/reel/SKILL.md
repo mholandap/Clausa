@@ -36,9 +36,11 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Não escurecer o dia para fingir noite (reprovado).
 
 ## 5. Áudio
-- Voz: só `highpass=f=80,loudnorm=I=-14:TP=-1.5`. **Não usar `afftdn` nem `agate`** (14/12: o redutor de ruído tirava ~7 dB dos agudos de 3 a 12 kHz e deixava a voz "abafada esquisita"; o portão cortava o fim das palavras). O celular dele já grava limpo. Só usar redução de ruído se houver chiado de verdade, bem leve (nr ≤ 6), e comparar o espectro antes/depois.
+- Voz: só `highpass=f=80`; na saída final, `acompressor=threshold=-24dB:ratio=3:attack=10:release=150:makeup=2,loudnorm=I=-11:TP=-1:LRA=7` (14/12: em -14 LUFS ele achou o áudio baixo). **Não usar `afftdn` nem `agate`** (14/12: o redutor de ruído tirava ~7 dB dos agudos de 3 a 12 kHz e deixava a voz "abafada esquisita"; o portão cortava o fim das palavras). O celular dele já grava limpo. Só usar redução de ruído se houver chiado de verdade, bem leve (nr ≤ 6), e comparar o espectro antes/depois.
 - Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
 - Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
+
+- Nunca congelar a imagem no fim (14/12: "você me travou do nada"). Quando a fala acaba, a tela preta entra logo depois.
 
 ## 6. Legendas
 - Source Serif 4, peso 600, branca, ~64 px (título de abertura ~116 px, peso 700, no centro), frases curtas inteiras, entram/saem em 0,12 s.
