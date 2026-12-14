@@ -26,10 +26,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#070D18}
 .phone .s{position:relative;width:528px;height:1132px;border-radius:70px;overflow:hidden;background:#0A1322}
 .phone .s img{position:absolute;left:0;top:78px;width:528px}
 .phone .isl{position:absolute;left:50%;top:20px;width:170px;height:48px;margin-left:-85px;border-radius:26px;background:#000;z-index:3}
-.lap{width:1000px}
-.lap .scr{width:1000px;height:640px;border-radius:26px 26px 0 0;background:#05070B;padding:16px 16px 0}
-.lap .scr img{width:968px;height:605px;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;display:block}
-.lap .base{width:1160px;height:40px;margin-left:-80px;background:linear-gradient(#C9CBD1,#8E929B);border-radius:0 0 30px 30px}
+.lap{width:880px}
+.lap .scr{width:880px;height:564px;border-radius:26px 26px 0 0;background:#05070B;padding:16px 16px 0}
+.lap .scr img{width:848px;height:532px;object-fit:cover;object-position:top;border-radius:12px 12px 0 0;display:block}
+.lap .base{width:1020px;height:36px;margin-left:-70px;background:linear-gradient(#C9CBD1,#8E929B);border-radius:0 0 30px 30px}
 #rot{position:relative;display:inline-block;height:210px;width:1040px;overflow:hidden;vertical-align:-52px}
 #rot b{position:absolute;left:0;right:0;text-align:center;top:0}
 .tx{width:1080px;text-align:center;font:700 104px/1.12 "Inter Tight";color:#EEE9DF;letter-spacing:-.03em}
@@ -112,7 +112,8 @@ const eo=x=>{x=cl(x);return x===1?1:1-Math.pow(2,-10*x)};
 const ec=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
 const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
 const eb=x=>{x=cl(x);const c1=1.5,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
-function S(el,x,y,o,ex='',bl=0){el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) ${ex}`;el.style.filter=bl>0.3?`blur(${bl}px)`:'none'}
+let TT=0;const seed=id=>{let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))%997;return h};
+function S(el,x,y,o,ex='',bl=0){const sd=seed(el.id||'x'),A=6+sd%7;const fx=Math.sin(TT*1.1+sd)*A,fy=Math.cos(TT*.9+sd*1.7)*A*1.3;el.style.opacity=o;el.style.transform=`translate(${x+fx}px,${y+fy}px) ${ex}`;el.style.filter=bl>0.3?`blur(${bl}px)`:'none'}
 function type(el,txt,t,a,d){const n=Math.round(k(t,a,a+d)*txt.length);el.innerHTML=txt.slice(0,n)}
 function mb(i,v,vert){$('g'+i).setAttribute('stdDeviation',vert?`0 ${Math.min(50,Math.abs(v))}`:`${Math.min(50,Math.abs(v))} 0`)}
 // cenas: [id, início, fim]; transição de 0.4s com zoom + desfoque (sem cortes travados)
@@ -121,29 +122,29 @@ const TR=.4;
 window.DUR=23.6;
 function scene(t,a,b,el){const tin=k(t,a,a+TR),tout=k(t,b,b+TR);
   if(t<a||t>b+TR){el.style.opacity=0;return false}
-  const drift=1+.05*k(t,a,b+TR);
+  const pp=k(t,a,b+TR),drift=1+.09*eio(pp);
   const sIn=1.18-0.18*eo(tin), sOut=1+0.35*ec(tout);
   const o=(a===0?1:eo(tin))*(1-ec(tout));
-  el.style.opacity=o;el.style.transform=`scale(${sIn*sOut*drift}) rotate(${(1-eo(tin))*-1.5+ec(tout)*1.5}deg)`;
+  el.style.opacity=o;el.style.transform=`translateY(${-36*pp}px) scale(${sIn*sOut*drift}) rotate(${(1-eo(tin))*-2+ec(tout)*2+.8*(pp-.5)}deg)`;
   const bl=(a===0?0:(1-eo(tin))*22)+ec(tout)*26;el.style.filter=bl>0.3?`blur(${bl}px)`:'none';return true}
-window.render=function(t){
+window.render=function(t){TT=t;
  SC.forEach(([id,a,b])=>scene(t,a,b,$(id)));
  // S1
  type($('s1c'),'quantos contratos você',t,.1,.7);S($('s1c'),0,640,1);
  {const L='ASSINOU';let h='';for(let i=0;i<L.length;i++){const p=k(t,.75+i*.05,.75+i*.05+.35);h+=`<span style="display:inline-block;opacity:${p};transform:translateY(${(1-eb(p))*120}px) scale(${.6+.4*eb(p)})">${L[i]}</span>`}$('s1g').innerHTML=h;S($('s1g'),0,760,1);}
- {const p=k(t,1.35,1.8);S($('s1i'),0,1030+(1-eo(p))*70,p,'',(1-p)*14)}
+ {const p=k(t,1.3,1.95);S($('s1i'),0,1030+(1-eo(p))*70,p,'',(1-p)*14)}
  // S2
  $('w2').style.transform=`translate(${(t-2.7)*-30}px,${(t-2.7)*10}px)`;
  type($('s2c'),'todo dia chega um',t,2.9,.7);S($('s2c'),0,300,1);
- {const p=k(t,3.0,3.5);S($('s2g'),0,390+(1-eo(p))*60,p,`scale(${.85+.15*eo(p)})`,(1-p)*16)}
+ {const p=k(t,2.95,3.65);S($('s2g'),0,390+(1-eo(p))*60,p,`scale(${.85+.15*eo(p)})`,(1-p)*16)}
  {const p=k(t,3.1,4.1),q=k(t,4.1,5.9);S($('s2p'),260,620+(1-ec(p))*900,1,`perspective(2400px) rotateY(${26*(1-eio(p))-10*eio(q)}deg) rotateX(${12*(1-eio(p))}deg) rotateZ(${(1-ec(p))*-8}deg) scale(${.86+.06*q})`)}
  $('s2n').style.opacity=0;
  // S3: cards em fluxo contínuo (nunca param)
  {const L='o Clausa lê e <b style="color:#C9B183">aponta.</b>';const pl='o Clausa lê e aponta.';const n=Math.round(k(t,5.7,6.4)*pl.length);$('s3c').innerHTML=n>=pl.length?L:pl.slice(0,n);S($('s3c'),0,330,1);
-  [0,1,2].forEach(i=>{const a=5.6+i*.45;const p=k(t,a,a+.75);const x=1400*(1-ec(p))-(t-a)*55, y=(1-ec(p))*-260+(t-a)*-14;
+  [0,1,2].forEach(i=>{const a=5.6+i*.45;const p=k(t,a,a+.75);const x=1400*(1-ec(p))+60-(t-a)*48, y=(1-ec(p))*-260+(t-a)*-14;
    const p2=k(t,a+.012,a+.762);const v=(1400*(1-ec(p))-1400*(1-ec(p2)))*1.4;mb(i,v);
    const el=$('k'+i);const h=el.naturalHeight*880/el.naturalWidth||600;
-   S(el,100+x,560+i*210+y,t>a?1:0,`rotate(${-6+i*4+(t-a)*1.2}deg) scale(${.92+.04*i})`)});}
+   S(el,100+x-(i-1)*30,520+i*200+y,t>a?1:0,`rotate(${-5+i*4+(t-a)*1.0}deg) scale(${.92+.04*i})`)});}
  // S4: palavra em trilho vertical contínuo
  type($('s4a'),'Veja o que o contrato',t,8.25,.65);S($('s4a'),0,700,1);
  {const p=k(t,8.85,9.15);S($('s4b'),0,830+(1-eo(p))*40,p)}
@@ -153,8 +154,8 @@ window.render=function(t){
  // S5
  $('w5').style.transform=`translate(${(t-11.3)*25}px,${(t-11.3)*-8}px)`;
  {const L='cola o contrato e em';type($('s5c'),L,t,11.45,.7);S($('s5c'),0,300,1)}
- {const p=k(t,11.4,12.2);S($('s5l'),40+(1-ec(p))*-900,420,1,`perspective(2400px) rotateY(${(1-eio(p))*18}deg) scale(${.95+.03*k(t,11.4,14)})`)}
- {const p=k(t,11.65,12.45);S($('s5p'),600+(1-ec(p))*700,560,1,`perspective(2400px) rotateY(${-(1-eio(p))*24-6}deg) scale(.62)`)}
+ {const p=k(t,11.4,12.2);S($('s5l'),60+(1-ec(p))*-900,470,1,`perspective(2400px) rotateY(${(1-eio(p))*18}deg) scale(${.95+.03*k(t,11.4,14)})`)}
+ {const p=k(t,11.65,12.45);S($('s5p'),470+(1-ec(p))*700,480,1,`perspective(2400px) rotateY(${-(1-eio(p))*24-6}deg) scale(.55)`)}
  {const p=k(t,12.5,12.95);S($('s5g'),0,1600+(1-eb(p))*90,p,`scale(${.8+.2*eb(p)})`,(1-p)*14)}
  // S6 segurança
  $('p6').style.transform=`translate(${(t-13.8)*-20}px,${(t-13.8)*-30}px)`;
