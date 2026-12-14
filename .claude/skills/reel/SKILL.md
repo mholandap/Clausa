@@ -36,7 +36,7 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Não escurecer o dia para fingir noite (reprovado).
 
 ## 5. Áudio
-- Voz: só `highpass=f=80`; na saída final, `acompressor=threshold=-24dB:ratio=3:attack=10:release=150:makeup=2,loudnorm=I=-11:TP=-1:LRA=7` (14/12: em -14 LUFS ele achou o áudio baixo). **Não usar `afftdn` nem `agate`** (14/12: o redutor de ruído tirava ~7 dB dos agudos de 3 a 12 kHz e deixava a voz "abafada esquisita"; o portão cortava o fim das palavras). O celular dele já grava limpo. Só usar redução de ruído se houver chiado de verdade, bem leve (nr ≤ 6), e comparar o espectro antes/depois.
+- Voz: só `highpass=f=80`. Na saída, **sem compressor** (14/12: com compressor e -11 LUFS ele achou a voz "gritada, querendo palco"): ganho fixo até ~-13,5 LUFS + `alimiter` só nos picos (-1 dB). Respirações e ruído entre frases: `python3 -I marketing/ferramentas/respira.py voz.wav voz-limpa.wav 10` (abaixa 10 dB só onde não há fala; "natural, sem forçar").
 - Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
 - Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
 
