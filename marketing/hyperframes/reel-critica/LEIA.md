@@ -5,12 +5,14 @@ telas cheias que sobem e saem para cima, zoom alternado a cada corte, @ piscando
 Diferenças: paleta nova (marinho, dourado, marfim) e Source Serif 4 reta; no lugar das fotos, trechos de acervo (b-roll) e telas reais do app.
 
 - `index.html`: a página com a linha do tempo (GSAP). `window.render(t)` mostra o quadro do vídeo base, os quadros do acervo e a animação.
-- `render.js`: `node render.js pasta` gera os 765 quadros (30 fps, 25,5 s). `sfx.py`: voz + efeitos próprios em `audio.wav`.
+- `render.js`: `node render.js pasta` gera os quadros (30 fps). `sfx.py`: voz + efeitos próprios em `audio.wav`.
 - `shots.js`: telas do app (resumo em linguagem simples e checklist de LGPD), contrato fictício, sem contar como análise.
 - Brutos (VID_20261214_1748*, Drive "1 - Brutos") e quadros ficam fora do repositório.
 
-Cortes da fala (arquivo, início, fim em s): 174845 0.64–1.54, 1.83–3.32, 3.81–7.47, 7.81–10.32 · 174911 0.69–3.29, 3.71–4.36, 4.52–7.50 ·
-174933 0.63–3.17, 3.60–7.38, 7.76–10.43. Estabilização vidstab (smoothing 90), voz com highpass/afftdn/agate/loudnorm.
+Cortes (14/12, v2, pedido do Pedro): sem cortar pausas dentro de cada vídeo, só a emenda de um vídeo no outro:
+174845 0.64–10.32 · 174911 0.69–7.50 · 174933 0.63–10.43. Fala 5% mais lenta (setpts=PTS/0.95, atempo=0.95, sem mudar o tom).
+Imagem 5% mais afastada: vidstab com optzoom=0, zoom=5.6, crop=keep (antes ficava ~11% de zoom). Voz com highpass/afftdn/agate/loudnorm.
+Palavrão aparece como "p***a" na legenda. 30 fps, 29,4 s (881 quadros).
 
 ## Acervo usado (domínio público, Prelinger Archives via Internet Archive, uso comercial permitido)
 - "Boy in Court" (1940), Willard Pictures — https://archive.org/details/BoyinCou1940 — 250–254 s (homem de terno lendo), 231–235 s (rapaz confuso).
