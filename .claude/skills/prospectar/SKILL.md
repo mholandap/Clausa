@@ -21,7 +21,14 @@ Português do Brasil, simples e direto. Referência: `marketing/linkedin/abordag
 - Um lembrete só por pessoa. Sem resposta depois do lembrete → lista "janeiro"/"depois", não insistir.
 
 ## O que fazer
-1. **Prompt do dia (Claude in Chrome):** entregue o prompt pronto para colar, com os fatos acima, público (advogado solo ou escritório até 10 pessoas que revisa contrato: empresarial, tecnologia, LGPD, imobiliário), 10 perfis com algo real de cada um, mensagem de até 5 linhas terminando com UMA pergunta fácil, e "digite e PARE; eu envio; só passe com 'próximo'".
+1. **Prompt do dia (Claude in Chrome):** entregue o prompt pronto para colar, com os fatos acima, público (advogado solo ou escritório até 10 pessoas que revisa contrato: empresarial, tecnologia, LGPD, imobiliário, bancário), 10 perfis com algo real de cada um e "digite e PARE; eu envio; só passe com 'próximo'".
+   **Primeira mensagem = pedir opinião, não vender** (lição de 14/12: mensagem curta vendendo o app, "Construí o Clausa, que acha multa… Posso te mostrar rapidinho?", soou como IA e recebeu "no momento não tenho interesse"):
+   - Frase 1: o que a pessoa publicou + o que o Pedro achou DE VERDADE (uma ideia concreta, não "gostei do seu post").
+   - Frase 2: "Estou construindo uma ferramenta que ajuda a revisar contratos e queria ouvir quem trabalha com isso:" + UMA pergunta sobre o dia a dia dela (qual cláusula mais dá dor de cabeça, quanto tempo leva revisando, o que mais escapa).
+   - Não citar o nome Clausa, recursos, preço nem link na primeira mensagem. Nada de "rapidinho", "posso te mostrar", listas de recursos, "por regras".
+   - Tom de conversa, até 4 linhas, sem emoji. Se não houver nada real para citar, pular a pessoa.
+   - O Clausa entra só quando ela responder: aí conectar a resposta dela com o que o app faz e oferecer 15 min ou o link.
+   - Resposta padrão de "obrigado pela conexão / não tenho interesse": agradecer e deixar UMA pergunta fácil sobre o trabalho dela; se não responder, encerrar.
 2. **Quando o Pedro colar uma resposta:** diga o que a pessoa realmente quis dizer, escreva a resposta (curta, honesta, termina com pergunta) e o próximo passo (demo de 15 min, teste com contrato, pergunta do preço, indicação).
 3. **Objeções comuns:**
    - "Já uso Claude/ChatGPT": não brigar. O Clausa é primeira passada rápida, previsível e sigilosa, com relatório pronto; a análise profunda continua com o advogado.
