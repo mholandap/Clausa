@@ -19,7 +19,8 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Faça folhas de contato (`ffmpeg -vf "fps=2,scale=-1:200,tile=..."`) e olhe antes de escolher.
 
 ## 3. Cortar
-- Só a cena acontecendo: corte preparação, silêncios, respiração, ruídos. Cortes simples, sem transição entre falas.
+- Só a cena acontecendo: corte a preparação no começo e o fim parado de cada vídeo. **Não corte as pausas dentro da mesma fala** (pedido do Pedro em 14/12: "não precisa cortar nada, a não ser de um vídeo pro outro"); corte ruído ou erro só se ele pedir. Cortes simples, sem transição entre falas.
+- Ritmo: no Reel do advogado (14/12) ele pediu a fala 5% mais lenta (`setpts=PTS/0.95`, `atempo=0.95`) e a imagem 5% mais afastada (vidstab `optzoom=0:zoom=5.6:crop=keep`). Palavrão: esconder na legenda ("p***a").
 - Descarte takes constrangedores (ex.: abaixando de costas) e qualquer coisa que exponha terceiros.
 - Dados de terceiros (nomes, fotos, mensagens): desfocar (`gblur` forte, sigma ≥ 19, e conferir em tamanho real que não dá para ler), a não ser que a pessoa tenha autorizado expressamente.
 
