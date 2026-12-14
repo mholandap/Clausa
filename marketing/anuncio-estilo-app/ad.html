@@ -1,0 +1,103 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070D18}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 48%,#16233A 0%,#0C1526 45%,#060B15 100%)}
+.l{position:absolute;left:0;top:0;will-change:transform,opacity}
+.card{width:900px;border-radius:30px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+#inp{width:940px;height:170px;border-radius:85px;background:#111B2D;border:2px solid rgba(201,177,131,.55);display:flex;align-items:center;padding:0 22px 0 64px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#inp span{flex:1;font:500 54px "Inter Tight";color:#EEE9DF;white-space:nowrap;overflow:hidden}
+#inp i{display:inline-block;width:4px;height:58px;background:#C9B183;vertical-align:-10px;margin-left:4px}
+#btn{width:128px;height:128px;border-radius:50%;background:#C9B183;display:flex;align-items:center;justify-content:center}
+.tx{font:600 104px/1.14 "Inter Tight";color:#EEE9DF;text-align:center;width:1080px;letter-spacing:-.02em}
+.it{font:italic 700 148px/1 "Cormorant Garamond";color:#C9B183;letter-spacing:0}
+#rot{position:relative;display:inline-block;width:620px;height:150px;vertical-align:-34px;text-align:left}
+#rot b{position:absolute;left:0;top:0;font-weight:700;white-space:nowrap}
+#phone{width:640px;height:1330px;border-radius:96px;background:#05070B;padding:18px;box-shadow:0 0 0 3px #2A3448,0 60px 140px rgba(0,0,0,.7)}
+#scr{position:relative;width:604px;height:1294px;border-radius:80px;overflow:hidden;background:#0A1322}
+#scr img{position:absolute;left:0;top:90px;width:604px}
+#isl{position:absolute;left:50%;top:22px;width:190px;height:54px;margin-left:-95px;border-radius:30px;background:#000;z-index:3}
+#logo{font:700 240px/1 "Cormorant Garamond";color:#EEE9DF;letter-spacing:.01em;width:1080px;text-align:center}
+#logo s{text-decoration:none;display:inline-block}
+#sub{font:italic 600 86px "Cormorant Garamond";color:#C9B183;width:1080px;text-align:center}
+.pill{display:inline-flex;align-items:center;height:116px;padding:0 54px;border-radius:58px;font:600 48px "Inter Tight"}
+#pills{width:1080px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:26px}
+.p1{background:#C9B183;color:#0A1322}.p2{border:2px solid rgba(238,233,223,.35);color:#EEE9DF}
+svg{position:absolute;width:0;height:0}
+</style></head><body>
+<svg><defs>
+<filter id="m0" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="g0" stdDeviation="0 0"/></filter>
+<filter id="m1" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="g1" stdDeviation="0 0"/></filter>
+<filter id="m2" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="g2" stdDeviation="0 0"/></filter>
+<filter id="m3" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="g3" stdDeviation="0 0"/></filter>
+<filter id="m4" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="g4" stdDeviation="0 0"/></filter>
+</defs></svg>
+<div id="bg"></div>
+<img class="l card" id="k0" src="c0.png" style="filter:url(#m0)">
+<img class="l card" id="k1" src="c2.png" style="filter:url(#m1)">
+<img class="l card" id="k2" src="c5.png" style="filter:url(#m2)">
+<div class="l" id="inp" style="filter:url(#m3)"><span id="typ"></span><div id="btn"><svg style="position:static;width:58px;height:58px" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke="#0A1322" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+<div class="l tx" id="t1"><span id="t1a"></span><br><span id="t1b">esconde </span><span id="rot"><b class="it" id="w0">a multa.</b><b class="it" id="w1">a renovação.</b><b class="it" id="w2">o foro.</b></span></div>
+<div class="l tx" id="t2">Em <span class="it">segundos.</span></div>
+<div class="l" id="phone"><div id="scr"><div id="isl"></div><img id="sa" src="s1-resumo.png"><img id="sb" src="s2-find.png"><img id="sc" src="s3-find.png"></div></div>
+<div class="l tx" id="t3">Sem IA.<br><span style="font-size:78px;color:rgba(238,233,223,.8)">No modo <span class="it" style="font-size:110px">sigilo</span>, o contrato</span><br><span style="font-size:78px;color:rgba(238,233,223,.8)">não sai do seu aparelho.</span></div>
+<div class="l" id="logo"><s>C</s><s>l</s><s>a</s><s>u</s><s>s</s><s>a</s></div>
+<div class="l" id="sub">para advogados</div>
+<div class="l" id="pills"><div class="pill p1">Grátis até 31/01</div><div class="pill p2">mholandap.github.io/Clausa</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(2,-10*cl(x)), ei=x=>Math.pow(cl(x),3), eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const k=(t,a,b)=>cl((t-a)/(b-a));
+function S(el,x,y,o,extra=''){el.style.opacity=o;el.style.transform=`translate(${x}px,${y}px) ${extra}`}
+function blur(i,v){document.getElementById('g'+i).setAttribute('stdDeviation',`${Math.min(60,Math.abs(v))} 0`)}
+// posição com blur proporcional à velocidade
+function slide(t,a,hold,b,fromX,toX){ // entra em [a,a+.5], sai em [hold,hold+.4]
+  let x,v;
+  if(t<a+.5){const p=k(t,a,a+.5);x=fromX*(1-eo(p));v=(fromX*(1-eo(Math.min(1,p+.03)))-x)}
+  else if(t<hold){x=0;v=0}
+  else{const p=k(t,hold,hold+b);x=toX*ei(p);v=toX*ei(Math.min(1,p+.03))-x}
+  return [x,v];
+}
+const FR=[0,1,2].map(i=>({a:.1+i*.62,h:.1+i*.62+.95}));
+const TXT='Revisa esse contrato pra mim';
+window.DUR=21.5;
+window.render=function(t){
+  // A · cards voando
+  FR.forEach((f,i)=>{const el=$('k'+i);const vis=t>=f.a&&t<f.h+.45;
+    const [x,v]=slide(t,f.a,f.h,.4,1500,-1500);blur(i,v*1.4);
+    const w=900,h=el.naturalHeight*w/el.naturalWidth;S(el,90+x,960-h/2+(i-1)*40,vis?1:0,`rotate(${(i-1)*-2}deg)`)});
+  // B · campo digitando
+  {const el=$('inp');const a=2.35,h=4.7;const vis=t>=a&&t<h+.45;const [x,v]=slide(t,a,h,.4,1300,-1400);blur(3,v*1.4);
+   S(el,70+x,875,vis?1:0);
+   const n=Math.floor(cl((t-2.85)/1.25)*TXT.length);$('typ').innerHTML=TXT.slice(0,n)+(t<4.2&&Math.floor(t*3)%2===0?'<i></i>':'<i style="opacity:0"></i>');
+   const pr=t>4.25&&t<4.5?.88:1;$('btn').style.transform=`scale(${pr})`;}
+  // C · texto com palavra que troca
+  {const el=$('t1');const a=5.15,e=9.0;const o=t>=a&&t<e?1:0;const y=0;S(el,0,760,o*(t>e-.25?k(e,e-.25,e)*0+cl((e-t)/.25):1));
+   const L1='Veja o que o contrato';const n=Math.floor(cl((t-a)/.6)*L1.length);$('t1a').textContent=L1.slice(0,n)||' ';
+   $('t1b').style.opacity=k(t,a+.7,a+.9);
+   const W=[a+.95,a+1.95,a+2.95];W.forEach((w0,i)=>{const w1=i<2?W[i+1]:e;const el2=$('w'+i);
+     const pin=k(t,w0,w0+.22),pout=i<2?k(t,w1-.0,w1+.18):0;
+     el2.style.opacity=t<w0?0:(pin*(1-pout));el2.style.transform=`translateY(${(1-eo(pin))*50-eo(pout)*50}px)`;el2.style.filter=`blur(${(1-pin)*10+pout*10}px)`;});
+   {const ws=[0,1,2].map(i=>$('w'+i).offsetWidth);let cur=ws[0];W.forEach((w0,i)=>{if(i>0){const p=eio(k(t,w0-.05,w0+.2));cur=cur+(ws[i]-cur)*p}});$('rot').style.width=cur+'px';}}
+  // D · Em segundos
+  {const el=$('t2');const a=9.15,e=10.6;const p=k(t,a,a+.35);S(el,0,880,t>=a&&t<e?eo(p)*cl((e-t)/.2):0,`scale(${.9+.1*eo(p)})`);el.style.filter=`blur(${(1-p)*12}px)`;}
+  // E · celular 3D
+  {const el=$('phone');const a=10.7,e=15.6;const p=k(t,a,a+1.1),q=k(t,a+1.1,e);
+   const ry=38*(1-eio(p))-6*eio(q),rx=10*(1-eio(p)),sc=.6+.45*eio(p)+.12*eio(q),y=300*(1-eo(p));
+   const out=k(t,e-.35,e);
+   S(el,220,295+y,t>=a&&t<e?1-out:0,`perspective(2600px) rotateY(${ry}deg) rotateX(${rx}deg) scale(${sc*(1+out*.4)})`);el.style.filter=`blur(${out*14}px)`;
+   const s1=k(t,a+1.9,a+2.2),s2=k(t,a+3.3,a+3.6);
+   $('sa').style.opacity=1-s1;$('sb').style.opacity=s1*(1-s2);$('sc').style.opacity=s2;
+   }
+  // F · sigilo
+  {const el=$('t3');const a=15.75,e=18.0;const p=k(t,a,a+.35);S(el,0,760,t>=a&&t<e?eo(p)*cl((e-t)/.2):0);el.style.filter=`blur(${(1-p)*12}px)`;}
+  // G · logo
+  {const a=18.15;const L=[...$('logo').children];L.forEach((s,i)=>{const p=k(t,a+i*.07,a+i*.07+.35);s.style.opacity=p;s.style.transform=`translateY(${(1-eo(p))*80}px)`;s.style.filter=`blur(${(1-p)*14}px)`});
+   const up=eio(k(t,a+1.0,a+1.5));S($('logo'),0,780-120*up,t>=a?1:0);
+   const ps=k(t,a+1.15,a+1.5);S($('sub'),0,985-120*up+ (1-eo(ps))*30,ps);
+   const pp=k(t,a+1.6,a+2.0);S($('pills'),0,1080+(1-eo(pp))*40,pp);}
+};
+render(0);
+</script></body></html>
