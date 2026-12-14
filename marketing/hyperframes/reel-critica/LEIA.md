@@ -11,7 +11,7 @@ Diferenças: paleta nova (marinho, dourado, marfim) e Source Serif 4 reta; no lu
 
 Cortes (14/12, v2, pedido do Pedro): sem cortar pausas dentro de cada vídeo, só a emenda de um vídeo no outro:
 174845 0.64–10.32 · 174911 0.69–7.50 · 174933 0.63–10.43. Fala 5% mais lenta (setpts=PTS/0.95, atempo=0.95, sem mudar o tom).
-Imagem 5% mais afastada: vidstab com optzoom=0, zoom=5.6, crop=keep (antes ficava ~11% de zoom). Voz com highpass/afftdn/agate/loudnorm.
+Imagem 5% mais afastada: vidstab com optzoom=0, zoom=5.6, crop=keep (antes ficava ~11% de zoom). Voz só com highpass 80 Hz + loudnorm, direto do bruto (v3: o afftdn abafava a voz).
 Palavrão aparece como "p***a" na legenda. 30 fps, 29,4 s (881 quadros).
 
 ## Acervo usado (domínio público, Prelinger Archives via Internet Archive, uso comercial permitido)

@@ -34,7 +34,7 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Não escurecer o dia para fingir noite (reprovado).
 
 ## 5. Áudio
-- Voz: `highpass=f=90,afftdn=nr=24:nf=-40,agate=threshold=0.02:ratio=4:attack=5:release=200,loudnorm`.
+- Voz: só `highpass=f=80,loudnorm=I=-14:TP=-1.5`. **Não usar `afftdn` nem `agate`** (14/12: o redutor de ruído tirava ~7 dB dos agudos de 3 a 12 kHz e deixava a voz "abafada esquisita"; o portão cortava o fim das palavras). O celular dele já grava limpo. Só usar redução de ruído se houver chiado de verdade, bem leve (nr ≤ 6), e comparar o espectro antes/depois.
 - Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
 - Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
 
