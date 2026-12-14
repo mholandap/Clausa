@@ -72,7 +72,7 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
   <!-- P1: advogado -->
   <div class="painel clara" id="p1"><div class="janela"></div>
     <div class="gig" id="p1g" style="top:300px;font-size:200px">ADVOGADO</div>
-    <div class="filme" id="p1f" style="left:150px;top:560px;width:780px;height:600px;transform:rotate(-3deg)"><img data-br="advogado" data-t0="1.2"></div>
+    <div class="filme" id="p1f" style="left:150px;top:560px;width:780px;height:600px;transform:rotate(-3deg)"><img data-br="advogado" data-t0="1.57"></div>
     <div class="p-leg" id="p1l" style="top:1300px"></div>
   </div>
 
@@ -87,27 +87,27 @@ html, body { width:1080px; height:1920px; overflow:hidden; background:#000; }
   <!-- P3: o cliente não entende -->
   <div class="painel escura" id="p3"><div class="janela"></div>
     <div class="p-leg" id="p3l" style="top:300px"></div>
-    <div class="filme" id="p3f" style="left:120px;top:560px;width:840px;height:640px"><img data-br="confuso" data-t0="9.3"></div>
+    <div class="filme" id="p3f" style="left:120px;top:560px;width:840px;height:640px"><img data-br="confuso" data-t0="10.97"></div>
     <div class="gig g-ouro" id="p3g" style="top:1300px;font-size:150px">NÃO ENTENDE</div>
   </div>
 
   <!-- P4: [precisa checar a LGPD] -->
   <div class="painel escura" id="p4">
-    <div id="fundo4"><img data-br="fichas" data-t0="13.05"></div><div class="janela"></div>
+    <div id="fundo4"><img data-br="fichas" data-t0="15.53"></div><div class="janela"></div>
     <div id="p4w" style="position:absolute;left:70px;right:70px;top:640px;font-weight:600;font-size:50px;color:#fff;letter-spacing:.06em">
       <div style="display:flex;justify-content:space-between"><span class="pw">[PRECISA</span><span class="pw">CHECAR</span><span class="pw">A</span></div>
       <div id="p4g" style="font-weight:800;font-size:330px;letter-spacing:-0.03em;line-height:1.05;text-align:center;margin:10px 0;opacity:0;
         background:linear-gradient(100deg,#8C6F3E 0%,#C9B183 35%,#F4E9CF 50%,#C9B183 65%,#8C6F3E 100%) 0% 50%/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">LGPD</div>
       <div style="display:flex;justify-content:space-between;font-size:34px"><span class="pw">LEI</span><span class="pw">GERAL</span><span class="pw">DE</span><span class="pw">PROTEÇÃO</span><span class="pw">DE</span><span class="pw">DADOS]</span></div>
     </div>
-    <div class="filme" id="p4c" style="left:300px;top:1240px;width:480px;height:360px;transform:rotate(4deg)"><img data-br="cartao" data-t0="13.05"></div>
+    <div class="filme" id="p4c" style="left:300px;top:1240px;width:480px;height:360px;transform:rotate(4deg)"><img data-br="cartao" data-t0="15.53"></div>
   </div>
 
   <!-- P5: trabalhei o dia inteiro -->
   <div class="painel escura" id="p5"><div class="janela"></div>
     <div class="p-leg" id="p5l" style="top:270px"></div>
-    <div class="filme" id="p5a" style="left:80px;top:470px;width:700px;height:540px;transform:rotate(-3deg)"><img data-br="relogio" data-t0="14.85"></div>
-    <div class="filme" id="p5b" style="left:500px;top:900px;width:500px;height:390px;transform:rotate(5deg)"><img data-br="computador" data-t0="14.85"></div>
+    <div class="filme" id="p5a" style="left:80px;top:470px;width:700px;height:540px;transform:rotate(-3deg)"><img data-br="relogio" data-t0="17.42"></div>
+    <div class="filme" id="p5b" style="left:500px;top:900px;width:500px;height:390px;transform:rotate(5deg)"><img data-br="computador" data-t0="17.42"></div>
     <div class="gig g-ouro" id="p5g" style="top:1420px;font-size:150px">o dia inteiro.</div>
   </div>
 
@@ -150,19 +150,19 @@ function palavras(alvo, txt) {
 }
 // [início, fim, "palavra@tempo ...", [palavra-chave, tempo, tamanho, dourada?]]
 const FRASES = [
-  [0.0, 1.2, "Cara,@0.0 eu@0.46 pedi@0.52 pra@0.94 um@1.12"],
-  [2.55, 3.6, "e@2.36 ao@2.58 invés@2.66 dele@2.82 me@3.0 dizer@3.14"],
-  [3.6, 4.55, "coisas@3.28 que@3.52 eu@3.68 esperava,@3.82", ["esperava", 3.82, 180, false]],
-  [4.55, 6.05, "tipo:@4.3 porra,@4.6 tá@4.76 legal,@4.86 tá@5.5 top,@5.68", ["tá top", 5.6, 210, false]],
-  [6.05, 7.25, "ele@6.12 me@6.3 disse@6.5 exatamente@6.66", ["exatamente", 6.66, 160, false]],
-  [8.6, 9.3, "Primeiro,@8.84"],
-  [11.2, 13.05, "Segundo,@11.4 todo@12.22 ou@12.26 qualquer@12.3 tipo@12.56 de@12.76 contrato@13.0", ["qualquer contrato", 12.3, 112, false]],
-  [16.45, 17.33, "depois@16.48 de@16.52 muitas@16.64 melhorias.@16.76", ["melhorias", 16.76, 180, false]],
-  [17.33, 18.4, "Cada@17.52 pessoa,@17.74"],
-  [18.4, 19.95, "qualquer,@18.5 sem@18.84 nenhuma@18.9 experiência@19.06 na@19.44 área,@19.64", ["sem experiência", 18.9, 140, false]],
-  [21.15, 22.1, "e@21.12 todo@21.46 tipo@21.62 de@21.82 contrato@22.0"],
+  [0.0, 1.57, "Cara,@0.0 eu@0.48 pedi@0.55 pra@1.29 um@1.48"],
+  [3.51, 4.61, "e@2.79 ao@3.54 invés@3.62 dele@3.79 me@3.98 dizer@4.13"],
+  [4.61, 5.61, "coisas@4.27 que@4.53 eu@4.69 esperava,@4.84", ["esperava", 4.84, 180, false]],
+  [5.61, 7.55, "tipo:@5.35 p***a,@5.66 tá@5.83 legal,@5.94 tá@6.61 top,@6.8", ["tá top", 6.72, 210, false]],
+  [7.55, 8.81, "ele@7.62 me@7.81 disse@8.02 exatamente@8.19", ["exatamente", 8.19, 160, false]],
+  [10.23, 10.97, "Primeiro,@10.48"],
+  [13.41, 15.53, "Segundo,@13.62 todo@14.65 ou@14.69 qualquer@14.74 tipo@15.01 de@15.22 contrato@15.47", ["qualquer contrato", 14.74, 112, false]],
+  [19.11, 20.48, "depois@19.14 de@19.18 muitas@19.31 melhorias.@19.43", ["melhorias", 19.43, 180, false]],
+  [20.48, 21.61, "Cada@20.68 pessoa,@20.92"],
+  [21.61, 23.24, "qualquer,@21.72 sem@22.07 nenhuma@22.14 experiência@22.31 na@22.71 área,@22.92", ["sem experiência", 22.14, 140, false]],
+  [24.91, 25.91, "e@24.87 todo@25.23 tipo@25.4 de@25.61 contrato@25.8"],
 ];
-const PAINEIS = [[1.2, 2.55], [7.25, 8.6], [9.3, 11.2], [13.05, 14.85], [14.85, 16.45], [19.95, 21.15], [22.1, 23.9], [23.9, 99]];
+const PAINEIS = [[1.57, 3.51], [8.81, 10.23], [10.97, 13.41], [15.53, 17.42], [17.42, 19.11], [23.24, 24.91], [25.91, 27.8], [27.8, 99]];
 const box = document.getElementById("legendas");
 const CHAVES = FRASES.filter((f) => f[3]).map((f) => f[3][1]);
 FRASES.forEach(([t0, t1, txt, ch]) => {
@@ -181,8 +181,8 @@ FRASES.forEach(([t0, t1, txt, ch]) => {
       .to(k, { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, fim - 0.3);
   }
 });
-tl.set("#ig", { opacity: 1 }, 0.35).set("#ig", { opacity: 0.2 }, 0.45).set("#ig", { opacity: 1 }, 0.55).set("#ig", { opacity: 0.3 }, 0.62).set("#ig", { opacity: 1 }, 0.7);
-const CORTES = [0, 0.9, 2.39, 4.3, 6.05, 8.56, 11.16, 11.81, 16.45, 17.33, 18.5, 21.11];
+tl.set("#ig", { opacity: 1 }, 0.37).set("#ig", { opacity: 0.2 }, 0.47).set("#ig", { opacity: 1 }, 0.58).set("#ig", { opacity: 0.3 }, 0.65).set("#ig", { opacity: 1 }, 0.74);
+const CORTES = [0, 1.25, 3.34, 5.35, 7.55, 10.19, 13.37, 14.22, 19.11, 20.48, 21.72, 24.86];
 CORTES.forEach((c, i) => tl.set("#cena", { scale: i % 2 ? 1.14 : 1.0 }, c));
 function painel(id, t0, t1) {
   tl.fromTo(id, { y: "100%" }, { y: "0%", duration: 0.38, ease: "power3.out" }, t0)
@@ -195,54 +195,54 @@ function surge(sel, t, d = 0.35, de = { opacity: 0, y: 60, scale: 0.9 }) {
 function legPainel(id, txt) { palavras(document.querySelector(id), txt); }
 
 // P1 advogado
-painel("#p1", 1.2, 2.55);
-surge("#p1f", 1.3, 0.5, { opacity: 0, y: 300, rotation: 10 }); surge("#p1g", 1.3);
-legPainel("#p1l", "um@1.12 *advogado@1.28 testar@1.62 o@1.80 Clausa,@1.86 né?@2.20");
+painel("#p1", 1.57, 3.51);
+surge("#p1f", 1.67, 0.5, { opacity: 0, y: 300, rotation: 10 }); surge("#p1g", 1.67);
+legPainel("#p1l", "um@1.48 *advogado@1.65 testar@2.01 o@2.2 Clausa,@2.26 né?@2.62");
 // P2 2 coisas
-painel("#p2", 7.25, 8.6);
-legPainel("#p2l", "essas@7.3 *duas@7.54 coisas@7.76 essenciais.@8.12");
-tl.fromTo("#p2n", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 7.52);
-surge("#p2g", 7.76, 0.3); surge("#p2o", 8.1, 0.3);
+painel("#p2", 8.81, 10.23);
+legPainel("#p2l", "essas@8.86 *duas@9.12 coisas@9.35 essenciais.@9.73");
+tl.fromTo("#p2n", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 9.09);
+surge("#p2g", 9.35, 0.3); surge("#p2o", 9.71, 0.3);
 // P3 não entende
-painel("#p3", 9.3, 11.2);
-legPainel("#p3l", "o@9.4 *cliente@9.45 não@9.78 entende@9.98 o@10.38 relatório@10.5 *técnico.@10.84");
-surge("#p3f", 9.4, 0.5, { opacity: 0, y: 200, scale: 0.85 });
-tl.fromTo("#p3g", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 9.96);
+painel("#p3", 10.97, 13.41);
+legPainel("#p3l", "o@11.07 *cliente@11.13 não@11.47 entende@11.68 o@12.11 relatório@12.23 *técnico.@12.59");
+surge("#p3f", 11.07, 0.5, { opacity: 0, y: 200, scale: 0.85 });
+tl.fromTo("#p3g", { opacity: 0, scale: 1.3, filter: "blur(16px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power3.out" }, 11.66);
 // P4 LGPD
-painel("#p4", 13.05, 14.85);
+painel("#p4", 15.53, 17.42);
 const pw = document.querySelectorAll("#p4 .pw");
-[13.2, 13.62, 13.95, 14.4, 14.45, 14.5, 14.55, 14.6, 14.65].forEach((t, i) => pw[i] && tl.from(pw[i], { opacity: 0, duration: 0.12 }, t));
-tl.fromTo("#p4g", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 14.22)
-  .to("#p4g", { backgroundPosition: "100% 50%", duration: 0.9, ease: "none" }, 14.4);
-surge("#p4c", 13.3, 0.5, { opacity: 0, y: 300, rotation: 15 });
+[15.68, 16.13, 16.47, 16.95, 17.0, 17.05, 17.11, 17.16, 17.21].forEach((t, i) => pw[i] && tl.from(pw[i], { opacity: 0, duration: 0.12 }, t));
+tl.fromTo("#p4g", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 16.76)
+  .to("#p4g", { backgroundPosition: "100% 50%", duration: 0.9, ease: "none" }, 16.95);
+surge("#p4c", 15.79, 0.5, { opacity: 0, y: 300, rotation: 15 });
 // P5 dia inteiro
-painel("#p5", 14.85, 16.45);
-legPainel("#p5l", "Trabalhei@15.18 o@15.58 *dia@15.62 *inteiro@15.78 nisso,@15.98");
-surge("#p5a", 14.95, 0.5, { opacity: 0, y: 200, scale: 0.85 }); surge("#p5b", 15.2, 0.5, { opacity: 0, y: 300, rotation: 15 });
-tl.fromTo("#p5g", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 15.6);
+painel("#p5", 17.42, 19.11);
+legPainel("#p5l", "Trabalhei@17.77 o@18.19 *dia@18.23 *inteiro@18.4 nisso,@18.61");
+surge("#p5a", 17.53, 0.5, { opacity: 0, y: 200, scale: 0.85 }); surge("#p5b", 17.79, 0.5, { opacity: 0, y: 300, rotation: 15 });
+tl.fromTo("#p5g", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 18.21);
 // P6 qualquer pessoa entende
-painel("#p6", 19.95, 21.15);
-surge("#p6c", 20.0, 0.5, { opacity: 0, y: 300, rotation: -12 }); surge("#p6g", 20.05, 0.3); surge("#p6o", 20.1, 0.3);
-legPainel("#p6l", "entende@20.04 o@20.16 que@20.24 o@20.32 *contrato@20.56 quer@20.68 dizer@20.84");
+painel("#p6", 23.24, 24.91);
+surge("#p6c", 23.29, 0.5, { opacity: 0, y: 300, rotation: -12 }); surge("#p6g", 23.35, 0.3); surge("#p6o", 23.4, 0.3);
+legPainel("#p6l", "entende@23.34 o@23.46 que@23.55 o@23.63 *contrato@23.88 quer@24.01 dizer@24.18");
 // P7 checklist
-painel("#p7", 22.1, 23.9);
-surge("#p7a", 22.2, 0.5, { opacity: 0, y: 300, rotation: -20 }); surge("#p7b", 22.32, 0.5, { opacity: 0, y: 300 }); surge("#p7c", 22.44, 0.5, { opacity: 0, y: 300, rotation: 20 });
-tl.fromTo("#p7g", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 22.9);
-surge("#p7o", 23.48, 0.3);
-legPainel("#p7l", "passa@22.4 pelo@22.72 *checklist@22.92 da@23.34 *LGPD.@23.5");
+painel("#p7", 25.91, 27.8);
+surge("#p7a", 26.01, 0.5, { opacity: 0, y: 300, rotation: -20 }); surge("#p7b", 26.14, 0.5, { opacity: 0, y: 300 }); surge("#p7c", 26.26, 0.5, { opacity: 0, y: 300, rotation: 20 });
+tl.fromTo("#p7g", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 26.75);
+surge("#p7o", 27.36, 0.3);
+legPainel("#p7l", "passa@26.22 pelo@26.56 *checklist@26.77 da@27.21 *LGPD.@27.38");
 // final
-tl.to("#fim", { opacity: 1, duration: 0.25 }, 23.9)
-  .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 24.05)
-  .to("#ig", { opacity: 0, duration: 0.1 }, 23.9);
+tl.to("#fim", { opacity: 1, duration: 0.25 }, 27.8)
+  .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 27.96)
+  .to("#ig", { opacity: 0, duration: 0.1 }, 27.8);
 tl.seek(0);
 
 // quadros do acervo e do vídeo base (sequências de imagens)
 const BR = { advogado: 120, confuso: 120, fichas: 120, relogio: 120, computador: 120, cartao: 120 };
-window.DUR = 25.5;
+window.DUR = 29.37;
 window.render = async function (t) {
   tl.seek(t);
   const imgs = [];
-  const b = document.getElementById("base"); const fb = Math.min(765, Math.floor(t * 30) + 1);
+  const b = document.getElementById("base"); const fb = Math.min(882, Math.floor(t * 30) + 1);
   b.src = "base/f" + String(fb).padStart(4, "0") + ".jpg"; imgs.push(b);
   document.querySelectorAll("img[data-br]").forEach((im) => {
     const n = BR[im.dataset.br]; const f = Math.max(1, Math.min(n, Math.floor((t - +im.dataset.t0) * 30) + 1));
