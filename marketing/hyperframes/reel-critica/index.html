@@ -161,13 +161,13 @@ const FRASES = [
   [20.48, 21.61, "Cada@20.68 pessoa,@20.92"],
   [21.61, 23.24, "qualquer,@21.72 sem@22.07 nenhuma@22.14 experiência@22.31 na@22.71 área,@22.92", ["sem experiência", 22.14, 140, false]],
   [24.91, 25.91, "e@24.87 todo@25.23 tipo@25.4 de@25.61 contrato@25.8"],
-  [27.80, 29.13, "Fica@27.78 com@28.02 aquela@28.12 lição,@28.35 né?@29.03"],
-  [29.13, 30.35, "Elogiar@29.15 é@29.49 muito@29.55 bom.@29.81", ["elogiar", 29.15, 190, false]],
-  [30.35, 32.44, "Receber@30.37 elogio@30.63 é@30.96 muito@31.07 bom.@31.26"],
-  [32.44, 33.76, "Só@32.46 que@32.65 quem@32.84 te@33.03 diz@33.22 a@33.36 verdade@33.49", ["a verdade", 33.49, 190, false]],
-  [33.76, 36.15, "é@33.78 o@33.89 que@33.97 realmente@34.08 te@34.48 faz@34.65 crescer.@34.77", ["crescer", 34.77, 210, false]],
+  [27.80, 29.50, "E@28.09 aí@28.17 fica@28.28 aquela@28.45 lição,@28.70 né?@29.14"],
+  [29.50, 30.28, "Elogio@29.54 é@29.86 muito@29.94 bom@30.09", ["elogio", 29.54, 190, false]],
+  [30.28, 31.27, "porque@30.32 amacia@30.49 o@30.99 teu@31.00 ego,@31.04"],
+  [31.27, 32.93, "mas@31.31 feedback@32.15", ["feedback", 32.15, 190, false]],
+  [32.93, 34.78, "é@32.97 o@33.32 que@33.41 te@33.43 faz@33.58 crescer@33.69 de@34.09 verdade.@34.17", ["crescer", 33.69, 210, false]],
 ];
-const PAINEIS = [[1.57, 3.51], [8.81, 10.23], [10.97, 13.41], [15.53, 17.42], [17.42, 19.11], [23.24, 24.91], [25.91, 27.8], [35.2, 99]];
+const PAINEIS = [[1.57, 3.51], [8.81, 10.23], [10.97, 13.41], [15.53, 17.42], [17.42, 19.11], [23.24, 24.91], [25.91, 27.8], [34.78, 99]];
 const box = document.getElementById("legendas");
 const CHAVES = FRASES.filter((f) => f[3]).map((f) => f[3][1]);
 FRASES.forEach(([t0, t1, txt, ch]) => {
@@ -187,7 +187,7 @@ FRASES.forEach(([t0, t1, txt, ch]) => {
   }
 });
 tl.set("#ig", { opacity: 1 }, 0.37).set("#ig", { opacity: 0.2 }, 0.47).set("#ig", { opacity: 1 }, 0.58).set("#ig", { opacity: 0.3 }, 0.65).set("#ig", { opacity: 1 }, 0.74);
-const CORTES = [0, 1.25, 3.34, 5.35, 7.55, 10.19, 13.37, 14.22, 19.11, 20.48, 21.72, 24.86, 27.8, 32.31];
+const CORTES = [0, 1.25, 3.34, 5.35, 7.55, 10.19, 13.37, 14.22, 19.11, 20.48, 21.72, 24.86, 27.8, 32.07];
 CORTES.forEach((c, i) => tl.set("#cena", { scale: i % 2 ? 1.14 : 1.0 }, c));
 function painel(id, t0, t1) {
   tl.fromTo(id, { y: "100%" }, { y: "0%", duration: 0.38, ease: "power3.out" }, t0)
@@ -236,18 +236,18 @@ tl.fromTo("#p7g", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 
 surge("#p7o", 27.36, 0.3);
 legPainel("#p7l", "passa@26.22 pelo@26.56 *checklist@26.77 da@27.21 *LGPD.@27.38");
 // final
-tl.to("#fim", { opacity: 1, duration: 0.25 }, 35.2)
-  .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 35.36)
-  .to("#ig", { opacity: 0, duration: 0.1 }, 35.2);
+tl.to("#fim", { opacity: 1, duration: 0.25 }, 34.78)
+  .fromTo("#figi", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, 34.94)
+  .to("#ig", { opacity: 0, duration: 0.1 }, 34.78);
 tl.seek(0);
 
 // quadros do acervo e do vídeo base (sequências de imagens)
 const BR = { advogado: 120, confuso: 120, fichas: 120, relogio: 120, computador: 120, cartao: 120 };
-window.DUR = 36.86;
+window.DUR = 36.44;
 window.render = async function (t) {
   tl.seek(t);
   const imgs = [];
-  const b = document.getElementById("base"); const fb = Math.min(1056, Math.floor(t * 30) + 1);
+  const b = document.getElementById("base"); const fb = Math.min(1042, Math.floor(t * 30) + 1);
   b.src = "base/f" + String(fb).padStart(4, "0") + ".jpg"; imgs.push(b);
   document.querySelectorAll("img[data-br]").forEach((im) => {
     const n = BR[im.dataset.br]; const f = Math.max(1, Math.min(n, Math.floor((t - +im.dataset.t0) * 30) + 1));
