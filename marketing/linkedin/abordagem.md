@@ -28,6 +28,15 @@ Comece pelas **~40 conexões que já chegaram sozinhas**: elas já demonstraram 
 
 ## 3. Modelos de mensagem
 
+> **Atualizado em 14/12:** a primeira mensagem para advogado agora é **pedir opinião, sem vender** (ver o modelo "A0" logo abaixo). Mensagem curta apresentando o app e pedindo para "mostrar rapidinho" soou como IA e recebeu "não tenho interesse".
+
+### A0. Primeira mensagem para advogado (padrão atual)
+
+> Oi, [Nome]! Li seu post sobre [assunto] e [o que achou de verdade, em 1 frase concreta].
+> Estou construindo uma ferramenta que ajuda a revisar contratos e queria ouvir quem trabalha com isso: [UMA pergunta sobre o dia a dia, ex.: "qual cláusula mais te dá dor de cabeça em contrato de crédito?"].
+
+Sem nome do app, sem recursos, sem link, sem "posso te mostrar". O Clausa entra só quando a pessoa responder.
+
 Sempre trocar o que está entre [colchetes] por algo **real** do perfil da pessoa. Se não houver nada específico para citar, não mande.
 
 ### A. Convite com nota (até 200 caracteres)
