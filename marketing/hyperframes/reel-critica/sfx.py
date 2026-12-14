@@ -17,7 +17,7 @@ def carimbo(d=0.4):
     return nrm(np.sin(2*np.pi*(90+60*np.exp(-t*40))*t)*np.exp(-t*14)+0.6*lpf(rng.standard_normal(n),1800)*np.exp(-t*40))
 def pop(d=0.12):
     n=int(SR*d);t=np.arange(n)/SR;return nrm(np.sin(2*np.pi*(700-2500*t)*t)*np.exp(-t*40))
-voz=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','base3.mkv','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.int16).astype(float)/32768
+voz=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','base4.mkv','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,np.int16).astype(float)/32768
 N=int(29.4*SR);out=np.zeros(N);out[:len(voz)]=voz[:N]
 def add(t,s,g):
     i=int(t*SR);j=min(N,i+len(s));out[i:j]+=s[:j-i]*g
