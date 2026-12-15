@@ -1,0 +1,146 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel "30 dias" (15/12): estilo cinematográfico. Base = falas do Pedro + apoio (caderno, caneta, teclado).
+     Camadas: base · palavras gigantes ATRÁS (#atras) · pessoa recortada pela máscara (#fg) · painéis, telas e legendas na frente. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=JetBrains+Mono:wght@500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+:root{--ouro:#C9B183;--ouro2:#8C6F3E;--marinho:#0A1322;--papel:#EEE9DF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Source Serif 4",serif}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+
+#atras,#frente{position:absolute;inset:0;pointer-events:none}
+.gig{font-variant-numeric:lining-nums;position:absolute;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--papel);line-height:.85;opacity:0;letter-spacing:.01em}
+.gig.ouro{background:linear-gradient(180deg,#F4E9CF 0%,#C9B183 55%,#8C6F3E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chave{position:absolute;left:0;right:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;color:var(--papel);line-height:.9;opacity:0;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.chave.ouro{color:var(--ouro)}
+#leg{position:absolute;left:70px;right:70px;top:1360px;text-align:center;font-weight:600;font-size:60px;line-height:1.18;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+#leg .w{display:inline-block;margin:0 .12em;opacity:.28}
+#fonte{position:absolute;left:0;right:0;top:1520px;text-align:center;font:500 28px "Source Serif 4",serif;color:rgba(238,233,223,.85);opacity:0;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+/* painel política de privacidade */
+#pol{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 40%,#16243B,#070D18 80%);opacity:0;overflow:hidden}
+#poltxt{position:absolute;left:110px;right:110px;top:0;font:500 25px/1.55 "Source Serif 4",serif;color:rgba(238,233,223,.55)}
+#poltxt h2{font:700 54px "Cormorant Garamond",serif;color:var(--papel);margin:0 0 30px}
+#poltxt h3{font:600 30px "Source Serif 4",serif;color:rgba(238,233,223,.8);margin:34px 0 10px}
+#aceito{position:absolute;left:150px;right:150px;top:1580px;height:120px;border-radius:22px;background:#0F1B2E;border:2px solid rgba(201,177,131,.6);display:flex;align-items:center;gap:26px;padding:0 34px;font:600 40px "Source Serif 4",serif;color:var(--papel);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+#caixa{width:56px;height:56px;border-radius:12px;border:3px solid var(--ouro);display:flex;align-items:center;justify-content:center;flex:none}
+#check{width:34px;height:34px;opacity:0}
+/* telas do app */
+.tela{position:absolute;border-radius:26px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 2px rgba(201,177,131,.35);opacity:0;background:#0F1B2E}
+.tela img{display:block;width:100%}
+/* cartões */
+.card{position:absolute;left:140px;right:140px;height:150px;border-radius:24px;background:rgba(10,19,34,.92);border:2px solid rgba(201,177,131,.7);display:flex;align-items:center;gap:28px;padding:0 40px;opacity:0;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.card b{font:700 64px "Cormorant Garamond",serif;color:var(--papel);letter-spacing:.02em}
+.card i{font:500 22px "JetBrains Mono",monospace;font-style:normal;color:#0A1322;background:#E4A3A3;border-radius:99px;padding:6px 16px;letter-spacing:.05em}
+#ig{position:absolute;right:64px;top:300px;font:500 26px "JetBrains Mono",monospace;letter-spacing:2px;color:#fff;opacity:0;text-shadow:0 2px 3px rgba(0,0,0,.6)}
+#fim{position:absolute;inset:0;background:#000;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+#fim svg{width:110px;height:110px;color:var(--ouro)}
+#fim span{font:500 34px "JetBrains Mono",monospace;letter-spacing:3px;color:#fff}
+</style></head><body>
+<div id="root">
+  <img id="base" class="full" src="base/f0001.jpg">
+  <div id="atras">
+    <div class="gig ouro" id="g30" style="top:172px;font-size:250px;white-space:nowrap">30 DIAS</div>
+    <div class="gig" id="gcl" style="top:60px;font-size:250px">CLAUSA</div>
+    <div class="gig ouro" id="g30b" style="top:172px;font-size:250px;white-space:nowrap">30 DIAS</div>
+  </div>
+  <img id="fg" class="full" src="base/f0001.jpg">
+  <div id="frente">
+    <div id="pol"><div id="poltxt"></div>
+      <div id="aceito"><div id="caixa"><svg id="check" viewBox="0 0 24 24" fill="none" stroke="#C9B183" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>Li e aceito os termos</div>
+    </div>
+    <div class="tela" id="tPlacar" style="left:150px;top:120px;width:780px"><img src="t-placar.png"></div>
+    <div class="tela" id="tResumo" style="left:-70px;top:640px;width:520px"><img src="t-resumo.png"></div>
+    <div class="tela" id="tMulta" style="left:590px;top:860px;width:540px"><img src="t-multa.png"></div>
+    <div class="card" id="c1" style="top:520px"><i>RISCO</i><b>MULTA</b></div>
+    <div class="card" id="c2" style="top:700px"><i>RISCO</i><b>RENOVAÇÃO AUTOMÁTICA</b></div>
+    <div class="card" id="c3" style="top:880px"><i>RISCO</i><b>FORO</b></div>
+    <div class="chave" id="kNing" style="top:760px;font-size:170px">NINGUÉM<br>LÊ.</div>
+    <div class="chave" id="kAlu" style="top:820px;font-size:190px">ALUGUEL</div>
+    <div class="chave" id="kEmp" style="top:820px;font-size:190px">EMPREGO</div>
+    <div class="chave" id="kFor" style="top:830px;font-size:132px">FORNECEDOR</div>
+    <div class="chave ouro" id="kEsc" style="top:760px;font-size:180px">NO<br>ESCURO.</div>
+    <div class="chave" id="kNoi" style="top:700px;font-size:200px">NOITES</div>
+    <div id="leg"></div>
+    <div id="fonte">≈ 244 horas por ano · McDonald e Cranor (2008)</div>
+    <div id="ig">@PEDROM.HOLANDA</div>
+    <div id="fim"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg><span>@PEDROM.HOLANDA</span></div>
+  </div>
+</div>
+<script>
+const S=D.segs,V=D.V,FPS=30,FALA=D.dur,DUR=FALA+1.5;window.DUR=DUR;
+const T=(i,s)=>S[i].off+(s-S[i].a)/V;           // tempo no bruto -> tempo no vídeo
+const W=(i,k)=>T(i,S[i].w[k].t0), WE=(i,k)=>T(i,S[i].w[k].t1);
+// texto exibido de cada palavra (corrige o Whisper); "" esconde
+const TXT=[
+ "Para|você|ler|as|políticas|de|privacidade|que|você|aceita,|você|precisaria|de|cerca|de|30|dias|por|ano.",
+ "Só|que|ninguém|lê|isso.|Nem|eu,||pra|falar|a|verdade.",
+ "|Contrato||de|de|verdade:|aluguel,|emprego,|fornecedor…|você|não|pode|assinar|no|escuro.",
+ "Só|que|aí,|uma|cláusula|escondida|custa|muito|caro.",
+ "Eu|passei|noites|construindo|um|aplicativo|para|poder|solucionar|esse|problema.",
+ "Ele|lê|o contrato,|aponta|o|que|merece|atenção|e|te|mostra|o|risco.|Ele|se|chama|Clausa.",
+ "Lê|o|seu|contrato|antes|de|você|assinar.|Até|porque|um|mês|ninguém|tem."].map(x=>x.split('|'));
+TXT[2]=["","Contrato","","","de","verdade:","aluguel,","emprego,","fornecedor…","você","não","pode","assinar","no","escuro."];
+// frases: [segmento, primeira palavra, última palavra]
+const FR=[[0,0,3],[0,4,6],[0,7,9],[0,10,14],[0,15,18],[1,0,4],[1,5,11],[2,0,5],[2,6,6],[2,7,7],[2,8,8],[2,9,12],[2,13,14],[3,0,2],[3,3,5],[3,6,8],[4,0,3],[4,4,6],[4,7,10],[5,0,2],[5,3,7],[5,8,12],[5,13,16],[6,0,3],[6,4,7],[6,8,11],[6,12,13]];
+// frases escondidas (quando a palavra-chave gigante fala por elas)
+const ESCONDE=new Set(['1,0','2,6','2,7','2,8','2,13','4,0']);
+// política fictícia (texto genérico)
+const P=["Ao utilizar nossos serviços, você concorda com a coleta, o armazenamento e o tratamento de dados pessoais nos termos desta Política.","Coletamos informações fornecidas por você, informações geradas pelo uso dos serviços e informações recebidas de terceiros parceiros.","Os dados poderão ser compartilhados com empresas do mesmo grupo, prestadores de serviço e parceiros comerciais, no Brasil ou no exterior.","Utilizamos cookies e tecnologias semelhantes para personalizar conteúdo, medir audiência e exibir publicidade.","Esta Política poderá ser alterada a qualquer momento, e a versão atualizada passa a valer a partir da sua publicação."];
+let h='<h2>Política de Privacidade</h2>';for(let k=0;k<5;k++){['1. Definições','2. Dados coletados','3. Finalidades','4. Compartilhamento','5. Cookies','6. Retenção','7. Transferência internacional','8. Direitos do titular','9. Alterações'].forEach((t,j)=>{h+='<h3>'+(k*9+j+1)+'. '+t.replace(/^\d+\. /,'')+'</h3><p>'+P[(k+j)%5]+' '+P[(k+j+2)%5]+'</p>'})}
+document.getElementById('poltxt').innerHTML=h;
+
+const tl=gsap.timeline({paused:true});const $=id=>document.getElementById(id);
+const on=(id,t0,t1,de={},a={},inD=.18,outD=.18,ate={})=>{tl.fromTo('#'+id,Object.assign({opacity:0},de),Object.assign({opacity:1,duration:inD,ease:'power2.out'},a),t0);tl.to('#'+id,Object.assign({opacity:0,duration:outD,ease:'power2.in'},ate),t1-outD)};
+// @ no começo
+tl.fromTo('#ig',{opacity:0},{opacity:1,duration:.15},0.1);tl.to('#ig',{opacity:0,duration:.2},2.6);
+// 1. política de privacidade rolando + "Li e aceito"
+on('pol',W(0,4)-.05,W(0,10)-.02,{},{},.12,.12);
+tl.fromTo('#poltxt',{y:160},{y:-4200,duration:W(0,10)-W(0,4),ease:'power1.in'},W(0,4)-.05);
+tl.fromTo('#check',{opacity:0,scale:.3},{opacity:1,scale:1,duration:.15,ease:'back.out(3)'},W(0,9));
+// 30 DIAS atrás
+on('g30',W(0,15)-.05,T(1,0.9),{y:60,scale:.94},{y:0,scale:1,duration:.4},.4,.15);
+on('fonte',W(0,15)+.3,T(1,0.9),{},{},.3,.15);
+// palavras-chave sobre o apoio
+on('kNing',W(1,2),T(1,2.05),{scale:1.15},{scale:1,duration:.25},.2,.12);
+on('kAlu',T(2,2.28),T(2,3.12),{scale:1.12},{scale:1},.12,.06);
+on('kEmp',T(2,3.12),T(2,3.56),{scale:1.12},{scale:1},.1,.06);
+on('kFor',T(2,3.56),T(2,4.80),{scale:1.12},{scale:1},.12,.08);
+on('kEsc',W(2,13)-.05,T(2,6.90),{y:30},{y:0,duration:.3},.25,.12);
+// cartões de risco sobre as folhas
+[['c1',0],['c2',1],['c3',2]].forEach(([id,k])=>{tl.fromTo('#'+id,{opacity:0,x:-260},{opacity:1,x:0,duration:.28,ease:'power3.out'},T(3,2.55)+k*.42);tl.to('#'+id,{opacity:0,x:200,duration:.18},T(3,4.15)-.2)});
+on('kNoi',W(4,2)-.1,T(4,2.0),{scale:1.1},{scale:1,duration:.4},.25,.1);
+// telas do app em volta (atrás dele) e o card de multa na frente
+on('tPlacar',W(5,1)-.1,W(5,14),{y:-60,rotationX:28,transformPerspective:1400},{y:0,rotationX:18,transformPerspective:1400,duration:.5},.45,.2,{y:-120});
+on('tResumo',W(5,3)-.1,W(5,14),{x:-80,rotationY:34,transformPerspective:1400},{x:0,rotationY:24,transformPerspective:1400,duration:.5},.45,.2,{y:-120});
+on('tMulta',W(5,8)-.1,W(5,14),{x:80,rotationY:-34,transformPerspective:1400},{x:0,rotationY:-24,transformPerspective:1400,duration:.45},.4,.2,{y:-160});
+tl.to(['#tPlacar','#tResumo'],{y:'-=40',duration:W(5,13)-W(5,3),ease:'none'},W(5,3)+.4);
+// CLAUSA atrás
+on('gcl',W(5,16)-.08,S[5].off+(S[5].b-S[5].a)/V,{y:50,scale:.94},{y:0,scale:1,duration:.4},.35,.12);
+// 30 DIAS de novo no "um mês ninguém tem" (fecha em loop com o começo)
+on('g30b',W(6,10)-.05,FALA,{y:60,scale:.94},{y:0,scale:1,duration:.4},.35,.01);
+// final preto
+tl.to('#fim',{opacity:1,duration:.01},FALA);
+tl.set({},{},DUR);
+
+// legenda palavra por palavra
+const leg=$('leg');let frAtual=-1;
+function legenda(t){let f=-1;for(let k=0;k<FR.length;k++){const [i,a,b]=FR[k];const t0=W(i,a)-.08;const nx=FR[k+1];const t1=Math.min(nx?W(nx[0],nx[1])-.08:FALA,WE(i,b)+.6);if(t>=t0&&t<t1){f=k;break}}
+  if(f<0||ESCONDE.has(FR[f][0]+','+FR[f][1])){leg.innerHTML='';frAtual=-1;return}
+  const [i,a,b]=FR[f];if(f!==frAtual){leg.innerHTML=TXT[i].slice(a,b+1).map((x,k)=>x?'<span class="w" data-k="'+(a+k)+'">'+x+'</span>':'').join(' ');frAtual=f}
+  leg.querySelectorAll('.w').forEach(e=>{e.style.opacity=t>=W(i,+e.dataset.k)-.04?1:.28})}
+const br=BR.map(x=>[x[2],x[3]]);
+const base=$('base'),fg=$('fg');
+const zoomF=t=>{let f=0;for(let k=0;k<FR.length;k++){const [i,a]=FR[k];if(t>=W(i,a)-.08)f=k}return f%2?1.07:1};
+window.render=async t=>{tl.seek(t);legenda(Math.min(t,FALA-.001));
+  const z=zoomF(t);base.style.transform=fg.style.transform='scale('+z+')';base.style.transformOrigin=fg.style.transformOrigin='50% 30%';
+  const n=String(Math.min(Math.round(t*FPS),1191)+1).padStart(4,'0');
+  const emBr=br.some(([a,b])=>t>=a&&t<b);
+  base.src='base/f'+n+'.jpg';
+  const usaFg=!emBr&&t<FALA;fg.style.display=usaFg?'block':'none';
+  if(usaFg)fg.src='fgw/f'+n+'.webp';
+  await Promise.all([base.decode().catch(()=>{}),usaFg?fg.decode().catch(()=>{}):0]);};
+window.pronto=document.fonts.ready;
+</script></body></html>
