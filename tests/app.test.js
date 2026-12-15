@@ -62,6 +62,10 @@ test('checklist de LGPD reconhece finalidade e subcontratados sem a palavra exat
   const itens=await p.$$eval('.lgpd .li',l=>l.map(x=>x.textContent));
   assert.match(itens.find(x=>/finalidade/.test(x)),/✓/);assert.match(itens.find(x=>/suboperadores/.test(x)),/✓/);
   assert.match(await p.$eval('.lgpd summary',x=>x.innerText),/6 de 12/);
+  // prazos com o nome certo: vigência não é aviso; "não sanado em 15 dias" é prazo para corrigir
+  const r=await p.$eval('.resumo',x=>x.innerText);
+  assert.match(r,/12 meses: duração \(renova sozinho\)/);assert.match(r,/12 meses: permanência mínima/);
+  assert.match(r,/60 dias: aviso para encerrar/);assert.match(r,/15 dias: prazo para corrigir a falha/);
   await p.context().close();
 });
 
