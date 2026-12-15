@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612111326">
+<meta name="clausa-versao" content="202612150930">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -605,11 +605,15 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     return {aplica:aplica,ok:ok,itens:itens};
   }
   function tipoPrazo(t){
-    if(/renova|prorroga/i.test(t))return "aviso para não renovar";
-    if(/rescis|rescindi|resili|denúncia/i.test(t))return "aviso para encerrar o contrato";
+    var av=/aviso|anteced|notifica[çc][ãa]o pr[ée]via|manifesta[çc][ãa]o em contr[áa]rio/i.test(t);
+    if(/n[ãa]o sanad|para sanar|sanar a|corrigi|regulariz/i.test(t))return "prazo para corrigir a falha";
+    if(/perman[êe]ncia|fidelidade|car[êe]ncia/i.test(t))return "permanência mínima";
+    if(av&&/renova|prorroga/i.test(t))return "aviso para não renovar";
+    if(av&&/cancel|rescis|rescindi|resili|den[úu]ncia|encerr/i.test(t))return "aviso para encerrar o contrato";
     if(/incidente|vazamento/i.test(t))return "avisar incidente de dados";
     if(/pagamento|vencimento|pagar/i.test(t))return "pagamento";
-    if(/vig[êe]ncia|vigorar/i.test(t))return "duração do contrato";
+    if(/vig[êe]ncia|vigorar/i.test(t))return /renova|prorroga/i.test(t)?"duração (renova sozinho)":"duração do contrato";
+    if(/rescis|rescindi|resili|den[úu]ncia/i.test(t))return "prazo ligado ao fim do contrato";
     if(/sigilo|confidencial/i.test(t))return "sigilo depois do fim";
     if(/garantia/i.test(t))return "garantia";
     return "prazo";
