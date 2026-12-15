@@ -159,6 +159,43 @@ test('login: senha errada avisa em português; senha certa abre o app',async()=>
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+// "Supabase" falso com verificação em duas etapas (TOTP)
+const mockMfa=(nivel)=>`window.__mfa=[];window.supabase={createClient:()=>{const b={select(){return b},order(){return b},eq(){return b},maybeSingle(){return b},single(){return b},upsert(){return b},insert(){return b},delete(){return b},then(ok,er){return Promise.resolve({data:[],error:null}).then(ok,er)}};
+  let aal='${nivel}',fatores=aal==='nenhum'?[]:[{id:'f1',factor_type:'totp',status:'verified'}];
+  return {auth:{getSession:async()=>({data:{session:{user:{id:'u1',email:'teste@exemplo.com',user_metadata:{}},access_token:'t'}}}),signOut:async()=>({}),refreshSession:async()=>({}),
+    mfa:{getAuthenticatorAssuranceLevel:async()=>({data:{currentLevel:aal==='aal2'?'aal2':'aal1',nextLevel:fatores.some(f=>f.status==='verified')?'aal2':'aal1'}}),
+      listFactors:async()=>({data:{all:fatores,totp:fatores.filter(f=>f.status==='verified')}}),
+      enroll:async()=>{fatores.push({id:'f2',factor_type:'totp',status:'unverified'});return {data:{id:'f2',totp:{qr_code:'data:image/svg+xml;utf-8,<svg xmlns="http://www.w3.org/2000/svg"/>',secret:'SEGREDO123'}}}},
+      unenroll:async({factorId})=>{fatores=fatores.filter(f=>f.id!==factorId);window.__mfa.push('unenroll');return {data:{}}},
+      challengeAndVerify:async({factorId,code})=>{window.__mfa.push(code);if(code!=='123456')return {error:{message:'Invalid TOTP code entered'}};fatores.forEach(f=>{if(f.id===factorId)f.status='verified'});aal='aal2';return {data:{}}}}},
+    from:()=>b,rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}}}};`;
+async function paginaMfa(nivel){const c=await nav.newContext({viewport:{width:1300,height:900}});await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mockMfa(nivel)}));const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p}
+
+test('duas etapas: só a senha não abre o app; código errado avisa, código certo entra',async()=>{
+  const p=await paginaMfa('aal1');
+  await p.goto(srv.url+'/app.html');await p.waitForURL(/entrar\.html\?codigo=1/,{timeout:8000});
+  await p.waitForSelector('#cod');
+  await p.fill('#cod','111111');await p.click('#f-cod .btn');
+  await p.waitForFunction(()=>/não confere/.test(document.getElementById('err-cod').textContent));
+  await p.fill('#cod','123456');await p.click('#f-cod .btn');
+  await p.waitForURL(/app\.html/,{timeout:8000});
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('duas etapas: ligar pelo menu (QR, código errado pede de novo, código certo liga)',async()=>{
+  const p=await paginaMfa('nenhum');
+  await p.goto(srv.url+'/app.html');await p.waitForTimeout(500);
+  await p.click('#fmbtn');await p.click('#open2fa');
+  await p.waitForSelector('#modal.open img[alt^="Código QR"]');
+  assert.match(await p.$eval('#mtxt',x=>x.textContent),/SEGREDO123/);
+  await p.fill('#minp','999999');await p.click('#mok');
+  await p.waitForFunction(()=>/não confere/.test(document.getElementById('mtxt').textContent));
+  await p.fill('#minp','123456');await p.click('#mok');
+  await p.waitForFunction(()=>/ligada ✓/.test(document.getElementById('mttl').textContent));
+  assert.deepEqual(await p.evaluate(()=>window.__mfa),['999999','123456']);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('celular: sem rolagem para o lado no app, no login e no site',async()=>{
   const p=await pagina({...devices['Pixel 7']});
   for(const u of ['/app.html','/entrar.html','/index.html','/seguranca.html']){await p.goto(srv.url+u);await p.waitForTimeout(400);

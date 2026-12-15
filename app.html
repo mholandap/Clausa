@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612151600">
+<meta name="clausa-versao" content="202612151730">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -305,6 +305,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       <button type="button" data-instalar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar app</button>
       <button type="button" class="sigilo" id="sigilo" hidden></button>
       <button type="button" id="openesc" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg><span id="escrot">Escritório</span></button>
+      <button type="button" id="open2fa" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 6h4M12 17h.01"/></svg>Verificação em duas etapas</button>
       <button id="openrules"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Regras e modelos</button>
       <a href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Voltar ao site</a>
       </div>
@@ -1328,17 +1329,62 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   // conta / nuvem: se estiver logado, carrega os contratos da nuvem
   if(sb){
     sb.auth.getSession().then(function(r){
-      user=(r.data&&r.data.session)?r.data.session.user:null;
+      var ses=r.data&&r.data.session;
+      // verificação em duas etapas: senha certa sem o código ainda não abre a conta
+      if(!ses||!sb.auth.mfa)return ses;
+      return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(a){var d=a.data||{};
+        if(d.nextLevel==="aal2"&&d.currentLevel!=="aal2"){location.replace("entrar.html?codigo=1");return new Promise(function(){})}
+        return ses},function(){return ses});
+    }).then(function(ses){
+      user=ses?ses.user:null;
       if(user)NAME=firstName(user);
       renderAccount();
       renderMain();
       if(user)loadCloud();
       byId("openesc").hidden=!user;
+      byId("open2fa").hidden=!(user&&sb.auth.mfa);
       carregaEscritorio().then(processaConvite);
     });
   }else{
     renderAccount();
   }
+
+  // ---------- Verificação em duas etapas (TOTP do Supabase: Google Authenticator, Microsoft Authenticator…) ----------
+  function fatores2fa(){return sb.auth.mfa.listFactors().then(function(r){var all=(r.data&&r.data.all)||[];
+    return {ok:all.filter(function(f){return f.factor_type==="totp"&&f.status==="verified"}),pend:all.filter(function(f){return f.factor_type==="totp"&&f.status!=="verified"})}})}
+  function abre2fa(){
+    if(!user||!sb||!sb.auth.mfa)return;
+    fatores2fa().then(function(fs){
+      if(fs.ok.length)return dialog({title:"Verificação em duas etapas: ligada",icon:ICON.alert,
+        html:"Ao entrar, além da senha, o Clausa pede o código de 6 números do seu app autenticador. Assim, mesmo quem descobrir a sua senha não consegue abrir a conta.<br><br>Desligar deixa a conta protegida só pela senha.",
+        ok:"Desligar",cancel:"Manter ligada",danger:true}).then(function(ok){if(!ok)return;
+          Promise.all(fs.ok.map(function(f){return sb.auth.mfa.unenroll({factorId:f.id})})).then(function(rs){
+            var er=rs.filter(function(x){return x.error})[0];
+            if(er)return dialog({title:"Não deu para desligar",text:"Saia, entre de novo com o código e tente outra vez.",noCancel:true});
+            sb.auth.refreshSession();dialog({title:"Verificação desligada",text:"A partir de agora, a conta pede só a senha.",noCancel:true})})});
+      // limpa tentativas antigas que não foram concluídas e começa uma nova
+      return Promise.all(fs.pend.map(function(f){return sb.auth.mfa.unenroll({factorId:f.id})})).then(function(){
+        return sb.auth.mfa.enroll({factorType:"totp",friendlyName:"Clausa "+new Date().toISOString().slice(0,16)})}).then(function(r){
+        if(r.error||!r.data)return dialog({title:"Não deu para começar",text:"Tente de novo em instantes.",noCancel:true});
+        var fid=r.data.id,qr=r.data.totp.qr_code,seg=r.data.totp.secret;
+        var pede=function(msg){return dialog({title:"Ligar a verificação em duas etapas",icon:ICON.alert,
+          html:(msg?'<b style="color:var(--alto)">'+esc(msg)+'</b><br><br>':'')+
+            '1. Instale um app autenticador no celular (Google Authenticator, Microsoft Authenticator ou outro).<br>2. No app, toque em <b>+</b> e escaneie este código:'+
+            '<div style="text-align:center;margin:12px 0"><img src="'+esc(qr)+'" alt="Código QR para o app autenticador" width="180" height="180" style="background:#fff;border-radius:10px;padding:8px"></div>'+
+            '<span style="font-size:12px">Não dá para escanear? Digite esta chave no app: <code style="word-break:break-all;user-select:all">'+esc(seg)+'</code></span><br><br>3. Digite abaixo o código de 6 números que aparece no app.',
+          input:"",ok:"Ligar",cancel:"Agora não"}).then(function(v){
+            if(v===null){sb.auth.mfa.unenroll({factorId:fid});return}
+            var c=(v||"").replace(/\D/g,"");if(c.length!==6)return pede("O código tem 6 números.");
+            return sb.auth.mfa.challengeAndVerify({factorId:fid,code:c}).then(function(x){
+              if(x.error)return pede("Código não confere. Confira se o relógio do celular está certo e tente de novo.");
+              dialog({title:"Verificação ligada ✓",html:"Da próxima vez que entrar, o Clausa vai pedir o código do app autenticador depois da senha.<br><br><b>Guarde bem o celular com o app.</b> Se perder o acesso, fale com o suporte do Clausa para recuperar a conta.",noCancel:true});
+            });
+          })};
+        return pede("");
+      });
+    }).catch(function(){dialog({title:"Não deu para abrir agora",text:"Confira a internet e tente de novo.",noCancel:true})});
+  }
+  byId("open2fa").onclick=abre2fa;
 
   // ---------- Conta de equipe (escritório): equipe, convite e regras compartilhadas. Contratos continuam individuais. ----------
   var escAtual=null,escMembros=[],escRegras=null,souAdmin=false,escStatus="";
