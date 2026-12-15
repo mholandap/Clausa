@@ -30,9 +30,9 @@ async function analisa(p,texto){
 }
 const achados=p=>p.$$eval('.find',fs=>fs.map(f=>({nome:f.querySelector('.ft').textContent,ref:(f.querySelector(':scope > .fref')||{}).textContent||'',trechos:f.querySelectorAll('.otr').length+1})));
 
-test('contrato longo: 25 apontamentos, todos os trechos e cláusula/item',async()=>{
+test('contrato longo: 26 apontamentos, todos os trechos e cláusula/item',async()=>{
   const p=await pagina();await analisa(p,LONGO);const a=await achados(p);
-  assert.equal(a.length,25);
+  assert.equal(a.length,26);
   const multa=a.find(x=>x.nome==='Multa e cláusula penal');assert.equal(multa.trechos,3);assert.equal(multa.ref,'Cláusula Sexta · item 6.2');
   assert.ok(a.find(x=>x.nome==='Limitação de responsabilidade'),'limitação de responsabilidade precisa ser encontrada');
   const outros=await p.$$eval('.find .otr .fref',x=>x.map(y=>y.textContent));assert.ok(outros.includes('Cláusula Sétima · item 7.2'));
@@ -85,12 +85,33 @@ test('exclusividade: aponta a comercial, ignora "titularidade exclusiva" e "excl
   await p.context().close();
 });
 
+test('regras do Código Civil: base legal no cartão, e renúncia ao foro não vira "renúncia de direitos"',async()=>{
+  const p=await pagina();
+  await analisa(p,['CLÁUSULA 1. O FIADOR renuncia expressamente ao benefício de ordem previsto no art. 827 do Código Civil.',
+    'CLÁUSULA 2. O LOCATÁRIO renuncia ao direito de indenização pelas benfeitorias realizadas no imóvel.',
+    'CLÁUSULA 3. O COMPRADOR pagou R$ 10.000,00 a título de sinal e princípio de pagamento.',
+    'CLÁUSULA 4. O descumprimento de qualquer obrigação resolverá o contrato de pleno direito, independentemente de notificação.',
+    'CLÁUSULA 5. O imóvel é vendido no estado em que se encontra.',
+    'CLÁUSULA 6. Fica eleito o foro da Comarca de Recife/PE, com renúncia a qualquer outro.'].join('\n'));
+  const a=await p.$$eval('.find',fs=>fs.map(f=>({nome:f.querySelector('.ft').textContent,base:(f.querySelector('.base')||{}).textContent||'',trecho:f.querySelector('q').textContent})));
+  const acha=n=>{const x=a.find(y=>y.nome===n);assert.ok(x,n+' precisa ser apontada');return x};
+  assert.match(acha('Renúncia ao benefício de ordem').base,/arts\. 827 e 828/);
+  assert.match(acha('Benfeitorias').base,/1\.219/);
+  assert.match(acha('Arras / sinal').base,/417 a 420/);
+  assert.match(acha('Resolução automática').base,/art\. 474/);
+  assert.match(acha('Vícios ocultos').base,/441 a 446/);
+  const ren=acha('Renúncia de direitos');assert.match(ren.base,/art\. 424/);
+  assert.doesNotMatch(ren.trecho,/foro|benefício de ordem/);
+  assert.match(acha('Foro de eleição').base,/CPC, art\. 63/);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
 });
 
-for(const [arq,n] of [['contrato-servicos-ti-ficticio.pdf',25],['contrato-ficticio.pdf',21]]){
+for(const [arq,n] of [['contrato-servicos-ti-ficticio.pdf',26],['contrato-ficticio.pdf',22]]){
   test(`PDF ${arq}: ${n} apontamentos`,async()=>{
     const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);
     await p.setInputFiles('#file',path.join(EXEMPLOS,arq));await p.waitForSelector('#rest.show',{timeout:30000});
@@ -116,7 +137,7 @@ test('modo sigilo: contrato não vai para a nuvem',async()=>{
 test('contagem de uso: registra a análise sem nenhum conteúdo do contrato',async()=>{
   const p=await pagina({},true);await analisa(p,LONGO);await p.waitForTimeout(1800);
   const ev=await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'));
-  assert.equal(ev.length,1);assert.deepEqual(Object.keys(ev[0].a),['apontamentos']);assert.equal(ev[0].a.apontamentos,25);
+  assert.equal(ev.length,1);assert.deepEqual(Object.keys(ev[0].a),['apontamentos']);assert.equal(ev[0].a.apontamentos,26);
   assert.ok(!JSON.stringify(ev[0].a).includes('CLÁUSULA'),'não pode mandar texto do contrato');
   assert.deepEqual(await p.evaluate(()=>window.__eventos),[],'não grava direto na tabela');
   assert.deepEqual(p.erros,[]);await p.context().close();
@@ -125,8 +146,8 @@ test('contagem de uso: registra a análise sem nenhum conteúdo do contrato',asy
 test('contagem de uso: sem login também conta, e o app não quebra se o banco recusar',async()=>{
   const p=await pagina();await analisa(p,LONGO);await p.waitForTimeout(1800);
   const ev=await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'));
-  assert.equal(ev.length,1);assert.deepEqual(ev[0].a,{apontamentos:25});
-  assert.equal((await achados(p)).length,25);
+  assert.equal(ev.length,1);assert.deepEqual(ev[0].a,{apontamentos:26});
+  assert.equal((await achados(p)).length,26);
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
