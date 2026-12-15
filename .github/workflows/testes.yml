@@ -53,6 +53,12 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -c 'create database contratos' && psql -d contratos -v ON_ERROR_STOP=1 -f tests/rls-contracts.sql
+      - name: Verificação em duas etapas (só a senha não lê os contratos de quem ligou)
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database duasetapas' && psql -d duasetapas -v ON_ERROR_STOP=1 -f tests/duas-etapas.sql
       - name: Log de auditoria (sem conteúdo dos contratos)
         env:
           PGHOST: localhost

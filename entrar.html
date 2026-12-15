@@ -189,6 +189,35 @@ form{display:flex;flex-direction:column;gap:12px}
     var s=byId("sair");if(s)s.onclick=function(){sb.auth.signOut().then(function(){location.reload()})};
   }
 
+  // ---------- Verificação em duas etapas (código de 6 números de um app autenticador) ----------
+  // Se a conta tem a verificação ligada, depois da senha o Supabase dá uma sessão "aal1";
+  // só depois do código ela vira "aal2" (o banco recusa os contratos até lá).
+  function precisaCodigo(){
+    if(!sb||!sb.auth.mfa)return Promise.resolve(false);
+    return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function(r){var d=r.data||{};return d.nextLevel==="aal2"&&d.currentLevel!=="aal2"},function(){return false});
+  }
+  function depoisDoCodigo(seguir){precisaCodigo().then(function(p){if(p)telaCodigo(seguir);else seguir()})}
+  function telaCodigo(seguir){
+    byId("card").innerHTML='<div class="done"><div class="ic aviso">🔐</div><h2>Digite o código</h2><p>Sua conta tem verificação em duas etapas. Abra o app autenticador (Google Authenticator, Microsoft Authenticator ou outro) e digite o código de 6 números do Clausa.</p>'+
+      '<form id="f-cod" novalidate><div class="campo"><input class="inp" type="text" id="cod" placeholder=" " inputmode="numeric" autocomplete="one-time-code" maxlength="6"><label for="cod">Código de 6 números</label></div><div class="err" id="err-cod"></div>'+
+      '<button class="btn" type="submit">Confirmar</button></form><div style="margin-top:14px"><button class="link" id="sair" type="button">Sair e entrar com outra conta</button></div></div>';
+    byId("cod").focus();
+    byId("sair").onclick=function(){sb.auth.signOut().then(function(){location.href="entrar.html"})};
+    byId("f-cod").onsubmit=function(ev){ev.preventDefault();
+      var c=byId("cod").value.replace(/\D/g,"");if(c.length!==6){erro("err-cod","O código tem 6 números.");return}
+      var t=tentativas();if(t.ate>Date.now()){erro("err-cod","Muitas tentativas. Espere "+Math.ceil((t.ate-Date.now())/1000)+" segundos e tente de novo.");return}
+      info("err-cod","Conferindo…");
+      sb.auth.mfa.listFactors().then(function(r){
+        var f=((r.data&&r.data.totp)||[])[0];if(!f){erro("err-cod","Não achei a verificação desta conta. Saia e entre de novo.");return}
+        return sb.auth.mfa.challengeAndVerify({factorId:f.id,code:c}).then(function(v){
+          if(v.error){var t2=tentativas();t2.n++;if(t2.n>=5){t2.ate=Date.now()+Math.min(300,30*Math.pow(2,t2.n-5))*1000}guardaTent(t2);
+            erro("err-cod","Código não confere. Confira se é o código do Clausa e se o relógio do celular está certo.");byId("cod").select();return}
+          guardaTent({n:0,ate:0});seguir();
+        });
+      }).catch(function(){erro("err-cod","Não deu para conferir agora. Tente de novo em instantes.")});
+    };
+  }
+
   // Entrar
   fin.onsubmit=function(ev){ev.preventDefault();
     var e=byId("e1").value.trim(),p=byId("p1").value;if(!okEmail(e)){passo(1);return}
@@ -201,7 +230,7 @@ form{display:flex;flex-direction:column;gap:12px}
       if(r.error){var t2=tentativas();t2.n++;if(t2.n>=5){t2.ate=Date.now()+Math.min(300,30*Math.pow(2,t2.n-5))*1000}guardaTent(t2);
         erro("err-in",traduz(r.error.message)+(t2.n>=5?" Por segurança, espere um pouco antes de tentar de novo.":""));return}
       guardaTent({n:0,ate:0});
-      location.href=APP;
+      depoisDoCodigo(function(){location.href=APP});
     });
   };
 
@@ -300,12 +329,12 @@ form{display:flex;flex-direction:column;gap:12px}
     var veioDoEmail=Q.get("confirmado")||Q.get("nova-senha");
     if(veioDoEmail)history.replaceState(null,"",location.pathname);
     sb.auth.getSession().then(function(r){var ses=r.data&&r.data.session;
-      if(Q.get("nova-senha")){if(ses)telaNovaSenha();else telaOk("Esse link não vale mais","Peça um novo em “Esqueceu a senha?”.",false);return}
+      if(Q.get("nova-senha")){if(ses)depoisDoCodigo(telaNovaSenha);else telaOk("Esse link não vale mais","Peça um novo em “Esqueceu a senha?”.",false);return}
       if(Q.get("confirmado")&&ses){
         var nm=(ses.user.user_metadata&&ses.user.user_metadata.nome||"").split(" ")[0];
         telaOk("E-mail confirmado"+(nm?", "+esc(nm):"")+"! 🎉","Sua conta do Clausa está ativa. Vamos para o app: cole ou carregue um contrato e veja os pontos de atenção.",true);
         setTimeout(function(){location.href=APP},3500);return}
-      if(ses)telaLogado(ses.user.email);  // já estava logado: mostra o estado (com botão Sair)
+      if(ses)depoisDoCodigo(Q.get("codigo")?function(){location.replace(APP)}:function(){telaLogado(ses.user.email)});  // já estava logado: mostra o estado (com botão Sair)
     });
   }
 
