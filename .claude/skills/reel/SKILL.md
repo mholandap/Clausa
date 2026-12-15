@@ -36,12 +36,12 @@ Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 
 - Não escurecer o dia para fingir noite (reprovado).
 
 ## 5. Áudio
-- Voz: só `highpass=f=80`. Na saída, **sem compressor** (14/12: com compressor e -11 LUFS ele achou a voz "gritada, querendo palco"): ganho fixo até ~-13,5 LUFS + `alimiter` só nos picos (-1 dB). Respirações e ruído entre frases: `python3 -I marketing/ferramentas/respira.py voz.wav voz-limpa.wav 10` (abaixa 10 dB só onde não há fala; "natural, sem forçar").
+- Voz: só `highpass=f=80`, e na saída `loudnorm=I=-13:TP=-1.5`. Nada além disso (15/12: compressor deixou "gritada, de palco"; o redutor de respiração `marketing/ferramentas/respira.py` deixou "engolida". Aprovado foi o tratamento mínimo da v3). Tomadas de outro dia: só ganho fixo para igualar o volume.
 - Música só própria (`marketing/anuncio-tela/musica.py`), leve e contínua. Música de terceiros só pela biblioteca do Instagram, no celular dele.
 - Voz sintética (ElevenLabs) → avisar para marcar o rótulo de IA no post.
 
-- Ruído: nunca filtrar a voz. Para tirar ruído, abaixar só as pausas (sem fala, guardando 60 ms antes e 250 ms depois de cada som) uns 15 dB. Tomadas gravadas em outro dia vêm mais baixas: igualar o volume (o Pedro prefere o final um pouco mais alto).
-- Velocidade aprovada (14/12): fala 0,95 e depois tudo mais 2% (`VEL=0.98` no render.js + `atempo=0.98`).
+- Ruído/respiração: só se ele pedir, e mostrar antes/depois. Abaixar pausas tende a "engolir" o fim das palavras.
+- Velocidade: fala 0,95 e pronto. Mais lento que isso (testado 0,95×0,98 em 14/12) deixou a voz arrastada.
 - Nunca congelar a imagem no fim (14/12: "você me travou do nada"). Quando a fala acaba, a tela preta entra logo depois.
 
 ## 6. Legendas

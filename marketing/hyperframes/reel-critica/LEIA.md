@@ -26,3 +26,5 @@ v7 (14/12): sem imagem congelada no fim (tela preta em 35,2 s, logo depois do "c
 v8/v9 (14/12): lição trocada pela nova tomada (VID_20261214_182409, 0,25–6,95 s; espinha seguida a partir de (519,491) com elipse (32,25) e deslocamento (-4,-5)). Ruído só nas pausas: trechos sem fala (abaixo de -50 dBFS, com 60 ms antes e 250 ms depois de cada som preservados) abaixados 15 dB; a voz não passa por filtro. Final 0,7 dB acima do resto. v9: tudo 2% mais lento (`VEL=0.98 node render.js` e `atempo=0.98` no áudio final), 37,2 s.
 
 v10 (14/12): voz natural. Sem compressor (o Pedro achou a voz "gritada", de palco). Respirações e ruído entre frases abaixados 10 dB com `marketing/ferramentas/respira.py`; depois só ganho fixo + limitador de pico (-1 dB) e `atempo=0.98`. Resultado: -13,6 LUFS.
+
+FINAL (15/12): voz igual à da v3 (só highpass 80 Hz e fala 0,95; sem compressor, sem redutor de respiração, sem os 2% extras; o Pedro achou a v10 "engolida"). Lição nova sem tratamento além de ganho para igualar ao resto. Saída `loudnorm=I=-13:TP=-1.5` (deu -13,8 LUFS). Pele mantida; espinha NÃO removida (pedido dele). `node render.js` sem VEL, 36,4 s.
