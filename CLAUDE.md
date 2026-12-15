@@ -47,7 +47,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 ## Reunião de 15/12 (14h06 a 14h25)
 - Advogada (autônoma e também na carreira pública) viu a demo, achou "válido e funcional" e topou testar o plano fundador. Próxima conversa: **ter 22/12, 14h**. Não pôr o nome dela no repositório (ele é público).
 - Prometido para terça: **verificação em duas etapas** no login (pedido dela sobre invasão de conta). A verificação da OAB NÃO foi prometida com data.
-- **Feito em 15/12:** verificação em duas etapas (TOTP do Supabase) no menu do app ("Verificação em duas etapas"); com ela ligada, `entrar.html` pede o código depois da senha e o `app.html` manda para lá quem só passou pela senha. No banco: `supabase/duas-etapas.sql` (políticas restritivas, testadas em `tests/duas-etapas.sql`) — **falta o Pedro rodar no SQL Editor**. Perdeu o celular: apagar o fator em Authentication → Users.
+- **Feito em 15/12:** verificação em duas etapas (TOTP do Supabase) no menu do app ("Verificação em duas etapas"); com ela ligada, `entrar.html` pede o código depois da senha e o `app.html` manda para lá quem só passou pela senha. No banco: `supabase/duas-etapas.sql` (políticas restritivas, testadas em `tests/duas-etapas.sql`) — rodado pelo Pedro no SQL Editor em 15/12. Perdeu o celular: apagar o fator em Authentication → Users.
 
 ## Validação (29/11)
 - Um advogado que testou o app pediu resumo em linguagem simples e checklist de LGPD no relatório: feito em 29/11 (PR #87). Não citar quem testou em posts sem permissão.
