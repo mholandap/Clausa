@@ -3,29 +3,29 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 @page{size:A4;margin:0}
-:root{--txt:#1A1A1C;--cinza:#5E5E63;--linha:#E6E2DD;--lar:#8C6F3E;--lar2:#B9A27A;--fundo:#FAF8F4}
-*{box-sizing:border-box}html,body{margin:0;background:#ECEAE7;color:var(--txt);font:400 10pt/1.45 Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.folha{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:14mm 16mm 13mm;position:relative;overflow:hidden}
-.folha::before{content:"";position:absolute;inset:0 0 auto 0;height:3mm;background:#0E1A2E;box-shadow:0 1mm 0 #B9A27A}
+:root{--txt:#0A1322;--cinza:#4F5663;--linha:#E2DCCF;--lar:#7D6536;--lar2:#C9B183;--fundo:#F6F3EC}
+*{box-sizing:border-box}html,body{margin:0;background:#ECEAE7;color:var(--txt);font:400 9.5pt/1.42 Inter,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.folha{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:12mm 16mm 13mm;position:relative;overflow:hidden}
+.folha::before{content:"";position:absolute;inset:0 0 auto 0;height:3mm;background:#0A1322;box-shadow:0 1mm 0 #C9B183}
 .canto{position:absolute;width:9mm;height:9mm;border:1.2px solid var(--lar2);opacity:.6}
 .c1{top:7mm;left:7mm;border-right:0;border-bottom:0;border-top-left-radius:3px}.c2{top:7mm;right:7mm;border-left:0;border-bottom:0;border-top-right-radius:3px}
 .c3{bottom:7mm;left:7mm;border-right:0;border-top:0;border-bottom-left-radius:3px}.c4{bottom:7mm;right:7mm;border-left:0;border-top:0;border-bottom-right-radius:3px}
-.topo{display:flex;align-items:center;gap:10px}.topo img{height:30px}.marca{font:700 23pt/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
+.topo{display:flex;align-items:center;gap:10px}.topo svg{height:30px;width:30px;color:#A88B52}.marca{font:700 23pt/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em}
 .rot{font:700 7.5pt "JetBrains Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--lar)}
 .topo .rot{margin-left:auto}
-h1{font:700 28pt/1.04 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em;margin:7mm 0 2.5mm;max-width:160mm}
+h1{font:700 24pt/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:-.005em;margin:6mm 0 2mm;max-width:160mm}
 h1 em{font-style:italic;color:var(--lar)}
-.lead{font-size:10.8pt;color:#333;max-width:165mm;margin:0}
+.lead{font-size:10.2pt;color:#333;max-width:165mm;margin:0}
 h2{font:800 12.5pt "Inter Tight";letter-spacing:-.02em;margin:0 0 2.5mm;display:flex;align-items:center;gap:8px}
 h2 span{font:700 7.5pt "JetBrains Mono";color:var(--lar);letter-spacing:.12em}
-section{margin-top:4.6mm}
+section{margin-top:3.2mm}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.passo{border:1px solid var(--linha);border-top:2px solid var(--lar2);border-radius:8px;padding:3.5mm 4mm;background:var(--fundo)}
-.passo b{display:block;font:700 10.5pt Inter;margin-bottom:1mm}.passo p{margin:0;color:var(--cinza);font-size:9.5pt;line-height:1.45}
-.chips{display:flex;flex-wrap:wrap;gap:1.6mm}.chips span{border:1px solid #E3D6BC;background:#F7F3EA;color:#5E4A26;border-radius:99px;padding:.8mm 2.8mm;font:500 8.6pt Inter}
+.passo{border:1px solid var(--linha);border-top:2px solid var(--lar2);border-radius:8px;padding:2.8mm 3.5mm;background:var(--fundo)}
+.passo b{display:block;font:700 10.5pt Inter;margin-bottom:1mm}.passo p{margin:0;color:var(--cinza);font-size:9pt;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:1.6mm}.chips span{border:1px solid #E3D6BC;background:#F7F3EA;color:#5E4A26;border-radius:99px;padding:.6mm 2.5mm;font:500 8.2pt Inter}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
-ul{margin:0;padding-left:4.5mm}li{margin:0 0 1mm}li::marker{color:var(--lar)}
-.caixa{border:1px solid var(--linha);border-left:3px solid var(--lar);border-radius:8px;padding:3.5mm 5mm;background:var(--fundo)}
+ul{margin:0;padding-left:4.5mm}li{margin:0 0 .7mm}li::marker{color:var(--lar)}
+.caixa{border:1px solid var(--linha);border-left:3px solid var(--lar);border-radius:8px;padding:3mm 4.5mm;background:var(--fundo)}
 .piloto{display:grid;grid-template-columns:1.25fr 1fr;gap:6mm;align-items:start}
 .piloto .grande{font:800 17pt/1.1 "Inter Tight";letter-spacing:-.03em;margin:0 0 2mm}
 .nota{color:var(--cinza);font-size:9pt}
@@ -35,10 +35,10 @@ ul{margin:0;padding-left:4.5mm}li{margin:0 0 1mm}li::marker{color:var(--lar)}
 </style></head><body>
 <div class="folha">
 <i class="canto c1"></i><i class="canto c2"></i><i class="canto c3"></i><i class="canto c4"></i>
-<div class="topo"><img src="../marca/clausa-simbolo-laranja.png" alt=""><span class="marca">Clausa</span><span class="rot">Proposta · Piloto com escritórios</span></div>
+<div class="topo"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg><span class="marca">Clausa</span><span class="rot">Proposta · Piloto com escritórios</span></div>
 
 <h1>Menos tempo caçando cláusulas.<br><em>Mais tempo advogando.</em></h1>
-<p class="lead">O Clausa lê o contrato e aponta, em segundos, as cláusulas que merecem atenção: multas, renovação automática, foro, exclusividade, rescisão e muito mais. O advogado revisa, aprova ou descarta cada ponto e gera um relatório em PDF para o cliente.</p>
+<p class="lead">O Clausa lê o contrato e aponta, em segundos, as cláusulas que merecem atenção: multas, renovação automática, foro, exclusividade, rescisão e muito mais. O advogado revisa, aprova ou descarta cada ponto e gera um relatório em PDF ou Word para o cliente.</p>
 
 <section><h2><span>01</span>Como funciona</h2>
 <div class="passos">
@@ -48,21 +48,21 @@ ul{margin:0;padding-left:4.5mm}li{margin:0 0 1mm}li::marker{color:var(--lar)}
 </div></section>
 
 <section><h2><span>02</span>O que ele aponta hoje</h2>
-<div class="chips"><span>Multa e cláusula penal</span><span>Rescisão</span><span>Renovação automática</span><span>Exclusividade</span><span>Não concorrência</span><span>Fiança / devedor solidário</span><span>Fidelidade</span><span>Encargos por atraso</span><span>Arbitragem</span><span>Cessão</span><span>Irrevogável e irretratável</span><span>Limitação de responsabilidade</span><span>Reajuste</span><span>Aviso prévio</span><span>LGPD</span><span>Propriedade intelectual</span><span>Confidencialidade</span><span>Força maior</span><span>Foro de eleição</span><span>Garantia</span><span>e outras</span></div>
+<div class="chips"><span>Multa e cláusula penal</span><span>Rescisão</span><span>Renovação automática</span><span>Exclusividade</span><span>Não concorrência</span><span>Fidelidade</span><span>Encargos por atraso</span><span>Arbitragem</span><span>Cessão</span><span>Limitação de responsabilidade</span><span>Reajuste</span><span>Aviso prévio</span><span>LGPD</span><span>Propriedade intelectual</span><span>Confidencialidade</span><span>Foro de eleição</span><span>Garantia</span><span>e outras</span></div>
 <p class="nota" style="margin:2mm 0 0">São mais de 25 tipos de cláusula. As regras podem ser ajustadas ao jeito de trabalhar do escritório.</p></section>
 
 <section class="duas">
 <div><h2><span>03</span>Sigilo e segurança</h2>
 <ul>
 <li><b>A análise é feita no próprio navegador</b>, por regras. O texto do contrato <b>não é enviado a serviços de inteligência artificial</b>.</li>
-<li><b>Modo sigilo:</b> com um clique, o contrato <b>não vai para a nuvem</b> e fica só no computador de quem usa.</li>
-<li>Com login, os contratos ficam salvos na conta do usuário, com acesso restrito a ele, e continuam sendo do escritório.</li>
+<li><b>Modo sigilo:</b> com um clique, o contrato <b>não vai para a nuvem</b> e fica só no aparelho de quem usa. Ao sair da conta, ele é apagado do aparelho.</li>
+<li>Fora do sigilo, o contrato fica salvo na conta de quem usa: outros usuários não veem. O administrador do sistema tem acesso técnico ao banco de dados; por isso o sigilo existe.</li>
 </ul></div>
 <div><h2><span>04</span>Com honestidade</h2>
 <ul>
 <li>O Clausa <b>não substitui o advogado</b>: ele aponta onde olhar, e a análise continua sendo do profissional.</li>
 <li>É um produto novo, em evolução. Por isso o piloto: para ajustar o Clausa à rotina real do escritório.</li>
-<li><b>Conta de equipe:</b> todos os advogados usam as mesmas regras, definidas pelo escritório. Os contratos continuam individuais.</li>
+<li><b>Conta de equipe:</b> todos usam as mesmas regras, definidas pelo escritório. Os contratos continuam individuais: um advogado não vê o do outro.</li>
 </ul></div>
 </section>
 
@@ -70,12 +70,12 @@ ul{margin:0;padding-left:4.5mm}li{margin:0 0 1mm}li::marker{color:var(--lar)}
 <div class="piloto">
 <div class="caixa"><p class="grande">Piloto gratuito de 30 dias</p>
 <ul>
-<li>Para a equipe que o escritório escolher.</li>
-<li>Acompanhamento direto com o fundador e regras ajustadas à prática do escritório.</li>
-<li>Sem contrato e sem custo durante o piloto.</li>
+<li>Para a equipe que o escritório escolher. Nada para instalar e nada de TI: abre no navegador, e cada pessoa entra por um link de convite.</li>
+<li>Acompanhamento direto com o fundador. Antes de começar, as regras já ficam ajustadas ao critério do escritório (o que é risco alto para vocês).</li>
+<li>Sem contrato, sem cartão e sem custo durante o piloto. Nada é cobrado nem renovado automaticamente.</li>
 </ul></div>
 <div><p style="margin:0 0 2mm"><b>Em troca, pedimos só uma coisa:</b> a opinião sincera de quem usar. O que ajudou, o que faltou e o que atrapalhou.</p>
-<p class="nota" style="margin:0">Ao fim dos 30 dias, conversamos sobre os próximos passos, sem compromisso.</p></div>
+<p class="nota" style="margin:0">Ao fim dos 30 dias, conversamos sobre o resultado e uma condição para a equipe. Só segue se o escritório quiser.</p></div>
 </div></section>
 
 <div class="rodape">
