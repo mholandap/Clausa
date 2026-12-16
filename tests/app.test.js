@@ -106,6 +106,20 @@ test('regras do Código Civil: base legal no cartão, e renúncia ao foro não v
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+test('contrato social: aviso no resumo, fiança só como restrição e renúncia ao cargo não alertam',async()=>{
+  const p=await pagina();
+  await analisa(p,['CONTRATO SOCIAL DA SOCIEDADE EXEMPLO LTDA',
+    'CLÁUSULA 3ª. O capital social é de R$ 100.000,00, dividido em 100.000 quotas de R$ 1,00 cada, distribuídas entre os sócios quotistas.',
+    'CLÁUSULA 6ª. A administração da sociedade caberá ao sócio administrador. Parágrafo quarto – A cessação do exercício do cargo de administrador da Sociedade deverá ser averbada no registro competente no prazo máximo de 10 (dez) dias, seja por ter havido a destituição do administrador, seja em razão de sua renúncia.',
+    'CLÁUSULA 7ª. A Sociedade somente poderá prestar fianças, avais ou outras garantias, em favor de terceiros, após a aprovação prévia de sócios representando 75% (setenta e cinco por cento) do capital social.',
+    'CLÁUSULA 8ª. Este contrato será arquivado na Junta Comercial.'].join('\n'));
+  const nomes=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  assert.ok(!nomes.includes('Fiança / devedor solidário'),'fiança como restrição não é alerta');
+  assert.ok(!nomes.includes('Renúncia de direitos'),'renúncia ao cargo não é alerta');
+  assert.match(await p.textContent('.resumo'),/Parece um contrato social/);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
