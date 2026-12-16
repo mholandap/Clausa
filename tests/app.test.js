@@ -120,6 +120,27 @@ test('contrato social: aviso no resumo, fiança só como restrição e renúncia
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+test('revisão de falsos positivos (v14): a palavra aparece, mas o sentido é outro',async()=>{
+  const p=await pagina();
+  await analisa(p,['CLÁUSULA 1. A LOCATÁRIA poderá devolver o imóvel após 12 meses sem qualquer multa.',
+    'CLÁUSULA 2. O imóvel destina-se ao uso exclusivo residencial da LOCATÁRIA.',
+    'CLÁUSULA 3. A tolerância de qualquer das partes quanto ao descumprimento não implicará renúncia ou novação.',
+    'CLÁUSULA 4. A CONTRATADA manterá índice de disponibilidade de 99,5% ao mês.',
+    'CLÁUSULA 5. A CONTRATADA deverá garantir a confidencialidade das informações recebidas.',
+    'CLÁUSULA 6. O financiamento terá carência de 6 meses para o pagamento da primeira parcela.',
+    'CLÁUSULA 7. A CONTRATADA deverá manter a renovação das licenças ambientais exigidas por lei.',
+    'CLÁUSULA 8. O LOCADOR declara ter a titularidade do imóvel, livre de ônus.'].join('\n'));
+  const nomes=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  for(const n of ['Multa e cláusula penal','Exclusividade','Renúncia de direitos','Reajuste de preço','Garantia','Fidelidade / permanência mínima','Renovação / prorrogação','Propriedade intelectual'])
+    assert.ok(!nomes.includes(n),n+' não deveria aparecer');
+  await analisa(p,['CLÁUSULA 1. Qualquer das partes poderá rescindir este contrato a qualquer tempo.',
+    'CLÁUSULA 2. O aluguel será corrigido anualmente pela variação do IGP-M.',
+    'CLÁUSULA 3. A CONTRATADA não garante resultados específicos.'].join('\n'));
+  const n2=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  for(const n of ['Rescisão','Reajuste de preço','Garantia'])assert.ok(n2.includes(n),n+' precisa aparecer');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
