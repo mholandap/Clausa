@@ -1,6 +1,6 @@
 # Calendário de conteúdo: 21/12 a 03/01
 
-**Nada aqui é publicado sem o "pode publicar" do Pedro com horário.**
+**Aprovado em lote pelo Pedro em 17/12:** o que está aqui pode ser produzido e publicado sem novo "pode publicar". Mudanças: o carrossel de 23/12 virou "A multa do seu contrato pode ser ilegal" (já agendado); o Reel "30 dias" foi postado pelo Pedro em 17/12, então o sábado 26/12 ficou livre (o Pedro decide se usa).
 
 ## A estratégia em 5 linhas
 1. **O problema dos números (17/11 a 17/12):** cerca de 50 mil visualizações renderam só 47 seguidores novos (+81 ganhos, −34 perdidos), e quase ninguém salvou nada.
