@@ -21,6 +21,7 @@ test.after(async()=>{await nav.close();srv.fechar()});
 async function pagina(opc={},logado=false){
   const c=await nav.newContext({viewport:{width:1300,height:900},acceptDownloads:true,...opc});
   await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mock(logado)}));
+  await c.route('**/*cloudflareinsights.com/**',r=>r.abort()); // testes não contam como visita
   const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p;
 }
 async function analisa(p,texto){
@@ -259,7 +260,7 @@ const mockMfa=(nivel)=>`window.__mfa=[];window.supabase={createClient:()=>{const
       unenroll:async({factorId})=>{fatores=fatores.filter(f=>f.id!==factorId);window.__mfa.push('unenroll');return {data:{}}},
       challengeAndVerify:async({factorId,code})=>{window.__mfa.push(code);if(code!=='123456')return {error:{message:'Invalid TOTP code entered'}};fatores.forEach(f=>{if(f.id===factorId)f.status='verified'});aal='aal2';return {data:{}}}}},
     from:()=>b,rpc:async()=>({data:null}),functions:{invoke:async()=>({data:null})}}}};`;
-async function paginaMfa(nivel){const c=await nav.newContext({viewport:{width:1300,height:900}});await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mockMfa(nivel)}));const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p}
+async function paginaMfa(nivel){const c=await nav.newContext({viewport:{width:1300,height:900}});await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mockMfa(nivel)}));await c.route('**/*cloudflareinsights.com/**',r=>r.abort());const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p}
 
 test('duas etapas: só a senha não abre o app; código errado avisa, código certo entra',async()=>{
   const p=await paginaMfa('aal1');
