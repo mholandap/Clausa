@@ -170,6 +170,32 @@ test('regras do advogado: criar pelo botão, "precisa constar", "só em contrato
   assert.deepEqual(p.erros,[]);assert.deepEqual(q.erros,[]);await p.context().close();await q.context().close();
 });
 
+test('checklist do que falta em prestação de serviço: contrato fraco x contrato completo',async()=>{
+  const p=await pagina();
+  const lista=()=>p.$$eval('details.lgpd',ds=>{const d=ds.find(x=>/presta/i.test(x.querySelector('summary').textContent));return d?[...d.querySelectorAll('.li')].map(x=>x.querySelector('.st').textContent):null});
+  await analisa(p,['CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE BUFFET PARA EVENTO',
+    'CLÁUSULA 1ª. O presente contrato tem por objeto a prestação de serviços de buffet para a festa de casamento dos CONTRATANTES, para 150 convidados.',
+    'CLÁUSULA 2ª. O valor total é de R$ 30.000,00, pago em 3 parcelas mensais, sendo a última até 10 dias antes do evento.',
+    'CLÁUSULA 3ª. Em caso de desistência pelos CONTRATANTES, não haverá devolução dos valores pagos.'].join('\n'));
+  const fraco=await lista();assert.ok(fraco,'checklist de serviço precisa aparecer');assert.equal(fraco.length,10);
+  assert.equal(fraco.filter(x=>x==='✓').length,1,'só o encerramento está combinado');
+  assert.match(await p.textContent('.resumo'),/9 pontos não foram encontrados/);
+  await analisa(p,['CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE BUFFET',
+    'CLÁUSULA 1. O objeto consiste no fornecimento de jantar, bebidas e garçons, conforme o cardápio do Anexo I.',
+    'CLÁUSULA 2. O serviço será realizado no dia 20/06/2027, das 19h às 2h, no endereço do evento informado pelos CONTRATANTES.',
+    'CLÁUSULA 3. Os pratos seguirão o padrão de qualidade da degustação aprovada pelos CONTRATANTES.',
+    'CLÁUSULA 4. Item faltante ou em desacordo com o cardápio dará direito a abatimento proporcional do preço.',
+    'CLÁUSULA 5. Por atraso no início do serviço, a CONTRATADA pagará multa de 5% por hora.',
+    'CLÁUSULA 6. Louças, equipamentos e deslocamento da equipe correm por conta da CONTRATADA.',
+    'CLÁUSULA 7. O saldo de 50% será pago após a conclusão do evento.',
+    'CLÁUSULA 8. Em caso de cancelamento com mais de 60 dias, os CONTRATANTES terão devolução de 80% do valor pago.',
+    'CLÁUSULA 9. Serviços adicionais dependem de termo aditivo assinado pelas partes.'].join('\n'));
+  assert.deepEqual(await lista(),Array(10).fill('✓'));
+  await analisa(p,'CONTRATO DE LOCAÇÃO RESIDENCIAL. CLÁUSULA 1. O aluguel mensal é de R$ 2.000,00, com vencimento no dia 5.');
+  assert.equal(await lista(),null,'locação não mostra a checklist de serviço');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
