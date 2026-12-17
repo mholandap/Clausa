@@ -5,7 +5,7 @@ description: Edita ou cria um Reel/vídeo vertical do Clausa ou do perfil do Ped
 
 # /reel: vídeo no padrão do Pedro
 
-Responda sempre em português do Brasil, simples. Antes de tudo, leia a seção 10 de `marketing/GUIA-DA-MARCA.md` (gosto do Pedro) e as regras do `CLAUDE.md`.
+Responda sempre em português do Brasil, simples. Roteiro, legenda e texto na tela passam pela skill `/voz`. Antes de tudo, leia a seção 10 de `marketing/GUIA-DA-MARCA.md` (gosto do Pedro) e as regras do `CLAUDE.md`.
 
 ## 1. Entender antes de editar
 - Qual a história em 1 frase? Qual o gancho dos primeiros 2 segundos? Tem a voz dele? (Vídeo sem a voz dele rende menos: os melhores posts foram ele falando para a câmera.)
