@@ -5,7 +5,7 @@ description: Ajuda o Pedro a conseguir clientes para o Clausa — gera o prompt 
 
 # /prospectar: primeiros clientes
 
-Português do Brasil, simples e direto. Referência: `marketing/linkedin/abordagem.md` e `marketing/proposta/` (proposta e roteiro de demo).
+Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro). Português do Brasil, simples e direto. Referência: `marketing/linkedin/abordagem.md` e `marketing/proposta/` (proposta e roteiro de demo).
 
 ## Fatos (use só estes)
 - Clausa aponta cláusulas de atenção (multa, renovação automática, foro, rescisão, limitação de responsabilidade, exclusividade, LGPD). Por regras, SEM IA: mesmo contrato, mesmo resultado.

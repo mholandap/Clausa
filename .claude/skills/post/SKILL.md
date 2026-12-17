@@ -5,7 +5,7 @@ description: Cria um post do Instagram do Clausa/Pedro (carrossel, Reel ou image
 
 # /post: conteúdo do Instagram
 
-Português do Brasil, simples. Leia antes: `CLAUDE.md` (regras e agenda), `marketing/GUIA-DA-MARCA.md` (seções 3 a 5 e 10) e `marketing/avisos/LEIA.md` (fontes jurídicas).
+Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro). Português do Brasil, simples. Leia antes: `CLAUDE.md` (regras e agenda), `marketing/GUIA-DA-MARCA.md` (seções 3 a 5 e 10) e `marketing/avisos/LEIA.md` (fontes jurídicas).
 
 ## Regras que não quebram
 - **Só verdade.** Nada de "com IA" (o Clausa funciona por regras). Nada de número, cliente, depoimento ou parceria inventada.

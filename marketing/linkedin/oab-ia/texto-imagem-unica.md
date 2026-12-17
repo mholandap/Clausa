@@ -31,3 +31,21 @@ Fontes:
 - OAB-SP, 15/12/2026: proposta de comissão sobre IA
 
 (A empresa nega e diz que a condução jurídica fica a cargo de advogados habilitados. O processo continua.)
+
+## Versão reescrita com a `/voz` (17/12)
+
+Em outubro, a OAB/SP entrou na Justiça contra uma empresa que usa IA para fazer trabalho jurídico.
+
+Em novembro, numa decisão desse caso, o TRF-3 escreveu que usar o software, "por si só, não implica substituição do advogado".
+
+E essa semana a OAB/SP propôs uma comissão só para tratar de IA.
+
+Eu acompanho isso de perto porque tenho 17 anos e construo o Clausa, um app que aponta cláusulas de atenção em contratos. Ele funciona por regras, sem IA. E eu não sou advogado.
+
+Pra mim, o que importa é quem assina embaixo. Se a ferramenta aponta, mostra a lei e o advogado decide, ela ajuda. Se ela decide sozinha e entrega a peça pronta sem ninguém olhar, aí eu entendo a preocupação da OAB.
+
+É mais ou menos o que a própria OAB pede no processo: supervisão humana de verdade, fonte identificada e o direito de rejeitar o que a máquina sugeriu.
+
+Se você é advogado e já usa alguma ferramenta assim, me conta como confere o que ela entrega. Quero aprender com quem é de dentro.
+
+#advocacia #direito #inteligenciaartificial #legaltech #OAB
