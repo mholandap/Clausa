@@ -38,6 +38,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - Qua 02/12 10h: carrossel "Renovação automática".
 - Sex 04/12 10h: Reel documentário "4.000 anos assinando sem ler" (narração ElevenLabs "Victor Power", só imagens de acervo; `marketing/hyperframes/documentario/narrado/`), postado pelo Pedro no celular com música da biblioteca do Instagram (Poderoso Chefão em harpa) e rótulo de IA. Legenda com fontes e crédito do Hamurábi (Mbzt, CC BY 3.0).
 - Ter 08/12 21h (era seg 07/12 21h; o Pedro esqueceu e passou para terça): Reel "modo sigilo" (Pedro falando + telas do app; `marketing/hyperframes/reel-sigilo/`, versão v5), postado pelo Pedro. Voz real (sem rótulo de IA). Link da bio para `advogados.html`. Resultado em 09/12: 1.777 visualizações, 133 curtidas, 50 a 60 comentários, 16 compartilhamentos (melhor engajamento até agora).
+- **Qua 23/12 10h (agendado no Metricool em 17/12, id 473159557, PENDING):** carrossel "A multa do seu contrato pode ser ilegal" (`marketing/carrossel-multa/`, 7 slides, marca nova, artigos conferidos no Planalto). Calendário de 21/12 a 03/01 em `marketing/calendario/21dez-03jan.md`.
 - Rascunho (não sai): anúncio com voz do Matheus "Comecei a construir uma coisa".
 
 ## Escritórios (27/11)
