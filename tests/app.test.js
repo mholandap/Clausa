@@ -141,6 +141,35 @@ test('revisão de falsos positivos (v14): a palavra aparece, mas o sentido é ou
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+test('regras do advogado: criar pelo botão, "precisa constar", "só em contratos que mencionem", exportar e importar',async()=>{
+  const p=await pagina();const nomes=()=>p.$$eval('.find .ft',f=>f.map(x=>x.textContent));
+  const envia=async t=>{await p.evaluate(t=>{document.getElementById('drawer').classList.remove('open');document.getElementById('input').value=t;document.getElementById('send').click()},t);await p.waitForSelector('#rest.show');await p.waitForTimeout(300)};
+  const T='CONTRATO DE PUBLICIDADE\nCLÁUSULA 1. A INFLUENCIADORA publicará 3 vídeos por mês, sem garantia de resultado.\nCLÁUSULA 2. Fica eleito o foro da Comarca de São Paulo.';
+  await analisa(p,T);
+  await p.$eval('#openrules',b=>b.click());await p.click('#addrule');
+  await p.fill('#f-name','Cláusula de uso de IA');await p.selectOption('#f-tipo','falta');
+  await p.fill('#f-termos','inteligência artificial\nIA');await p.fill('#f-quando','influenci*');await p.selectOption('#f-sev','alto');
+  await p.click('#f-test');assert.match(await p.textContent('#f-res'),/vai avisar/);
+  await p.click('#f-save');
+  assert.ok((await nomes()).includes('Cláusula de uso de IA'),'"garantia" não conta como "IA": a regra avisa');
+  assert.match(await p.$eval('.find.alto .tagminha',x=>x.textContent),/Sua regra/);
+  await envia(T+'\nCLÁUSULA 3. É vedado o uso de Inteligencia Artificial nos vídeos.');
+  assert.ok(!(await nomes()).includes('Cláusula de uso de IA'),'com a cláusula de IA, não avisa');
+  await envia('CONTRATO DE LOCAÇÃO. CLÁUSULA 1. O aluguel mensal é de R$ 2.000,00, com foro em Recife.');
+  assert.ok(!(await nomes()).includes('Cláusula de uso de IA'),'contrato sem influenciador: a regra não se aplica');
+  // exportar e importar em outro navegador
+  await p.$eval('#openrules',b=>b.click());
+  const [d]=await Promise.all([p.waitForEvent('download'),p.click('#exprules')]);
+  const arq=path.join(require('os').tmpdir(),'clausa-regras-'+Date.now()+'.json');await d.saveAs(arq);
+  const j=JSON.parse(fs.readFileSync(arq,'utf8'));assert.equal(j.regras.length,1);assert.deepEqual(j.regras[0].termos,['inteligência artificial','IA']);
+  const q=await pagina();await q.goto(srv.url+'/app.html');await q.waitForTimeout(300);
+  await q.setInputFiles('#impfile',arq);await q.waitForTimeout(300);fs.unlinkSync(arq);
+  assert.match(await q.textContent('#modal'),/1 regra importada/);
+  await q.evaluate(()=>{document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open'))});
+  await analisa(q,T);assert.ok((await q.$$eval('.find .ft',f=>f.map(x=>x.textContent))).includes('Cláusula de uso de IA'));
+  assert.deepEqual(p.erros,[]);assert.deepEqual(q.erros,[]);await p.context().close();await q.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();
