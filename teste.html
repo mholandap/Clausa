@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clausa · teste com um exemplo</title>
+<meta name="description" content="Veja o Clausa analisando um contrato de exemplo, sem cadastro.">
+<meta name="theme-color" content="#0A1322">
+<link rel="icon" type="image/png" href="favicon.png">
+<noscript><meta http-equiv="refresh" content="0;url=app.html"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400&display=swap">
+<style>
+html,body{height:100%;margin:0}
+body{background:#0A1322;color:#EEE9DF;font:400 15px "Inter",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:0 16px}
+h1{font:600 34px "Cormorant Garamond",Georgia,serif;margin:0;color:#C9B183}
+p{margin:0;color:#9AA3B2}
+a{color:#C9B183}
+</style>
+</head>
+<body>
+<h1>Clausa</h1>
+<p>Abrindo um contrato de exemplo…</p>
+<noscript><p><a href="app.html">Abrir o app</a></p></noscript>
+<script>
+// Esta página só existe para o link da bio: conta a visita (sem cookies) e abre o app já analisando o exemplo.
+(function(){var foi=false;function ir(){if(foi)return;foi=true;location.replace("app.html?exemplo")}
+  if(document.readyState==="complete")setTimeout(ir,500);else addEventListener("load",function(){setTimeout(ir,500)});
+  setTimeout(ir,2500);})();
+</script>
+<!-- Contagem de visitas sem cookies (Cloudflare Web Analytics) -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7350fce00844458a021bb36e7585a6b"}'></script>
+</body>
+</html>

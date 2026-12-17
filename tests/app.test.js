@@ -293,3 +293,28 @@ test('celular: sem rolagem para o lado no app, no login e no site',async()=>{
     const [w,iw]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w<=iw,`${u}: largura ${w} > ${iw}`)}
   await p.context().close();
 });
+
+test('link 1 toque: teste.html abre o app já analisando o exemplo, sem contar como análise',async()=>{
+  const p=await pagina({viewport:{width:390,height:844}});
+  await p.goto(srv.url+'/teste.html');
+  await p.waitForURL(/app\.html/,{timeout:8000});
+  await p.waitForSelector('#rest.show',{timeout:20000});
+  assert.ok((await achados(p)).length>=4,'o exemplo mostra cartões');
+  assert.match(await p.textContent('.exfaixa'),/exemplo[\s\S]*grátis até 31\/01/);
+  assert.ok(!(await p.url()).includes('exemplo'),'o endereço fica limpo');
+  assert.equal((await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'))).length,0,'exemplo não conta como análise');
+  await p.click('#exmeu');await p.waitForTimeout(300);
+  assert.equal(await p.inputValue('#input'),'');
+  assert.ok(!(await p.$('.exfaixa')),'faixa some no contrato novo');
+  // voltar pelo link não cria outro exemplo
+  await p.goto(srv.url+'/app.html?exemplo');await p.waitForSelector('#rest.show',{timeout:20000});
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('clausa-convos')||'[]').filter(x=>x.exemplo).length),1);
+  // contrato colado de verdade conta
+  await p.evaluate(()=>{document.getElementById('new').click()});await p.waitForTimeout(200);
+  await p.evaluate(t=>{document.getElementById('input').value=t},'CLÁUSULA 1. A multa por rescisão antecipada será de 50% do valor total do contrato, devida pela parte que der causa.');
+  await p.click('#send');await p.waitForSelector('#rest.show',{timeout:20000});
+  assert.equal((await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'))).length,1);
+  assert.deepEqual(p.erros,[]);
+  await p.context().close();
+});
+
