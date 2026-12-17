@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612171200">
+<meta name="clausa-versao" content="202612171500">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -616,6 +616,26 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     ["Define por quanto tempo os dados ficam guardados (retenção)",/prazo de (reten[çc][ãa]o|guarda|armazenamento|conserva[çc][ãa]o)|reten[çc][ãa]o (dos|de) dados|(mantidos|armazenados|conservados|guardados) (pelo prazo|por um per[íi]odo|durante|por at[ée])/i,"Os dados só podem ficar guardados pelo tempo necessário; depois devem ser eliminados.","arts. 15 e 16"],
     ["Garante os direitos dos titulares",/direitos? dos titulares|requisi[çc][õo]es dos titulares|solicita[çc][õo]es dos titulares/i,"O titular pode pedir acesso, correção e exclusão dos dados.","art. 18"],
     ["Indica o encarregado (DPO)",/encarregado|\bdpo\b/i,"É o contato oficial para assuntos de dados pessoais.","art. 41"]];
+  // "O que pode estar faltando" em prestação de serviço: o essencial do serviço costuma não estar na lei
+  var SERVICO=[
+    ["Descreve o serviço com detalhe (escopo)",/(objeto|escopo)[^.;]{0,200}(consist|compreend|inclu|abrang|seguintes|conforme (anexo|proposta|descri))|consiste em|compreender[áa]o|descri[çc][ãa]o (detalhada )?dos servi[çc]os|escopo (dos servi[çc]os|do projeto|de trabalho)|anexo [ivx\d]+[^.;]{0,40}(escopo|especifica|descri)/i,"Se o serviço não estiver bem descrito, a lei entende que o prestador se obrigou a qualquer serviço compatível com suas forças e condições, o que abre espaço para discussão sobre o que foi contratado.","Código Civil, art. 601"],
+    ["Fixa prazo ou cronograma de entrega",/prazo (de|para) (entrega|execu[çc][ãa]o|conclus)|cronograma|data (de|da) (entrega|conclus|in[íi]cio|realiza)|(entregue|entregues|conclu[íi]d[oa]s?|executad[oa]s?|realizad[oa]s?)[^.;]{0,40}(at[ée]|no dia|no prazo de) (o dia )?\d|no prazo (m[áa]ximo )?de \d+[^.;]{0,30}(dias|horas|semanas|meses)[^.;]{0,60}(entreg|conclu|execu|realiz)/i,"Sem prazo, fica difícil dizer quando há atraso e cobrar por ele.",""],
+    ["Diz como o serviço será aceito (critério de qualidade)",/aceite|aceita[çc][ãa]o (do|dos|da|das) (servi|entreg|trabalho|produto)|crit[ée]rios? de (qualidade|aceit|aprova|avalia)|homologa[çc]|n[íi]ve(l|is) de servi[çc]o|\bsla\b|padr(ão|ao|ões|oes) de qualidade|especifica[çc][õo]es t[ée]cnicas|aprova[çc][ãa]o (pr[ée]via |final )?(do|da|pelo|pela) contratante/i,"Sem um critério combinado, “serviço bem feito” vira questão de opinião numa discussão.",""],
+    ["Diz o que acontece se a entrega for parcial ou com defeito",/refaz|reexecu|re-execu|corrigir[^.;]{0,60}(sem (custo|[ôo]nus)|[àa]s? (suas )?(expensas|custas))|entrega parcial|parcialmente (executad|entregu|cumprid)|abatimento|n[ãa]o conformidade|v[íi]cios? (do|no|nos|de) servi|servi[çc]os? (defeituos|mal execut)|em desacordo com/i,"É a dúvida mais comum: refaz, devolve o dinheiro ou dá desconto? Na relação de consumo, a lei dá essas três opções ao cliente.","CDC, art. 20, em relação de consumo"],
+    ["Prevê consequência para atraso do prestador",/atraso (na|da|no|do) (in[íi]cio|entrega|execu|presta|conclus|cumprimento dos prazos|evento|servi)|atraso[^.;]{0,60}(contratad[ao]|prestador[a]?)[^.;]{0,60}(pagar|multa|desconto|abatimento|indeniz)|(contratad[ao]|prestador[a]?)[^.;]{0,80}(atrasar|n[ãa]o cumprir o prazo|descumprir o prazo)|descumprimento (do|dos) prazos?|por dia de atraso/i,"Sem isso, o cliente só consegue cobrar o prejuízo na Justiça, sem um valor combinado.",""],
+    ["Define local, horário ou forma de execução",/hor[áa]rio|local (de|da|do) (presta|execu|realiz|evento)|nas (depend[êe]ncias|instala[çc][õo]es)|remotamente|de forma remota|presencialmente|endere[çc]o (de|da|do) (presta|execu|evento|entrega)/i,"Evita discussão sobre onde, quando e como o serviço deve acontecer.",""],
+    ["Diz quem paga materiais, deslocamento e despesas",/materia(l|is)|equipamentos?|despesas|deslocamentos?|insumos|hospedagem|transporte|custos? (adicionais|extras|de viagem)|reembols/i,"Custos que ninguém combinou costumam virar cobrança surpresa.",""],
+    ["Liga o pagamento à entrega ou ao aceite",/(pag[oa]s?|quitad[oa]s?|saldo)[^.;]{0,60}(ap[óo]s|mediante|contra)[^.;]{0,30}(a |o )?(entrega|aceite|conclus|aprova|realiza)|pagamento[^.;]{0,120}(ap[óo]s|mediante|contra|condicionad[oa]|vinculad[oa])[^.;]{0,40}(entrega|aceite|conclus|aprova|medi[çc])|(entrega|aceite|conclus[ãa]o|aprova[çc][ãa]o|medi[çc][ãa]o)[^.;]{0,80}(pag|fatur)|por etapas?|etapas? (conclu|entreg)/i,"Pagar tudo antes deixa o cliente sem força se o serviço não sair como combinado.",""],
+    ["Diz o que se paga se o contrato for encerrado no meio",/(desist|cancel|rescis|rescind|resili|encerr)[^.;]{0,160}(proporciona|j[áa] (prestados|executados|realizados|entregues)|executados at[ée]|pro rata|realizados at[ée]|devolu|reembols|reten|multa|n[ãa]o haver[áa])|(proporciona|j[áa] (prestados|executados|realizados)|devolu|reembols|multa)[^.;]{0,160}(desist|cancel|rescis|rescind|resili|encerr)/i,"Sem isso, vale a regra geral: se o prestador for dispensado sem justa causa, recebe o que já venceu e metade do que receberia até o fim do contrato.","Código Civil, art. 603"],
+    ["Diz como pedir mudanças ou serviços extras",/altera[çc][õo]es? (no|do|de) escopo|mudan[çc]as? (no|do|de) escopo|servi[çc]os? (adicionais|extras|extraordin)|fora do escopo|n[ãa]o (previstos|inclu[íi]dos) (neste|no presente|no escopo)|termo aditivo|aditamento/i,"Pedido extra sem regra vira discussão sobre o que estava incluído no preço.",""]
+  ];
+  function ehServico(t){return /presta[çc][ãa]o de servi[çc]os?|prestador(a)? (de|dos) servi|servi[çc]os? (ora )?contratados|contrat(o|a[çc][ãa]o) de servi[çc]os?/i.test(t)&&!contratoSocial(t)}
+  function checklistDe(lista,text,aplica){
+    var seg=segmentos(text),ok=0;
+    var itens=lista.map(function(x){var g=null;for(var i=0;i<seg.length;i++){if(x[1].test(seg[i].s)){g=seg[i];break}}if(g)ok++;
+      return {nome:x[0],ok:!!g,ref:g?g.ref:"",trecho:g?g.s.trim():"",porque:x[2],art:x[3]}});
+    return {aplica:aplica,ok:ok,itens:itens};
+  }
   function lgpdDe(text){
     var aplica=/lgpd|13\.709|dados pessoais|prote[çc][ãa]o de dados|tratamento de dados|titulares? dos dados/i.test(text);
     var seg=segmentos(text),ok=0;
@@ -660,7 +680,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     if(pz.length)L.push({ic:"📅",t:"Prazos para pôr na agenda",d:pz.slice(0,8).join(" · ")});
     var lg=lgpdDe(text);
     L.push({ic:"🔐",t:"Proteção de dados (LGPD)",d:lg.aplica?"O contrato trata de dados pessoais. Checklist de LGPD: "+lg.ok+" de "+lg.itens.length+" itens encontrados.":"O contrato não fala de dados pessoais. Se houver troca de dados de clientes ou funcionários, vale incluir uma cláusula de LGPD."});
-    return {linhas:L,lgpd:lg};
+    var sv=checklistDe(SERVICO,text,ehServico(text));
+    if(sv.aplica){var falta=sv.itens.length-sv.ok;L.push({ic:"🧾",t:"Prestação de serviço: o que pode estar faltando",d:falta?pl(falta,"ponto não foi encontrado","pontos não foram encontrados")+" no contrato (lista abaixo). Vale conferir se foram combinados em outro documento.":"Os "+sv.itens.length+" pontos da lista foram encontrados no contrato."})}
+    var listas=[{titulo:"Checklist de LGPD",c:lg},{titulo:"O que pode estar faltando · prestação de serviço",c:sv}].filter(function(x){return x.c.aplica});
+    return {linhas:L,lgpd:lg,servico:sv,listas:listas};
   }
   // ---------- Regras do advogado: palavras simples viram padrão de busca ----------
   // sem acento importa ("clausula" acha "cláusula"); "*" no fim aceita variações ("influenci*")
@@ -987,7 +1010,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     if(typeIt)registraAnalise(found.length);
     var ma=el("div","msg");
     var head='<div class="ava ai">'+aiScales()+'</div>';
-    if(!found.length){
+    // sem nenhuma regra disparada, mas com checklist (LGPD, prestação de serviço): mostra o resultado mesmo assim,
+    // porque o que falta no contrato é justamente o mais importante nesse caso
+    var temLista=resumoDe(found,c.text).listas.length>0;
+    if(!found.length&&!temLista){
       var ativas=rules.filter(function(r){return r.on}).length;
       var msg=(ativas===0)
         ? "As regras de revisão não estão carregadas. Abra “Regras & modelos” e clique em “Restaurar regras padrão”, depois envie o contrato novamente."
@@ -1001,8 +1027,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var rest='<div class="aireveal" id="rest"><div class="sumbar"><div class="stat alto"><b>'+cnt.alto+'</b><span>Risco alto</span></div><div class="stat medio"><b>'+cnt.medio+'</b><span>Atenção</span></div><div class="stat ok"><b>'+cnt.ok+'</b><span>Sem alerta</span></div><div class="stat apr"><b id="aprn">0</b><span>Aprovadas</span></div></div>';
     var RS=resumoDe(found,c.text);
     rest+='<div class="resumo"><div class="rt">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<div class="rl"><span class="ri">'+l.ic+'</span><div><b>'+esc(l.t)+'</b><p>'+esc(l.d)+'</p></div></div>'}).join("")+'</div>';
-    if(RS.lgpd.aplica)rest+='<details class="lgpd"><summary>Checklist de LGPD<b>'+RS.lgpd.ok+' de '+RS.lgpd.itens.length+' itens encontrados ▾</b></summary>'+
-      RS.lgpd.itens.map(function(x){return '<div class="li"><span class="st '+(x.ok?"s":"n")+'">'+(x.ok?"✓":"✕")+'</span><div><b style="font-weight:600">'+esc(x.nome)+'</b>'+(x.ok&&x.ref?'<div class="fref">'+esc(x.ref)+'</div>':'')+'<p>'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+' ('+esc(x.art)+')</p></div></div>'}).join("")+'</details>';
+    RS.listas.forEach(function(L){rest+='<details class="lgpd"><summary>'+esc(L.titulo)+'<b>'+L.c.ok+' de '+L.c.itens.length+' itens encontrados ▾</b></summary>'+
+      L.c.itens.map(function(x){return '<div class="li"><span class="st '+(x.ok?"s":"n")+'">'+(x.ok?"✓":"✕")+'</span><div><b style="font-weight:600">'+esc(x.nome)+'</b>'+(x.ok&&x.ref?'<div class="fref">'+esc(x.ref)+'</div>':'')+'<p>'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+(x.art?' ('+esc(x.art)+')':'')+'</p></div></div>'}).join("")+'</details>'});
     found.forEach(function(f,i){
       var dec=c.decisions[f.id];
       var block='<div class="find '+f.sev+(dec==="rej"?" rej":"")+'" id="find'+i+'"><div class="fh"><span class="sev '+f.sev+'">'+LB[f.sev]+'</span><span class="ft">'+esc(f.name)+'</span>'+(f.minha?'<span class="tagminha">Sua regra</span>':'')+(f.outros&&f.outros.length?'<span class="fn">'+(f.outros.length+1)+' trechos</span>':'')+'</div>'+
@@ -1029,7 +1055,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var dlb=byId("dl");if(dlb)dlb.onclick=function(){relatorioPdf(c,found)};
     var dlw=byId("dlw");if(dlw)dlw.onclick=function(){relatorioWord(c,found,dlw)};
     updateApr(c,found);
-    typeWords(byId("typ"),"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:",typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");byId("scroll").scrollTop=byId("scroll").scrollHeight});
+    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo o que pode estar faltando:",typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");byId("scroll").scrollTop=byId("scroll").scrollHeight});
   }
   function typeWords(elm,text,typeIt,done){
     if(!elm){if(done)done();return}
@@ -1059,7 +1085,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       "----------------------------------------",""];
     var RS=resumoDe(found,c.text);
     lines.push("RESUMO EM LINGUAGEM SIMPLES");RS.linhas.forEach(function(l){lines.push("- "+l.t+": "+l.d)});lines.push("");
-    if(RS.lgpd.aplica){lines.push("CHECKLIST DE LGPD ("+RS.lgpd.ok+" de "+RS.lgpd.itens.length+")");RS.lgpd.itens.forEach(function(x){lines.push((x.ok?"[✓] ":"[ ] ")+x.nome+(x.ref?" ("+x.ref+")":"")+" — "+x.art)});lines.push("")}
+    RS.listas.forEach(function(L){lines.push(L.titulo.toUpperCase()+" ("+L.c.ok+" de "+L.c.itens.length+")");L.c.itens.forEach(function(x){lines.push((x.ok?"[✓] ":"[ ] ")+x.nome+(x.ref?" ("+x.ref+")":"")+(x.art?" — "+x.art:""))});lines.push("")});
     lines.push("----------------------------------------","");
     found.forEach(function(f){var d=c.decisions[f.id];
       lines.push("["+LB[f.sev].toUpperCase()+"] "+f.name);
@@ -1120,7 +1146,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       '<div class="res"><div><b style="color:'+cores.alto+'">'+cnt.alto+'</b><span>Risco alto</span></div><div><b style="color:'+cores.medio+'">'+cnt.medio+'</b><span>Atenção</span></div><div><b style="color:'+cores.ok+'">'+cnt.ok+'</b><span>Sem alerta</span></div><div><b>'+apr+'</b><span>Aprovadas</span></div></div>'+
       (function(){var RS=resumoDe(found,c.text);
         var h='<section class="resu"><div class="k">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<p><b>'+esc(l.t)+':</b> '+esc(l.d)+'</p>'}).join("")+'</section>';
-        if(RS.lgpd.aplica)h+='<section class="resu"><div class="k">Checklist de LGPD · '+RS.lgpd.ok+' de '+RS.lgpd.itens.length+' itens</div><table class="lg">'+RS.lgpd.itens.map(function(x){return '<tr><td class="s" style="color:'+(x.ok?cores.ok:cores.alto)+'">'+(x.ok?"✓":"✕")+'</td><td><b>'+esc(x.nome)+'</b>'+(x.ref?' <span class="rf">'+esc(x.ref)+'</span>':'')+'<br><span class="pq">'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+' ('+esc(x.art)+')</span></td></tr>'}).join("")+'</table></section>';
+        RS.listas.forEach(function(L){h+='<section class="resu"><div class="k">'+esc(L.titulo)+' · '+L.c.ok+' de '+L.c.itens.length+' itens</div><table class="lg">'+L.c.itens.map(function(x){return '<tr><td class="s" style="color:'+(x.ok?cores.ok:cores.alto)+'">'+(x.ok?"✓":"✕")+'</td><td><b>'+esc(x.nome)+'</b>'+(x.ref?' <span class="rf">'+esc(x.ref)+'</span>':'')+'<br><span class="pq">'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+(x.art?' ('+esc(x.art)+')':'')+'</span></td></tr>'}).join("")+'</table></section>'});
         return h})()+
       itens.join("")+
       '<h2>Anexo · contrato com os trechos marcados</h2><div class="contrato">'+corpo+'</div>'+
@@ -1152,8 +1178,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       var RS=resumoDe(found,c.text);
       corpo.push(par(run("RESUMO EM LINGUAGEM SIMPLES",{b:true,tam:16,cor:"8C6F3E"}),{depois:60}));
       RS.linhas.forEach(function(l){corpo.push(par([run(l.t+": ",{b:true}),run(l.d)],{depois:60,borda:"8C6F3E",recuo:120}))});
-      if(RS.lgpd.aplica){corpo.push(par(run("CHECKLIST DE LGPD · "+RS.lgpd.ok+" DE "+RS.lgpd.itens.length+" ITENS",{b:true,tam:16,cor:"8C6F3E"}),{antes:200,depois:60}));
-        RS.lgpd.itens.forEach(function(x){corpo.push(par([run((x.ok?"✓  ":"✕  "),{b:true,cor:x.ok?cores.ok:cores.alto}),run(x.nome,{b:true}),run(x.ref?"  ("+x.ref+")":"",{tam:17,cor:"8C6F3E"}),run("  —  "+(x.ok?"":"Não encontrado. ")+x.porque+" ("+x.art+")",{tam:18,cor:"6A6A70"})],{depois:40}))})}
+      RS.listas.forEach(function(L){corpo.push(par(run(L.titulo.toUpperCase()+" · "+L.c.ok+" DE "+L.c.itens.length+" ITENS",{b:true,tam:16,cor:"8C6F3E"}),{antes:200,depois:60}));
+        L.c.itens.forEach(function(x){corpo.push(par([run((x.ok?"✓  ":"✕  "),{b:true,cor:x.ok?cores.ok:cores.alto}),run(x.nome,{b:true}),run(x.ref?"  ("+x.ref+")":"",{tam:17,cor:"8C6F3E"}),run("  —  "+(x.ok?"":"Não encontrado. ")+x.porque+(x.art?" ("+x.art+")":""),{tam:18,cor:"6A6A70"})],{depois:40}))})});
       found.forEach(function(f,i){
         var d=c.decisions[f.id];
         corpo.push(par([run(String(i+1).padStart(2,"0")+"  ",{b:true,cor:"8C6F3E"}),run(f.name,{b:true,tam:24}),run("   "+rot[f.sev],{b:true,tam:16,cor:cores[f.sev]})],{antes:240,depois:80}));
