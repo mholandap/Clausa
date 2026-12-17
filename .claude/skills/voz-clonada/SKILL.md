@@ -38,3 +38,11 @@ python -I marketing/ferramentas/voz_clonada.py ref.wav narracao.wav roteiro.txt
 - **Ajustes de entonação:**
   - `exaggeration` maior deixa mais expressivo;
   - `cfg_weight` menor deixa mais lento e calmo.
+
+## Histórico de testes
+- 17/12: o Pedro **reprovou** 4 testes.
+  - Referência dos brutos do Reel "30 dias":
+    - modelo padrão: saiu com sotaque de Portugal;
+    - modelo pt-BR: ainda "estranho".
+  - Referência do Reel do sigilo (14 s), 3 ajustes de expressividade: nenhum aprovado.
+  - Próximo passo: base gravada de propósito (30 a 60 s, lugar quieto, celular perto da boca, fala natural). Se também não servir, ele mesmo narra ou fica com o ElevenLabs pago.
