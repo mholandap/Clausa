@@ -19,7 +19,7 @@ python3 -m venv vozenv && . vozenv/bin/activate
 pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 pip install chatterbox-tts==0.1.7
 ```
-O modelo (~2 GB) vem do Hugging Face (`ResembleAI/chatterbox`) no primeiro uso.
+No primeiro uso, o modelo (~2,5 GB) vem do Hugging Face. O script usa `ResembleAI/Chatterbox-Multilingual-pt-br`, a versão de português do Brasil, e só o `ve.pt` do modelo base. O multilíngue padrão sai com sotaque de Portugal (o Pedro reprovou em 17/12).
 
 ## Referência da voz
 10 a 30 s dele falando limpo. Pode vir de brutos dele (Drive "1 - Brutos"):
