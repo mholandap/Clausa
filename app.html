@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612171500">
+<meta name="clausa-versao" content="202612171700">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -30,6 +30,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.sm{padding:7px 12px;font-size:13px}
+.sumbar{scroll-margin-top:14px}
+.exfaixa{margin-top:18px;padding:16px 18px;border:1px solid var(--orange);border-radius:14px;background:rgba(201,177,131,.08);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}.exfaixa b{color:var(--orange);font-weight:600}
 .btn.tiny{padding:5px 10px;font-size:12px;border-radius:8px}
 .mut{color:var(--gray)}.small{font-size:13px}
 
@@ -1007,7 +1009,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   }
   function appendAssistant(inner,c,typeIt){
     var found=computeFindings(c.text);
-    if(typeIt)registraAnalise(found.length);
+    if(typeIt&&!c.exemplo)registraAnalise(found.length); // o contrato de exemplo não conta como análise
     var ma=el("div","msg");
     var head='<div class="ava ai">'+aiScales()+'</div>';
     // sem nenhuma regra disparada, mas com checklist (LGPD, prestação de serviço): mostra o resultado mesmo assim,
@@ -1055,7 +1057,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var dlb=byId("dl");if(dlb)dlb.onclick=function(){relatorioPdf(c,found)};
     var dlw=byId("dlw");if(dlw)dlw.onclick=function(){relatorioWord(c,found,dlw)};
     updateApr(c,found);
-    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo o que pode estar faltando:",typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");byId("scroll").scrollTop=byId("scroll").scrollHeight});
+    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo o que pode estar faltando:",typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}byId("scroll").scrollTop=byId("scroll").scrollHeight});
+    if(c.exemplo){var r=byId("rest");if(r){var bx=el("div","exfaixa");
+      bx.innerHTML='<div><b>Esse foi um contrato de exemplo.</b><br>Agora teste com um contrato seu: grátis até 31/01, sem cadastro.</div><button class="btn" id="exmeu">Testar com o meu</button>';
+      r.appendChild(bx);byId("exmeu").onclick=function(){newConvo();setTimeout(function(){byId("input").focus()},50)}}}
   }
   function typeWords(elm,text,typeIt,done){
     if(!elm){if(done)done();return}
@@ -1229,7 +1234,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var v=byId("input").value.trim();if(!v)return;if(v.length<40){dialog({title:"Texto muito curto",text:"Cole o texto do contrato (pelo menos uma cláusula inteira) para a Clausa analisar.",ok:"Entendi",noCancel:true});return}
     var c=current?getConvo(current):null;
     if(!c){c={id:uid(),title:"",text:"",decisions:{},pinned:false,label:null,created:Date.now(),sigilo:sigiloPadrao};convos.unshift(c);current=c.id}
-    c.text=v;c.decisions={};
+    c.text=v;c.decisions={};c.exemplo=(v===EX);
     c.title=tituloDe(v);
     byId("input").value="";sizeInput();persistConvos();renderSidebar();renderMain(true);
   }
@@ -1471,6 +1476,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   // ao abrir o app, começa sempre na tela de novo contrato (as conversas antigas ficam no menu)
   current=null;
   renderSidebar();renderMain();sizeInput();
+  // link "1 toque" (teste.html → app.html?exemplo): abre já analisando o contrato de exemplo
+  (function(){if(!/[?&]exemplo(=|&|$)/.test(location.search))return;history.replaceState(null,"",location.pathname);
+    var ja=convos.filter(function(x){return x.exemplo&&x.text===EX})[0];
+    if(ja){current=ja.id;renderSidebar();renderMain(true)}else{current=null;byId("input").value=EX;send()}})();
 
   // conta / nuvem: se estiver logado, carrega os contratos da nuvem
   if(sb){
