@@ -178,9 +178,9 @@ test('checklist do que falta em prestação de serviço: contrato fraco x contra
     'CLÁUSULA 1ª. O presente contrato tem por objeto a prestação de serviços de buffet para a festa de casamento dos CONTRATANTES, para 150 convidados.',
     'CLÁUSULA 2ª. O valor total é de R$ 30.000,00, pago em 3 parcelas mensais, sendo a última até 10 dias antes do evento.',
     'CLÁUSULA 3ª. Em caso de desistência pelos CONTRATANTES, não haverá devolução dos valores pagos.'].join('\n'));
-  const fraco=await lista();assert.ok(fraco,'checklist de serviço precisa aparecer');assert.equal(fraco.length,10);
+  const fraco=await lista();assert.ok(fraco,'checklist de serviço precisa aparecer');assert.equal(fraco.length,11,'buffet não mostra direitos autorais nem sigilo');
   assert.equal(fraco.filter(x=>x==='✓').length,1,'só o encerramento está combinado');
-  assert.match(await p.textContent('.resumo'),/9 pontos não foram encontrados/);
+  assert.match(await p.textContent('.resumo'),/10 pontos não foram encontrados/);
   await analisa(p,['CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE BUFFET',
     'CLÁUSULA 1. O objeto consiste no fornecimento de jantar, bebidas e garçons, conforme o cardápio do Anexo I.',
     'CLÁUSULA 2. O serviço será realizado no dia 20/06/2027, das 19h às 2h, no endereço do evento informado pelos CONTRATANTES.',
@@ -190,8 +190,16 @@ test('checklist do que falta em prestação de serviço: contrato fraco x contra
     'CLÁUSULA 6. Louças, equipamentos e deslocamento da equipe correm por conta da CONTRATADA.',
     'CLÁUSULA 7. O saldo de 50% será pago após a conclusão do evento.',
     'CLÁUSULA 8. Em caso de cancelamento com mais de 60 dias, os CONTRATANTES terão devolução de 80% do valor pago.',
-    'CLÁUSULA 9. Serviços adicionais dependem de termo aditivo assinado pelas partes.'].join('\n'));
-  assert.deepEqual(await lista(),Array(10).fill('✓'));
+    'CLÁUSULA 9. Serviços adicionais dependem de termo aditivo assinado pelas partes.',
+    'CLÁUSULA 10. A CONTRATADA executará o serviço com equipe própria, sem subcontratação.'].join('\n'));
+  assert.deepEqual(await lista(),Array(11).fill('✓'));
+  const nomes=()=>p.$$eval('details.lgpd',ds=>{const d=ds.find(x=>/presta/i.test(x.querySelector('summary').textContent));return [...d.querySelectorAll('.li')].map(x=>x.textContent)});
+  await analisa(p,['CONTRATO DE PRESTAÇÃO DE SERVIÇOS DE DESENVOLVIMENTO DE SOFTWARE',
+    'CLÁUSULA 1. O objeto consiste no desenvolvimento de um aplicativo de agendamento para a CONTRATANTE.',
+    'CLÁUSULA 2. O código-fonte e todos os direitos patrimoniais sobre o software pertencerão exclusivamente à CONTRATANTE.'].join('\n'));
+  const sw=await nomes();assert.equal(sw.length,13,'software mostra direitos autorais e sigilo');
+  assert.ok(sw.some(t=>/direitos autorais/.test(t)&&/Lei 9\.610/.test(t)));
+  assert.ok(sw.some(t=>/sigilo/i.test(t)));
   await analisa(p,'CONTRATO DE LOCAÇÃO RESIDENCIAL. CLÁUSULA 1. O aluguel mensal é de R$ 2.000,00, com vencimento no dia 5.');
   assert.equal(await lista(),null,'locação não mostra a checklist de serviço');
   assert.deepEqual(p.erros,[]);await p.context().close();
