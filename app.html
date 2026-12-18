@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612171700">
+<meta name="clausa-versao" content="202612181530">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -619,6 +619,9 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     ["Garante os direitos dos titulares",/direitos? dos titulares|requisi[çc][õo]es dos titulares|solicita[çc][õo]es dos titulares/i,"O titular pode pedir acesso, correção e exclusão dos dados.","art. 18"],
     ["Indica o encarregado (DPO)",/encarregado|\bdpo\b/i,"É o contato oficial para assuntos de dados pessoais.","art. 41"]];
   // "O que pode estar faltando" em prestação de serviço: o essencial do serviço costuma não estar na lei
+  // itens que só fazem sentido quando o serviço cria algo (obra, software, arte) ou lida com informação do cliente
+  var CRIACAO=/software|sistema|aplicativo|\bapp\b|\bsite\b|website|plataforma|c[óo]digo|desenvolvimento|design|logo(tipo|marca)?|identidade visual|\barte\b|ilustra|fotogr|v[íi]deo|projeto arquitet|marketing|campanha/i;
+  var INFO=/software|sistema|aplicativo|plataforma|tecnologia|desenvolvimento|consultoria|assessoria|estrat[ée]gi|marketing|\bdados\b|informa[çc][õo]es (confidenciais|internas|sigilosas|estrat)/i;
   var SERVICO=[
     ["Descreve o serviço com detalhe (escopo)",/(objeto|escopo)[^.;]{0,200}(consist|compreend|inclu|abrang|seguintes|conforme (anexo|proposta|descri))|consiste em|compreender[áa]o|descri[çc][ãa]o (detalhada )?dos servi[çc]os|escopo (dos servi[çc]os|do projeto|de trabalho)|anexo [ivx\d]+[^.;]{0,40}(escopo|especifica|descri)/i,"Se o serviço não estiver bem descrito, a lei entende que o prestador se obrigou a qualquer serviço compatível com suas forças e condições, o que abre espaço para discussão sobre o que foi contratado.","Código Civil, art. 601"],
     ["Fixa prazo ou cronograma de entrega",/prazo (de|para) (entrega|execu[çc][ãa]o|conclus)|cronograma|data (de|da) (entrega|conclus|in[íi]cio|realiza)|(entregue|entregues|conclu[íi]d[oa]s?|executad[oa]s?|realizad[oa]s?)[^.;]{0,40}(at[ée]|no dia|no prazo de) (o dia )?\d|no prazo (m[áa]ximo )?de \d+[^.;]{0,30}(dias|horas|semanas|meses)[^.;]{0,60}(entreg|conclu|execu|realiz)/i,"Sem prazo, fica difícil dizer quando há atraso e cobrar por ele.",""],
@@ -629,10 +632,14 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     ["Diz quem paga materiais, deslocamento e despesas",/materia(l|is)|equipamentos?|despesas|deslocamentos?|insumos|hospedagem|transporte|custos? (adicionais|extras|de viagem)|reembols/i,"Custos que ninguém combinou costumam virar cobrança surpresa.",""],
     ["Liga o pagamento à entrega ou ao aceite",/(pag[oa]s?|quitad[oa]s?|saldo)[^.;]{0,60}(ap[óo]s|mediante|contra)[^.;]{0,30}(a |o )?(entrega|aceite|conclus|aprova|realiza)|pagamento[^.;]{0,120}(ap[óo]s|mediante|contra|condicionad[oa]|vinculad[oa])[^.;]{0,40}(entrega|aceite|conclus|aprova|medi[çc])|(entrega|aceite|conclus[ãa]o|aprova[çc][ãa]o|medi[çc][ãa]o)[^.;]{0,80}(pag|fatur)|por etapas?|etapas? (conclu|entreg)/i,"Pagar tudo antes deixa o cliente sem força se o serviço não sair como combinado.",""],
     ["Diz o que se paga se o contrato for encerrado no meio",/(desist|cancel|rescis|rescind|resili|encerr)[^.;]{0,160}(proporciona|j[áa] (prestados|executados|realizados|entregues)|executados at[ée]|pro rata|realizados at[ée]|devolu|reembols|reten|multa|n[ãa]o haver[áa])|(proporciona|j[áa] (prestados|executados|realizados)|devolu|reembols|multa)[^.;]{0,160}(desist|cancel|rescis|rescind|resili|encerr)/i,"Sem isso, vale a regra geral: se o prestador for dispensado sem justa causa, recebe o que já venceu e metade do que receberia até o fim do contrato.","Código Civil, art. 603"],
-    ["Diz como pedir mudanças ou serviços extras",/altera[çc][õo]es? (no|do|de) escopo|mudan[çc]as? (no|do|de) escopo|servi[çc]os? (adicionais|extras|extraordin)|fora do escopo|n[ãa]o (previstos|inclu[íi]dos) (neste|no presente|no escopo)|termo aditivo|aditamento/i,"Pedido extra sem regra vira discussão sobre o que estava incluído no preço.",""]
+    ["Diz como pedir mudanças ou serviços extras",/altera[çc][õo]es? (no|do|de) escopo|mudan[çc]as? (no|do|de) escopo|servi[çc]os? (adicionais|extras|extraordin)|fora do escopo|n[ãa]o (previstos|inclu[íi]dos) (neste|no presente|no escopo)|termo aditivo|aditamento/i,"Pedido extra sem regra vira discussão sobre o que estava incluído no preço.",""],
+    ["Diz se o prestador pode mandar outra pessoa no lugar dele",/subcontrat|terceiriz|substitu[íi]r?[^.;]{0,60}(prestador|contratad|profission|equipe|t[ée]cnico)|(prestador|contratad[ao])[^.;]{0,80}(terceiros|outr[ao]s? (profission|empresa|pessoa))|equipe pr[óo]pria|pessoalmente|intuitu personae|ceder (ou transferir )?(este|o presente) contrato|cess[ãa]o (deste|do presente) contrato|transferir[^.;]{0,40}(direitos e obriga|obriga[çc][õo]es|este contrato|o presente contrato)/i,"Pela lei, o prestador não pode passar o serviço para outra pessoa sem o cliente concordar, e o cliente também não pode transferir o serviço contratado. Se a ideia é permitir subcontratar ou trocar a equipe, precisa estar escrito.","Código Civil, art. 605"],
+    ["Diz de quem é o resultado do trabalho (direitos autorais)",/propriedade intelectual|direitos? autora(l|is)|direitos patrimoniais|cess[ãa]o (total |definitiva |dos )?(de )?direitos|titularidade (do|dos|das|sobre)|pertencer[ãa]o (ao|à|exclusivamente)|c[óo]digo[- ]fonte|licen[çc]a (de|para) uso|9\.610|9\.609/i,"Logo, texto, foto, vídeo ou software: sem cláusula, quem pagou pode não ter o direito de usar como quiser. Pela lei, a cessão total e definitiva de direitos autorais só vale por escrito.","Lei 9.610/98, art. 49",CRIACAO],
+    ["Trata de sigilo das informações",/sigilo|confidencial|n[ãa]o divulga|n[ãa]o revelar|segredo (comercial|industrial|de neg)/i,"O prestador costuma ver informação interna do cliente. Sem cláusula de sigilo, fica mais difícil cobrar se ela for divulgada.","",INFO]
   ];
   function ehServico(t){return /presta[çc][ãa]o de servi[çc]os?|prestador(a)? (de|dos) servi|servi[çc]os? (ora )?contratados|contrat(o|a[çc][ãa]o) de servi[çc]os?/i.test(t)&&!contratoSocial(t)}
   function checklistDe(lista,text,aplica){
+    lista=lista.filter(function(x){return !x[4]||x[4].test(text)});
     var seg=segmentos(text),ok=0;
     var itens=lista.map(function(x){var g=null;for(var i=0;i<seg.length;i++){if(x[1].test(seg[i].s)){g=seg[i];break}}if(g)ok++;
       return {nome:x[0],ok:!!g,ref:g?g.ref:"",trecho:g?g.s.trim():"",porque:x[2],art:x[3]}});
