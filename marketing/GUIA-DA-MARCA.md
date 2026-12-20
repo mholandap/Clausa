@@ -116,6 +116,7 @@ Aprendido com as aprovações e reprovações dele. Antes de mostrar qualquer v�
 - Tremido incomoda muito. Gravar com o celular apoiado. Na edição: estabilizar pelo fundo (`marketing/ferramentas/estabilizar.py`), acompanhando bem de leve; nada de imagem "indo atrás do rosto".
 - Nada de escurecer o dia para parecer noite (reprovado). Nada de take constrangedor (ex.: abaixando de costas).
 - Vídeo só com imagens + texto, sem a voz dele, rende menos: os melhores posts têm ele falando para a câmera.
+- Formato "painéis" (referência de 20/12): ele embaixo falando, em cima 4 painéis numerados ligados por linhas douradas, câmera andando entre eles, uma palavra por vez. Aprovado: "ficou bem melhor". Ver skill `/reel`, seção 1b.
 
 **Como afinar**
 - Referências que ele gostar vão para o Drive, pasta "0 - Referências". Estudar o padrão antes de criar.

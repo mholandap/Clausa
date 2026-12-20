@@ -12,6 +12,15 @@ Responda sempre em português do Brasil, simples. Roteiro, legenda e texto na te
 - Referências: olhe a pasta do Drive "0 - Referências" (`1Z3R6faQYulOxUd5hLZnkYVdgJV9ORtot`) e os vídeos passados em `marketing/hyperframes/`. Siga a referência à risca.
 - Se o material bruto for fraco (tudo na mão, tremido, sem fala), diga isso ANTES de gastar horas, e sugira regravar com o celular apoiado.
 
+## 1b. Formato "painéis" (aprovado em 20/12: "ficou bem melhor")
+Padrão para Reel com o Pedro falando e uma história em etapas. Modelo pronto: `marketing/hyperframes/reel-critica-2/` (index.html + tempo.js + render.js + sfx.py).
+- Metade de baixo: o Pedro (recorte 1080×900 do take vertical). Metade de cima: um fundo marinho contínuo com 4 painéis numerados ("01 …" em dourado + título em marfim), ligados por linhas douradas que brilham.
+- A câmera anda de um painel ao outro (desfoque de movimento curto). Começa com os 4 painéis vazios e termina com os 4 cheios juntos.
+- Cada painel enche no momento da palavra (tempos do Whisper com `word_timestamps`): print real do app, mensagem com nome desfocado e trecho grifado, árvore de pastas, balança ligada a itens, carimbo.
+- Legenda: uma palavra por vez, branca, Source Serif 4, entre os painéis e o rosto.
+- Fala que faltou gravar vira 2–3 s de texto na tela (Cormorant dourado + Source Serif marfim) enquanto o painel anima.
+- Antes de pedir regravação, procurar no Drive "1 - Brutos" se ele já gravou (em 20/12 ele já tinha gravado tudo na véspera).
+
 ## 2. Baixar os brutos
 - Pasta "1 - Brutos": `1G_0V0XSEMpmyRWLCPgagB7U5UGKySDHr`. Listar: `curl -sL "https://drive.google.com/embeddedfolderview?id=PASTA"` e extrair `id="entry-..."` + `flip-entry-title">NOME<`.
 - Baixar: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`, cada um numa pasta nova do scratchpad. Arquivo com 0 byte = upload falhou: avise o Pedro.
