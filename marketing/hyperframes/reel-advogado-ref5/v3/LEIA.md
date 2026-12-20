@@ -19,3 +19,8 @@ Os arquivos do pack do Matheus (motores, kits e sons) não entram aqui, porque a
 
 ## v4 (20/12, pedido do Pedro)
 Quando o Pedro aparece no retângulo, ele surge de baixo para cima (mola com uma passada leve) e desce ao sair. O retângulo tem a borda arredondada e uma aura azul-marinho que pulsa devagar. Há um whoosh em cada subida (`advogado4.som.json`).
+
+## v5 (20/12, pedido do Pedro)
+- Também surge de baixo nas partes em tela cheia (começo e "muita razão"), com subida suave e sem passar do lugar.
+- No retângulo, como na ref A, o topo do cabelo passa um pouco para fora da moldura (recorte RVM por cima da borda).
+- Imagem mais nítida e com menos granulado: a base agora sai do `limpo.mp4` com redução de ruído (hqdn3d) e nitidez (unsharp), sem o grão que a v2 punha.

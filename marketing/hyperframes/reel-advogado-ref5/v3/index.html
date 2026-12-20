@@ -13,8 +13,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .abs{position:absolute;left:0;top:0}
 /* ref B: gravação escura de cinema, letra gigante atrás */
 #cine{position:absolute;inset:0;background:#070D18}
-#cine img.full{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.82) brightness(.74) contrast(1.1) sepia(.08)}
-#cine img.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.82) brightness(.78) contrast(1.1) sepia(.08)}
+#cine img.full{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.86) brightness(.82) contrast(1.08) sepia(.06)}
+#cine img.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.86) brightness(.86) contrast(1.08) sepia(.06)}
 #cine .vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(7,13,24,0) 35%,rgba(7,13,24,.75) 100%)}
 .gig{position:absolute;left:0;right:0;display:inline-block;text-align:center;font-family:Cormorant;font-weight:300;color:#EEE9DF;line-height:.9;letter-spacing:.02em;white-space:nowrap}
 .rot{position:absolute;font:500 26px Inter;color:rgba(238,233,223,.8);letter-spacing:.02em}
@@ -25,8 +25,10 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #claro{position:absolute;inset:0;background:#EEE9DF}
 #mo{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;transform-origin:50% 0}
 #mo img{width:1080px;height:1920px;display:block}
-#cam{position:absolute;left:44px;top:1140px;width:992px;height:740px;overflow:hidden;background:#000;border-radius:46px;border:3px solid #0A1322;will-change:transform}
-#cam img{position:absolute;left:-44px;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.08) contrast(1.04)}
+#camw{position:absolute;left:44px;top:1150px;width:992px;height:730px;will-change:transform}
+#cam{position:absolute;inset:0;overflow:hidden;background:#000;border-radius:46px;border:3px solid #0A1322}
+#cam img,#camhair img{position:absolute;left:-47px;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.03) contrast(1.04)}
+#camhair{position:absolute;left:3px;bottom:calc(100% - 3px);width:986px;height:240px;overflow:hidden}
 #legA{position:absolute;left:0;right:0;text-align:center;font:500 62px Inter;color:#0A1322;white-space:nowrap}
 #fio{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
 #etq{position:absolute;display:flex;align-items:center;gap:14px;font:500 34px Inter;color:#0A1322;white-space:nowrap}
@@ -63,7 +65,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <svg id="fio"><path id="fiop" fill="none" stroke="#0A1322" stroke-width="2.4" stroke-linecap="round"/><circle id="fiod" r="7" fill="#0A1322"/></svg>
   <div id="etq"><b id="etqn"></b><span id="etqt"></span></div>
   <div id="legA"></div>
-  <div id="cam"><img id="camimg"></div>
+  <div id="camw"><div id="cam"><img id="camimg"></div><div id="camhair"><img id="hairimg"></div></div>
 </div>
 </div>
 <script src="data.js"></script>
@@ -126,10 +128,11 @@ function render(t){
   $('cine').style.display=cine?'block':'none'; $('epico').style.display=epi?'block':'none'; $('claro').style.display=claro?'block':'none';
   if(cine){
     setImg($('cfull'),'base_f/f'+pad(n)+'.jpg');
-    const fgsrc=t<T_EPI?'fg/f'+pad(Math.min(n,129))+'.webp':'fg2/f'+pad(clamp(n,665,724))+'.webp'; setImg($('cfg'),fgsrc);
+    setImg($('cfg'),'fgall/f'+pad(n)+'.webp');
     gigante(t,n); const lb=$('legB'); lb.style.top='1400px'; legenda(lb,t);
     // empurrão lento de câmera (ref B: plano quase parado que deriva)
-    const z=1.02+.012*(t-(t<T_EPI?0:T_FUNDO)); $('cfull').style.transform=$('cfg').style.transform=`scale(${z})`;
+    const t0=t<T_EPI?0:T_FUNDO, z=1.02+.012*(t-t0), uu=clamp((t-t0)/.8), ry=1920*(1+9*uu)*Math.exp(-9*uu)*(uu<1?1:0); // você surge de baixo também na tela cheia
+    $('cfull').style.transform=$('cfg').style.transform=`translateY(${ry}px) scale(${z})`;
   }
   if(epi) setImg($('epico'),'e/f'+pad(n)+'.jpg');
   if(claro){
@@ -140,14 +143,16 @@ function render(t){
     else {mo.style.transform='scale(1.14)';mo.style.left='0px';mo.style.top='300px'}
     mo.style.display=cta?'none':'block';
     // o Pedro surge de baixo para cima (mola com leve passada) e desce ao sair; borda arredondada e aura azul-marinho
-    const sp=SPLIT.find(([a,b])=>t>=a&&t<b+.3), cam=$('cam');
+    const sp=SPLIT.find(([a,b])=>t>=a&&t<b+.3), cam=$('camw'), cb=$('cam');
     if(sp){const [a,b]=sp; let y;
       if(t<b){const u=clamp((t-a)/.55), m=1-Math.exp(-8*u)*Math.cos(8*u); y=820*(1-m)*(u<1?1:0)}
       else y=820*io((t-b)/.3);
       cam.style.display='block'; cam.style.transform=`translateY(${y}px)`;
       const p=.75+.25*Math.sin(t*3.1);
-      cam.style.boxShadow=`0 0 ${34+10*p}px ${10+5*p}px rgba(10,19,34,${.72+.15*p}), 0 0 ${110+25*p}px ${30+10*p}px rgba(10,19,34,.42), 0 -6px 30px rgba(10,19,34,.25)`;
-      const ci=$('camimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');ci.style.top=-(s.top-150)+'px'}
+      cb.style.boxShadow=`0 0 ${34+10*p}px ${10+5*p}px rgba(10,19,34,${.72+.15*p}), 0 0 ${110+25*p}px ${30+10*p}px rgba(10,19,34,.42), 0 -6px 30px rgba(10,19,34,.25)`;
+      const ci=$('camimg'),hi=$('hairimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');setImg(hi,'fgall/f'+pad(n)+'.webp');
+      // como na ref A: o topo do cabelo passa um pouco para fora da moldura
+      const it=-(s.top+42); ci.style.top=it-3+'px'; hi.style.top=(it+240-3)+'px'}
     else cam.style.display='none';
     etiqueta(t,split);
     const la=$('legA'); la.style.top=(split?1036:1580)+'px'; legenda(la,t);
