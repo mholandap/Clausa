@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel "o advogado não gostou" — v3: junta as duas referências do Matheus que o Pedro mandou num arquivo só.
+     Ref B ("O Claude me levou pra China"): escuro de cinema, letras gigantes e finas atrás da pessoa, pontos de luz (filme-epico).
+     Ref A ("Dia 3 construindo um app"): fundo claro, etiquetas numeradas ligadas por uma linha fina, uma palavra no meio,
+     a pessoa num retângulo embaixo (reels-motion). -->
+<style>
+@font-face{font-family:Inter;font-weight:100 900;src:url(Inter-VF.ttf)}
+@font-face{font-family:Cormorant;font-weight:300 700;src:url(cg.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:absolute;inset:0;overflow:hidden}
+.abs{position:absolute;left:0;top:0}
+/* ref B: gravação escura de cinema, letra gigante atrás */
+#cine{position:absolute;inset:0;background:#070D18}
+#cine img.full{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.82) brightness(.74) contrast(1.1) sepia(.08)}
+#cine img.fg{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:saturate(.82) brightness(.78) contrast(1.1) sepia(.08)}
+#cine .vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(7,13,24,0) 35%,rgba(7,13,24,.75) 100%)}
+.gig{position:absolute;left:0;right:0;display:inline-block;text-align:center;font-family:Cormorant;font-weight:300;color:#EEE9DF;line-height:.9;letter-spacing:.02em;white-space:nowrap}
+.rot{position:absolute;font:500 26px Inter;color:rgba(238,233,223,.8);letter-spacing:.02em}
+#legB{position:absolute;left:0;right:0;text-align:center;font:500 84px Inter;color:#EEE9DF;text-shadow:0 2px 24px rgba(0,0,0,.55);white-space:nowrap}
+/* trecho dos pontos de luz */
+#epico{position:absolute;inset:0;width:1080px;height:1920px}
+/* ref A: claro */
+#claro{position:absolute;inset:0;background:#EEE9DF}
+#mo{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;transform-origin:50% 0}
+#mo img{width:1080px;height:1920px;display:block}
+#cam{position:absolute;left:0;top:1130px;width:1080px;height:790px;overflow:hidden;background:#000}
+#cam img{position:absolute;left:0;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.08) contrast(1.04)}
+#legA{position:absolute;left:0;right:0;text-align:center;font:500 62px Inter;color:#0A1322;white-space:nowrap}
+#fio{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#etq{position:absolute;display:flex;align-items:center;gap:14px;font:500 34px Inter;color:#0A1322;white-space:nowrap}
+#etq b{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#0A1322;color:#EEE9DF;font:600 19px Inter}
+/* chamada final (ref A: caixa de comentário) */
+#cta{position:absolute;left:0;top:0;width:1080px;height:1130px}
+#cx{position:absolute;left:70px;right:70px;top:330px;height:170px;border-radius:30px;background:#fff;box-shadow:0 24px 60px rgba(10,19,34,.14);border:2px solid rgba(10,19,34,.06)}
+#cx .av{position:absolute;left:32px;top:46px;width:78px;height:78px;border-radius:50%;overflow:hidden;background:#0A1322}
+#cx .av img{width:100%;height:100%}
+#cx .tx{position:absolute;left:136px;right:30px;top:58px;font:400 46px Inter;color:#0A1322;white-space:nowrap;overflow:hidden}
+#cx .tx .ph{color:#9AA0AA}
+#cx .tx .car{display:inline-block;width:3px;height:44px;background:#B0955F;vertical-align:-9px;margin-left:2px}
+#bt{position:absolute;left:540px;top:600px;transform:translate(-50%,0);padding:34px 76px;border-radius:70px;background:#0A1322;color:#EEE9DF;font:500 60px Inter;white-space:nowrap;box-shadow:0 18px 40px rgba(10,19,34,.25)}
+#bt i{font-style:normal;color:#C9B183}
+#cur{position:absolute;width:46px;height:60px}
+</style></head><body>
+<div id="st">
+<div id="cine">
+  <img class="full" id="cfull">
+  <div class="gig" id="g1"></div><div class="gig" id="g2"></div>
+  <div class="rot" id="r1"></div>
+  <img class="fg" id="cfg">
+  <div class="vin"></div>
+  <div id="legB"></div>
+</div>
+<img id="epico">
+<div id="claro">
+  <div id="mo"><img id="moimg"></div>
+  <div id="cta">
+    <div id="cx"><div class="av"><img src="icone.png"></div><div class="tx" id="cxt"></div></div>
+    <div id="bt">link na <i>bio</i></div>
+    <svg id="cur" viewBox="0 0 22 29"><path d="M1 1 L1 23 L7 17 L11 27 L15 25 L11 15.5 L19 15.5 Z" fill="#0A1322" stroke="#fff" stroke-width="1.6"/></svg>
+  </div>
+  <svg id="fio"><path id="fiop" fill="none" stroke="#0A1322" stroke-width="2.4" stroke-linecap="round"/><circle id="fiod" r="7" fill="#0A1322"/></svg>
+  <div id="etq"><b id="etqn"></b><span id="etqt"></span></div>
+  <div id="legA"></div>
+  <div id="cam"><img id="camimg"></div>
+</div>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), FPS=30, pad=n=>String(n).padStart(4,'0');
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, ease=x=>1-Math.pow(1-clamp(x),3), io=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, lerp=(a,b,u)=>a+(b-a)*u;
+function setImg(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+const at=i=>W[i].t0;
+// tempos (índices das palavras do corte automático)
+const T_EPI=at(10), T_CLARO=at(37), T_BUFE=at(43), T_E=at(63), T_CAP2=at(77), T_PROC=at(83), T_FUNDO=at(89), T_CAP3=at(95), T_CRIA=at(100), T_CTA=at(108), T_RUIM=at(111), T_LINK=at(122);
+// ref B: palavras gigantes atrás da pessoa (duas linhas, como os ideogramas das cidades)
+const GIG=[[0,at(5),'ADVO','GADO','o teste'],[at(5),T_EPI,'NÃO','GOSTOU','a resposta'],[T_FUNDO,T_CAP3,'MUITA','RAZÃO','no fundo']];
+// ref A: etiquetas numeradas
+const CAP=[[T_CLARO,'01','O casamento'],[T_CAP2,'02','O que o app fazia'],[T_CAP3,'03','Suas regras'],[T_CTA,'04','Sua opinião']];
+// ref A: quando o Pedro aparece no retângulo de baixo
+const SPLIT=[[T_BUFE,T_E],[T_CAP2+.6,T_FUNDO],[T_CRIA,30.9]];
+// legenda: 1 palavra (curta junta com a seguinte, máx. 3), sem pontuação, minúscula
+const G=[];{let cur=null;for(const w of W){const t=w.w.replace(/[,.;:?]+$/,'').toLowerCase();
+  if(cur&&cur.open&&cur.n<3){cur.txt+=' '+t;cur.n++;cur.t1=w.t1;cur.open=t.length<=2;continue}
+  cur={txt:t,t0:w.t0,t1:w.t1,n:1,open:t.length<=2};G.push(cur)}}
+G.forEach((g,i)=>{const nx=G[i+1];g.fim=nx?Math.min(nx.t0,Math.max(g.t1,g.t0+.45)+.5):DUR});
+const segAt=t=>{let s=SEG[0];for(const x of SEG)if(t>=x.t0-1e-6)s=x;return s};
+function gigante(t,n,fg){
+  const g=GIG.find(g=>t>=g[0]&&t<g[1]);
+  if(!g){$('g1').style.display=$('g2').style.display=$('r1').style.display='none';return}
+  const u=t-g[0], a=ease(u/.25), dr=1+.015*u;
+  // cada linha ocupa a largura toda (medida de verdade), como os ideogramas da ref B
+  let yy=70; [['g1',g[2]],['g2',g[3]]].forEach(([id,s],i)=>{const e=$(id);e.style.display='block';e.textContent=s;e.style.fontSize='300px';e.style.transform='none';
+    const sz=Math.min(420,300*960/e.scrollWidth);e.style.fontSize=sz+'px';e.style.top=yy+'px';yy+=sz*.86;
+    e.style.opacity=a;e.style.transform=`scale(${dr*(1+.06*(1-a))})`;e.style.filter=a<1?`blur(${(1-a)*10}px)`:'none';if(!i)$('r1').style.top=(70+sz*.9)+'px'});
+  const r=$('r1');r.style.display='block';r.textContent=g[4];r.style.left='70px';r.style.opacity=a*.9;
+}
+function legenda(el,t){const g=G.find(g=>t>=g.t0-.03&&t<g.fim);if(!g){el.style.display='none';return}
+  el.style.display='block';el.textContent=g.txt;const u=ease((t-g.t0+.03)/.16);el.style.opacity=.25+.75*u;el.style.filter=u<1?`blur(${(1-u)*8}px)`:'none';el.style.transform=`scale(${1.04-.04*u+.01*(t-g.t0)})`}
+function etiqueta(t,split){
+  const c=[...CAP].reverse().find(c=>t>=c[0]); const fio=$('fiop'),dot=$('fiod'),e=$('etq');
+  if(!c){fio.setAttribute('d','');dot.style.display='none';e.style.display='none';return}
+  const u=t-c[0], y0=split?88:300, x0=110;
+  // a linha fina chega do canto de cima, curva e pousa num ponto; a etiqueta nasce do ponto
+  const d=`M1180 ${y0-260} C 760 ${y0-210}, 300 ${y0-150}, ${x0} ${y0-20}`; fio.setAttribute('d',d);
+  const L=fio.getTotalLength(), k=io(u/.5); fio.style.strokeDasharray=L; fio.style.strokeDashoffset=L*(1-k);
+  const sai=clamp((u-.9)/.5); fio.style.opacity=1-.85*sai;
+  dot.style.display=k>.98?'block':'none'; dot.setAttribute('cx',x0); dot.setAttribute('cy',y0-20);
+  const a=ease((u-.42)/.3); e.style.display='flex'; e.style.left=(x0-22)+'px'; e.style.top=(y0+6)+'px'; e.style.opacity=a; e.style.transform=`translateY(${(1-a)*14}px)`;
+  $('etqn').textContent=c[1]; $('etqt').textContent=c[2];
+}
+const MSG='o que está ruim é...';
+function chamada(t){
+  const u=t-T_CTA, on=u>=0; $('cta').style.display=on?'block':'none'; if(!on)return;
+  const cb=ease(u/.25); $('cx').style.opacity=cb; $('cx').style.transform=`translateY(${(1-cb)*60}px) scale(${.94+.06*cb})`;
+  const tt=t-T_RUIM+.15, nch=Math.max(0,Math.floor(tt*16));
+  $('cxt').innerHTML=nch<=0?'<span class="ph">Adicione um comentário...</span><span class="car"></span>':MSG.slice(0,nch)+'<span class="car"></span>';
+  const ul=t-T_LINK+.2, b=ease(ul/.3); $('bt').style.opacity=clamp(ul/.1); $('bt').style.transform=`translate(-50%,${(1-b)*40}px) scale(${(.85+.15*b)*(ul>.55&&ul<.7?.95:1)})`;
+  const P=[[0,840,1000],[.45,610,690],[2,610,690]]; let i=0;while(i<P.length-2&&ul>P[i+1][0])i++;const k=io((ul-P[i][0])/(P[i+1][0]-P[i][0]));
+  $('cur').style.display=ul>0?'block':'none';$('cur').style.left=lerp(P[i][1],P[i+1][1],k)+'px';$('cur').style.top=lerp(P[i][2],P[i+1][2],k)+'px';
+}
+function render(t){
+  const n=Math.min(Math.round(t*FPS),Math.round(DUR*FPS)-1), s=segAt(t);
+  const cine=t<T_EPI||(t>=T_FUNDO&&t<T_CAP3), epi=t>=T_EPI&&t<T_CLARO, claro=!cine&&!epi;
+  $('cine').style.display=cine?'block':'none'; $('epico').style.display=epi?'block':'none'; $('claro').style.display=claro?'block':'none';
+  if(cine){
+    setImg($('cfull'),'base_f/f'+pad(n)+'.jpg');
+    const fgsrc=t<T_EPI?'fg/f'+pad(Math.min(n,129))+'.webp':'fg2/f'+pad(clamp(n,665,724))+'.webp'; setImg($('cfg'),fgsrc);
+    gigante(t,n); const lb=$('legB'); lb.style.top='1400px'; legenda(lb,t);
+    // empurrão lento de câmera (ref B: plano quase parado que deriva)
+    const z=1.02+.012*(t-(t<T_EPI?0:T_FUNDO)); $('cfull').style.transform=$('cfg').style.transform=`scale(${z})`;
+  }
+  if(epi) setImg($('epico'),'e/f'+pad(n)+'.jpg');
+  if(claro){
+    const split=SPLIT.some(([a,b])=>t>=a&&t<b);
+    setImg($('moimg'),'c/f'+pad(Math.max(n,297))+'.jpg');
+    const mo=$('mo'); const cta=t>=T_CTA;
+    if(split){mo.style.transform='scale(.86)';mo.style.left='0px';mo.style.top='118px'}
+    else {mo.style.transform='scale(1.14)';mo.style.left='0px';mo.style.top='300px'}
+    mo.style.display=cta?'none':'block';
+    $('cam').style.display=split?'block':'none';
+    if(split){const ci=$('camimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');ci.style.top=-(s.top-150)+'px'}
+    etiqueta(t,split);
+    const la=$('legA'); la.style.top=(split?1036:1580)+'px'; legenda(la,t);
+    chamada(t);
+  }
+}
+window.pronto=Promise.all([document.fonts.load('500 62px Inter'),document.fonts.load('300 300px Cormorant')]).then(()=>render(0));
+</script></body></html>
