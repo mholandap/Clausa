@@ -44,3 +44,6 @@ Imagem mais limpa e mais nítida. A gravação passa por nlmeans (s=3, p=5, r=11
 
 ## v11 (20/12)
 Volta o "Irmão," do começo (pedido do Pedro: causa proximidade). O corte automático foi refeito sem tirar essa palavra, e tudo depois dela andou 19 quadros (20 depois de 9,95 s). Na abertura, IRMÃO aparece gigante atrás dele e troca para ADVO/GADO com um swish. Imagem limpa, recorte e voz sem ruído refeitos do corte novo; a trilha foi esticada 0,9% para cobrir os 31,47 s. Som em advogado6.som.json.
+
+## v12 (20/12)
+Sem música (pedido do Pedro). Só voz limpa e efeitos sonoros; imagem igual à v11. Som em advogado7.som.json.
