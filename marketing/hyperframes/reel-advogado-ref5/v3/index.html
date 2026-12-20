@@ -65,7 +65,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
   <svg id="fio"><path id="fiop" fill="none" stroke="#0A1322" stroke-width="2.4" stroke-linecap="round"/><circle id="fiod" r="7" fill="#0A1322"/></svg>
   <div id="etq"><b id="etqn"></b><span id="etqt"></span></div>
   <div id="legA"></div>
-  <div id="camw"><div id="cam"><img id="camimg"></div><div id="camhair"><img id="hairimg"></div></div>
+  <div id="camw"><div id="cam"><img id="camimg"></div></div>
 </div>
 </div>
 <script src="data.js"></script>
@@ -150,9 +150,10 @@ function render(t){
       cam.style.display='block'; cam.style.transform=`translateY(${y}px)`;
       const p=.75+.25*Math.sin(t*3.1);
       cb.style.boxShadow=`0 0 ${16+6*p}px ${10+4*p}px #FFFFFF, 0 0 ${45+15*p}px ${26+10*p}px rgba(255,255,255,1), 0 0 ${110+30*p}px ${50+15*p}px rgba(255,255,255,${.85+.15*p}), 0 0 ${230+40*p}px ${90+20*p}px rgba(10,19,34,${.16+.06*p})`;
-      const ci=$('camimg'),hi=$('hairimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');setImg(hi,'fgall/f'+pad(n)+'.webp');
+      const ci=$('camimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');
       // como na ref A: o topo do cabelo passa um pouco para fora da moldura
-      const it=-(s.top+100); ci.style.top=it-6+'px'; hi.style.top=(it+300-6)+'px'}
+      // sem cabelo para fora: a borda de cima corta na testa
+      const it=-(s.top+80); ci.style.top=it-6+'px'}
     else cam.style.display='none';
     etiqueta(t,split);
     const la=$('legA'); la.style.top=(split?948:1580)+'px'; legenda(la,t);

@@ -35,3 +35,6 @@ Aura branca mais forte: borda de 8 px, três camadas de brilho branco e uma somb
 
 ## v8 (20/12)
 A lista do casamento foi redesenhada: título "Casamento" em Cormorant Garamond 600, cada item num quadro próprio com letra Inter 540 (a mesma das legendas), visto dourado no que está no contrato e etiqueta dourada "faltando" no que falta. O cartão ficou mais baixo, sem espaço vazio.
+
+## v9 (20/12)
+A pedido do Pedro, o cabelo não passa mais para fora da moldura. A borda de cima corta logo acima da testa e o rosto fica inteiro dentro.
