@@ -29,3 +29,6 @@ Quando o Pedro aparece no retângulo, ele surge de baixo para cima (mola com uma
 - Pedro de ponta a ponta embaixo, com cantos de cima arredondados, borda branca e aura branca brilhante e maior. O cabelo passa uns 100 px para fora da moldura.
 - Cabelo nítido: o recorte RVM agora é feito em downsample 0,5 (antes 0,25), com a borda endurecida (curves 0,35 a 0,65). Em 1,0 o recorte errava e pegava a estante.
 - Voz sem ruído: passa-alta de 75 Hz, RNNoise (arnndn, modelo sh.rnnn com mix 0,9), afftdn leve e de-esser. O ruído de fundo caiu cerca de 10 dB.
+
+## v7 (20/12)
+Aura branca mais forte: borda de 8 px, três camadas de brilho branco e uma sombra azul-marinho leve por fora, para o branco aparecer sobre o marfim.

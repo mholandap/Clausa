@@ -26,7 +26,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #mo{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;transform-origin:50% 0}
 #mo img{width:1080px;height:1920px;display:block}
 #camw{position:absolute;left:0;top:1160px;width:1080px;height:760px;will-change:transform}
-#cam{position:absolute;left:0;top:0;width:1080px;height:800px;overflow:hidden;background:#000;border-radius:54px 54px 0 0;border:6px solid #FFFFFF;border-bottom:0}
+#cam{position:absolute;left:0;top:0;width:1080px;height:800px;overflow:hidden;background:#000;border-radius:54px 54px 0 0;border:8px solid #FFFFFF;border-bottom:0}
 #cam img,#camhair img{position:absolute;left:-6px;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.03) contrast(1.04)}
 #camhair{position:absolute;left:6px;bottom:calc(100% - 6px);width:1072px;height:300px;overflow:hidden}
 #legA{position:absolute;left:0;right:0;text-align:center;font:500 62px Inter;color:#0A1322;white-space:nowrap}
@@ -149,7 +149,7 @@ function render(t){
       else y=900*io((t-b)/.3);
       cam.style.display='block'; cam.style.transform=`translateY(${y}px)`;
       const p=.75+.25*Math.sin(t*3.1);
-      cb.style.boxShadow=`0 0 ${14+6*p}px ${6+3*p}px #FFFFFF, 0 0 ${60+25*p}px ${24+10*p}px rgba(255,255,255,${.9+.1*p}), 0 0 ${150+40*p}px ${60+20*p}px rgba(255,255,255,${.6+.2*p})`;
+      cb.style.boxShadow=`0 0 ${16+6*p}px ${10+4*p}px #FFFFFF, 0 0 ${45+15*p}px ${26+10*p}px rgba(255,255,255,1), 0 0 ${110+30*p}px ${50+15*p}px rgba(255,255,255,${.85+.15*p}), 0 0 ${230+40*p}px ${90+20*p}px rgba(10,19,34,${.16+.06*p})`;
       const ci=$('camimg'),hi=$('hairimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');setImg(hi,'fgall/f'+pad(n)+'.webp');
       // como na ref A: o topo do cabelo passa um pouco para fora da moldura
       const it=-(s.top+100); ci.style.top=it-6+'px'; hi.style.top=(it+300-6)+'px'}
