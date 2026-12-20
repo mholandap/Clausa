@@ -41,3 +41,6 @@ A pedido do Pedro, o cabelo não passa mais para fora da moldura. A borda de cim
 
 ## v10 (20/12)
 Imagem mais limpa e mais nítida. A gravação passa por nlmeans (s=3, p=5, r=11), que tira o granulado sem borrar os contornos, depois por unsharp 5x5 1,4 e cas 0,5 para a nitidez, e por um leve ajuste de brilho. Feito em 4 partes ao mesmo tempo, com trim + setpts e fps_mode passthrough para não embaralhar os quadros.
+
+## v11 (20/12)
+Volta o "Irmão," do começo (pedido do Pedro: causa proximidade). O corte automático foi refeito sem tirar essa palavra, e tudo depois dela andou 19 quadros (20 depois de 9,95 s). Na abertura, IRMÃO aparece gigante atrás dele e troca para ADVO/GADO com um swish. Imagem limpa, recorte e voz sem ruído refeitos do corte novo; a trilha foi esticada 0,9% para cobrir os 31,47 s. Som em advogado6.som.json.
