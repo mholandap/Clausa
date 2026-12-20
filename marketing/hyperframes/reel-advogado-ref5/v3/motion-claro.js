@@ -81,24 +81,35 @@ function pagina(c, t) {
 function lista(c, t) {
   const u = viaja(t, T.casa - .02, T.casa + .45), rec = viaja(t, T.ai - .25, T.ai + .75), some = viaja(t, T.app - .25, T.app + .35);
   if (u <= 0 || some >= 1) return;
-  c.save(); c.translate(CX, 460 + 14 * deriva(t, 3)); c.rotate(-1.2 * deriva(t, 4) * RAD); const s = lerp(1, .55, rec); c.scale(s, s); c.globalAlpha = (1 - some) * (1 - .8 * rec);
-  { const e = mola(t - T.casa + .02, .8, .09), k2 = lerp(.82, 1, e); c.save(); c.scale(k2, k2); c.shadowColor = "rgba(10,19,34,.16)"; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = TOM.fundo2; pilula(c, 0, 0, 800, 800, 26); c.fill(); c.shadowColor = "transparent";
-    c.strokeStyle = "rgba(10,19,34,.08)"; c.lineWidth = 2; c.stroke(); ["#E0DACD", "#E0DACD", "#E0DACD"].forEach((k, i) => { c.fillStyle = k; bola(c, -360 + i * 26, -366, 7); c.fill(); }); escreve(c, "contrato do bufê", 0, -357, { tam: 24, peso: 450, cor: alfa(TOM.tinta, .45) }); c.restore(); }
-  escreve(c, "Casamento", -330, -290, { tam: 72, peso: 300, cor: TOM.tinta, alinha: "esq", letra: (i, n) => ENTRA.abre(i, n, t - T.casa + .05) });
-  if (u > 0) { const a0 = u * (1 - viaja(t, T.casa + .1, T.casa + .9)); if (a0 > 0) for (let i = 0; i < 9; i += 2) { const lw = LW[i]; c.fillStyle = alfa(LINHA_LISTA, a0); pilula(c, -350 + lw / 2, -250 + i * 62, lw, 14); c.fill(); } }
-  const t0 = T.algumas - .1, t1 = T.faltando + .3, varre = faz(t, t0, t1), yv = lerp(-170, 330, varre);
+  c.save(); c.translate(CX, 470 + 12 * deriva(t, 3)); c.rotate(-1.0 * deriva(t, 4) * RAD); const s = lerp(1, .55, rec); c.scale(s, s); c.globalAlpha = (1 - some) * (1 - .8 * rec);
+  // cartão branco, enquadrado: cabeçalho de janela, título na fonte da marca e uma linha por item
+  const CW = 820, CH = 720;
+  { const e = mola(t - T.casa + .02, .8, .09), k2 = lerp(.82, 1, e); c.save(); c.scale(k2, k2); c.shadowColor = "rgba(10,19,34,.16)"; c.shadowBlur = 60; c.shadowOffsetY = 24; c.fillStyle = "#FFFFFF"; pilula(c, 0, 0, CW, CH, 30); c.fill(); c.shadowColor = "transparent";
+    c.strokeStyle = "rgba(10,19,34,.08)"; c.lineWidth = 2; c.stroke();
+    c.fillStyle = "#F4F0E8"; c.beginPath(); c.roundRect(-CW / 2, -CH / 2, CW, 76, [30, 30, 0, 0]); c.fill(); c.fillStyle = "rgba(10,19,34,.07)"; c.fillRect(-CW / 2, -CH / 2 + 76, CW, 2);
+    ["#E3B5A8", "#E8D7A6", "#B9D1B0"].forEach((k, i) => { c.fillStyle = k; bola(c, -CW / 2 + 40 + i * 30, -CH / 2 + 38, 9); c.fill(); });
+    escreve(c, "contrato do bufê", 0, -CH / 2 + 47, { tam: 26, peso: 520, cor: alfa(TOM.tinta, .5) }); c.restore(); }
+  escreve(c, "Casamento", -CW / 2 + 60, -CH / 2 + 172, { fonte: "Cormorant", tam: 88, peso: 600, entre: 0, cor: TOM.tinta, alinha: "esq", letra: (i, n) => ENTRA.abre(i, n, t - T.casa + .05) });
+  if (u > 0) { const a0 = u * (1 - viaja(t, T.casa + .1, T.casa + .9)); if (a0 > 0) for (let i = 0; i < 9; i += 2) { const lw = LW[i]; c.fillStyle = alfa(LINHA_LISTA, a0); pilula(c, -350 + lw / 2, -150 + i * 50, lw, 14); c.fill(); } }
+  const Y0 = -95, DY = 112, RW = CW - 100, RH = 92;
+  const t0 = T.algumas - .1, t1 = T.faltando + .3, varre = faz(t, t0, t1), yv = lerp(Y0 - 60, Y0 + 3 * DY + 60, varre);
   ITENS.forEach(([txt, chave], i) => {
-    const yy = -130 + i * 120, quando = T[chave], v = t - quando + .12;
-    const f = viaja(t, quando - .55, quando + .1), lw = LW[i * 2 + 1], de = { x: -350 + lw / 2, y: -250 + (i * 2 + 1) * 62 };   // a fatia da página viaja até virar o visto do item
-    if (f < 1 && u > 0) { c.fillStyle = mistura(LINHA_LISTA, TOM.acento, f); pilula(c, lerp(de.x, -300, f), lerp(de.y, yy, f), lerp(lw, 28, f), lerp(14, 28, f)); c.fill(); }
+    const yy = Y0 + i * DY, quando = T[chave], v = t - quando + .12;
+    const f = viaja(t, quando - .55, quando + .1), lw = LW[i * 2 + 1], de = { x: -350 + lw / 2, y: -150 + (i * 2 + 1) * 50 };   // a fatia da página viaja até virar o marcador do item
+    if (f < 1 && u > 0) { c.fillStyle = mistura(LINHA_LISTA, TOM.acento, f); pilula(c, lerp(de.x, -RW / 2 + 46, f), lerp(de.y, yy, f), lerp(lw, 30, f), lerp(14, 30, f)); c.fill(); }
     if (f < 1) return;
-    const passa = t0 + (yy + 170) / 500 * (t1 - t0), fa = FALTA[i] ? viaja(t, passa, passa + .35) : 0;
-    c.strokeStyle = TOM.acento; c.fillStyle = TOM.acento; c.lineWidth = 3;
-    bola(c, -300, yy, 14); if (fa < 1) { const a = c.globalAlpha; c.globalAlpha = a * (1 - fa); c.fill(); c.globalAlpha = a; } c.stroke();
-    if (v > 0) escreve(c, txt, -260, yy + 18, { tam: 52, peso: 330, cor: mistura(TOM.tinta, "#9AA0AA", fa), alinha: "esq", letra: (n, m) => ENTRA.desliza(n, m, v) });
-    if (fa > 0) { const tw = mede(txt, { peso: 330 }).w * 52; c.fillStyle = TOM.acento; c.fillRect(-260, yy, tw * fa, 3); escreve(c, "faltando", 360, yy + 12, { tam: 30, peso: 450, cor: alfa(TOM.acento, fa), alinha: "dir" }); }
+    const passa = t0 + (yy - Y0 + 60) / (3 * DY + 120) * (t1 - t0), fa = FALTA[i] ? viaja(t, passa, passa + .35) : 0, ent = mola(t - quando + .12, .85, .1);
+    // a linha do item: quadro claro; vira dourado-claro quando está faltando
+    c.save(); c.globalAlpha *= clamp(ent * 1.4); c.fillStyle = mistura("#F7F4EE", "#FBF3E2", fa); pilula(c, 0, yy, lerp(RW * .9, RW, ent), RH, 22); c.fill();
+    c.strokeStyle = fa > 0 ? alfa(TOM.acento, .25 + .55 * fa) : "rgba(10,19,34,.07)"; c.lineWidth = 2; c.stroke(); c.restore();
+    c.strokeStyle = TOM.acento; c.fillStyle = TOM.acento; c.lineWidth = 3.5;
+    bola(c, -RW / 2 + 46, yy, 15); if (fa < 1) { const a = c.globalAlpha; c.globalAlpha = a * (1 - fa); c.fill(); c.globalAlpha = a; } c.stroke();
+    if (fa < .5) { c.strokeStyle = "#FFFFFF"; c.lineWidth = 3.5; c.lineCap = "round"; c.beginPath(); c.moveTo(-RW / 2 + 39, yy); c.lineTo(-RW / 2 + 44, yy + 6); c.lineTo(-RW / 2 + 54, yy - 6); c.globalAlpha *= 1 - fa * 2; c.stroke(); c.globalAlpha /= Math.max(.01, 1 - fa * 2); }
+    if (v > 0) escreve(c, txt, -RW / 2 + 84, yy + 17, { tam: 48, peso: 540, cor: mistura(TOM.tinta, "#9AA0AA", fa), alinha: "esq", letra: (n, m) => ENTRA.desliza(n, m, v) });
+    if (fa > 0) { const tw = mede(txt, { peso: 540 }).w * 48; c.fillStyle = alfa(TOM.tinta, .45); c.fillRect(-RW / 2 + 84, yy + 1, tw * fa, 3);
+      const k3 = mola(t - passa, .8, .1); c.save(); c.translate(RW / 2 - 92, yy); c.scale(k3, k3); c.fillStyle = "#C9B183"; pilula(c, 0, 0, 148, 50); c.fill(); escreve(c, "faltando", 0, 10, { tam: 27, peso: 620, cor: "#0A1322" }); c.restore(); }
   });
-  if (t > t0 && varre < 1) { c.fillStyle = TOM.acento; pilula(c, 0, yv, 720, 4); c.fill(); }
+  if (t > t0 && varre < 1) { c.fillStyle = TOM.acento; pilula(c, 0, yv, RW + 40, 5); c.fill(); }
   c.restore();
 }
 
@@ -154,5 +165,5 @@ function desenha(t, c) {
 }
 
 const som = { efeitos: [] };   // o som é feito depois, no vídeo montado, com a skill som-de-cinema
-const FILME = { duracao: T.fim, fps: 30, fontes: ["330 60px Fina", "300 72px Fina", "500 30px Fina"], desenha, som,
+const FILME = { duracao: T.fim, fps: 30, fontes: ["330 60px Fina", "300 72px Fina", "500 30px Fina", "540 48px Fina", "600 88px Cormorant"], desenha, som,
   prepara: async () => { for (const n of ["placar", "multa", "regra", "resultado"]) FOTO[n] = await carrega("assets/" + n + ".png"); } };

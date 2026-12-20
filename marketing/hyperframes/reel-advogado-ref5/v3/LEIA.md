@@ -32,3 +32,6 @@ Quando o Pedro aparece no retângulo, ele surge de baixo para cima (mola com uma
 
 ## v7 (20/12)
 Aura branca mais forte: borda de 8 px, três camadas de brilho branco e uma sombra azul-marinho leve por fora, para o branco aparecer sobre o marfim.
+
+## v8 (20/12)
+A lista do casamento foi redesenhada: título "Casamento" em Cormorant Garamond 600, cada item num quadro próprio com letra Inter 540 (a mesma das legendas), visto dourado no que está no contrato e etiqueta dourada "faltando" no que falta. O cartão ficou mais baixo, sem espaço vazio.
