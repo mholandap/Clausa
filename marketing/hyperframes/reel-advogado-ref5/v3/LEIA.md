@@ -24,3 +24,8 @@ Quando o Pedro aparece no retângulo, ele surge de baixo para cima (mola com uma
 - Também surge de baixo nas partes em tela cheia (começo e "muita razão"), com subida suave e sem passar do lugar.
 - No retângulo, como na ref A, o topo do cabelo passa um pouco para fora da moldura (recorte RVM por cima da borda).
 - Imagem mais nítida e com menos granulado: a base agora sai do `limpo.mp4` com redução de ruído (hqdn3d) e nitidez (unsharp), sem o grão que a v2 punha.
+
+## v6 (20/12, pedido do Pedro)
+- Pedro de ponta a ponta embaixo, com cantos de cima arredondados, borda branca e aura branca brilhante e maior. O cabelo passa uns 100 px para fora da moldura.
+- Cabelo nítido: o recorte RVM agora é feito em downsample 0,5 (antes 0,25), com a borda endurecida (curves 0,35 a 0,65). Em 1,0 o recorte errava e pegava a estante.
+- Voz sem ruído: passa-alta de 75 Hz, RNNoise (arnndn, modelo sh.rnnn com mix 0,9), afftdn leve e de-esser. O ruído de fundo caiu cerca de 10 dB.
