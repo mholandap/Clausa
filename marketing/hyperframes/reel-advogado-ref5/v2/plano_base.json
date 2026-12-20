@@ -1,0 +1,6 @@
+{"saida":{"arquivo":"base.mp4","largura":1080,"altura":1920,"fps":30,"crf":12},
+ "clipes":[{"arquivo":"limpo.mp4","ini":0,"fim":30.83,"sem_legenda":true}],
+ "cor":{"casar_com":"ref5.mp4","trecho":[0.3,3.8],"forca":0.75},
+ "legenda":{"ativa":false,"palavras":[]},
+ "acabamento":{"vinheta":0.3,"grao":0.012},
+ "audio":{"lufs":-14}}
