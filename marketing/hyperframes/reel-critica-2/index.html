@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1322}
+body{font-family:Inter,sans-serif;color:#EEE9DF}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 26%,#16264a 0%,#0A1322 55%,#060c16 100%)}
+#vp{position:absolute;left:0;top:0;width:1080px;height:980px;overflow:hidden}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#pedro{position:absolute;left:0;top:1020px;width:1080px;height:900px}
+#pedro img{width:1080px;height:900px;display:block}
+#pedro:after{content:"";position:absolute;left:0;right:0;top:0;height:150px;background:linear-gradient(#0A1322,rgba(10,19,34,0))}
+.pan{position:absolute;width:1000px;height:820px;border-radius:44px;background:linear-gradient(160deg,#172743,#0d1729 70%);border:2px solid rgba(201,177,131,.30);box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(238,233,223,.06);overflow:hidden}
+.pan .t{position:absolute;left:52px;top:42px;font-size:44px;font-weight:500;letter-spacing:-.01em;z-index:3}
+.pan .t b{color:#C9B183;font-weight:600;margin-right:18px}
+.lay{position:absolute;inset:0}
+svg.ln{position:absolute;left:0;top:0;overflow:visible}
+svg.ln path{fill:none;stroke:#C9B183;stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(201,177,131,.9)) drop-shadow(0 0 24px rgba(201,177,131,.5))}
+/* 01 */
+.shot{position:absolute;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.6);border:2px solid rgba(201,177,131,.35)}
+/* 02 mensagem */
+.who{position:absolute;left:56px;top:140px;display:flex;gap:22px;align-items:center}
+.av{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b9a37c,#6d5f48);filter:blur(16px)}
+.nm{width:360px;height:34px;border-radius:10px;background:#d9d3c7;filter:blur(16px)}
+.via{position:absolute;left:56px;top:262px;font-size:24px;color:#8f9ab0;letter-spacing:.04em}
+.msg{position:absolute;left:56px;right:56px;top:320px;font-size:52px;line-height:1.38;color:#d9d3c7}
+.hl{color:#fff;background:linear-gradient(rgba(201,177,131,.38),rgba(201,177,131,.38)) no-repeat 0 60%/0% 88%;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 4px}
+.hl i{position:absolute;left:-6px;right:-6px;top:6px;bottom:2px;background:rgba(201,177,131,.32);border-radius:8px;transform-origin:0 50%;z-index:-1}
+/* 02 árvore */
+.fold{position:absolute;display:flex;align-items:center;gap:24px;font-size:42px;white-space:nowrap}
+.fold i{width:70px;height:52px;border:4px solid #EEE9DF;border-radius:8px 8px 10px 10px;position:relative;flex:none}
+.fold i:before{content:"";position:absolute;left:-4px;top:-15px;width:30px;height:12px;border:4px solid #EEE9DF;border-bottom:0;border-radius:6px 6px 0 0}
+.tag{position:absolute;padding:8px 18px;border-radius:999px;border:2px solid #C9B183;color:#C9B183;font-size:28px;font-weight:600;white-space:nowrap;background:#0f1b30}
+.big{position:absolute;font:700 150px 'Cormorant Garamond';color:#C9B183;text-shadow:0 0 40px rgba(201,177,131,.6)}
+/* 03 */
+.antes{position:absolute;left:56px;right:56px;top:150px;bottom:56px;border-radius:30px;border:2px dashed rgba(238,233,223,.22);padding:46px}
+.antes small{display:block;font-size:26px;color:#8f9ab0;letter-spacing:.06em;margin-bottom:22px}
+.antes p{font:600 80px/1.1 'Source Serif 4';color:#EEE9DF}
+.chips{display:flex;gap:18px;margin-top:56px}
+.chips span{padding:16px 30px;border-radius:16px;background:#0f1b30;border:1.5px solid rgba(238,233,223,.18);font-size:38px}
+.stamp{position:absolute;right:70px;bottom:90px;padding:18px 34px;border:5px solid #C9B183;border-radius:16px;color:#C9B183;font:700 64px 'Cormorant Garamond';transform:rotate(-8deg);text-transform:lowercase;background:rgba(10,19,34,.7)}
+.node{position:absolute;width:250px;text-align:center;padding:20px 20px;border-radius:22px;background:#0f1b30;border:2px solid rgba(238,233,223,.2);font-size:38px;white-space:nowrap}
+.node small{display:block;font-size:24px;color:#9aa4b5;margin-top:4px}
+.bal{position:absolute;width:190px;height:190px;border-radius:42px;background:#C9B183;display:flex;align-items:center;justify-content:center;box-shadow:0 0 70px rgba(201,177,131,.75)}
+.cn{position:absolute;height:4px;background:#C9B183;box-shadow:0 0 12px #C9B183;transform-origin:0 50%}
+/* legenda e textos de baixo */
+#cap{position:absolute;left:0;right:0;top:940px;height:110px;display:flex;align-items:center;justify-content:center;font:600 84px 'Source Serif 4';color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.5);z-index:9;white-space:nowrap}
+#dia{position:absolute;left:70px;right:70px;top:1180px;text-align:center;z-index:8}
+#dia h2{font:700 108px 'Cormorant Garamond';color:#C9B183;margin-bottom:26px}
+#dia p{font:600 64px/1.22 'Source Serif 4';color:#EEE9DF}
+#cta{position:absolute;left:50%;top:840px;transform:translateX(-50%);padding:22px 44px;border-radius:999px;background:#C9B183;color:#0A1322;font:600 40px Inter;white-space:nowrap;box-shadow:0 0 60px rgba(201,177,131,.6);z-index:7}
+</style></head><body>
+<div id="bg"></div>
+<div id="vp"><div id="world">
+ <svg class="ln" width="2200" height="1800">
+  <path id="l1" d="M1000 410 L1100 410"/>
+  <path id="l2" d="M1600 820 L1600 870 L500 870 L500 920"/>
+  <path id="l3" d="M1000 1330 L1100 1330"/>
+ </svg>
+ <!-- 01 -->
+ <div class="pan" style="left:0;top:0"><div class="t"><b>01</b>o teste</div>
+  <img class="shot" id="s1" src="p-base.png" style="left:110px;top:140px;width:780px">
+ </div>
+ <!-- 02 -->
+ <div class="pan" style="left:1100px;top:0"><div class="t"><b>02</b>a crítica</div>
+  <div class="lay" id="m2">
+   <div class="who"><div class="av"></div><div class="nm"></div></div>
+   <div class="via">MENSAGEM DE UM ADVOGADO · 16/12</div>
+   <div class="msg">"Em prestação de serviço, principalmente, <span class="hl" id="hl">o objeto do contrato não está na lei.</span> Um contrato de festa de casamento, o que dizer sobre a comida, a música, a qualidade, o horário?"</div>
+  </div>
+  <div class="lay" id="t2">
+   <div class="fold" id="r0" style="left:150px;top:150px;font-size:48px"><i></i>contrato do casamento</div>
+   <svg class="ln" width="1000" height="820"><path id="tr" d="M190 215 L190 700" style="stroke-width:4"/></svg>
+   <div id="b1" class="lay"><div class="cn" style="left:190px;top:310px;width:110px"></div><div class="fold" style="left:320px;top:284px"><i></i>buffet</div><div class="tag" id="g1" style="left:640px;top:288px">faltando?</div></div>
+   <div id="b2" class="lay"><div class="cn" style="left:190px;top:440px;width:110px"></div><div class="fold" style="left:320px;top:414px"><i></i>música</div><div class="tag" id="g2" style="left:640px;top:418px">faltando?</div></div>
+   <div id="b3" class="lay"><div class="cn" style="left:190px;top:570px;width:110px"></div><div class="fold" style="left:320px;top:544px"><i></i>horário do salão</div><div class="tag" id="g3" style="left:750px;top:548px">faltando?</div></div>
+   <div id="b4" class="lay"><div class="cn" style="left:190px;top:700px;width:110px"></div><div class="fold" style="left:320px;top:674px;color:#9aa4b5"><i style="border-color:#9aa4b5"></i>outras coisas</div></div>
+  </div>
+ </div>
+ <!-- 03 -->
+ <div class="pan" style="left:0;top:920px"><div class="t"><b>03</b>o que faltava</div>
+  <div class="lay" id="a3"><div class="antes"><small>O CLAUSA, ATÉ 16/12</small><p>procurava só o que tá escrito na lei</p><div class="chips"><span>Código Civil</span><span>CDC</span><span>LGPD</span></div></div>
+   <div class="stamp" id="st">ele tinha razão</div></div>
+  <div class="lay" id="n3">
+   <svg class="ln" width="1000" height="820"><path id="c1" d="M500 470 L170 255" style="stroke-width:4"/><path id="c2" d="M500 470 L170 470" style="stroke-width:4"/><path id="c3" d="M500 470 L170 685" style="stroke-width:4"/><path id="c4" d="M500 470 L830 255" style="stroke-width:4"/><path id="c5" d="M500 470 L830 470" style="stroke-width:4"/><path id="c6" d="M500 470 L830 685" style="stroke-width:4"/></svg>
+   <div class="bal" style="left:405px;top:375px"><svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#0A1322" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></div>
+   <div class="node" id="k1" style="left:45px;top:200px">escopo<small>art. 601 CC</small></div>
+   <div class="node" id="k2" style="left:45px;top:415px">aceite<small>quem aprova</small></div>
+   <div class="node" id="k3" style="left:45px;top:630px">defeito<small>art. 20 CDC</small></div>
+   <div class="node" id="k4" style="left:705px;top:200px">atraso<small>quem paga</small></div>
+   <div class="node" id="k5" style="left:705px;top:415px">horário<small>onde e quando</small></div>
+   <div class="node" id="k6" style="left:705px;top:630px">encerrar<small>art. 603 CC</small></div>
+  </div>
+ </div>
+ <!-- 04 -->
+ <div class="pan" style="left:1100px;top:920px"><div class="t"><b>04</b>a mudança</div>
+  <img class="shot" id="s4a" src="p-falta.png" style="left:50px;top:140px;width:520px">
+  <img class="shot" id="s4b" src="p-regras.png" style="left:470px;top:250px;width:490px">
+ </div>
+</div></div>
+<div id="pedro"><img id="base" src="base/f0001.jpg"></div>
+<div id="dia"><h2>No dia seguinte,</h2><p>o Clausa passou a mostrar o que falta no contrato.</p></div>
+<div id="cap"></div>
+<div id="cta">link na bio · grátis até 31/01</div>
+<script src="tempo.js"></script><script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const oc=x=>1-Math.pow(1-x,3);
+const ob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+let TEMPO=null;
+// câmera: [t, cx, cy, escala]
+const G=[1050,870], P1=[500,410],P2=[1600,410],P3=[500,1330],P4=[1600,1330];
+const CAM=[[0,...G,.43],[4.5,...G,.47],[5.25,...P2,1],[22.09,...P2,1],[22.85,...P3,1],[29.52,...P3,1],[30.25,...P4,1],[33.0,...P4,1],[33.75,...G,.47],[38.3,...G,.5]];
+function cam(t){
+ for(let i=0;i<CAM.length-1;i++){const a=CAM[i],b=CAM[i+1];if(t<=b[0]){const k=io(cl((t-a[0])/(b[0]-a[0])));
+  // escala em log para o zoom parecer constante
+  const s=Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*k);return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,s]}}
+ const z=CAM[CAM.length-1];return [z[1],z[2],z[3]];
+}
+function setCam(t){
+ const [x,y,s]=cam(t),[x0,y0,s0]=cam(t-1/30);
+ const sx=540-x*s, sy=490-y*s, d=Math.hypot((540-x0*s0)-sx,(490-y0*s0)-sy)+Math.abs(s-s0)*900;
+ $('world').style.transform=`translate(${sx}px,${sy}px) scale(${s})`;
+ $('world').style.filter=d>3?`blur(${Math.min(10,d*.09).toFixed(1)}px)`:'none';
+}
+function line(id,t,a,d){const e=$(id),L=e.getTotalLength();e.style.strokeDasharray=L;e.style.strokeDashoffset=L*(1-io(p(t,a,d)))}
+function op(id,v){$(id).style.opacity=v}
+function pop(id,t,a,d=.35,from=.85){const k=p(t,a,d);$(id).style.opacity=cl(k*2.5);$(id).style.transform=($(id).dataset.r||'')+` scale(${from+(1-from)*ob(k)})`}
+function render(t){
+ setCam(t);
+ line('l1',t,4.66,.6); line('l2',t,22.09,.75); line('l3',t,29.52,.7);
+ // 01
+ pop('s1',t,1.35,.45,.8);
+ // 02
+ const tr=p(t,10.9,.4); op('m2',p(t,4.75,.35)*(1-tr)); op('t2',tr);
+ $('hl').style.backgroundSize=`${(oc(p(t,9.55,.6))*100).toFixed(1)}% 88%`;
+ op('r0',p(t,11.0,.3)); line('tr',t,11.2,.5);
+ [['b1',12.6],['b2',13.8],['b3',15.0],['b4',17.0]].forEach(([id,a])=>{const k=p(t,a,.3);$(id).style.opacity=k;$(id).style.transform=`translateX(${(1-oc(k))*-40}px)`});
+ [['g1',19.4],['g2',19.75],['g3',20.1]].forEach(([id,a])=>pop(id,t,a,.35,.6));
+ // 03
+ const n=p(t,26.55,.4); op('a3',p(t,22.3,.4)*(1-n)); op('n3',n);
+ $('st').dataset.r='rotate(-8deg)'; pop('st',t,25.75,.3,1.6);
+ for(let i=1;i<=6;i++){pop('k'+i,t,26.9+i*.28,.35,.7);line('c'+i,t,26.75+i*.28,.3);}
+ // 04
+ $('s4a').dataset.r='rotate(-3deg)'; $('s4b').dataset.r='rotate(3deg)';
+ pop('s4a',t,29.9,.45,.8); pop('s4b',t,31.3,.45,.8);
+ // texto do "dia seguinte" (sem fala)
+ const dk=p(t,26.6,.35)*(1-p(t,29.3,.25)); op('dia',dk); $('dia').style.transform=`translateY(${(1-oc(p(t,26.6,.5)))*30}px)`;
+ // chamada
+ pop('cta',t,36.45,.4,.7); $('cta').style.transform='translateX(-50%) '+$('cta').style.transform;
+ // legenda: uma palavra por vez
+ let w='';for(let i=0;i<TEMPO.words.length;i++){const [x,a,b]=TEMPO.words[i];const nx=i+1<TEMPO.words.length?TEMPO.words[i+1][1]:a+9;if(t>=a-.03&&t<Math.min(nx-.03,b+.5)){w=x;break}}
+ $('cap').textContent=w.replace(/[.,]/g,'');
+ // vídeo
+ const f=Math.min(1151,Math.floor(t*30)+1);$('base').src='base/f'+String(f).padStart(4,'0')+'.jpg';
+ return $('base').decode().catch(()=>{});
+}
+window.DUR=38.19;
+TEMPO=window.TJ;window.pronto=Promise.resolve().then(()=>Promise.all([document.fonts.load('600 60px "Source Serif 4"'),document.fonts.load('700 60px "Cormorant Garamond"'),document.fonts.load('500 30px Inter')])).then(()=>document.fonts.ready);
+</script></body></html>

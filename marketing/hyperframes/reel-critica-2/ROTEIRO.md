@@ -51,3 +51,10 @@ Fontes: Código Civil, arts. 601 e 603; CDC, art. 20.
 #advocacia #contratos #direito #empreendedorismo #startup
 
 (Voz real: sem rótulo de IA. Collab @clausa.app.)
+
+## Feito (20/12, v1)
+Montado com os takes que o Pedro gravou em 19/12 (Drive "1 - Brutos", VID_20261219_18*), sem regravar:
+182121 1,15–5,81 s (corta antes de "disse que a experiência não foi boa", que o advogado não disse) · 182823 2,40–8,40 · 182344 2,02–13,45 · 182438 1,62–6,05 · 3 s só de painel ("No dia seguinte, o Clausa passou a mostrar o que falta no contrato", fala que não foi gravada) · 182540 1,78–10,45.
+Chamada final: "o meu link tá na bio" (foi o que ele gravou), com a pílula "link na bio · grátis até 31/01". O final não emenda no começo.
+Vídeo de baixo: recorte 1080×900 a partir de y=330, gamma 1,08; voz só com highpass 80 Hz e `loudnorm=I=-13:TP=-1.5`; sem música (efeitos próprios de `sfx.py`).
+Arquivos: `index.html` (câmera, painéis e legenda palavra por palavra; `render(t)`), `tempo.js` (cortes e palavras do Whisper, "mil" corrigido para "bio"), `render.js` (`node render.js pasta`), `sfx.py`. Os quadros do vídeo (`base/`) e as telas `p-*.png` (de `marketing/linkedin/o-que-mudou/`) ficam fora daqui.
