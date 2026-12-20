@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+// Placas de vidro 3D saindo da janela (protótipo). window.render(t) desenha o instante t.
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});r.setSize(W,H);r.setPixelRatio(1);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(r.domElement);
+const cena=new THREE.Scene();const cam=new THREE.PerspectiveCamera(50,W/H,.05,100);
+const comp=new EffectComposer(r);comp.addPass(new RenderPass(cena,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.35,.45,.97);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+// --- fundo provisório (até chegar a gravação do Pedro): parede escura e a janela à noite
+const fundo=(()=>{const c=document.createElement('canvas');c.width=1080;c.height=1920;const g=c.getContext('2d');
+  const gr=g.createLinearGradient(0,0,0,1920);gr.addColorStop(0,'#1a1d24');gr.addColorStop(1,'#0c0e12');g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+  g.fillStyle='#0a1322';g.fillRect(250,420,580,760); // vidro da janela
+  const gl=g.createRadialGradient(540,800,40,540,800,500);gl.addColorStop(0,'rgba(60,80,120,.35)');gl.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gl;g.fillRect(250,420,580,760);
+  for(let i=0;i<40;i++){g.fillStyle=`rgba(255,${200+Math.random()*40|0},140,${.3+Math.random()*.5})`;g.fillRect(260+Math.random()*560,900+Math.random()*260,3,3)}
+  g.strokeStyle='#d8d4cc';g.lineWidth=18;g.strokeRect(250,420,580,760);g.lineWidth=10;g.beginPath();g.moveTo(540,420);g.lineTo(540,1180);g.stroke();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})();
+const plano=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:fundo,toneMapped:false}));
+plano.visible=false;cena.add(plano);r.setClearColor(location.hash==='#branco'?0xffffff:0x000000,1);
+// janela no espaço 3D: o fundo fica a 6 m; a janela é o retângulo (250..830, 420..1180) dele
+const DF=6;const alt=2*DF*Math.tan(THREE.MathUtils.degToRad(25));const larg=alt*W/H;plano.scale.set(larg,alt,1);plano.position.z=-DF;
+const px=(x,y)=>new THREE.Vector3((x/W-.5)*larg,(.5-y/H)*alt,-DF);
+const JAN=px(900,1030);
+
+// --- placa de vidro: imagem com cantos arredondados + moldura brilhante + vidro
+const carrega=s=>new Promise(ok=>new THREE.TextureLoader().load(s,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;ok(t)}));
+function cantos(w,h,rr){const c=document.createElement('canvas');c.width=512;c.height=Math.round(512*h/w);const g=c.getContext('2d');const k=512/w;
+  g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff';g.beginPath();g.roundRect(0,0,c.width,c.height,rr*k);g.fill();return new THREE.CanvasTexture(c)}
+function moldura(w,h,rr){const c=document.createElement('canvas');const S=1024;c.width=S;c.height=Math.round(S*h/w);const g=c.getContext('2d');const k=S/w;
+  const gr=g.createLinearGradient(0,0,c.width,c.height);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.45,'rgba(201,177,131,.55)');gr.addColorStop(1,'rgba(255,255,255,.8)');
+  g.strokeStyle=gr;g.lineWidth=.018*k;g.beginPath();g.roundRect(.01*k,.01*k,c.width-.02*k,c.height-.02*k,rr*k);g.stroke();
+  const t=new THREE.CanvasTexture(c);return t}
+function placa(tex,largura,opc={}){
+  const a=tex.image.height/tex.image.width,w=largura,h=w*a,rr=opc.raio||.06;
+  const gr=new THREE.Group();
+  const vidro=new THREE.Mesh(new THREE.PlaneGeometry(w+.08,h+.08),new THREE.MeshBasicMaterial({color:0x9fb4d8,transparent:true,opacity:.16,alphaMap:cantos(w+.08,h+.08,rr+.04),depthWrite:false}));
+  vidro.position.z=-.012;gr.add(vidro);
+  const img=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaMap:cantos(w,h,rr),toneMapped:false}));gr.add(img);
+  const mol=new THREE.Mesh(new THREE.PlaneGeometry(w+.08,h+.08),new THREE.MeshBasicMaterial({map:moldura(w+.08,h+.08,rr+.04),transparent:true,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending}));
+  mol.position.z=.004;gr.add(mol);
+  // brilho que passa pelo vidro
+  const bc=document.createElement('canvas');bc.width=256;bc.height=16;const bg=bc.getContext('2d');const bgr=bg.createLinearGradient(0,0,256,0);
+  bgr.addColorStop(0,'rgba(255,255,255,0)');bgr.addColorStop(.5,'rgba(255,255,255,.10)');bgr.addColorStop(1,'rgba(255,255,255,0)');bg.fillStyle=bgr;bg.fillRect(0,0,256,16);
+  const br=new THREE.Mesh(new THREE.PlaneGeometry(w*.35,h*1.6),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,alphaMap:cantos(w,h,rr)}));
+  br.position.z=.006;br.visible=false;
+  gr.userData={w,h,br,img,mol,vidro};return gr}
+
+const molaV=(u,f=7,d=5)=>{u=Math.max(0,u);return 1-Math.exp(-d*u)*Math.cos(f*u)};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, ease=x=>1-Math.pow(1-cl(x),3);
+const L=(a,b,u)=>a+(b-a)*u;
+
+const P={};
+window.pronto=(async()=>{
+  const nomes={pdf:'telas/pdf-1.png',vazio:'telas/00_vazio.png',tela:'telas/01_tela.png',cont:'telas/02_contagem.png',res:'telas/03_resumo.png',chk:'telas/04_checklist0.png',a0:'telas/10_alerta.png',a1:'telas/11_alerta.png',a2:'telas/12_alerta.png',a3:'telas/13_alerta.png',a4:'telas/14_alerta.png'};
+  const T={};for(const k in nomes)T[k]=await carrega(nomes[k]);
+  P.pdf=placa(T.pdf,.5,{raio:.02});P.pdf.userData.img.material.color.setScalar(.82);P.app=placa(T.tela,.62,{raio:.035});P.vazio=placa(T.vazio,.62,{raio:.035});P.cont=placa(T.cont,.78,{raio:.02});P.chk=placa(T.chk,.5,{raio:.03});
+  P.a=['a0','a1','a2','a3','a4'].map(k=>placa(T[k],.5,{raio:.03}));
+  Object.values(P).flat().forEach(p=>cena.add(p));
+})();
+
+// trajetória: sai da janela (pequena, lá no fundo) e chega ao alvo com mola
+function voa(p,t,t0,alvo,rot,dur=1){
+  const u=(t-t0)/dur;if(u<0){p.visible=false;return 0}p.visible=true;
+  const m=molaV(u*1.6,7,4.5),k=ease(u);
+  const ini=JAN.clone();ini.z+=.3;
+  p.position.set(L(ini.x,alvo[0],m),L(ini.y,alvo[1],m)+Math.sin(k*Math.PI)*.35,L(ini.z,alvo[2],k));
+  const s=L(.25,1,ease(u*1.3));p.scale.setScalar(s);
+  p.rotation.set(L(-.9,rot[0],m),L(.7,rot[1],m),L(-.25,rot[2],m));
+  p.userData.br.position.x=L(-p.userData.w,p.userData.w,cl((u-.2)/.8));
+  return u}
+function some(p,t,t0,dur=.6){const u=(t-t0)/dur;if(u<0)return;const k=io(u);
+  p.position.lerp(JAN,k*.9);p.scale.multiplyScalar(1-.8*k);if(u>=1)p.visible=false}
+function flutua(p,t,f){p.position.y+=Math.sin(t*1.3+f)*.012;p.rotation.y+=Math.sin(t*.9+f)*.03}
+
+window.DUR=4.4;
+window.render=function(t){
+  // câmera: leve deriva (na versão final, segue o movimento do celular do Pedro)
+  cam.position.set(0,0,0);cam.lookAt(0,0,-DF);
+  plano.position.set(0,0,-DF); // fundo preso ao "quarto"
+  // 1) PDF sai da janela
+  voa(P.pdf,t,.15,[-.05,.25,-2.2],[0,.18,-.04],1.1);flutua(P.pdf,t,0);
+  // 2) Clausa sai e o PDF voa para dentro dele
+  voa(P.vazio,t,1.0,[.12,-.05,-2.6],[0,-.22,.02],1);
+  if(t>1.7){const u=io((t-1.7)/.5);P.pdf.position.lerp(P.vazio.position,u);P.pdf.scale.multiplyScalar(1-.85*u);P.pdf.rotation.y+=u*.6;if(u>=1)P.pdf.visible=false}
+  const troca=t>2.2;P.vazio.visible=P.vazio.visible&&!troca;
+  voa(P.app,t,troca?0:999,[.12,-.05,-2.6],[0,-.22,.02],.001);
+  if(troca){P.app.position.set(.12,-.05,-2.6);P.app.rotation.set(0,-.22,.02);const k=ease((t-2.2)/.4);P.app.scale.setScalar(1+.03*Math.sin(k*Math.PI));flutua(P.app,t,1)}
+  // 3) contagem em cima, alertas em arco, checklist à esquerda
+  voa(P.cont,t,2.4,[.05,.78,-2.6],[.12,0,0],.9);flutua(P.cont,t,2);
+  const arco=[[-.42,.38,-2.0,.5],[.45,.42,-2.05,-.5],[-.45,-.42,-2.1,.5],[.48,-.4,-2.15,-.55],[0,-.85,-1.95,0]];
+  P.a.forEach((p,i)=>{const [x,y,z,ry]=arco[i];voa(p,t,2.7+i*.3,[x,y,z],[0,ry,0],.9);flutua(p,t,3+i)});
+  voa(P.chk,t,99,[-.02,-.08,-1.7],[0,.15,0],1);flutua(P.chk,t,9);
+  // 4) tudo volta para a janela
+  if(t>99){[P.pdf,P.vazio,P.app,P.cont,P.chk,...P.a].forEach((p,i)=>some(p,t,10.4+i*.06,.7))}
+  comp.render();
+};
+</script></body></html>
