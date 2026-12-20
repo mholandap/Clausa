@@ -1,0 +1,107 @@
+{
+ "duracao": 15.8,
+ "lufs": -14,
+ "voz": {
+  "arquivo": "saida/parede_som.wav",
+  "t": 0,
+  "db": 0
+ },
+ "efeitos": [
+  {
+   "t": 0.52,
+   "som": "flash",
+   "db": -15,
+   "_porque": "estalo: o PDF nasce"
+  },
+  {
+   "t": 0.56,
+   "som": "pop",
+   "db": -13,
+   "_porque": "PDF aparece"
+  },
+  {
+   "t": 1.5,
+   "som": "whoosh_curto",
+   "db": -17,
+   "_porque": "PDF segue a mão"
+  },
+  {
+   "t": 2.3,
+   "som": "swish",
+   "db": -14,
+   "_porque": "PDF vai para a parede"
+  },
+  {
+   "t": 2.48,
+   "som": "impacto",
+   "db": -17,
+   "_porque": "app abre na parede"
+  },
+  {
+   "t": 2.7,
+   "som": "digitar",
+   "db": -22,
+   "_porque": "app lendo o contrato"
+  },
+  {
+   "t": 3.75,
+   "som": "ding",
+   "db": -17,
+   "_porque": "leitura pronta"
+  },
+  {
+   "t": 5.05,
+   "som": "pop_grave",
+   "db": -14,
+   "_porque": "contagem"
+  },
+  {
+   "t": 5.8,
+   "som": "pop",
+   "db": -14,
+   "_porque": "alerta 1"
+  },
+  {
+   "t": 6.2,
+   "som": "pop",
+   "db": -14,
+   "_porque": "alerta 2"
+  },
+  {
+   "t": 6.6,
+   "som": "pop",
+   "db": -14,
+   "_porque": "alerta 3"
+  },
+  {
+   "t": 9.15,
+   "som": "whoosh_longo",
+   "db": -14,
+   "_porque": "mão aberta: checklist vem"
+  },
+  {
+   "t": 9.75,
+   "som": "digitar",
+   "db": -23,
+   "_porque": "checklist lendo"
+  },
+  {
+   "t": 12.1,
+   "som": "flash",
+   "db": -14,
+   "_porque": "2º estalo: vira poeira"
+  },
+  {
+   "t": 12.2,
+   "som": "whoosh_longo",
+   "db": -17,
+   "_porque": "poeira se espalha"
+  },
+  {
+   "t": 12.5,
+   "som": "clique",
+   "db": -15,
+   "_porque": "chamada aparece"
+  }
+ ]
+}
