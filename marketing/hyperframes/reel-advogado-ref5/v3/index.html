@@ -25,8 +25,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #claro{position:absolute;inset:0;background:#EEE9DF}
 #mo{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;transform-origin:50% 0}
 #mo img{width:1080px;height:1920px;display:block}
-#cam{position:absolute;left:0;top:1130px;width:1080px;height:790px;overflow:hidden;background:#000}
-#cam img{position:absolute;left:0;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.08) contrast(1.04)}
+#cam{position:absolute;left:44px;top:1140px;width:992px;height:740px;overflow:hidden;background:#000;border-radius:46px;border:3px solid #0A1322;will-change:transform}
+#cam img{position:absolute;left:-44px;width:1080px;height:1920px;filter:saturate(1.02) brightness(1.08) contrast(1.04)}
 #legA{position:absolute;left:0;right:0;text-align:center;font:500 62px Inter;color:#0A1322;white-space:nowrap}
 #fio{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
 #etq{position:absolute;display:flex;align-items:center;gap:14px;font:500 34px Inter;color:#0A1322;white-space:nowrap}
@@ -139,8 +139,16 @@ function render(t){
     if(split){mo.style.transform='scale(.86)';mo.style.left='0px';mo.style.top='118px'}
     else {mo.style.transform='scale(1.14)';mo.style.left='0px';mo.style.top='300px'}
     mo.style.display=cta?'none':'block';
-    $('cam').style.display=split?'block':'none';
-    if(split){const ci=$('camimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');ci.style.top=-(s.top-150)+'px'}
+    // o Pedro surge de baixo para cima (mola com leve passada) e desce ao sair; borda arredondada e aura azul-marinho
+    const sp=SPLIT.find(([a,b])=>t>=a&&t<b+.3), cam=$('cam');
+    if(sp){const [a,b]=sp; let y;
+      if(t<b){const u=clamp((t-a)/.55), m=1-Math.exp(-8*u)*Math.cos(8*u); y=820*(1-m)*(u<1?1:0)}
+      else y=820*io((t-b)/.3);
+      cam.style.display='block'; cam.style.transform=`translateY(${y}px)`;
+      const p=.75+.25*Math.sin(t*3.1);
+      cam.style.boxShadow=`0 0 ${34+10*p}px ${10+5*p}px rgba(10,19,34,${.72+.15*p}), 0 0 ${110+25*p}px ${30+10*p}px rgba(10,19,34,.42), 0 -6px 30px rgba(10,19,34,.25)`;
+      const ci=$('camimg');setImg(ci,'base_f/f'+pad(n)+'.jpg');ci.style.top=-(s.top-150)+'px'}
+    else cam.style.display='none';
     etiqueta(t,split);
     const la=$('legA'); la.style.top=(split?1036:1580)+'px'; legenda(la,t);
     chamada(t);

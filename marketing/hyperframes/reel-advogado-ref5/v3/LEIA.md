@@ -16,3 +16,6 @@ Junta as duas referências que o Pedro mandou num arquivo só, ambas Reels do Ma
 - **Títulos:** Cormorant Garamond (OFL), a fonte da marca.
 
 Os arquivos do pack do Matheus (motores, kits e sons) não entram aqui, porque a licença é pessoal. Só entra o código escrito para este vídeo.
+
+## v4 (20/12, pedido do Pedro)
+Quando o Pedro aparece no retângulo, ele surge de baixo para cima (mola com uma passada leve) e desce ao sair. O retângulo tem a borda arredondada e uma aura azul-marinho que pulsa devagar. Há um whoosh em cada subida (`advogado4.som.json`).
