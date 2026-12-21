@@ -1,0 +1,21 @@
+{
+ "duracao": 14.16,
+ "lufs": -14,
+ "musica": {"arquivo": "saida/vidro_trilha.wav", "db": -6},
+ "efeitos": [
+  {"t": 1.92, "som": "flash", "db": 2, "_porque": "estalo: a janela do Clausa nasce dos dedos"},
+  {"t": 1.96, "som": "whoosh_curto", "db": -4, "_porque": "janela vai para o lugar"},
+  {"t": 2.25, "som": "pop", "db": -6, "_porque": "barra lateral"},
+  {"t": 3.44, "som": "swish", "db": -2, "_porque": "a mão abre e os botões se espalham"},
+  {"t": 3.48, "som": "tick", "db": -8}, {"t": 3.56, "som": "tick", "db": -8}, {"t": 3.64, "som": "tick", "db": -8},
+  {"t": 3.72, "som": "tick", "db": -8}, {"t": 3.80, "som": "tick", "db": -8}, {"t": 3.88, "som": "tick", "db": -8},
+  {"t": 7.28, "som": "pop", "db": -4, "_porque": "aparece o perfil"},
+  {"t": 8.45, "som": "clique", "db": -2, "_porque": "pega o PDF"},
+  {"t": 8.5, "som": "whoosh_curto", "db": -6, "_porque": "o PDF vem com a mão"},
+  {"t": 10.92, "som": "whoosh_curto", "db": -2, "_porque": "solta o PDF na janela"},
+  {"t": 11.15, "som": "impacto", "db": 0, "_porque": "o resultado aparece"},
+  {"t": 11.2, "som": "ding", "db": -3},
+  {"t": 11.16, "som": "pop", "db": -6}, {"t": 11.32, "som": "pop", "db": -6}, {"t": 11.48, "som": "pop_grave", "db": -6},
+  {"t": 12.32, "som": "swish", "db": -5, "_porque": "chamada final"}
+ ]
+}

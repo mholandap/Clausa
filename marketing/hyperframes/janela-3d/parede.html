@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script src="b2/tips.js"></script>
+</head><body>
+<script type="module">
+// Placas de vidro 3D na parede escura, comandadas pelos gestos do Pedro (estalo, alcance, mão aberta, estalo).
+// render(t) com t no tempo do vídeo já cortado (30 q/s). Fundo: preto ou branco (#branco), para tirar a transparência.
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const W=1080,H=1920;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(W,H);r.setPixelRatio(1);
+r.toneMapping=THREE.ACESFilmicToneMapping;r.outputColorSpace=THREE.SRGBColorSpace;
+r.setClearColor(location.hash==='#branco'?0xffffff:0x000000,1);document.body.appendChild(r.domElement);
+const cena=new THREE.Scene();const cam=new THREE.PerspectiveCamera(50,W/H,.05,100);cam.position.set(0,0,0);cam.lookAt(0,0,-1);
+const comp=new EffectComposer(r);comp.addPass(new RenderPass(cena,cam));
+comp.addPass(new UnrealBloomPass(new THREE.Vector2(W/2,H/2),.45,.5,.9));comp.addPass(new OutputPass());
+const DF=3, ALT=2*DF*Math.tan(THREE.MathUtils.degToRad(25)), LARG=ALT*W/H;
+// pixel da tela -> ponto 3D na profundidade z (a parede fica em z=-DF)
+const P3=(x,y,z=DF)=>new THREE.Vector3((x/W-.5)*LARG*z/DF,(.5-y/H)*ALT*z/DF,-z);
+const pxW=(w,z=DF)=>w/W*LARG*z/DF;
+
+const carrega=s=>new Promise(ok=>new THREE.TextureLoader().load(s,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;ok(t)}));
+function cantos(w,h,rr){const c=document.createElement('canvas');c.width=512;c.height=Math.max(8,Math.round(512*h/w));const g=c.getContext('2d');const k=512/w;
+  g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fff';g.beginPath();g.roundRect(0,0,c.width,c.height,rr*k);g.fill();return new THREE.CanvasTexture(c)}
+function moldura(w,h,rr){const c=document.createElement('canvas');const S=1024;c.width=S;c.height=Math.max(8,Math.round(S*h/w));const g=c.getContext('2d');const k=S/w;
+  const gr=g.createLinearGradient(0,0,c.width,c.height);gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.5,'rgba(201,177,131,.6)');gr.addColorStop(1,'rgba(255,255,255,.85)');
+  g.strokeStyle=gr;g.lineWidth=.014*k;g.beginPath();g.roundRect(.008*k,.008*k,c.width-.016*k,c.height-.016*k,rr*k);g.stroke();return new THREE.CanvasTexture(c)}
+function placa(tex,w,rr=.03,clareia=1){
+  const h=w*tex.image.height/tex.image.width,gr=new THREE.Group();
+  const vidro=new THREE.Mesh(new THREE.PlaneGeometry(w+.05,h+.05),new THREE.MeshBasicMaterial({color:0x9fb4d8,transparent:true,opacity:.18,alphaMap:cantos(w+.05,h+.05,rr+.025),depthWrite:false}));
+  vidro.position.z=-.01;gr.add(vidro);
+  const img=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,transparent:true,alphaMap:cantos(w,h,rr),toneMapped:false}));
+  img.material.color.setScalar(clareia);gr.add(img);
+  const mol=new THREE.Mesh(new THREE.PlaneGeometry(w+.05,h+.05),new THREE.MeshBasicMaterial({map:moldura(w+.05,h+.05,rr+.025),transparent:true,depthWrite:false,toneMapped:false,blending:THREE.AdditiveBlending}));
+  mol.position.z=.003;gr.add(mol);
+  // linha de leitura (o app "lendo" o contrato)
+  const lc=document.createElement('canvas');lc.width=8;lc.height=64;const lg=lc.getContext('2d');const lgr=lg.createLinearGradient(0,0,0,64);
+  lgr.addColorStop(0,'rgba(201,177,131,0)');lgr.addColorStop(.5,'rgba(255,236,190,1)');lgr.addColorStop(1,'rgba(201,177,131,0)');lg.fillStyle=lgr;lg.fillRect(0,0,8,64);
+  const scan=new THREE.Mesh(new THREE.PlaneGeometry(w,h*.06),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(lc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+  scan.position.z=.006;scan.visible=false;gr.add(scan);
+  gr.userData={w,h,img,mol,vidro,scan};gr.visible=false;cena.add(gr);return gr}
+function opac(p,a){p.userData.img.material.opacity=a;p.userData.mol.material.opacity=a;p.userData.vidro.material.opacity=.18*a}
+
+// partículas douradas (estalo e despedida)
+const NP=900,pg=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),pv=[];
+for(let i=0;i<NP;i++){const u=Math.random()*2-1,th=Math.random()*6.283,s=Math.sqrt(1-u*u),v=.3+Math.random()*1.4;pv.push([s*Math.cos(th)*v,u*v,s*Math.sin(th)*v*.5,Math.random()])}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const pc=document.createElement('canvas');pc.width=pc.height=64;{const g=pc.getContext('2d');const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.3,'rgba(201,177,131,.8)');gr.addColorStop(1,'rgba(201,177,131,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.03,map:new THREE.CanvasTexture(pc),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false}));cena.add(pts);
+function estouro(t,t0,centro,dur=1.1,raio=.5){const u=(t-t0)/dur;if(u<0||u>1){return false}
+  const k=1-Math.pow(1-u,3);for(let i=0;i<NP;i++){const v=pv[i];pp[i*3]=centro.x+v[0]*raio*k;pp[i*3+1]=centro.y+v[1]*raio*k-.15*u*u;pp[i*3+2]=centro.z+v[2]*raio*k}
+  pg.attributes.position.needsUpdate=true;pts.material.opacity=(1-u)*(1-u);pts.material.size=.035*(1-.5*u);return true}
+
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},L=(a,b,u)=>a+(b-a)*u;
+const mola=(u,f=8,d=5)=>{u=Math.max(0,u);return 1-Math.exp(-d*u)*Math.cos(f*u)};
+const tip=t=>{const i=Math.max(0,Math.min(TIPS.length-1,Math.round(t*30)));for(let k=i;k>=0;k--)if(TIPS[k][0]!=null)return TIPS[k];return [540,900,0]};
+
+// momentos (tempo do vídeo cortado), tirados dos estalos no áudio e da mão na imagem
+const T={estalo1:.54,pousa:2.45,cont:5.05,al:[5.8,6.2,6.6],chk:9.2,estalo2:12.12};
+// onde cada placa fica na parede (pixels) e a que profundidade
+const LUG={app:[560,820,500,2.7],cont:[560,420,640,2.8],al:[[250,1210,400,2.5],[850,1240,400,2.55],[560,1520,420,2.4]],chk:[560,900,560,2.2]};
+const Pn={};
+window.pronto=(async()=>{
+  const f=n=>carrega('telas/'+n);
+  Pn.pdf=placa(await f('pdf-1.png'),pxW(300,1.6),.015,.85);
+  Pn.app=placa(await f('01_tela.png'),pxW(LUG.app[2],LUG.app[3]),.03);
+  Pn.cont=placa(await f('02_contagem.png'),pxW(LUG.cont[2],LUG.cont[3]),.02);
+  Pn.al=[];for(const n of ['10_alerta.png','11_alerta.png','14_alerta.png'])Pn.al.push(placa(await f(n),pxW(400,2.5),.025));
+  Pn.chk=placa(await f('04_checklist0.png'),pxW(LUG.chk[2],LUG.chk[3]),.03);
+})();
+
+function poe(p,x,y,w,z,ry=0,rx=0,s=1){p.visible=true;p.position.copy(P3(x,y,z));p.rotation.set(rx,ry,0);p.scale.setScalar(s)}
+window.DUR=TIPS.length/30;
+window.render=function(t){
+  [Pn.pdf,Pn.app,Pn.cont,Pn.chk,...Pn.al].forEach(p=>{p.visible=false;opac(p,1);p.userData.scan.visible=false});pts.visible=false;
+  const fim=t>=T.estalo2; // no 2º estalo tudo vira poeira dourada
+  // 1) estalo: o PDF nasce nos dedos e segue a mão até ser pousado na parede
+  if(t>=T.estalo1&&t<T.pousa+.5&&!fim){
+    const u=t-T.estalo1,[x,y]=tip(t),s=mola(u*1.4,9,5);
+    const k=ease((t-T.pousa+.35)/.6); // chegando na parede, vai para o lugar do app
+    const X=L(x+40,LUG.app[0],k),Y=L(y-170,LUG.app[1],k),Z=L(1.6,LUG.app[3]-.05,k);
+    poe(Pn.pdf,X,Y,300,Z,Math.sin(u*2.2)*.25*(1-k),-.12*(1-k),Math.max(.001,s*(1-.6*k)));
+    opac(Pn.pdf,1-cl((t-T.pousa-.1)/.4));
+  }
+  if(t>=T.estalo1-.02&&t<T.estalo1+1.1&&!fim){const [x,y]=tip(T.estalo1);pts.visible=estouro(t,T.estalo1,P3(x+20,y-60,1.6),1.0,.35)}
+  // 2) o app abre na parede e lê o contrato
+  if(t>=T.pousa-.15&&!fim){const u=t-T.pousa+.15,m=mola(u*1.3,8,5);const [x,y,w,z]=LUG.app;
+    poe(Pn.app,x,y,w,z,L(.5,-.08,m),L(-.3,0,m),L(.2,1,m));Pn.app.position.y+=Math.sin(t*1.1)*.006;
+    const sc=(t-T.pousa-.2)/1.1;if(sc>0&&sc<1){Pn.app.userData.scan.visible=true;Pn.app.userData.scan.position.y=L(Pn.app.userData.h/2,-Pn.app.userData.h/2,io(sc))}}
+  // 3) a mão sobe: a contagem aparece em cima; os alertas saem do app
+  if(t>=T.cont&&!fim){const u=t-T.cont,m=mola(u*1.3,8,5);const [x,y,w,z]=LUG.cont;const [tx,ty]=tip(T.cont);
+    poe(Pn.cont,L(tx,x,m),L(ty,y,m),w,z,0,L(.6,.1,m),L(.3,1,m));Pn.cont.position.y+=Math.sin(t*1.3+1)*.006}
+  Pn.al.forEach((p,i)=>{const t0=T.al[i];if(t<t0||fim)return;const u=t-t0,m=mola(u*1.3,8,5);const [x,y,w,z]=LUG.al[i];
+    let X=L(LUG.app[0],x,m),Y=L(LUG.app[1],y,m),Z=L(LUG.app[3],z,ease(u));
+    // 4) mão aberta: os alertas se afastam para os lados e o checklist vem para a frente
+    const ab=ease((t-T.chk)/.8);X=L(X,X+(x-540)*.35,ab);Y=L(Y,Y+120*ab,ab);Z=L(Z,Z+.35,ab);
+    poe(p,X,Y,w,Z,(x<500?.45:x>600?-.45:0)*m,0,L(.2,1,m));p.position.y+=Math.sin(t*1.2+i*2)*.006;opac(p,1-.35*ab)});
+  if(t>=T.chk&&!fim){const ab=ease((t-T.chk)/.8);opac(Pn.app,1-.6*ab);Pn.app.position.z-=.4*ab;opac(Pn.cont,1-.3*ab)}
+  if(t>=T.chk&&!fim){const u=t-T.chk,m=mola(u*1.2,7,4.5);const [x,y,w,z]=LUG.chk;const [tx,ty]=tip(T.chk);
+    poe(Pn.chk,L(tx,x,m),L(ty,y,m),w,z,L(-.5,.06,m),L(.2,0,m),L(.25,1,m));Pn.chk.position.y+=Math.sin(t*1.1+3)*.006;
+    const sc=(t-T.chk-.5)/1.4;if(sc>0&&sc<1){Pn.chk.userData.scan.visible=true;Pn.chk.userData.scan.position.y=L(Pn.chk.userData.h/2,-Pn.chk.userData.h/2,io(sc))}}
+  // 5) 2º estalo: tudo vira poeira dourada
+  if(t>=T.estalo2-.02&&t<T.estalo2+1.4){pts.visible=estouro(t,T.estalo2,P3(560,900,2.4),1.4,1.2)}
+  comp.render();
+};
+</script></body></html>

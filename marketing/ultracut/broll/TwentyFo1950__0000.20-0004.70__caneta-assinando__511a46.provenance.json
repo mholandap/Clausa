@@ -1,0 +1,50 @@
+{
+  "schema": "broll-mcp/provenance/1",
+  "clip_id": "clp_20261217_511a46",
+  "clip_path": "/root/.local/share/broll-mcp/clips/TwentyFo1950__0000.20-0004.70__caneta-assinando__511a46.mp4",
+  "clip_sha256": "5c89f6a9b5b78273a235ea1b50ffe50b2124d68e467b526310bea6c779647173",
+  "source": {
+    "identifier": "TwentyFo1950",
+    "title": "Twenty-Four Hours of Progress (Part I)",
+    "item_url": "https://archive.org/details/TwentyFo1950",
+    "file": "TwentyFo1950.mp4",
+    "file_url": "https://archive.org/download/TwentyFo1950/TwentyFo1950.mp4",
+    "file_md5": "c86e8af48a8aad5755a3b22b725288ed",
+    "file_format": "h.264",
+    "file_source": "derivative",
+    "derived_from": "TwentyFo1950.mpeg",
+    "collections": [
+      "prelinger"
+    ],
+    "tier": 1,
+    "date": "1950",
+    "creator": "Film Counselors, Inc."
+  },
+  "license": {
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "license_label": "Public Domain (CC PD dedication)",
+    "rights_statement": "unknown",
+    "commercial_use": "allowed",
+    "attribution_required": "no",
+    "determined_from": "licenseurl"
+  },
+  "segment": {
+    "start_s": 0.2,
+    "duration_s": 4.5,
+    "verified_duration_s": 4.505
+  },
+  "retrieval": {
+    "retrieved_at": "2026-12-17T22:29:26Z",
+    "metadata_fetched_at": "2026-12-17T22:25:25Z",
+    "data_node": "dn790000.ca.archive.org",
+    "user_agent": "broll-mcp/0.1.0 (+local MCP server; model=unspecified)"
+  },
+  "processing": {
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "args_hash": "92119ea3cda2c18c",
+    "audio": false,
+    "reencoded": true
+  },
+  "brief": "mão assinando documento com caneta (assinar no escuro / antes de você assinar)",
+  "attribution_text": "\"Twenty-Four Hours of Progress (Part I)\" (1950), Prelinger Archives via Internet Archive, https://archive.org/details/TwentyFo1950. License: Public Domain (CC PD dedication)."
+}

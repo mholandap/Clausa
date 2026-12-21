@@ -1,0 +1,253 @@
+{
+ "duracao": 30.77,
+ "lufs": -14,
+ "voz": {
+  "arquivo": "saida/voz_limpa.wav",
+  "t": 0,
+  "db": 0
+ },
+ "musica": {
+  "arquivo": "saida/trilha.wav",
+  "de": 0,
+  "db": -12,
+  "abaixa": 5,
+  "some": 1.2
+ },
+ "efeitos": [
+  {
+   "t": 0.05,
+   "som": "whoosh_longo",
+   "db": -14,
+   "_porque": "as letras gigantes aparecem atrás do Pedro"
+  },
+  {
+   "t": 2.07,
+   "som": "swish",
+   "db": -12,
+   "_porque": "troca para NÃO GOSTOU"
+  },
+  {
+   "t": 3.2,
+   "som": "riser",
+   "db": -14,
+   "_porque": "sobe para o corte no escuro"
+  },
+  {
+   "t": 3.97,
+   "som": "boom",
+   "db": -7,
+   "_porque": "corte para os pontos de luz (o placar real do app)"
+  },
+  {
+   "t": 5.1,
+   "som": "whoosh_curto",
+   "db": -10,
+   "_porque": "o placar vira pó e forma o anel"
+  },
+  {
+   "t": 5.85,
+   "som": "swish",
+   "db": -11,
+   "_porque": "o anel vira o balão da fala"
+  },
+  {
+   "t": 7.0,
+   "som": "whoosh_curto",
+   "db": -9,
+   "_porque": "o balão vira CONTRATO"
+  },
+  {
+   "t": 8.62,
+   "som": "whoosh_longo",
+   "db": -9,
+   "_porque": "o pó cai até a água e a cidade acende"
+  },
+  {
+   "t": 9.15,
+   "som": "riser",
+   "db": -13,
+   "_porque": "os drones sobem"
+  },
+  {
+   "t": 9.81,
+   "som": "impacto",
+   "db": -6,
+   "_porque": "LEI acende"
+  },
+  {
+   "t": 9.97,
+   "som": "clique",
+   "db": -8,
+   "_porque": "corte para o claro"
+  },
+  {
+   "t": 10.0,
+   "som": "swish",
+   "db": -12,
+   "_porque": "a linha fina chega e pousa (01)"
+  },
+  {
+   "t": 10.42,
+   "som": "pop",
+   "db": -11,
+   "_porque": "etiqueta 01"
+  },
+  {
+   "t": 11.620000000000001,
+   "som": "whoosh_curto",
+   "db": -10,
+   "_porque": "o Pedro surge de baixo"
+  },
+  {
+   "t": 11.64,
+   "som": "tick",
+   "db": -9,
+   "_porque": "Bufê"
+  },
+  {
+   "t": 12.71,
+   "som": "tick",
+   "db": -9,
+   "_porque": "Música"
+  },
+  {
+   "t": 14.64,
+   "som": "tick",
+   "db": -9,
+   "_porque": "Horário do salão"
+  },
+  {
+   "t": 16.18,
+   "som": "tick",
+   "db": -10,
+   "_porque": "Outras coisas"
+  },
+  {
+   "t": 16.65,
+   "som": "swish",
+   "db": -12,
+   "_porque": "o Pedro desce"
+  },
+  {
+   "t": 17.5,
+   "som": "swish",
+   "db": -10,
+   "_porque": "a varredura risca o que falta"
+  },
+  {
+   "t": 19.4,
+   "som": "whoosh_longo",
+   "db": -9,
+   "_porque": "tudo recua, sobra o ponto"
+  },
+  {
+   "t": 19.97,
+   "som": "swish",
+   "db": -12,
+   "_porque": "a linha chega (02)"
+  },
+  {
+   "t": 20.39,
+   "som": "pop",
+   "db": -11,
+   "_porque": "etiqueta 02"
+  },
+  {
+   "t": 20.55,
+   "som": "whoosh_curto",
+   "db": -10,
+   "_porque": "o Pedro surge de baixo"
+  },
+  {
+   "t": 20.6,
+   "som": "pop_grave",
+   "db": -8,
+   "_porque": "o ponto abre a lupa"
+  },
+  {
+   "t": 22.1,
+   "som": "tick",
+   "db": -8,
+   "_porque": "sublinha a linha da lei"
+  },
+  {
+   "t": 22.43,
+   "som": "impacto",
+   "db": -6,
+   "_porque": "corte para o escuro: MUITA RAZÃO"
+  },
+  {
+   "t": 23.8,
+   "som": "clique",
+   "db": -8,
+   "_porque": "volta para o claro"
+  },
+  {
+   "t": 23.85,
+   "som": "swish",
+   "db": -12,
+   "_porque": "a linha chega (03)"
+  },
+  {
+   "t": 24.22,
+   "som": "pop",
+   "db": -11,
+   "_porque": "etiqueta 03"
+  },
+  {
+   "t": 24.65,
+   "som": "pop",
+   "db": -10,
+   "_porque": "os pedaços do formulário se encaixam"
+  },
+  {
+   "t": 25.29,
+   "som": "whoosh_curto",
+   "db": -10,
+   "_porque": "o Pedro surge de baixo"
+  },
+  {
+   "t": 25.56,
+   "som": "clique",
+   "db": -4,
+   "_porque": "o dedo toca a regra"
+  },
+  {
+   "t": 26.95,
+   "som": "ding",
+   "db": -7,
+   "_porque": "o resultado do teste aparece"
+  },
+  {
+   "t": 27.42,
+   "som": "swish",
+   "db": -12,
+   "_porque": "a linha chega (04)"
+  },
+  {
+   "t": 27.6,
+   "som": "pop",
+   "db": -10,
+   "_porque": "a caixa de comentário sobe"
+  },
+  {
+   "t": 28.4,
+   "som": "digitar",
+   "db": -10,
+   "_porque": "digitação do comentário",
+   "pico": false
+  },
+  {
+   "t": 29.85,
+   "som": "pop",
+   "db": -8,
+   "_porque": "o botão link na bio aparece"
+  },
+  {
+   "t": 30.3,
+   "som": "clique",
+   "db": -5,
+   "_porque": "o cursor toca o botão"
+  }
+ ]
+}

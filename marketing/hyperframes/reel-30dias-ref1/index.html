@@ -1,0 +1,138 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel "30 dias" no estilo da ref 1 (19/12). Base: fala cortada (montada e com a cor casada pela clonar-estilo).
+     Camadas: fundo · telas atrás · palavra gigante atrás · pessoa recortada · cartões, telas e palavras na frente. -->
+<script src="data.js"></script>
+<style>
+@font-face{font-family:D;src:url(InterDisplay-ExtraBold.otf);font-weight:800}
+@font-face{font-family:D;src:url(InterDisplay-Bold.otf);font-weight:700}
+:root{--m:#0A1322;--o:#C9B183;--p:#EEE9DF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:D;font-weight:800}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#bg{background:var(--p)}
+#base{transform-origin:540px 0}
+#dim{background:rgba(10,19,34,.55);opacity:0}
+.scr{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);opacity:0}
+.scr img{display:block;width:100%}
+.w{position:absolute;left:-200px;right:-200px;text-align:center;white-space:nowrap;letter-spacing:-.035em;line-height:.9;opacity:0}
+#gig{color:var(--p);text-shadow:0 0 30px rgba(238,233,223,.25)}
+#gig2{color:var(--p);font-weight:700;letter-spacing:-.02em}
+#top{color:var(--p);text-shadow:0 4px 30px rgba(0,0,0,.45)}
+#mid{}
+#card{position:absolute;left:110px;width:860px;border-radius:30px;overflow:hidden;opacity:0;box-shadow:0 30px 60px rgba(10,19,34,.28);background:var(--m)}
+#card img{display:block;width:100%}
+#src{position:absolute;left:0;right:0;top:1700px;text-align:center;font:700 30px D;color:rgba(238,233,223,.92);letter-spacing:0;text-shadow:0 2px 8px rgba(0,0,0,.7);opacity:0}
+#pol{padding:56px 52px;color:rgba(238,233,223,.62);font:700 25px/1.5 D;letter-spacing:0;height:1000px;overflow:hidden}
+#pol h2{font:800 56px D;color:var(--p);letter-spacing:-.02em;margin-bottom:26px}
+#pol h3{font:800 31px D;color:var(--o);margin:26px 0 8px;letter-spacing:0}
+#flash{background:#fff;opacity:0}
+</style></head><body>
+<div id="root">
+  <div id="bg" class="full"></div>
+  <img id="base" class="full" src="base/f0001.jpg">
+  <div id="dim" class="full"></div>
+  <div class="scr" id="s1" style="left:-60px;top:170px;width:560px;transform:rotate(-5deg)"><img src="t-resumo.png"></div>
+  <div class="scr" id="s2" style="left:560px;top:120px;width:580px;transform:rotate(4deg)"><img src="t-multa.png"></div>
+  <div class="w" id="gig"></div>
+    <img id="fg" class="full" src="fg/f0001.webp" style="opacity:0">
+  <div class="w" id="top"></div>
+  <div class="w" id="gig2"></div>
+  <div id="card"><img id="cardimg" src="t-multa.png"><div id="pol"></div></div>
+  <div class="w" id="mid"></div>
+  <div id="src">≈ 244 horas por ano · McDonald e Cranor (2008)</div>
+  <div id="flash" class="full"></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="hb" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur id="hbv" stdDeviation="0 0"/></filter>
+<filter id="vb" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur id="vbv" stdDeviation="0 0"/></filter></svg>
+<script>
+const FPS=30,DUR=P.dur+0.25;window.DUR=DUR;const $=id=>document.getElementById(id);
+// palavras no tempo final, cada uma até a próxima
+const W=[];P.chunks.forEach((c,ci)=>c.w.forEach(w=>W.push({...w,c:ci})));
+W.forEach((w,i)=>{w.e=(i+1<W.length&&W[i+1].c===w.c)?W[i+1].t0:P.chunks[w.c].off+P.chunks[w.c].dur});
+const ch=i=>[P.chunks[i].off,P.chunks[i].off+P.chunks[i].dur];
+const palavraEm=(t,a,b)=>{let r=null;for(const w of W)if(w.t0-0.03<=t&&t>=a&&w.t0>=a-0.05&&w.t0<b)r=w;return r};
+// planos: S fala · B cartão marinho · W cartão marfim · U tela/apoio com palavra em cima · F fala na moldura
+const SH=[
+ {k:'S',a:0,b:1.44},{k:'U',a:1.44,b:ch(0)[1],img:'pol'},
+ {k:'S',a:ch(1)[0],b:ch(1)[1],gig:{t:4.98,txt:'30',sub:['dias','por','ano.']},src:[4.98,ch(1)[1]]},
+ {k:'B',a:ch(2)[0],b:ch(2)[1],s0:270},
+ {k:'S',a:ch(3)[0],b:ch(3)[1]},
+ {k:'W',a:ch(4)[0],b:ch(4)[1],s0:170},
+ {k:'U',a:ch(5)[0],b:ch(5)[1],brs:[[10.45,'alu'],[11.22,'emp'],[11.84,'for']]},
+ {k:'B',a:ch(6)[0],b:ch(6)[1],s0:250},
+ {k:'F',a:ch(7)[0],b:ch(8)[1],abre:ch(8)[0],gig:{t:17.32,txt:'CARO.'}},
+ {k:'U',a:ch(9)[0],b:ch(9)[1],brs:[[18.08,'app']]},
+ {k:'S',a:ch(10)[0],b:ch(10)[1]},
+ {k:'U',a:ch(11)[0],b:ch(11)[1],imgs:[[22.65,'t-resumo.png'],[24.35,'t-multa.png'],[25.81,'t-risco.png']]},
+ {k:'B',a:ch(12)[0],b:ch(12)[1],s0:200,grande:{t:27.71,txt:'Clausa'}},
+ {k:'S',a:ch(13)[0],b:ch(13)[1],frente:1},
+ {k:'W',a:ch(14)[0],b:32.29,s0:150,grande:{t:31.79,txt:'um mês'}},
+ {k:'B',a:32.29,b:DUR,s0:130}
+];
+// política fictícia (texto genérico) no cartão
+const PT=['Ao utilizar nossos serviços, você concorda com a coleta, o armazenamento e o tratamento de dados pessoais nos termos desta Política.','Os dados poderão ser compartilhados com empresas do mesmo grupo, prestadores de serviço e parceiros comerciais, no Brasil ou no exterior.','Utilizamos cookies e tecnologias semelhantes para personalizar conteúdo, medir audiência e exibir publicidade.','Esta Política poderá ser alterada a qualquer momento, e a versão atualizada passa a valer a partir da sua publicação.'];
+let h='<h2>Política de Privacidade</h2>';['Definições','Dados coletados','Finalidades','Compartilhamento','Cookies','Retenção','Transferência internacional','Direitos do titular'].forEach((x,j)=>{h+='<h3>'+(j+1)+'. '+x+'</h3><p>'+PT[j%4]+' '+PT[(j+1)%4]+'</p>'});$('pol').innerHTML=h;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),eo=u=>1-Math.pow(1-cl(u,0,1),3);
+const fit=(txt,max,larg)=>Math.min(max,larg/(Math.max(2,txt.length)*0.56));
+function word(el,txt,size,y,cor){el.textContent=txt;el.style.fontSize=size+'px';el.style.top=(y-size*0.45)+'px';if(cor)el.style.color=cor;el.style.opacity=1}
+function hide(...ids){ids.forEach(i=>{$(i).style.opacity=0;$(i).style.filter='none';$(i).style.transform='none'})}
+let imgs={};function setImg(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+window.render=function(t){
+ const f=Math.min(Math.round(t*FPS),Math.round(P.dur*FPS)-1)+1,n=String(f).padStart(4,'0');
+ setImg($('base'),'base/f'+n+'.jpg');setImg($('fg'),'fg/f'+n+'.webp');
+ hide('gig','gig2','top','mid','card','src','dim','s1','s2','fg','flash');
+ $('base').style.clipPath='none';$('base').style.transform='none';$('base').style.filter='none';$('base').style.opacity=1;$('bg').style.background='var(--p)';
+ $('pol').style.display='none';$('cardimg').style.display='block';
+ const s=SH.find(x=>t>=x.a&&t<x.b)||SH[SH.length-1];const u=t-s.a;const w=palavraEm(t,s.a,s.b)||W.find(x=>x.t0>=s.a-0.05&&x.t0<s.b);
+ if(s.k==='S'||s.k==='F'){
+   if(s.telas){$('dim').style.opacity=1;['s1','s2'].forEach((id,j)=>{const e=$(id);e.style.opacity=1;const k=eo((u-0.05*j)/0.35);e.style.transform=`translateY(${(1-k)*-120}px) rotate(${j?4:-5}deg)`})}
+   let gigOn=false;
+   if(s.gig&&t>=s.gig.t-0.02){gigOn=true;const g=$('gig'),v=t-s.gig.t,fr=Math.floor(v*FPS);
+     word(g,s.gig.txt,s.gig.txt.length<=3?560:fit(s.gig.txt,330,1040),s.gig.txt.length<=3?330:300);
+     if(fr<4){g.style.color='var(--o)';g.style.opacity=[.55,.8,.6,.9][fr];g.style.filter=`blur(${[10,6,8,3][fr]}px)`;g.style.transform=`scale(${1.12-fr*0.03})`}
+     else if(fr<9){g.style.color='var(--p)';g.style.opacity=[1,.45,1,.5,1][fr-4]}
+     else{g.style.color='var(--p)';g.style.transform=`scale(${1+0.02*Math.min(1,(v-0.3)/2)})`}
+     if(s.gig.sub){const g2=$('gig2'),sw=W.filter(x=>s.gig.sub.length&&x.t0>=s.gig.t+0.1&&x.t0<=t&&x.c===w.c).map(x=>x.w);if(sw.length){word(g2,sw.join(' '),120,1520,'var(--o)');g2.style.textShadow='0 4px 24px rgba(0,0,0,.6)'}}
+   }
+   if(s.k==='F'){
+     const ab=s.abre,k=eo((t-ab)/0.27),pre=t<ab;
+     if(pre||k<1){const top=640*(1-k),bot=(1920-1200)*(1-k),lr=110*(1-k),r=30*(1-k);
+       $('base').style.clipPath=`inset(${top}px ${lr}px ${bot}px ${lr}px round ${r}px)`;$('base').style.transform=`translateY(${280*(1-k)}px)`;
+       if(pre&&w){word($('mid'),w.w,120,560,'var(--m)');const e=Math.floor((t-s.a)*FPS);if(e<6){$('base').style.transform=`translate(${(6-e)*110}px,280px)`;$('hb'); $('hbv').setAttribute('stdDeviation',`${(6-e)*9} 0`);$('base').style.filter='url(#hb)'}}
+     }
+   }
+   if(w&&!(s.k==='F'&&t<s.abre)){
+     if(gigOn){$('fg').style.opacity=1;}
+     else if(s.frente){const sz=fit(w.w,190,1000);word($('top'),w.w,sz,300)}
+     else{const g=$('gig');word(g,w.w,fit(w.w,330,1040),300);g.style.color='var(--p)';$('fg').style.opacity=1;
+       const first=W.find(x=>x.t0>=s.a-0.05);const v=t-w.t0;
+       if(w===first&&v<0.12){const fr=Math.floor(v*FPS);g.style.transform=`translateY(${-140+fr*45}px)`;$('vbv').setAttribute('stdDeviation',`0 ${18-fr*5}`);g.style.filter='url(#vb)'}
+       else g.style.transform=`scale(${1+0.03*cl(v/0.5,0,1)})`;}
+   }
+   if(s.telas)$('fg').style.opacity=1;
+   if(s.src&&t>=s.src[0])$('src').style.opacity=1;
+ }
+ else if(s.k==='B'||s.k==='W'){
+   $('bg').style.background=s.k==='B'?'var(--m)':'var(--p)';$('base').style.opacity=0;
+   const cor=s.k==='B'?'var(--p)':'var(--m)',m=$('mid');
+   let txt=w?w.w:'',sz=s.s0*(1-0.55*(1-Math.exp(-u/0.7)));
+   if(s.grande&&t>=s.grande.t-0.02){txt=s.grande.txt;sz=fit(txt,s.k==='B'?250:210,980)*(1-0.12*cl((t-s.grande.t)/1.2,0,1))}
+   if(txt){word(m,txt,Math.min(sz,fit(txt,400,1000)),930,cor);m.style.textShadow=`0 0 26px ${s.k==='B'?'rgba(238,233,223,.35)':'rgba(10,19,34,.25)'}`;
+     const fr=Math.floor(u*FPS);if(fr<4){m.style.transform=`scale(${1.9-fr*0.22})`;m.style.filter=`blur(${16-fr*4}px)`;m.style.opacity=.5+fr*.15}}
+ }
+ else if(s.k==='U'){
+   $('base').style.opacity=0;const c=$('card');let cu=s.a,src=null,top=620;
+   if(s.img==='pol'){$('pol').style.display='block';$('cardimg').style.display='none';$('pol').scrollTop=0;$('pol').style.transform=`translateY(${-u*90}px)`;c.style.height='980px';top=640}
+   else if(s.brs){let b=s.brs.filter(x=>t>=x[0]).pop();cu=b[0];const fr=Math.min(Math.floor((t-b[0])*FPS),80)+1;src=`br_${b[1]}/f${String(fr).padStart(4,'0')}.jpg`;c.style.height='1075px';top=560}
+   else if(s.imgs){let b=s.imgs.filter(x=>t>=x[0]).pop();cu=b[0];src=b[1];c.style.height='auto';top=b[1]==='t-risco.png'?560:b[1]==='t-resumo.png'?560:640}
+   if(src)setImg($('cardimg'),src);
+   c.style.top=top+'px';c.style.opacity=1;const fr=Math.floor((t-cu)*FPS);
+   if(fr<6){c.style.transform=`translateX(${(6-fr)*130}px)`;$('hbv').setAttribute('stdDeviation',`${(6-fr)*10} 0`);c.style.filter='url(#hb)'}
+   if(w)word($('mid'),w.w,fit(w.w,130,980),top-95,'var(--m)');
+ }
+ // entrada do vídeo: borrão claro nos 3 primeiros quadros
+ if(t<0.1){const fr=Math.floor(t*FPS);$('flash').style.background='var(--p)';$('flash').style.opacity=[1,.8,.45][fr];$('base').style.filter=`blur(${[40,26,12][fr]}px)`}
+};
+window.pronto=Promise.all([...document.fonts].map(f=>f.load())).then(()=>document.fonts.ready);
+</script></body></html>

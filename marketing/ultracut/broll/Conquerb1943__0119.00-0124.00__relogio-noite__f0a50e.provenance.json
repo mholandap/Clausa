@@ -1,0 +1,50 @@
+{
+  "schema": "broll-mcp/provenance/1",
+  "clip_id": "clp_20261217_f0a50e",
+  "clip_path": "/root/.local/share/broll-mcp/clips/Conquerb1943__0119.00-0124.00__relogio-noite__f0a50e.mp4",
+  "clip_sha256": "88b42eb8405a3edf4b987fc7f6f800512053a9c4201b23ff73e3029931f401c3",
+  "source": {
+    "identifier": "Conquerb1943",
+    "title": "Conquer by the Clock",
+    "item_url": "https://archive.org/details/Conquerb1943",
+    "file": "Conquerb1943.mp4",
+    "file_url": "https://archive.org/download/Conquerb1943/Conquerb1943.mp4",
+    "file_md5": "b4c510e108cd1175222d64d8b2a038a2",
+    "file_format": "h.264",
+    "file_source": "derivative",
+    "derived_from": "Conquerb1943.mpeg",
+    "collections": [
+      "prelinger"
+    ],
+    "tier": 1,
+    "date": "1943",
+    "creator": "RKO-Pathe"
+  },
+  "license": {
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "license_label": "Public Domain (CC PD dedication)",
+    "rights_statement": "unknown",
+    "commercial_use": "allowed",
+    "attribution_required": "no",
+    "determined_from": "licenseurl"
+  },
+  "segment": {
+    "start_s": 119.0,
+    "duration_s": 5.0,
+    "verified_duration_s": 5.005
+  },
+  "retrieval": {
+    "retrieved_at": "2026-12-17T22:29:48Z",
+    "metadata_fetched_at": "2026-12-17T22:25:24Z",
+    "data_node": "dn790001.ca.archive.org",
+    "user_agent": "broll-mcp/0.1.0 (+local MCP server; model=unspecified)"
+  },
+  "processing": {
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "args_hash": "5dada942fcb029a8",
+    "audio": false,
+    "reencoded": true
+  },
+  "brief": "relógio sobre céu noturno (passei noites construindo)",
+  "attribution_text": "\"Conquer by the Clock\" (1943), Prelinger Archives via Internet Archive, https://archive.org/details/Conquerb1943. License: Public Domain (CC PD dedication)."
+}

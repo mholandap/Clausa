@@ -205,6 +205,15 @@ test('checklist do que falta em prestação de serviço: contrato fraco x contra
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+test('prazos: número com ponto de milhar aparece inteiro na agenda',async()=>{
+  const p=await pagina();
+  await analisa(p,'CLÁUSULA 1. Este contrato será renovado automaticamente, salvo manifestação contrária com antecedência mínima de 1.000 (mil) anos.\nCLÁUSULA 2. O pagamento será mensal.');
+  const t=await p.$eval('#rest',e=>e.innerText);
+  assert.ok(t.includes('1.000 anos: aviso para não renovar'),'mostra 1.000 anos');
+  assert.ok(!/(^|[^.\d])000 anos/.test(t),'não corta o milhar');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
 test('contrato de exemplo do app continua com 11 apontamentos',async()=>{
   const p=await pagina();await p.goto(srv.url+'/app.html');await p.waitForTimeout(300);await p.click('#ex');await p.waitForSelector('#rest.show');
   assert.equal((await achados(p)).length,11);await p.context().close();

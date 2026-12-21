@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel "o advogado não gostou" no formato da ref 5: gancho em tela cheia com telas girando em 3D,
+     depois tela do app em cima + rosto no círculo com anel dourado, legenda de 1 palavra numa caixinha -->
+<style>
+@font-face{font-family:IDB;src:url(InterDisplay-BoldItalic.otf)}
+@font-face{font-family:IDK;src:url(InterDisplay-BlackItalic.otf)}
+@font-face{font-family:ISB;src:url(Inter-SemiBold.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#202121}
+#st{position:absolute;inset:0;overflow:hidden}
+.ab{position:absolute}
+#full,#fg{position:absolute;left:0;top:0;width:1080px;height:1920px;filter:sepia(.16) saturate(1.08)}
+#circ img{filter:sepia(.16) saturate(1.08)}
+#split{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 75%,#2a2b2a 0%,#242524 60%,#1f201f 100%)}
+#tela{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;background:#0A1322}
+#tela img{width:1080px;height:1050px;display:block}
+#tela:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#0000,#1e1f1f)}
+#circ{position:absolute;left:240px;top:1150px;width:600px;height:600px;border-radius:50%;overflow:hidden;background:#000}
+#circ img{position:absolute}
+#anel{position:absolute;left:232px;top:1142px;width:616px;height:616px;border-radius:50%;pointer-events:none}
+#hud{position:absolute;inset:0;perspective:1500px}
+.card{position:absolute;width:270px;height:525px;border-radius:30px;overflow:hidden;
+  border:2px solid rgba(238,233,223,.55);box-shadow:0 0 40px rgba(201,177,131,.35),0 20px 60px rgba(0,0,0,.6)}
+.card img{width:100%;height:100%;display:block}
+.card b{position:absolute;left:0;right:0;top:18px;text-align:center;font:44px IDK;color:#fff;
+  -webkit-text-stroke:2px #0A1322;paint-order:stroke;text-shadow:0 4px 14px rgba(0,0,0,.7)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
+#leg{position:absolute;left:540px;top:1092px;transform:translate(-50%,-50%);background:#1e1f1f;border-radius:12px;
+  padding:4px 20px 9px;font:48px IDB;color:#fff;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#voila{position:absolute;left:0;right:0;top:1180px;text-align:center;font:118px/1.02 IDK;color:#fff;letter-spacing:-1px;
+  -webkit-text-stroke:5px #0A1322;paint-order:stroke;text-shadow:0 8px 30px rgba(0,0,0,.65)}
+#cta{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden}
+#cta .fundo{position:absolute;inset:-60px;filter:blur(26px) brightness(.55)}
+#cta h1{position:absolute;left:0;right:0;top:150px;text-align:center;font:124px IDK;letter-spacing:-1px}
+#cta h1 .a{color:#fff0;-webkit-text-stroke:4px #fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
+#cta h1 .b{color:#C9B183;-webkit-text-stroke:4px #EEE9DF;paint-order:stroke;text-shadow:0 0 22px rgba(201,177,131,.55)}
+.ico{position:absolute;top:360px;width:190px;text-align:center}
+.ico .q{width:170px;height:170px;margin:0 auto;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ico .q img{width:100%;height:100%}
+.ico .doc{background:#EEE9DF;display:flex;align-items:center;justify-content:center;flex-direction:column;font:30px IDK;color:#0A1322}
+.ico .doc i{font:22px ISB;font-style:normal;color:#5a5f6a;margin-top:6px}
+.ico span{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:8px;font:30px/1.2 ISB;color:#fff;background:#2f6fd6}
+#coment{position:absolute;left:70px;right:70px;top:700px;height:290px;border-radius:40px;background:rgba(60,62,66,.72);
+  box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#coment .emo{position:absolute;left:40px;right:40px;top:34px;display:flex;justify-content:space-between;font-size:50px}
+#coment .cx{position:absolute;left:40px;right:40px;top:130px;height:90px;border-radius:45px;background:rgba(20,22,26,.65);
+  font:36px ISB;color:#EEE9DF;padding:22px 34px;white-space:nowrap;overflow:hidden}
+#coment .cx .ph{color:#8b8f97}
+#coment .cx .car{display:inline-block;width:3px;height:40px;background:#C9B183;vertical-align:-8px;margin-left:2px}
+#cur{position:absolute;width:44px;height:58px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body><div id="st">
+<img id="full" class="ab">
+<div id="hudA" class="ab" style="inset:0"><div id="hud"></div></div>
+<img id="fg">
+<div id="hudB" class="ab" style="inset:0;perspective:1500px"></div>
+<div id="split">
+  <div id="tela"><img id="telaimg"></div>
+  <div id="cta">
+    <img class="fundo" id="ctaf" src="app/E/f0400.jpg">
+    <h1><span class="a">LINK</span> <span class="b">NA BIO</span></h1>
+    <div class="ico" id="ic1" style="left:330px"><div class="q"><img src="icone.png"></div><span>Clausa</span></div>
+    <div class="ico" id="ic2" style="left:560px"><div class="q doc">PDF<i>contrato</i></div><span>Seu contrato</span></div>
+    <div id="coment"><div class="emo"><span>❤️</span><span>🙌</span><span>🔥</span><span>👏</span><span>😢</span><span>😍</span><span>😮</span></div>
+      <div class="cx" id="cx"></div></div>
+    <svg id="cur" viewBox="0 0 22 29"><path d="M1 1 L1 23 L7 17 L11 27 L15 25 L11 15.5 L19 15.5 Z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
+  </div>
+  <div id="circ"><img id="circimg"></div>
+  <div id="anel"></div>
+</div>
+<div id="voila"></div>
+<div id="leg"></div>
+<div id="flash"></div>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const FPS=30;
+const pad=n=>String(n).padStart(4,'0');
+function setImg(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3);
+// legenda: 1 palavra por vez; palavra curta (até 2 letras) junta com a seguinte (máx. 3)
+const G=[];{let cur=null;for(const w of W){const t=w.w.replace(/[,.;:?]+$/,'');
+  if(cur&&cur.open&&cur.n<3){cur.txt+=' '+t;cur.n++;cur.t1=w.t1;cur.open=t.length<=2;continue}
+  cur={txt:t,t0:w.t0,t1:w.t1,n:1,open:t.replace(/\s/g,'').length<=2};G.push(cur)}}
+G.forEach((g,i)=>{const nx=G[i+1];g.fim=nx?Math.min(nx.t0,Math.max(g.t1,g.t0+0.5)+0.6):DUR});
+const T_SPLIT=TT.split,T_VOILA=TT.voila,T_VOILA_TXT=W.find(w=>w.w==='ele'&&w.t0>TT.voila).t0,T_SPLIT2=TT.split2,T_CTA=TT.cta;
+// cartões do gancho (telas do app girando em volta da cabeça)
+const CARDS=[['c0','4 pontos'],['c1','Base legal'],['c2','Faltando'],['c3','Suas regras'],['c4','Contrato'],['c5','Checklist']];
+const els=CARDS.map(([f,txt])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="cards/${f}.jpg"><b>${txt}</b>`;return d});
+const HC={x:500,y:620};  // centro da cabeça no gancho
+function hud(t){
+  const back=$('hud'),front=$('hudB');
+  els.forEach((el,i)=>{
+    const ang=i/els.length*Math.PI*2+t*0.75+0.4;
+    const x=Math.sin(ang)*460, z=Math.cos(ang)*330, y=-90+Math.sin(ang+i)*35;
+    const ap=ease((t-0.08*i)/0.45);
+    const s=(0.5+0.4*ap)*(1+z/1800);
+    el.style.transform=`translate(${HC.x+x-135}px,${HC.y+y-262}px) scale(${s}) rotateY(${Math.sin(ang)*38}deg)`;
+    el.style.opacity=ap*(0.7+0.25*(z+330)/660);
+    el.style.filter=`brightness(${0.65+0.35*(z+330)/660})`;
+    el.style.zIndex=Math.round(z+1000);
+    const alvo=back; if(el.parentNode!==alvo)alvo.appendChild(el);
+  });
+}
+function chunkAt(t){let c=CH[0];for(const x of CH)if(t>=x.t0-1e-6)c=x;return c}
+function render(t){
+  const n=Math.min(Math.round(t*FPS),Math.round(DUR*FPS)-1);
+  const fr='base_f/f'+pad(n)+'.jpg';
+  const modo=t<T_SPLIT?'gancho':(t>=T_VOILA&&t<T_SPLIT2)?'cheio':'split';
+  $('full').style.display=modo==='split'?'none':'block';
+  $('fg').style.display=modo==='gancho'?'block':'none';
+  $('hudA').style.display=$('hudB').style.display=modo==='gancho'?'block':'none';
+  $('split').style.display=modo==='split'?'block':'none';
+  if(modo!=='split')setImg($('full'),fr);
+  if(modo==='gancho'){setImg($('fg'),'fg/f'+pad(Math.min(n,108))+'.webp');hud(t)}
+  if(modo==='split'){
+    const c=chunkAt(t),k=600/c.crop.s,im=$('circimg');setImg(im,fr);
+    im.style.width=1080*k+'px';im.style.height=1920*k+'px';im.style.left=-c.crop.x*k+'px';im.style.top=-c.crop.y*k+'px';
+    // anel dourado com brilho que pulsa de leve (o da ref é fogo laranja)
+    const fl=0.8+0.2*Math.sin(t*9)*Math.sin(t*3.3+1);
+    $('anel').style.boxShadow=`0 0 0 7px #E9D3A0, 0 0 ${18+10*fl}px ${6+4*fl}px rgba(201,177,131,${0.85*fl}), 0 0 ${60+20*fl}px ${14*fl}px rgba(201,150,80,.45), inset 0 0 ${22+8*fl}px ${6*fl}px rgba(201,177,131,.75)`;
+    const cta=t>=T_CTA;$('cta').style.display=cta?'block':'none';$('tela').style.display=cta?'none':'block';
+    if(!cta){let sg=SEG[0];for(const s of SEG)if(t>=s[0])sg=s;
+      const saltos=CH.filter(c=>c.t0>sg[0]+0.01&&c.t0<=t).length;const q=Math.min(NF[sg[1]],Math.max(1,Math.round(sg[2]+(t-sg[0])*FPS*sg[3]+saltos*12)));setImg($("telaimg"),`app/${sg[1]}/f${pad(q)}.jpg`)}
+    else ctaRender(t-T_CTA);
+  }
+  // texto grande (o "ET VOILA!" da ref)
+  const vo=$('voila');
+  if(modo==='cheio'&&t>=T_VOILA_TXT){vo.style.display='block';vo.innerHTML='ELE TINHA<br>MUITA RAZÃO.';
+    const a=ease((t-T_VOILA_TXT)/0.18);vo.style.transform=`scale(${1.25-0.25*a})`;vo.style.opacity=a}else vo.style.display='none';
+  // legenda
+  const lg=$('leg');const g=G.find(g=>t>=g.t0-0.03&&t<g.fim);
+  if(g&&!(modo==='cheio'&&t>=T_VOILA_TXT-0.03)){lg.style.display='block';lg.textContent=g.txt}else lg.style.display='none';
+  // clarão curto na entrada do texto grande
+  const df=t-T_VOILA_TXT;$('flash').style.opacity=df>=0&&df<0.12?0.35*(1-df/0.12):0;
+}
+const MSG='o que está ruim é...';
+function ctaRender(u){
+  const a=ease(u/0.25);$('cta').querySelector('h1').style.transform=`scale(${1.15-0.15*a})`;
+  ['ic1','ic2'].forEach((id,i)=>{const b=ease((u-0.15-0.1*i)/0.3);$(id).style.opacity=b;$(id).style.transform=`translateY(${(1-b)*30}px)`;
+    $(id).querySelector('span').style.background=u>0.9+0.25*i?'#2f6fd6':'transparent'});
+  const cb=ease((u-0.35)/0.3);$('coment').style.opacity=cb;$('coment').style.transform=`translateY(${(1-cb)*40}px)`;
+  const nch=Math.max(0,Math.floor((u-1.5)*14));
+  $('cx').innerHTML=nch<=0?'<span class="ph">Adicione um comentário...</span><span class="car"></span>':MSG.slice(0,nch)+'<span class="car"></span>';
+  // cursor passa pelos ícones e vai para a caixa de comentário
+  const P=[[0,780,620],[0.8,430,520],[1.1,640,520],[1.6,300,880],[3,320,885]];
+  let i=0;while(i<P.length-2&&u>P[i+1][0])i++;const k=ease((u-P[i][0])/(P[i+1][0]-P[i][0]));
+  $('cur').style.left=(P[i][1]+(P[i+1][1]-P[i][1])*k)+'px';$('cur').style.top=(P[i][2]+(P[i+1][2]-P[i][2])*k)+'px';
+}
+window.pronto=Promise.all([document.fonts.load('48px IDB'),document.fonts.load('118px IDK'),document.fonts.load('30px ISB')]).then(()=>render(0));
+</script></body></html>

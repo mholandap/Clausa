@@ -1,0 +1,130 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Inter;src:url(../Inter-VF.ttf)}@font-face{font-family:CG;src:url(../cg.woff2)}
+html,body{margin:0;background:transparent;font-family:Inter;color:#fff;-webkit-font-smoothing:antialiased}
+body{padding:40px;display:flex;flex-wrap:wrap;gap:60px;align-items:flex-start;width:2400px}
+/* o vidro fosco de verdade é feito na montagem (desfoque da gravação atrás); aqui só o conteúdo */
+.j{border-radius:46px;background:rgba(255,255,255,.025);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.32),inset 0 1.5px 0 rgba(255,255,255,.55);padding:34px;box-sizing:border-box}
+.tit{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.tit img{width:56px;height:56px;border-radius:14px}
+.tit b{font-size:30px;font-weight:650;letter-spacing:-.01em}.tit span{display:block;font-size:21px;color:rgba(255,255,255,.62);font-weight:450;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.st{background:rgba(255,255,255,.05);border-radius:24px;padding:18px 18px 16px}
+.st b{display:block;font-size:52px;font-weight:650;line-height:1}.st span{font-size:19px;color:rgba(255,255,255,.7);font-weight:500}
+.alto b{color:#FF8A8F}.med b{color:#E8D3A6}.ok b{color:#9FE3B8}
+.lin{display:flex;align-items:center;gap:16px;padding:17px 20px;border-radius:22px;margin-top:10px;background:rgba(255,255,255,.03)}
+.lin .d{width:16px;height:16px;border-radius:50%;flex:none}.lin .n{font-size:25px;font-weight:560;flex:1}.lin .r{font-size:20px;color:rgba(255,255,255,.6);font-weight:500}
+.pill{font-size:17px;font-weight:650;padding:6px 14px;border-radius:99px;letter-spacing:.02em}
+.palto{background:rgba(255,92,99,.26);color:#FFB3B6}.pmed{background:rgba(201,177,131,.28);color:#F1E2C2}
+.q{font-family:CG;font-style:italic;font-size:34px;line-height:1.2;color:rgba(255,255,255,.92);margin:20px 0 18px}
+.base{font-size:19px;line-height:1.45;color:rgba(255,255,255,.7)}
+.ck{display:flex;gap:16px;align-items:flex-start;padding:13px 4px;border-top:1px solid rgba(255,255,255,.12);font-size:23px;font-weight:520}
+.ck i{font-style:normal;width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:19px;font-weight:700}
+.ck .x{background:rgba(255,92,99,.22);color:#FFB3B6}.ck .v{background:rgba(120,220,160,.22);color:#AEEFC6}
+.wd{width:300px;height:300px;padding:30px}
+.big{font-size:118px;font-weight:300;line-height:.95;letter-spacing:-.04em}
+.lado{width:96px;padding:22px 0;border-radius:48px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.lado svg{width:40px;height:40px;stroke:#fff;stroke-width:2.2;fill:none;opacity:.9}
+.bola{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 0 2px 0 rgba(255,255,255,.6),0 10px 30px rgba(0,0,0,.18)}
+.bola svg{width:64px;height:64px;stroke:#fff;stroke-width:2.4;fill:none}
+.eti{font-size:22px;font-weight:560;text-align:center;margin-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.perfil{display:flex;align-items:center;gap:18px;padding:16px 30px 16px 16px;border-radius:99px}
+.perfil img{width:74px;height:74px;border-radius:50%}.perfil b{font-size:28px;font-weight:650;display:block}.perfil span{font-size:21px;color:rgba(255,255,255,.7)}
+.j{text-shadow:0 1px 10px rgba(0,0,0,.28)}</style></head><body>
+
+<!-- A: janela principal do Clausa com o resultado real do contrato do bufê -->
+<div class="j" id="principal" style="width:760px">
+  <div class="tit"><img src="icone.png"><div><b>Clausa</b><span>contrato-bufe-ficticio.pdf · 11 cláusulas</span></div></div>
+  <div class="stats"><div class="st alto"><b>2</b><span>Risco alto</span></div><div class="st med"><b>5</b><span>Atenção</span></div><div class="st ok"><b>4</b><span>Sem alerta</span></div><div class="st"><b>9</b><span>Faltando</span></div></div>
+  <div class="lin"><span class="d" style="background:#FF6B71"></span><span class="n">Multa e cláusula penal</span><span class="r">Cláusula 5ª</span></div>
+  <div class="lin"><span class="d" style="background:#FF6B71"></span><span class="n">Exclusividade</span><span class="r">Cláusula 7ª</span></div>
+  <div class="lin"><span class="d" style="background:#C9B183"></span><span class="n">Rescisão</span><span class="r">Cláusula 10ª</span></div>
+  <div class="lin"><span class="d" style="background:#C9B183"></span><span class="n">Arras / sinal</span><span class="r">Cláusula 3ª</span></div>
+  <div class="lin"><span class="d" style="background:#C9B183"></span><span class="n">Encargos por atraso</span><span class="r">Cláusula 4ª</span></div>
+  <div class="lin"><span class="d" style="background:#C9B183"></span><span class="n">Reajuste de preço</span><span class="r">Cláusula 4ª</span></div>
+  <div class="lin"><span class="d" style="background:#C9B183"></span><span class="n">Foro de eleição</span><span class="r">Cláusula 11ª</span></div>
+</div>
+
+
+<!-- vazio: janela antes do contrato -->
+<div class="j" id="vazio" style="width:760px">
+  <div class="tit"><img src="icone.png"><div><b>Clausa</b><span>Nenhum contrato aberto</span></div></div>
+  <div style="margin-top:26px;border:2px dashed rgba(255,255,255,.45);border-radius:30px;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+    <svg viewBox="0 0 24 24" style="width:96px;height:96px;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12 11v6M9 14l3 3 3-3"/></svg>
+    <div style="font-family:CG;font-size:46px;font-weight:600">Solte o contrato aqui</div>
+    <div style="font-size:22px;color:rgba(255,255,255,.7)">PDF, Word ou texto · modo sigilo disponível</div>
+  </div>
+</div>
+<!-- arquivo preso nos dedos -->
+<div class="j" id="arquivo" style="width:520px;padding:22px 26px;border-radius:30px;display:flex;align-items:center;gap:20px">
+  <div style="width:78px;height:96px;border-radius:12px;background:rgba(255,92,99,.55);display:grid;place-items:center;font-weight:750;font-size:22px;flex:none">PDF</div>
+  <div><b style="font-size:27px;font-weight:650;display:block">contrato-bufe-ficticio.pdf</b><span style="font-size:21px;color:rgba(255,255,255,.7)">11 cláusulas · 2 páginas</span></div>
+</div>
+
+
+<!-- modo sigilo -->
+<div class="j" id="sigilo" style="width:560px;padding:30px">
+  <div style="display:flex;align-items:center;gap:18px"><div style="width:70px;height:70px;border-radius:50%;background:rgba(10,19,34,.45);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:36px;height:36px;fill:none;stroke:#E8D3A6;stroke-width:1.8;stroke-linecap:round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+  <div><b style="font-size:30px;font-weight:650;display:block">Modo sigilo</b><span style="font-size:21px;color:rgba(255,255,255,.72)">O contrato não vai para a nuvem</span></div>
+  <div style="margin-left:auto;width:78px;height:46px;border-radius:99px;background:rgba(201,177,131,.85);position:relative"><div style="position:absolute;right:5px;top:5px;width:36px;height:36px;border-radius:50%;background:#fff"></div></div></div>
+</div>
+<!-- nome dourado sobre o pulso -->
+<div id="nome" style="padding:30px 50px;font-family:CG;font-style:italic;font-weight:600;font-size:150px;line-height:1;color:#F3E3BC;text-shadow:0 0 18px rgba(201,177,131,.95),0 0 46px rgba(201,177,131,.75),0 0 90px rgba(201,177,131,.5)">Clausa</div>
+<!-- tela do notebook: o contrato aberto -->
+<div id="tela" style="width:1600px;height:900px;background:#E9EBEF;position:relative;overflow:hidden;font-family:Inter">
+  <div style="height:64px;background:#2B2F36;color:#fff;display:flex;align-items:center;padding:0 28px;font-size:24px;gap:18px"><span style="background:#C9474D;padding:4px 10px;border-radius:6px;font-weight:700;font-size:18px">PDF</span>contrato-bufe-ficticio.pdf</div>
+  <img src="pdf1.png" style="position:absolute;left:50%;top:92px;width:640px;transform:translateX(-50%);box-shadow:0 6px 24px rgba(0,0,0,.25)">
+</div>
+
+<!-- B: detalhe do alerta da multa -->
+<div class="j" id="multa" style="width:600px">
+  <div style="display:flex;align-items:center;gap:14px"><span class="pill palto">RISCO ALTO</span><b style="font-size:30px;font-weight:650">Multa e cláusula penal</b></div>
+  <div class="r" style="font-size:20px;color:rgba(255,255,255,.6);margin-top:10px">Cláusula 5ª</div>
+  <div class="q">“…será devida multa de 100% do valor total do contrato.”</div>
+  <div class="base"><b style="color:#fff">Base legal:</b> Código Civil, art. 412 (a multa não pode passar do valor da obrigação principal) e art. 413 (o juiz deve reduzi-la se for manifestamente excessiva).</div>
+</div>
+
+<!-- C: checklist -->
+<div class="j" id="checklist" style="width:600px">
+  <div style="font-size:18px;font-weight:650;letter-spacing:.12em;color:#E8D3A6;margin-bottom:8px">O QUE PODE ESTAR FALTANDO</div>
+  <div style="font-size:30px;font-weight:650;margin-bottom:16px">Prestação de serviço · 1 de 10</div>
+  <div class="ck"><i class="x">✕</i>Descreve o serviço com detalhe</div>
+  <div class="ck"><i class="x">✕</i>Fixa prazo ou cronograma</div>
+  <div class="ck"><i class="x">✕</i>Critério de aceite</div>
+  <div class="ck"><i class="x">✕</i>Entrega parcial ou com defeito</div>
+  <div class="ck"><i class="x">✕</i>Atraso do prestador</div>
+  <div class="ck"><i class="x">✕</i>Local, horário e forma</div>
+  <div class="ck"><i class="v">✓</i>Quem paga as despesas</div>
+  <div class="ck"><i class="x">✕</i>Pagamento ligado à entrega</div>
+  <div class="ck"><i class="x">✕</i>Encerramento no meio</div>
+  <div class="ck"><i class="x">✕</i>Serviços extras</div>
+</div>
+
+<!-- D: widget de contagem -->
+<div class="j wd" id="contagem"><div style="font-size:21px;font-weight:600;color:rgba(255,255,255,.7)">Risco alto</div><div class="big" style="color:#FF8A8F">2</div><div style="font-size:21px;font-weight:600;color:rgba(255,255,255,.7);margin-top:14px">Atenção</div><div style="font-size:54px;font-weight:400;color:#E8D3A6;line-height:1">5</div></div>
+
+<!-- E: widget de data (dia da gravação) -->
+<div class="j wd" id="data"><div style="font-size:26px;font-weight:600;color:#FF8A8F">segunda</div><div class="big">21</div><div style="font-size:26px;font-weight:500;color:rgba(255,255,255,.75);margin-top:8px">dezembro</div></div>
+
+<!-- F: barra lateral -->
+<div class="j lado" id="lado">
+  <svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+  <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg>
+  <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/></svg>
+  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+</div>
+
+<!-- G: botões redondos (recursos reais do app) -->
+<div style="display:flex;gap:40px" id="bolas">
+ <div id="b_pdf"><div class="bola" style="background:rgba(255,255,255,.06)"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></svg></div><div class="eti">PDF</div></div>
+ <div id="b_word"><div class="bola" style="background:rgba(70,120,220,.22)"><svg viewBox="0 0 24 24"><path d="M5 6l3 12 4-9 4 9 3-12"/></svg></div><div class="eti">Word</div></div>
+ <div id="b_sigilo"><div class="bola" style="background:rgba(10,19,34,.28)"><svg viewBox="0 0 24 24" style="stroke:#E8D3A6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="eti">Sigilo</div></div>
+ <div id="b_regras"><div class="bola" style="background:rgba(201,177,131,.26)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l2 2 3-4"/></svg></div><div class="eti">Suas regras</div></div>
+ <div id="b_rel"><div class="bola" style="background:rgba(255,255,255,.14)"><svg viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20v-11"/></svg></div><div class="eti">Relatório</div></div>
+ <div id="b_lgpd"><div class="bola" style="background:rgba(80,180,140,.24)"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="eti">LGPD</div></div>
+</div>
+
+<!-- H: perfil, como a etiqueta do autor na referência -->
+<div class="j perfil" id="perfil"><img src="icone.png"><div><b>Pedro Holanda</b><span>@pedrom.holanda</span></div></div>
+</body></html>

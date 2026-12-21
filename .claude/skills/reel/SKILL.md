@@ -65,3 +65,8 @@ Padrão para Reel com o Pedro falando e uma história em etapas. Modelo pronto: 
 - Antes de enviar, olhe quadros-chave em tamanho real (legibilidade, desfoque, nada constrangedor).
 - Envie com SendUserFile e diga em lista curta: o que mudou, o que falta e o que depende dele (ex.: regravar uma cena, autorização de alguém).
 - Aprendeu algo novo sobre o gosto dele? Atualize a seção 10 do `GUIA-DA-MARCA.md` e esta skill.
+
+## Aprovado em 19/12: estilo da ref 1 (Reel "30 dias" remontado)
+- O Pedro achou "bem melhor, mais suave, mais profissional". Receita em `marketing/hyperframes/reel-30dias-ref1/LEIA.md`.
+- Fluxo: medir a referência com a `clonar-estilo` (pack do Matheus Gobbi, fora do repositório) → base com zoom e cor casados → recorte da pessoa → camadas no HyperFrames (palavra atrás da cabeça, cartões marinho/marfim) → `comparar.py` contra a referência.
+- Nunca desacelerar a fala (0,95 repetia quadro e dava "travadinha"); cortar pausas na velocidade 1.

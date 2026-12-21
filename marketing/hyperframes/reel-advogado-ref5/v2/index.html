@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Reel "o advogado não gostou" — formato da ref 5, montado a partir de:
+     corte-automatico (fala), clonar-estilo (cor e medidas), reels-motion (metade de cima), som-de-cinema (som).
+     Gancho em tela cheia com telas girando atrás da cabeça → caixinha + queima de filme → tela em cima e rosto no círculo
+     → borrão vertical → texto grande em tela cheia → queima → tela → queima → chamada com caixa de comentário. -->
+<style>
+@font-face{font-family:IDB;src:url(InterDisplay-BoldItalic.otf)}
+@font-face{font-family:IDK;src:url(InterDisplay-BlackItalic.otf)}
+@font-face{font-family:ISB;src:url(Inter-SemiBold.otf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#st{position:absolute;inset:0;overflow:hidden}
+.cam{filter:sepia(.14) saturate(1.06) brightness(.84) contrast(1.06)}
+#cheio{position:absolute;inset:0}
+#full,#fg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#hudA,#hudB{position:absolute;inset:0;perspective:1500px}
+.card{position:absolute;width:270px;height:525px;border-radius:30px;overflow:hidden;border:2px solid rgba(238,233,223,.55);
+  box-shadow:0 0 40px rgba(201,177,131,.35),0 20px 60px rgba(0,0,0,.6)}
+.card img{width:100%;height:100%;display:block}
+.card b{position:absolute;left:0;right:0;top:18px;text-align:center;font:44px IDK;color:#fff;-webkit-text-stroke:2px #0A1322;paint-order:stroke}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
+#split{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 75%,#2a2b2a 0%,#242524 60%,#1f201f 100%)}
+#tela{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden;background:#0A1322}
+#tela img{width:1080px;height:1050px;display:block}
+#tela:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#0000,#242524)}
+#circ{position:absolute;left:250px;top:1160px;width:580px;height:580px;border-radius:50%;overflow:hidden;background:#000}
+#circ img{position:absolute}
+#anel{position:absolute;left:242px;top:1152px;width:596px;height:596px;border-radius:50%}
+#caixinha{position:absolute;overflow:hidden;background:#000}
+#caixinha img{position:absolute}
+#leg{position:absolute;left:540px;top:1094px;transform:translate(-50%,-50%);background:#1e1f1f;border-radius:12px;
+  padding:4px 20px 9px;font:48px IDB;color:#fff;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.45)}
+#voila{position:absolute;left:0;right:0;top:1190px;text-align:center;font:112px/1.02 IDK;color:#fff;letter-spacing:-1px;
+  text-shadow:0 6px 0 rgba(10,19,34,.55),0 10px 34px rgba(0,0,0,.7)}
+#cta{position:absolute;left:0;top:0;width:1080px;height:1050px;overflow:hidden}
+#cta .fundo{position:absolute;inset:-60px;filter:blur(28px) brightness(.5);width:1200px;height:1170px}
+#cta h1{position:absolute;left:0;right:0;top:120px;text-align:center;font:124px IDK;letter-spacing:-1px}
+#cta h1 .a{color:#fff0;-webkit-text-stroke:4px #fff;text-shadow:0 0 18px rgba(255,255,255,.35)}
+#cta h1 .b{color:#C9B183;-webkit-text-stroke:4px #EEE9DF;paint-order:stroke;text-shadow:0 0 22px rgba(201,177,131,.55)}
+.ico{position:absolute;top:320px;width:200px;text-align:center}
+.ico .q{width:170px;height:170px;margin:0 auto;border-radius:34px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.ico .q img{width:100%;height:100%}
+.ico .doc{background:#EEE9DF;display:flex;align-items:center;justify-content:center;flex-direction:column;font:30px IDK;color:#0A1322}
+.ico .doc i{font:22px ISB;font-style:normal;color:#5a5f6a;margin-top:6px}
+.ico span{display:inline-block;margin-top:14px;padding:4px 12px;border-radius:8px;font:30px/1.2 ISB;color:#fff}
+#coment{position:absolute;left:70px;right:70px;top:640px;height:300px;border-radius:40px;background:rgba(60,62,66,.72);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#coment .emo{position:absolute;left:40px;right:40px;top:34px;display:flex;justify-content:space-between;font-size:50px}
+#coment .emo span{display:inline-block}
+#coment .cx{position:absolute;left:40px;right:40px;top:132px;height:90px;border-radius:45px;background:rgba(20,22,26,.65);
+  font:36px ISB;color:#EEE9DF;padding:22px 34px;white-space:nowrap;overflow:hidden}
+#coment .cx .ph{color:#8b8f97}
+#coment .cx .car{display:inline-block;width:3px;height:40px;background:#C9B183;vertical-align:-8px;margin-left:2px}
+#cur{position:absolute;width:44px;height:58px}
+#queima{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none;mix-blend-mode:screen}
+#svgf{position:absolute;width:0;height:0}
+</style></head><body>
+<svg id="svgf"><filter id="vblur" x="0" y="-20%" width="100%" height="140%"><feGaussianBlur id="vbs" stdDeviation="0 0"/></filter></svg>
+<div id="st">
+<div id="cheio" class="cam">
+  <img id="full">
+  <div id="hudA"></div>
+  <img id="fg">
+  <div id="hudB"></div>
+</div>
+<div id="split">
+  <div id="tela"><img id="telaimg"></div>
+  <div id="cta">
+    <img class="fundo" id="ctaf">
+    <h1 id="h1"><span class="a">LINK</span> <span class="b">NA BIO</span></h1>
+    <div class="ico" id="ic1" style="left:325px"><div class="q"><img src="icone.png"></div><span>Clausa</span></div>
+    <div class="ico" id="ic2" style="left:555px"><div class="q doc">PDF<i>contrato</i></div><span>Seu contrato</span></div>
+    <div id="coment"><div class="emo" id="emo"><span>❤️</span><span>🙌</span><span>🔥</span><span>👏</span><span>😢</span><span>😍</span><span>😮</span></div>
+      <div class="cx" id="cx"></div></div>
+    <svg id="cur" viewBox="0 0 22 29"><path d="M1 1 L1 23 L7 17 L11 27 L15 25 L11 15.5 L19 15.5 Z" fill="#fff" stroke="#000" stroke-width="1.6"/></svg>
+  </div>
+  <div id="circ" class="cam"><img id="circimg"></div>
+  <div id="anel"></div>
+</div>
+<div id="caixinha" class="cam"><img id="cximg"></div>
+<div id="voila">ELE TINHA<br>MUITA RAZÃO.</div>
+<div id="leg"></div>
+<canvas id="queima" width="540" height="960"></canvas>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id), FPS=30, pad=n=>String(n).padStart(4,'0');
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, ease=x=>1-Math.pow(1-clamp(x),3), lerp=(a,b,u)=>a+(b-a)*u;
+function setImg(el,src){if(el.getAttribute('src')!==src)el.setAttribute('src',src)}
+const tw=w=>W.find(x=>x.w.replace(/[^\p{L}]/gu,'').toLowerCase()===w)?.t0;
+const at=(i)=>W[i].t0;
+// momentos (índices das palavras do corte)
+const T_SPLIT=at(10), T_FULL=at(89), T_TXT=at(91), T_SPLIT2=at(95), T_CTA=at(108), T_LINK=at(122), T_RUIM=at(111);
+// legenda: 1 palavra (palavra curta junta com a seguinte, máx. 3)
+const G=[];{let cur=null;for(const w of W){const t=w.w.replace(/[,.;:]+$/,'');
+  if(cur&&cur.open&&cur.n<3){cur.txt+=' '+t;cur.n++;cur.t1=w.t1;cur.open=t.replace(/\?/,'').length<=2;continue}
+  cur={txt:t,t0:w.t0,t1:w.t1,n:1,open:t.replace(/\?/,'').length<=2};G.push(cur)}}
+G.forEach((g,i)=>{const nx=G[i+1];g.fim=nx?Math.min(nx.t0,Math.max(g.t1,g.t0+.5)+.6):DUR});
+// cartões do gancho: chegam voando do canto de cima e giram atrás da cabeça
+const CARDS=[['c0','4 pontos'],['c1','Base legal'],['c2','Faltando'],['c3','Suas regras'],['c4','Contrato'],['c5','Checklist']];
+const els=CARDS.map(([f,txt])=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<img src="cards/${f}.jpg"><b>${txt}</b>`;$('hudA').appendChild(d);return d});
+function hud(t,s){
+  const HC={x:s.x,y:s.top+170};
+  els.forEach((el,i)=>{
+    const ang=i/els.length*Math.PI*2+t*.75+.4, x=Math.sin(ang)*460, z=Math.cos(ang)*330, y=-110+Math.sin(ang+i)*35;
+    const ch=ease((t-.35-.07*i)/.55), fx=(1-ch)*700, fy=-(1-ch)*700;
+    const sc=(.5+.4*ch)*(1+z/1800);
+    el.style.transform=`translate(${HC.x+x-135+fx}px,${HC.y+y-262+fy}px) scale(${sc}) rotateY(${Math.sin(ang)*38}deg) rotateZ(${(1-ch)*-25}deg)`;
+    el.style.opacity=clamp(ch*3)*(.7+.25*(z+330)/660); el.style.filter=`brightness(${.65+.35*(z+330)/660})`; el.style.zIndex=Math.round(z+1000);
+  });
+}
+const segAt=t=>{let s=SEG[0];for(const x of SEG)if(t>=x.t0-1e-6)s=x;return s};
+function poeRosto(img,box,s,t,n){const k=box/s.crop.s;setImg(img,'base_f/f'+pad(n)+'.jpg');img.style.width=1080*k+'px';img.style.height=1920*k+'px';img.style.left=-s.crop.x*k+'px';img.style.top=-s.crop.y*k+'px'}
+// queima de filme (luz laranja, rosa e branca que atravessa) — dura ~0,3 s com pico no corte
+const qc=$('queima').getContext('2d');
+function queima(u){ // u: -1..1 em volta do corte
+  qc.clearRect(0,0,540,960); const a=1-Math.abs(u); if(a<=0)return;
+  const x=lerp(-200,740,(u+1)/2);
+  const g1=qc.createRadialGradient(x,480,10,x,480,520);g1.addColorStop(0,`rgba(255,250,235,${a})`);g1.addColorStop(.25,`rgba(255,190,120,${.9*a})`);g1.addColorStop(.55,`rgba(230,90,120,${.6*a})`);g1.addColorStop(1,'rgba(0,0,0,0)');
+  qc.fillStyle=g1;qc.fillRect(0,0,540,960);
+  const g2=qc.createLinearGradient(x-260,0,x+260,0);g2.addColorStop(0,'rgba(0,0,0,0)');g2.addColorStop(.5,`rgba(255,255,255,${Math.pow(a,1.6)})`);g2.addColorStop(1,'rgba(0,0,0,0)');
+  qc.fillStyle=g2;qc.fillRect(0,0,540,960);
+}
+const CORTES_QUEIMA=[T_SPLIT,T_SPLIT2,T_CTA];
+function render(t){
+  const n=Math.min(Math.round(t*FPS),Math.round(DUR*FPS)-1), s=segAt(t);
+  const modo=t<T_SPLIT?'gancho':(t>=T_FULL&&t<T_SPLIT2)?'cheio':'split';
+  $('cheio').style.display=modo==='split'?'none':'block'; $('split').style.display=modo==='split'?'block':'none';
+  $('hudA').style.display=$('hudB').style.display=$('fg').style.display=modo==='gancho'?'block':'none';
+  if(modo!=='split'){setImg($('full'),'base_f/f'+pad(n)+'.jpg')}
+  if(modo==='gancho'){setImg($('fg'),'fg/f'+pad(Math.min(n,129))+'.webp');hud(t,s)}
+  if(modo==='split'){
+    poeRosto($('circimg'),580,s,t,n);
+    // o círculo nasce da caixinha (logo depois da queima)
+    let dq=Math.min(...CORTES_QUEIMA.filter(c=>c<=t).map(c=>t-c)); const cr=ease(dq/.3);
+    const k=lerp(.3,1,cr); $('circ').style.transform=$('anel').style.transform=`translateY(${(1-cr)*180}px) scale(${k})`;
+    $('circ').style.borderRadius=$('anel').style.borderRadius=lerp(18,50,cr)+'%';
+    const fl=.8+.2*Math.sin(t*9)*Math.sin(t*3.3+1);
+    $('anel').style.boxShadow=`0 0 0 7px #E9D3A0, 0 0 ${18+10*fl}px ${6+4*fl}px rgba(201,177,131,${.85*fl}), 0 0 ${60+20*fl}px ${14*fl}px rgba(201,150,80,.45), inset 0 0 ${22+8*fl}px ${6*fl}px rgba(201,177,131,.75)`;
+    const cta=t>=T_CTA; $('cta').style.display=cta?'block':'none'; $('tela').style.display=cta?'none':'block';
+    if(!cta) setImg($('telaimg'),'m/f'+pad(n)+'.jpg'); else ctaRender(t-T_CTA);
+    // borrão vertical na saída para a tela cheia (whip, ~4 quadros)
+    const dw=T_FULL-t; $('split').style.filter=dw>=0&&dw<.14?'url(#vblur)':'none'; $('vbs').setAttribute('stdDeviation','0 '+(dw>=0&&dw<.14?(1-dw/.14)*60:0));
+    $('split').style.transform=dw>=0&&dw<.14?`translateY(${-(1-dw/.14)*260}px)`:'none';
+  } else $('split').style.filter='none';
+  // entrada da tela cheia: chega borrada de baixo
+  const de=t-T_FULL; $('cheio').style.filter=modo==='cheio'&&de<.14?`url(#vblur)`:''; if(modo==='cheio'&&de<.14){$('vbs').setAttribute('stdDeviation','0 '+(1-de/.14)*60);$('cheio').style.transform=`translateY(${(1-de/.14)*260}px)`}else $('cheio').style.transform='none';
+  // caixinha com borda brilhante antes de cada queima
+  const prox=CORTES_QUEIMA.find(c=>c-t>0&&c-t<.3), cx=$('caixinha');
+  if(prox!==undefined){const u=1-(prox-t)/.3, sz=lerp(120,160,ease(u)); cx.style.display='block'; cx.style.width=cx.style.height=sz+'px'; cx.style.left=(540-sz/2)+'px'; cx.style.top=(1700-sz/2)+'px'; cx.style.borderRadius='26px';
+    cx.style.boxShadow=`0 0 0 4px #E9D3A0, 0 0 26px 8px rgba(201,150,80,.8)`; cx.style.opacity=ease(u*3); poeRosto($('cximg'),sz,segAt(prox+.05),t,n)} else cx.style.display='none';
+  // queima de filme
+  let q=null; for(const c of CORTES_QUEIMA){const d=(t-c)/.16; if(d>-1&&d<1)q=d} queima(q===null?2:q);
+  // texto grande
+  const vo=$('voila'); if(modo==='cheio'&&t>=T_TXT){vo.style.display='block';const a=ease((t-T_TXT)/.16);vo.style.opacity=a;vo.style.transform=`scale(${1.2-.2*a})`}else vo.style.display='none';
+  // legenda (some durante o texto grande)
+  const lg=$('leg'), g=G.find(g=>t>=g.t0-.03&&t<g.fim);
+  if(g&&!(modo==='cheio'&&t>=T_TXT-.03)){lg.style.display='block';lg.textContent=g.txt}else lg.style.display='none';
+}
+const MSG='o que está ruim é...';
+function ctaRender(u){
+  setImg($('ctaf'),'m/f'+pad(Math.round(T_CTA*FPS)-1)+'.jpg');
+  // 1º a caixa de comentário sobe; os emojis chegam em cascata
+  const cb=ease((u-.12)/.35); $('coment').style.opacity=cb; $('coment').style.transform=`translateY(${(1-cb)*70}px)`;
+  [...$('emo').children].forEach((e,i)=>{const v=ease((u-.3-.045*i)/.25);e.style.transform=`scale(${v})`});
+  const tt=u-(T_RUIM-T_CTA)+.2, nch=Math.max(0,Math.floor(tt*15));
+  $('cx').innerHTML=nch<=0?'<span class="ph">Adicione um comentário...</span><span class="car"></span>':MSG.slice(0,nch)+'<span class="car"></span>';
+  // 2º o título contornado, na palavra "link"
+  const uh=u-.55, h=ease(uh/.22); $('h1').style.opacity=clamp(uh/.08); $('h1').style.transform=`scale(${1.25-.25*h})`;
+  const ul=u-(T_LINK-T_CTA)+.15;
+  // 3º os ícones, com o cursor selecionando
+  ['ic1','ic2'].forEach((id,i)=>{const b=ease((ul-.2-.1*i)/.3);$(id).style.opacity=b;$(id).style.transform=`scale(${.6+.4*b})`;
+    $(id).querySelector('span').style.background=ul>.6+.2*i?'#2f6fd6':'transparent'});
+  const P=[[0,760,1000],[.35,780,980],[.6,430,470],[.85,650,470],[1.6,640,480]];
+  let i=0;while(i<P.length-2&&ul>P[i+1][0])i++;const k=ease((ul-P[i][0])/(P[i+1][0]-P[i][0]||1));
+  $('cur').style.display=ul>0?'block':'none';$('cur').style.left=(P[i][1]+(P[i+1][1]-P[i][1])*k)+'px';$('cur').style.top=(P[i][2]+(P[i+1][2]-P[i][2])*k)+'px';
+}
+window.pronto=Promise.all([document.fonts.load('48px IDB'),document.fonts.load('112px IDK'),document.fonts.load('30px ISB')]).then(()=>render(0));
+</script></body></html>

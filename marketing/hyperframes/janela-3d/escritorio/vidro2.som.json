@@ -1,0 +1,24 @@
+{
+ "duracao": 22.2,
+ "lufs": -14,
+ "musica": {"arquivo": "saida/vidro2_trilha.wav", "db": -6},
+ "efeitos": [
+  {"t": 0.16, "som": "whoosh_curto", "db": -3, "_porque": "a janela do Clausa aparece sobre o notebook"},
+  {"t": 0.5, "som": "pop", "db": -8},
+  {"t": 0.74, "som": "pop", "db": -8},
+  {"t": 0.9, "som": "tick", "db": -9}, {"t": 1.02, "som": "tick", "db": -9}, {"t": 1.14, "som": "tick", "db": -9},
+  {"t": 1.26, "som": "tick", "db": -9}, {"t": 1.38, "som": "tick", "db": -9}, {"t": 1.5, "som": "tick", "db": -9},
+  {"t": 3.5, "som": "clique", "db": -1, "_porque": "o dedo toca o armário"},
+  {"t": 3.54, "som": "pop", "db": -4, "_porque": "abre o modo sigilo"},
+  {"t": 5.72, "som": "flash", "db": 0, "_porque": "Clausa acende sobre a pulseira"},
+  {"t": 6.04, "som": "swish", "db": -4, "_porque": "botões começam a girar"},
+  {"t": 10.56, "som": "clique", "db": -1, "_porque": "pinça pega o contrato da tela"},
+  {"t": 10.6, "som": "whoosh_curto", "db": -5},
+  {"t": 15.4, "som": "whoosh_curto", "db": -6, "_porque": "a mão sobe com o PDF"},
+  {"t": 16.32, "som": "whoosh_curto", "db": -2, "_porque": "solta o PDF na janela"},
+  {"t": 16.56, "som": "impacto", "db": 0, "_porque": "o resultado aparece"},
+  {"t": 16.6, "som": "ding", "db": -3},
+  {"t": 16.72, "som": "pop", "db": -6}, {"t": 16.88, "som": "pop", "db": -6}, {"t": 17.04, "som": "pop_grave", "db": -6},
+  {"t": 19.4, "som": "swish", "db": -5, "_porque": "chamada final"}
+ ]
+}
