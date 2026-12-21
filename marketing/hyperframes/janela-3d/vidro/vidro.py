@@ -6,7 +6,7 @@ def carrega(f):
     im = cv2.imread(f, cv2.IMREAD_UNCHANGED).astype(np.float32)
     return im[..., :3], im[..., 3] / 255.0
 
-def janela(fr, png, cantos, op=1.0, desf=None, sombra=.28, brilho=.10, limiar=.01):
+def janela(fr, png, cantos, op=1.0, desf=None, sombra=.20, brilho=.04, limiar=.01, sigma=11):
     """fr: quadro float32 BGR (1080x1920); png: (rgb, alfa); cantos: 4 pontos (sup-esq, sup-dir, inf-dir, inf-esq)."""
     rgb, a = png; h, w = a.shape; H, W = fr.shape[:2]
     src = np.float32([[0, 0], [w, 0], [w, h], [0, h]]); M = cv2.getPerspectiveTransform(src, np.float32(cantos))
@@ -20,9 +20,9 @@ def janela(fr, png, cantos, op=1.0, desf=None, sombra=.28, brilho=.10, limiar=.0
     sm = np.roll(sm, 18, axis=0)
     fr = fr * (1 - sombra * sm * (1 - mc))
     # vidro: desfoque forte do que está atrás + véu claro + um pouco mais de cor
-    d = desf if desf is not None else cv2.GaussianBlur(fr, (0, 0), 26)
+    d = desf if desf is not None else cv2.GaussianBlur(fr, (0, 0), sigma)
     g = d * (1 - brilho) + 255 * brilho
-    cinza = g.mean(axis=2, keepdims=True); g = cinza + (g - cinza) * 1.15
+    cinza = g.mean(axis=2, keepdims=True); g = cinza + (g - cinza) * 1.08
     fr = fr * (1 - mc) + g * mc
     # conteúdo por cima (o PNG já traz o véu e o contorno fino)
     fr = fr * (1 - ca) + cr * ca
