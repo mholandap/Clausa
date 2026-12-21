@@ -21,7 +21,7 @@ def janela(fr, png, cantos, op=1.0, desf=None, sombra=.20, brilho=.04, limiar=.0
     fr = fr * (1 - sombra * sm * (1 - mc))
     # vidro: desfoque forte do que está atrás + véu claro + um pouco mais de cor
     d = desf if desf is not None else cv2.GaussianBlur(fr, (0, 0), sigma)
-    g = d * (1 - brilho) + 255 * brilho
+    g = d * (1 - abs(brilho)) + (255 if brilho >= 0 else 38) * abs(brilho)
     cinza = g.mean(axis=2, keepdims=True); g = cinza + (g - cinza) * 1.08
     fr = fr * (1 - mc) + g * mc
     # conteúdo por cima (o PNG já traz o véu e o contorno fino)
