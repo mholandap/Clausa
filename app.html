@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612171700">
+<meta name="clausa-versao" content="202612212330">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -673,7 +673,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var pz=[],vis={};
     seg.forEach(function(g){var t=g.s.trim(),m;
       if(!/aviso|anteced|notifica|renova|prorroga|vig[êe]ncia|vigorar|rescis|rescindi|incidente|prazo|vencimento|ap[óo]s o t[ée]rmino/i.test(t))return;
-      var todos=[],rx=/(\d+)\s*(\([^)]*\)\s*)?(dias|meses|anos|horas)(\s+[úu]teis)?/gi,mm;while((mm=rx.exec(t)))todos.push(mm);
+      var todos=[],rx=/(\d{1,3}(?:\.\d{3})+|\d+)\s*(\([^)]*\)\s*)?(dias|meses|anos|horas)(\s+[úu]teis)?/gi,mm;while((mm=rx.exec(t)))todos.push(mm);
       if(!todos.length)return;m=todos[0];
       // "renovado por 12 meses, salvo aviso com 90 dias de antecedência": o prazo que importa é o do aviso
       var ka=t.search(/anteced|aviso|notifica/i);if(ka>=0&&todos.length>1)m=todos.slice().sort(function(x,y){return Math.abs(x.index-ka)-Math.abs(y.index-ka)})[0];
