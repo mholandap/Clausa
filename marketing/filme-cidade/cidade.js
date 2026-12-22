@@ -48,8 +48,9 @@ cenaFormas(0, 38.4, {
   ganho: (t) => 2.5 + 1.2 * pulso(t, CL + 1.1, .4), tam: 3.3, deriva: 1.5, quente: .9,
   pos: (t) => { let q = pulso(t, CL + .02, .3) * .5; for (let i = 0; i < 10; i++) q += .16 * pulso(t, C0 + i * DC + .6, .22); return { k: .55 + q, lim: .2, fim: 1 - Z.i2(pr(t, 38.0, 38.4)) * .0 }; },
   frente(t, D) { // fagulhas que sobem da cidade a cada cláusula (e em massa no clímax)
-    if (!FAG) { const A = luzes(nvFag, 260, .8, 5), B = luzes(nvFag, 900, .8, 6); for (let i = 0; i < nvFag; i++) { B.p[i * 4] = A.p[i * 4] * .55 + (rnd(i, 3) - .5) * 260; B.p[i * 4 + 1] -= 560; } FAG = { nv: Nuvem(nvFag), A, B }; }
-    for (let i = -1; i < 11; i++) { const s = i < 10 ? C0 + i * DC - .25 : CL - .05, f = i === 10 ? 1.9 : 1.5, u = pr(t, s, s + f); if (i < 0 || u <= 0 || u >= 1) continue; FAG.nv.desenha(D, { de: FAG.A, para: FAG.B, u, poseDe: casa, posePara: casa, T: t, atraso: 1.2, caos: 90, giro: .06, tam: 2.8, ganho: (i === 10 ? 5 : 1.9) * Math.sin(Math.PI * Math.pow(u, .7)), destaque: OURO, deriva: 2 }); }
+    if (!FAG) { const A = luzes(nvFag, 260, .8, 5), B = luzes(nvFag, 900, .8, 6); for (let i = 0; i < nvFag; i++) { const j = i * 4, g = Math.sqrt(-2 * Math.log(rnd(i, 3) + 1e-4)) * Math.cos(TAU * rnd(i, 4)), alt = 60 + 330 * -Math.log(1 - .97 * rnd(i, 7)); // altura sorteada: a maioria morre cedo, poucas vão longe
+      B.p[j] = A.p[j] * (.95 - .25 * rnd(i, 8)) + g * (50 + alt * .20); B.p[j + 1] = A.p[j + 1] - alt; B.p[j + 2] = A.p[j + 2] + (rnd(i, 9) - .5) * 300; A.p[j + 3] *= .4 + 1.3 * rnd(i, 10); B.p[j + 3] = 0; } FAG = { nv: Nuvem(nvFag), A, B }; }
+    for (let i = -1; i < 11; i++) { const s = i < 10 ? C0 + i * DC - .25 : CL - .05, f = i === 10 ? 2.6 : 2.0, u = pr(t, s, s + f); if (i < 0 || u <= 0 || u >= 1) continue; FAG.nv.desenha(D, { de: FAG.A, para: FAG.B, u, poseDe: casa, posePara: casa, T: t, atraso: 1.6, caos: 130, giro: .06, tam: 2.8, ganho: (i === 10 ? 5.5 : 2.6) * 1.25 * Z.o2(pr(u, 0, .22)) * (1 - Z.i2(pr(u, .8, 1))), destaque: OURO, deriva: 2 }); }
     const e = Z.o4(pr(t, FI + .1, FI + 1.1)); if (e > 0) { const w = 470, h = w * 1.6, y = lerp(LIN + 40, LIN - h * .93, e) - 6 * Math.sin((t - FI) * 1.4); D.f(MX, y + h / 2, w * .62, h * .56, { c: PRETO, a: .45 * e, r: 80, soft: 90 }); D.img("fone", MX - w / 2, y, w, h, 1); }
   },
   ui(t) {
