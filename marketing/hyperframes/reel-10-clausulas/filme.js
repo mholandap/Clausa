@@ -40,7 +40,7 @@ const cenas=[
   let r=b;if(gl){r='';for(let i=0;i<6;i++){const dx=(rnd(j+i*7)-.5)*70;r+=`<g ${clip(R(0,90+i*25,960,25,0,'#000'))}><g transform="translate(${dx} 0)" >${b.replaceAll('#FBF8F1',i%2?'#F3D9D3':'#FBF8F1')}</g></g>`}}
   ['multa','juros','correção'].forEach((a,i)=>{const p=an(l,1.15+i*.28,.4,back);r+=g(T('+',80,336+i*66,46,VM,{w:600})+T(a,126,334+i*66,42,NV,{ff:'SS'})+P(`M${150+larg(a,42,'SS')} ${322+i*66}H650`,LP,4,'stroke-dasharray="1 14"'),{o:cl(p),y:(1-p)*30})});
   r+=R(700,280,190,220,24,LP)+R(700,500-220*mix(.25,1,tot),190,220*mix(.25,1,tot),24,VM)+T('a conta',795,548,30,CP,{a:'middle'});return r}},
-{n:'fiança',t:['Fiança'],s:'quem paga quando o outro não paga',d(l){const p=an(l,.85,.8,io),x=mix(250,710,p),y=250-Math.sin(p*Math.PI)*150,nao=an(l,.55,.3);
+{n:'fiança',t:['Fiança'],s:'quem paga quando o outro não paga',d(l){const p=an(l,.85,.8,io),x=mix(250,710,p),y=250-Math.sin(p*Math.PI)*62,nao=an(l,.55,.3);
   const pes=(x,c,o)=>g(C(x,300,62,c)+`<path d="M${x-112} 470a112 96 0 0 1 224 0z" fill="${c}"/>`,{o});
   return P('M330 420H630',LP,5,'stroke-dasharray="2 18"')+pes(250,NV,mix(1,.28,nao))+pes(710,p>.9?VM:OE,1)+T('quem deve',250,535,34,CP,{a:'middle'})+T('quem assinou de fiador',710,535,34,p>.9?VM:CP,{a:'middle',w:p>.9?600:400})
   +g(R(-88,-52,176,104,16,'#fff',`stroke="${NV}" stroke-width="4"`)+T('a dívida',0,13,36,NV,{ff:'CG',w:700,a:'middle'}),{x,y:y-60,r:Math.sin(p*Math.PI)*14+Math.sin(l*3)*2,s:mix(1,1.12,p)})}},
@@ -105,7 +105,7 @@ function balanca(x,y,s,p){return g(PD('M256 146V345M212 345H300M157 212V186H355V
 function seek(t){idf=0;defs='<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0A1322"/><stop offset="1" stop-color="#13213A"/></linearGradient><radialGradient id="luz"><stop offset="0" stop-color="#2A4068" stop-opacity=".55"/><stop offset="1" stop-color="#2A4068" stop-opacity="0"/></radialGradient>';
   let r=R(0,0,1080,1920,0,'url(#bg)')+C(540+Math.sin(t*.35)*340,1150+Math.cos(t*.28)*260,820,'url(#luz)');
   // linhas de contrato ao fundo, em três camadas (parallax)
-  for(let c=0;c<3;c++)for(let i=0;i<16;i++){const v=[10,19,32][c],y=((i*150+c*47-t*v)%2400+2400)%2400-200;r+=R([-60,300,640][c]+rnd(i+c*20)*160,y,180+rnd(i*3+c)*330,6+c*2,4,'#1B2B47',`opacity="${.35+.18*c}"`)}
+  for(let c=0;c<3;c++)for(let i=0;i<16;i++){const v=[10,19,32][c],y=((i*150+c*47-t*v)%2400+2400)%2400-200;r+=R([-60,300,640][c]+rnd(i+c*20)*160,y,180+rnd(i*3+c)*330,6+c*2,4,'#1B2B47',`opacity="${(.35+.18*c)*(1-.85*cl((900-y)/250)*an(t,T0-.6,.5)*(1-an(t,TF,.5)))}"`)}
   const m=an(t,T0-.62,.62,io),fim=an(t,TF+.02,.6,io);
   // abertura
   if(t<T0){const s1=an(t,T0-2.0+.15,.35,io),s2=an(t,T0-.55,.35,io),e=x=>out((t+.35-x)/.5);
