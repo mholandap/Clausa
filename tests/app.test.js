@@ -318,7 +318,7 @@ test('link 1 toque: teste.html abre o app já analisando o exemplo, sem contar c
   await p.waitForURL(/app\.html/,{timeout:8000});
   await p.waitForSelector('#rest.show',{timeout:20000});
   assert.ok((await achados(p)).length>=4,'o exemplo mostra cartões');
-  assert.match(await p.textContent('.exfaixa'),/exemplo[\s\S]*grátis até 31\/01/);
+  assert.match(await p.textContent('.exfaixa'),/exemplo[\s\S]*é grátis, sem cadastro/);
   assert.ok(!(await p.url()).includes('exemplo'),'o endereço fica limpo');
   assert.equal((await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'))).length,0,'exemplo não conta como análise');
   await p.click('#exmeu');await p.waitForTimeout(300);
