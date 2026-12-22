@@ -16,3 +16,5 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 
 ### Montagem (`montagem/`)
 `segs.json` (cortes da fala) → `ext.py` (HDR para SDR) → `matte.py` (recorte) → `tl.py` (tempos e legendas) → `monta.py` (quarto atrás, luz do mês no Pedro, neve, cartões reais do app) → `som.py` (voz e efeitos próprios) → `junta.sh`. O fim volta para o quarto vazio de janeiro e emenda com o começo.
+
+**Versão 2 (`tl2.py`, `monta2.py`, `som2.py`, `junta2.sh`):** a versão 1 (Pedro recortado dentro do quarto) foi reprovada: parecia falsa, ele grande demais, ritmo parado, texto e som ruins. Na 2, o Pedro aparece na gravação real, sem recorte, e o quarto se monta em tela cheia com a voz dele por cima.
