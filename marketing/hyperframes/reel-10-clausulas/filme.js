@@ -1,5 +1,7 @@
 // Reel "10 cláusulas": cada quadro é uma função pura do tempo. seek(t) desenha tudo.
 const BT=60/84,T0=BT*6,D=BT*4,N=10,TF=T0+D*N,DUR=TF+BT*8;
+const V2=!!window.V2,b5=60/105,AB=V2?T0-b5*4:0;   // V2: abertura nova (abertura.js) entra antes de AB
+const VI=V2?T0-1.62:.45,VD=V2?1.0:1.7;                // quando a linha dourada lê a folha
 const NV='#0A1322',NV2='#16253D',IV='#EEE9DF',OU='#C9B183',OE='#8C6F3E',VM='#C2483F',CZ='#9AA3B2',LN='#22314A',PAP='#F1ECE2',LP='#D9D1C1',CP='#6F6A60';
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,p)=>a+(b-a)*p;
 const out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2},back=x=>{x=cl(x);const c=1.5;return 1+(c+1)*(x-1)**3+c*(x-1)**2};
@@ -89,6 +91,20 @@ function titulo(k,l){const c=cenas[k],n=c.t.length;let r='',y0=n>1?704:738;const
     else if(k%3==1){const p=out((l-.05-i*.12)/.5);r+=`<g ${clip(R(40,y-104,1040,142,0,'#000'))}>${g(T(s,60,y,z,IV,{ff:'CG',w:700}),{y:(1-p)*146-sai*146})}</g>`}                                    // mask reveal
     else{const p=out((l-.05-i*.12)/.45);r+=g(T(s,60,y,z,IV,{ff:'CG',w:700}),{x:(1-p)*220-sai*160,o:cl(p*1.6)*(1-sai),bx:(1-p)*34+sai*24})}});                                                       // motion blur
   c.s.split(' ').reduce((x,w,j)=>{const p=out((l-.32-j*.05)/.35);r+=g(T(w,x,y0+(n-1)*96+64,40,'#C6CBD4'),{y:(1-p)*18,o:p*(1-sai),by:(1-p)*5});return x+larg(w+' ',40,'In')},62);return r}
+// traço à mão: desenha e depois recolhe. tipo 0 elipse, 1 caixa, 2 sublinhado, 3 sublinhado duplo
+const risco=(tp,x,y,w,h,l,c=OU,e=5,dura=1.5)=>{const a=an(l,0,.5,io),b=an(l,dura,.45,io);if(a-b<.03)return'';const j=(k,m)=>(rnd(k+tp*9+Math.round(w))-.5)*m;
+  const d=tp==0?`M${x+w*.12} ${y+h*.12}C${x+w*.5} ${y-h*.16+j(1,8)} ${x+w*1.08} ${y-h*.05} ${x+w*1.03} ${y+h*.52}S${x+w*.3} ${y+h*1.16+j(2,8)} ${x-w*.03} ${y+h*.72}S${x+w*.2} ${y-h*.1} ${x+w*.7} ${y+j(3,8)}`
+  :tp==1?`M${x-12} ${y+j(1,6)}L${x+w+14} ${y+j(2,8)}L${x+w+4+j(3,6)} ${y+h+10}L${x+j(4,6)} ${y+h+j(5,8)}L${x-3} ${y-14}`
+  :`M${x} ${y+h}C${x+w*.3} ${y+h-10} ${x+w*.7} ${y+h-8} ${x+w} ${y+h-4}`+(tp==3?`C${x+w*.7} ${y+h+4} ${x+w*.4} ${y+h+8} ${x+w*.16} ${y+h+17}`:'');
+  return P(d,c,e,`pathLength="1" stroke-dasharray="${a-b} 3" stroke-dashoffset="${-b}"`)};
+const pulo=(x0,y0,x1,y1,p,alt)=>[mix(x0,x1,p),mix(y0,y1,p)-Math.sin(p*Math.PI)*alt];
+const fimTit=k=>{const c=cenas[k],n=c.t.length;return[60+larg(c.t[n-1],112,'CG',700)+22,(n>1?704:738)+(n-1)*96-11]};
+function ponto(t){if(!V2||t<T0-.1||t>TF+1.4)return'';const k=cl(Math.floor((t-T0)/D),0,9),l=t-T0-k*D;let pos,r=11;const f=q=>{ // posição em um instante
+    const kk=cl(Math.floor((q-T0)/D),0,9),ll=q-T0-kk*D,[fx,fy]=fimTit(kk),px=60+Math.floor(kk/5)*490+12,py=266+(kk%5)*52-9;
+    if(q>=TF)return pulo(1000,520,540,262-240*.62+136*.62,io((q-TF)/.7),260);
+    if(ll<.3)return[fx,mix(-60,fy,cl(ll/.3)**2)];if(ll<.62){const u=(ll-.3)/.32;return[fx,fy-Math.sin(u*Math.PI)*34]}
+    if(ll<D*.68)return[fx,fy];const u=io((ll-D*.68)/(D*.14));return pulo(fx,fy,px,py,u,120)};
+  if(t<TF&&l>D*.83)return'';let s='';for(let i=5;i>=0;i--){const[x,y]=f(t-i*.012);s+=C(x,y,r-(i?1.2:0),OU,`opacity="${i?.16:1}"`)}return s}
 function lista(t){let r='';const q=(t-T0)/D,sai=an(t,TF+.05,.45,io),k=Math.min(9,Math.floor(q));
   r+=g(T('O Clausa procura no contrato',60,212,31,CZ)+T(String(cl(k+1,1,10)).padStart(2,'0')+'/10',1020,212,31,OU,{a:'end',w:600}),{o:an(t,T0-.25,.4),y:-sai*300});
   const px=i=>60+Math.floor(i/5)*490,py=i=>266+(i%5)*52;
@@ -98,34 +114,35 @@ function lista(t){let r='';const q=(t-T0)/D,sai=an(t,TF+.05,.45,io),k=Math.min(9
 
 // folha de contrato da abertura
 const LINHAS=['CLÁUSULA 4. Prazo de 12 meses, |renovação automática|.','4.1. O valor sofrerá |reajuste| anual pelo índice da cláusula 9.','CLÁUSULA 5. O atraso gera |juros|, multa e correção.','5.1. O |fiador| responde pela dívida até a entrega.','CLÁUSULA 6. A saída antecipada gera |multa| sobre o saldo.','6.1. O |aviso prévio| será dado por escrito.','CLÁUSULA 7. O contratante atuará com |exclusividade|.','7.1. Os |dados pessoais| poderão ser compartilhados.','CLÁUSULA 8. O contratante |renuncia| ao direito a reparo.','CLÁUSULA 9. Fica eleito o |foro| de outra comarca.'];
-function folha(t){let r=T('CONTRATO DE EXEMPLO',480,86,30,CP,{a:'middle',w:600,ls:5});LINHAS.forEach((s,i)=>{const y=160+i*62,z=31,[a,b,c]=s.split('|'),wa=larg(a.replace(/ $/,'\u00a0'),z,'SS'),wb=larg(b,z,'SS'),p=an(t,.55+i*.13,.35,io);
+function folha(t){let r=T('CONTRATO DE EXEMPLO',480,86,30,CP,{a:'middle',w:600,ls:5});LINHAS.forEach((s,i)=>{const y=160+i*62,z=31,[a,b,c]=s.split('|'),wa=larg(a.replace(/ $/,'\u00a0'),z,'SS'),wb=larg(b,z,'SS'),p=an(t,VI+VD*(28+i*62)/690,.3,io);
   r+=T(a.replace(/ /g,'\u00a0'),50,y,z,'#5B564C',{ff:'SS'})+R(50+wa-5,y-29,(wb+10)*p,40,6,'#E9C98B')+T(b,50+wa,y,z,NV,{ff:'SS'})+T(c.replace(/ /g,'\u00a0'),50+wa+wb,y,z,'#5B564C',{ff:'SS'})});return r}
 function balanca(x,y,s,p){return g(PD('M256 146V345M212 345H300M157 212V186H355V212M128 207Q160 258 192 207M320 207Q352 258 384 207',OU,15,p)+C(256,136,12*cl(p*2),OU),{x:x-256*s,y:y-240*s,s})}
 
-function seek(t){idf=0;defs='<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0A1322"/><stop offset="1" stop-color="#13213A"/></linearGradient><radialGradient id="luz"><stop offset="0" stop-color="#2A4068" stop-opacity=".55"/><stop offset="1" stop-color="#2A4068" stop-opacity="0"/></radialGradient>';
+var seek=function(t){idf=0;defs='<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0A1322"/><stop offset="1" stop-color="#13213A"/></linearGradient><radialGradient id="luz"><stop offset="0" stop-color="#2A4068" stop-opacity=".55"/><stop offset="1" stop-color="#2A4068" stop-opacity="0"/></radialGradient>';
   let r=R(0,0,1080,1920,0,'url(#bg)')+C(540+Math.sin(t*.35)*340,1150+Math.cos(t*.28)*260,820,'url(#luz)');
   // linhas de contrato ao fundo, em três camadas (parallax)
   for(let c=0;c<3;c++)for(let i=0;i<16;i++){const v=[10,19,32][c],y=((i*150+c*47-t*v)%2400+2400)%2400-200;r+=R([-60,300,640][c]+rnd(i+c*20)*160,y,180+rnd(i*3+c)*330,6+c*2,4,'#1B2B47',`opacity="${(.35+.18*c)*(1-.85*cl((900-y)/250)*an(t,T0-.6,.5)*(1-an(t,TF,.5)))}"`)}
   const m=an(t,T0-.62,.62,io),fim=an(t,TF+.02,.6,io);
   // abertura
   if(t<T0){const s1=an(t,T0-2.0+.15,.35,io),s2=an(t,T0-.55,.35,io),e=x=>out((t+.35-x)/.5);
-    let a=g(T('10',540,560,430,OU,{ff:'CG',w:700,a:'middle'}),{s:mix(1.12,1,out(t/1.6)),ox:540,oy:420});
-    ['coisas que você assina','sem perceber.'].forEach((s,i)=>{a+=g(T(s,540,680+i*104,i?116:92,IV,{ff:'CG',w:i?600:700,it:i,a:'middle'}),{y:(1-e(i*.35))*60,o:e(i*.35),by:(1-e(i*.35))*14})});
+    let a=V2?'':g(T('10',540,560,430,OU,{ff:'CG',w:700,a:'middle'}),{s:mix(1.12,1,out(t/1.6)),ox:540,oy:420});
+    if(!V2)['coisas que você assina','sem perceber.'].forEach((s,i)=>{a+=g(T(s,540,680+i*104,i?116:92,IV,{ff:'CG',w:i?600:700,it:i,a:'middle'}),{y:(1-e(i*.35))*60,o:e(i*.35),by:(1-e(i*.35))*14})});
     r+=g(a,{y:-s1*260,o:1-s1,by:s1*22});
-    let b='';[['O Clausa procura',0],['uma por uma.',1]].forEach(([s,i])=>{const p=out((t-(T0-1.75)-i*.16)/.45);b+=`<g ${clip(R(0,i?590:440,1080,170,0,'#000'))}>${g(T(s,540,i?720:570,i?136:118,i?OU:IV,{ff:'CG',w:i?600:700,it:i,a:'middle'}),{y:(1-p)*170})}</g>`});
-    if(t>T0-1.8)r+=g(b,{y:-s2*220,o:1-s2,by:s2*18})}
+    let b='';[['O Clausa procura',0],['uma por uma.',1]].forEach(([s,i])=>{const p=out((t-(T0-(V2?1.95:1.75))-i*.16)/.45);b+=`<g ${clip(R(0,i?590:440,1080,170,0,'#000'))}>${g(T(s,540,i?720:570,i?136:118,i?OU:IV,{ff:'CG',w:i?600:700,it:i,a:'middle'}),{y:(1-p)*170})}</g>`});
+    if(t>T0-2)r+=g(b,{y:-s2*220,o:1-s2,by:s2*18})}
   // cartão: é a folha do contrato que se encolhe (pull back) e vira o palco das dez cenas
   const k=cl(Math.floor((t-T0)/D),0,9),l=t-T0-k*D,fl=Math.sin(t*1.5)*5;
-  if(fim<1){const cy=mix(960-an(t,0,1.4)*70,930,m)+fl,s=mix(1.10-.04*out(t/3),1,m),h=mix(900,640,m);
+  if(fim<1){const z2=V2?1-io((t-AB)/.6):0,cy=mix(960-an(t,0,1.4)*70,930,m)+fl-z2*1010,s=mix(1.10-.04*out(t/3),1,m)+z2*1.5,h=mix(900,640,m);
     let c=R(0,14,960,h,36,'#000',`opacity=".45" ${blur(30,30)}`)+R(0,0,960,h,36,PAP);
-    let miolo='';if(m<1)miolo+=g(folha(t),{o:1-cl(m*1.5),s:1-.25*m,ox:480,oy:300});
-    if(t<T0&&m<.5){const y=120+an(t,.45,1.7,x=>x)*690;miolo+=R(0,y,960,5,2,OE)+R(0,y-70,960,70,0,OU,'opacity=".13"')}
+    let miolo='';if(m<1)miolo+=g(folha(t),{o:(1-cl(m*1.5))*(V2?an(t,AB+.05,.4):1),s:1-.25*m,ox:480,oy:300});
+    if(t<T0&&m<.5){const y=120+an(t,VI,VD,x=>x)*690;miolo+=R(0,y,960,5,2,OE)+R(0,y-70,960,70,0,OU,'opacity=".13"')}
     if(t>=T0-.35)miolo+=t<T0?g(cenas[0].d(0),{o:an(t,T0-.35,.35)}):passa(k,Math.min(l,D+.3));
     c+=`<g ${clip(R(0,0,960,h,36,'#000'))}>${miolo}</g>`;
     r+=g(c,{x:60,y:cy+fim*1300,s,ox:480,oy:0,r:Math.sin(t*.9)*.35*(1-fim)+fim*6,by:Math.sin(fim*Math.PI)*24})}
-  if(t>=T0&&t<TF)r+=titulo(k,l);
+  if(t>=T0&&t<TF){r+=titulo(k,l);if(V2){const c=cenas[k],n=c.t.length,w=larg(c.t[n-1],112,'CG',700),y=(n>1?704:738)+(n-1)*96,tp=[2,3,1,2,0,3,1,2,0,3][k];r+=tp>1?risco(tp,62,y-2,w-6,16,l-.75,OU,5,.95):n>1?risco(tp,46,y-84,w+28,104,l-.75,OU,4,.95):risco(tp,tp?40:64,y-90,w+(tp?72:42),112,l-.75,OU,4,.95)}}
   if(t>T0-.4)r+=lista(t);
   if(t>T0&&t<TF+.4)r+=g(R(60,1622,960,6,3,'#22314A')+R(60,1622,960*cl((t-T0)/(D*10)),6,3,OU)+C(60+960*cl((t-T0)/(D*10)),1625,11,OU),{o:an(t,T0,.4)*(1-fim)});
+  r+=ponto(t);
   // fecho: a tela real do app
   let z='';const f=t-TF,fo=document.getElementById('fone');
   if(f>0){const p=out((f-.15)/1.0);fo.style.display='block';fo.style.transform=`translateY(${mix(2000,1010,p)-f*9}px) rotate(${(1-p)*7}deg) scale(.96)`;
@@ -138,5 +155,6 @@ function seek(t){idf=0;defs='<linearGradient id="bg" x1="0" y1="0" x2=".3" y2="1
     z+=g(R(0,1560,1080,360,0,'url(#pe)')+T('O Clausa aponta. Quem decide é você.',540,1660,40,IV,{a:'middle',w:500}),{o:an(f,1.0,.5)});
   }else fo.style.display='none';
   const d2='<linearGradient id="pe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1322" stop-opacity="0"/><stop offset=".22" stop-color="#0A1322" stop-opacity=".94"/><stop offset="1" stop-color="#0A1322"/></linearGradient>';
-  document.getElementById('s').innerHTML=`<defs>${defs}</defs>`+r;document.getElementById('s2').innerHTML=`<defs>${d2}</defs>`+z}
-window.DUR=DUR;window.TEMPOS={T0,D,TF,BT};window.pronto=Promise.all(['700 20px CG','600 20px CG','italic 600 20px CG','400 20px In','500 20px In','600 20px In','20px SS'].map(f=>document.fonts.load(f))).then(()=>document.querySelector('img').decode());
+  document.getElementById('s').innerHTML=`<defs>${defs}</defs>`+r;document.getElementById('s2').innerHTML=`<defs>${d2}</defs>`+z};
+if(V2){const v1=seek;window.OFF=b5*14-AB;seek=t=>t<b5*14?abertura(t):v1(t-OFF)}
+window.DUR=DUR+(window.OFF||0);window.TEMPOS={T0,D,TF,BT};window.pronto=Promise.all(['700 20px CG','600 20px CG','italic 600 20px CG','400 20px In','500 20px In','600 20px In','20px SS'].map(f=>document.fonts.load(f))).then(()=>document.querySelector('img').decode());

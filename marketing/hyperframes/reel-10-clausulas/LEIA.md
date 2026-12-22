@@ -7,3 +7,6 @@ Vertical, 1080×1920, 60 quadros por segundo, ~38 s, sem voz. Cada quadro é uma
 - As 10 cláusulas são regras que existem no app. O contrato mostrado é de exemplo.
 - Música e efeitos próprios (`som.py`). Fontes livres (OFL): Cormorant Garamond, Inter, Source Serif 4.
 - Não publicar sem o "pode publicar" do Pedro.
+
+## v2 (22/12)
+Junta uma segunda referência: `abertura.js` (8 s, 105 bpm) entra antes da folha, com letras montadas, pontinho que vira lupa, câmera entrando na lente e palavras trocando. No resto do filme, o pontinho dourado e os riscos à mão continuam. `index.html?v1` mostra a versão antiga (sem a abertura).
