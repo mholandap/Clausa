@@ -42,7 +42,7 @@ Responda em português do Brasil, simples. As regras do `CLAUDE.md` e da skill `
 - Brilho tomando a tela inteira.
 
 ## Gosto do Pedro (22/12)
-Planetas pequenos, próximos, bem transparentes, com as costas totalmente escuras; aproximação lenta e sem crescer; névoa fraquinha; brilho contido; vídeo um pouco desacelerado; sem música no arquivo (ele põe a do Instagram).
+Planetas pequenos, próximos, bem transparentes, com as costas totalmente escuras; aproximação lenta e sem crescer; névoa fraquinha; brilho contido; vídeo um pouco desacelerado; sem música e sem efeitos sonoros no arquivo (ele põe a música do Instagram).
 
 ## Honestidade
 - Nada de cena falsa que pareça notícia, desastre real ou prova de algo. Efeito de fantasia, com texto de POV ou humor, tudo bem.
