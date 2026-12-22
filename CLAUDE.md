@@ -49,7 +49,7 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - 27/11 (tarde): relatório em **Word**, **PDF escaneado** (Tesseract no aparelho) e **conta de equipe** (`supabase/escritorio.sql`, falta o Pedro rodar). Checklist de lançamento com os passos do Pedro: `LANCAMENTO.md`. Login: `escritorio.sql` rodado em 27/11; "Confirm email" DESLIGADO no Supabase (o envio padrão só entrega para a equipe do projeto) até haver SMTP próprio; modelos de e-mail em `supabase/emails/`. Cuidado: `esc()` é a função de escapar HTML no app.html; não usar `esc` como nome de variável.
 
 ## Reunião de 15/12 (14h06 a 14h25)
-- Advogada (autônoma e também na carreira pública) viu a demo, achou "válido e funcional" e topou testar o plano fundador. Próxima conversa: **ter 22/12, 14h**. Não pôr o nome dela no repositório (ele é público).
+- Advogada (autônoma e também na carreira pública) viu a demo, achou "válido e funcional" e topou testar o plano fundador. A conversa de 22/12 foi remarcada por ela para **depois de 15/01/2027** (sem data exata; lembrete para o Pedro em 13/01, 10h). Não pôr o nome dela no repositório (ele é público).
 - Prometido para terça: **verificação em duas etapas** no login (pedido dela sobre invasão de conta). A verificação da OAB NÃO foi prometida com data.
 - **Feito em 15/12:** verificação em duas etapas (TOTP do Supabase) no menu do app ("Verificação em duas etapas"); com ela ligada, `entrar.html` pede o código depois da senha e o `app.html` manda para lá quem só passou pela senha. No banco: `supabase/duas-etapas.sql` (políticas restritivas, testadas em `tests/duas-etapas.sql`) — rodado pelo Pedro no SQL Editor em 15/12. Perdeu o celular: apagar o fator em Authentication → Users.
 
