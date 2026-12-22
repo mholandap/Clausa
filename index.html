@@ -3,203 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clausa — contratos sob controle</title>
-<meta name="description" content="A Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo. A decisão continua com você.">
-<meta property="og:title" content="Clausa — contratos sob controle">
+<title>Clausa: saiba onde olhar antes de assinar</title>
+<meta name="description" content="O Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo. A decisão continua com você.">
+<meta property="og:title" content="Clausa: saiba onde olhar antes de assinar">
 <meta property="og:description" content="Aponta as cláusulas de risco e explica o motivo. Teste grátis, sem cadastro.">
 <meta property="og:image" content="https://mholandap.github.io/Clausa/img/app-revisao.jpg?v=2">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter+Tight:wght@600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="preload" href="img/fontes/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#EEE9DF;--paper:#0A1322;--paper2:#0D1829;--card:#111D31;--card2:#16243B;--seal:#B9A27A;--teal:#C9B183;--gray:#9AA3B2;--line:#22314A;--line2:#1B2940;
---hi-high:#4A2B2B;--hi-mid:#4A4420;--hi-ok:#20423B;--c-alto:#F0625A;--c-medio:#E0B65C;--c-ok:#5FB58C;--text:#EEE9DF;--nav:rgba(11,11,12,.82);
---shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.45);--shadow-lg:0 30px 80px rgba(0,0,0,.6),0 8px 24px rgba(0,0,0,.4);--glow:rgba(70,104,160,.18);color-scheme:dark}
-:root[data-theme="light"]{--ink:#0E1A2E;--paper:#F4F1EA;--paper2:#E9E4DA;--card:#FFFFFF;--card2:#FAF8F3;--teal:#8C6F3E;--gray:#5A5A5E;--line:#DAD3C4;--line2:#E5DFD3;
---hi-high:#F3DCD8;--hi-mid:#F4EBCF;--hi-ok:#D7E7E0;--c-alto:#C23A32;--c-medio:#9A7314;--c-ok:#2E8A5F;--text:#0E1A2E;--nav:rgba(244,244,246,.85);
---shadow:0 1px 2px rgba(20,20,20,.05),0 10px 30px rgba(20,20,20,.08);--shadow-lg:0 30px 70px rgba(20,20,20,.18),0 8px 20px rgba(20,20,20,.08);--glow:rgba(185,162,122,.14);color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.65 "Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;font-weight:600;letter-spacing:-.01em;line-height:1.04}
-a{color:inherit}
-img{max-width:100%;display:block}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-select,input,textarea{max-width:100%}
-
-/* ---------- topo ---------- */
-#bar{position:fixed;left:0;top:0;height:2px;width:0;background:var(--teal);z-index:40}
-.nav{position:sticky;top:0;z-index:20;background:var(--nav);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line2);padding-top:env(safe-area-inset-top,0px)}
-.nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
-.logo{font:600 25px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.02em;display:flex;align-items:center;gap:8px;text-decoration:none}
-.logo svg{width:22px;height:22px;color:var(--teal)}
-.links{display:flex;gap:24px;font-size:14.5px}
-.links a{text-decoration:none;color:var(--gray);transition:color .2s}
-.links a:hover,.links a.act{color:var(--text)}
-.nav-r{display:flex;gap:8px;align-items:center;margin-left:auto}
-.btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#0A1322;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .2s ease,box-shadow .25s ease,background .2s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(185,162,122,.35)}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.ghost:hover{border-color:var(--gray);box-shadow:none}
-.btn.sm{padding:9px 15px;font-size:14px;border-radius:9px}
-.icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--gray);cursor:pointer}
-.icon-btn:hover{color:var(--text);border-color:var(--gray)}
-
-/* ---------- hero ---------- */
-.hero{position:relative;padding:88px 0 0;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:-180px;width:1100px;height:760px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none;z-index:-1}
-.badge{display:inline-flex;align-items:center;gap:8px;font:500 13px "Inter";color:var(--gray);border:1px solid var(--line);background:var(--card);border-radius:30px;padding:6px 14px 6px 10px;margin-bottom:26px}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(201,177,131,.18)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);max-width:15ch;margin:0 auto}
-.hero h1 em{font-style:normal;color:var(--teal)}
-.hero .lead{color:var(--gray);font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:56ch;margin:24px auto 34px}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.trust{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin:28px 0 0;padding:0;list-style:none;color:var(--gray);font-size:14px}
-.trust li{display:flex;align-items:center;gap:8px}.trust svg{color:var(--c-ok);flex:none}
-.shot{position:relative;max-width:1040px;margin:64px auto 0;padding:0 24px}
-.browser{border-radius:14px 14px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--card);box-shadow:var(--shadow-lg);overflow:hidden}
-.browser .chrome{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--card2)}
-.browser .chrome i{width:11px;height:11px;border-radius:50%;background:var(--line)}
-.browser .chrome span{margin:0 auto;font:500 12.5px "Inter";color:var(--gray);background:var(--paper);border:1px solid var(--line2);border-radius:7px;padding:3px 40px}
-.browser img{width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover;object-position:top}
-.phone{position:absolute;right:-6px;top:96px;width:min(22%,230px);border-radius:34px;border:7px solid #1d1d20;background:#000;box-shadow:var(--shadow-lg);overflow:hidden}
-.phone img{width:100%;height:auto;aspect-ratio:390/800;object-fit:cover;object-position:top}
-.hero-fade{height:120px;margin-top:-120px;position:relative;background:linear-gradient(transparent,var(--paper));pointer-events:none}
-
-/* ---------- seções ---------- */
-section{padding:112px 0}
-.alt{background:var(--paper2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-.eyebrow{font:600 13px "Inter";letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
-section h2{font-size:clamp(32px,4.2vw,50px);max-width:18ch}
-.sub{color:var(--gray);max-width:60ch;margin:18px 0 52px;font-size:18px;line-height:1.6}
-.center{text-align:center}.center h2,.center .sub{margin-left:auto;margin-right:auto}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:28px;transition:border-color .25s,transform .25s}
-.card:hover{border-color:var(--line);transform:translateY(-2px)}
-.card h3{font-size:21px;letter-spacing:-.02em;margin:18px 0 8px}
-.card p{margin:0;color:var(--gray);font-size:15.5px}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,177,131,.12);color:var(--teal);border:1px solid rgba(201,177,131,.22)}
-
-/* demo do topo (cláusulas clicáveis) */
-.split{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.doc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 32px;box-shadow:var(--shadow);font:400 15.5px/1.75 "Inter",sans-serif}
-.doc h3{font:500 13px "Inter";color:var(--gray);letter-spacing:.02em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.doc p{margin:0 0 12px}
-.cl{cursor:pointer;border-radius:4px;padding:1px 3px;transition:background .4s,box-shadow .2s}
-.cl:hover{box-shadow:inset 0 -2px 0 var(--teal)}
-.cl.on[data-r="alto"]{background:var(--hi-high)}.cl.on[data-r="medio"]{background:var(--hi-mid)}.cl.on[data-r="ok"]{background:var(--hi-ok)}
-.note{margin:18px 0;min-height:80px;border-left:3px solid var(--teal);border-radius:0 10px 10px 0;padding:12px 16px;font:400 14.5px/1.55 "Inter";color:var(--gray);background:var(--paper)}
-.note b{color:var(--text)}
-.checks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
-.checks li{display:flex;gap:12px;align-items:flex-start;color:var(--gray)}.checks li b{color:var(--text);font-weight:600}
-.checks svg{color:var(--teal);flex:none;margin-top:3px}
-
-/* passos */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.step .txt{padding:26px 28px 22px}
-.step .num{font:800 14px "Inter Tight";color:var(--teal);letter-spacing:.04em}
-.step h3{font-size:22px;margin:10px 0 8px}.step p{margin:0;color:var(--gray);font-size:15.5px}
-.step .vis{margin-top:auto;border-top:1px solid var(--line2);background:var(--paper2);padding:20px;min-height:200px}
-.step .vis img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);aspect-ratio:16/10;object-fit:cover;object-position:center 42%}
-.file,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px}
-.file:last-child,.row:last-child{border:0}
-.chip{font:600 12px "Inter";border-radius:20px;padding:3px 10px;white-space:nowrap}
-.chip.alto{background:var(--hi-high);color:var(--c-alto)}.chip.medio{background:var(--hi-mid);color:var(--c-medio)}.chip.ok{background:var(--hi-ok);color:var(--c-ok)}
-:root:not([data-theme="light"]) .chip.alto{color:#FFB4AE}:root:not([data-theme="light"]) .chip.medio{color:#F1D58E}:root:not([data-theme="light"]) .chip.ok{color:#9FDCBD}
-
-/* recursos (abas) */
-.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:36px}
-.tab{font:500 14.5px "Inter";border:0;background:transparent;color:var(--gray);border-radius:9px;padding:9px 18px;cursor:pointer}
-.tab[aria-selected="true"]{background:var(--card2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
-.tp{display:none;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.tp.show{display:grid}
-.tp h3{font-size:30px;margin-bottom:14px}
-.tp ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;color:var(--gray)}
-.tp li{display:flex;gap:10px}.tp li::before{content:"";width:18px;height:18px;flex:none;margin-top:4px;border-radius:50%;background:rgba(201,177,131,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
-.mock{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 22px;box-shadow:var(--shadow)}
-.row button{font:500 13px "Inter";border:1px solid var(--line);background:transparent;color:var(--text);border-radius:7px;padding:5px 11px;cursor:pointer}
-.row.done span:first-child{text-decoration:line-through;opacity:.5}
-.prog{height:8px;background:var(--line);border-radius:4px;margin:8px 0 10px;overflow:hidden}.prog div{height:100%;width:0;background:var(--teal);transition:width .4s}
-#dd{padding-top:20px}#dd input{accent-color:var(--seal);width:17px;height:17px}
-
-/* experimente */
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.lb{display:block;font-weight:600;margin-bottom:10px;font-size:14px}
-textarea{width:100%;min-height:300px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:400 15px/1.6 "Inter",sans-serif;resize:vertical}
-textarea:focus,input:focus,select:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(201,177,131,.18)}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-#rs{padding:20px 24px;max-height:420px;overflow:auto;margin-top:30px}
-.mut{color:var(--gray);margin:0}.small{font-size:13.5px;margin-top:18px}
-.fd{padding:14px 0;border-bottom:1px solid var(--line2);font-size:14px}.fd:last-child{border:0}.fd b{margin-left:8px}
-.fd q{display:block;margin:8px 0;color:var(--gray);font-style:italic}
-.sum{font-weight:600;margin:0 0 6px}.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-
-/* calculadora */
-.calc{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.calc label{display:flex;justify-content:space-between;margin:22px 0 8px;font-weight:500}
-.calc label b{font:700 16px "Inter Tight";color:var(--teal)}
-.calc input[type=range]{width:100%;accent-color:var(--seal)}
-.out{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px;box-shadow:var(--shadow)}
-.out small{color:var(--gray);display:block}
-.out strong{display:block;font:600 clamp(44px,5.5vw,64px)/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.01em;margin:10px 0;color:var(--text)}
-
-/* faq + formulário */
-.faq{max-width:780px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:22px 0}
-summary{cursor:pointer;font:600 17px "Inter";list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 24px/1 "Inter";color:var(--gray);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--gray);margin:10px 0 0}
-.cta-box{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:56px;position:relative;overflow:hidden}
-.cta-box::before{content:"";position:absolute;right:-200px;top:-200px;width:500px;height:500px;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
-.cta-box h2{max-width:14ch}
-form{display:grid;gap:10px;position:relative}
-form input[type=text],form input[type=email],form select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--text);font:400 15.5px "Inter",sans-serif}
-.ck{font-size:13.5px;color:var(--gray);display:flex;gap:8px;align-items:flex-start}.ck input{margin-top:4px;accent-color:var(--seal)}
-form .btn{justify-content:center}
-#msg{margin-top:12px;font-weight:500;min-height:24px;color:var(--teal)}
-
-/* rodapé */
-footer{border-top:1px solid var(--line2);padding:56px 0 40px;color:var(--gray);font-size:14px}
-.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
-.fgrid h4{font:600 13px "Inter";color:var(--text);margin:0 0 14px;letter-spacing:.02em}
-.fgrid a{display:block;text-decoration:none;margin:0 0 10px}.fgrid a:hover{color:var(--text)}
-.fgrid p{margin:14px 0 0;max-width:34ch}
-.fbot{margin-top:44px;padding-top:24px;border-top:1px solid var(--line2);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-
-/* entrada suave */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-
-@media (max-width:960px){
-  .links{display:none}
-  .split,.tp.show,.calc,.demo,.cta-box{grid-template-columns:1fr}
-  .grid3,.steps{grid-template-columns:1fr}
-  .grid2{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .fgrid>div:first-child{grid-column:1/-1}
-  section{padding:80px 0}
-  .split{gap:40px}
-  .cta-box{padding:32px 24px;gap:28px}
-  #rs{margin-top:0}
-}
-@media (max-width:640px){
-  .wrap{padding:0 18px}
-  .hero{padding-top:56px}
-  .nav .wrap{gap:12px}
-  #theme,.nav-r .ghost{display:none}
-  .shot{padding:0 12px;margin-top:44px}
-  .browser{display:none}
-  .phone{position:relative;right:auto;top:auto;width:min(78%,300px);margin:0 auto -60px;display:block}
-  .browser .chrome span{padding:3px 16px}
-  .doc{padding:22px}
-  .tabs{display:flex;overflow:auto}
-  .out{padding:28px}
-}
+@font-face{font-family:"Clausa Titulo";src:url(img/fontes/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--marinho:#0A1322;--marfim:#EEE9DF;--ouro:#C9B183;--papel:#F4F1EA;--tinta:#131C2E;--mudo:#A3ABB9;--fio:rgba(238,233,223,.16);--alto:#FF7A70;--medio:#F0C264;--ok:#7CD0A6;--lado:clamp(22px,5.2vw,84px)}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--marfim);background:var(--marinho);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}img{max-width:100%;height:auto;display:block}button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:4px}
+.pular{position:absolute;left:-999px}.pular:focus{left:16px;top:16px;z-index:50;background:var(--marfim);color:var(--tinta);padding:10px 16px}
+.topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--lado);transition:background .3s,color .3s}
+.topo.claro{background:rgba(244,241,234,.92);color:var(--tinta);backdrop-filter:blur(10px)}
+.logo{display:inline-flex;align-items:center;gap:9px;font:600 27px/1 "Clausa Titulo",Georgia,serif;text-decoration:none}.logo svg{width:25px;height:25px;color:var(--ouro)}.topo.claro .logo svg,.papel .logo svg{color:#8C6F3E}
+.topo nav{display:flex;align-items:center;gap:26px;font-size:15px}.topo nav a{text-decoration:none}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--marfim);color:var(--tinta);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.bt:hover{background:var(--ouro)}.bt:active{transform:scale(.98)}.topo .bt{min-height:42px;padding:0 20px;font-size:15px}.topo nav .bt:hover{text-decoration:none}.topo.claro .bt,.papel .bt{background:var(--tinta);color:var(--papel)}.topo.claro .bt:hover,.papel .bt:hover{background:#8C6F3E}
+.lk{display:inline-flex;align-items:center;min-height:52px;text-underline-offset:6px;text-decoration-color:var(--ouro);text-decoration-thickness:1px}
+/* cenas: sem JavaScript (ou com movimento reduzido) viram blocos normais */
+.cena{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;padding:96px var(--lado) 64px;overflow:hidden;background:var(--marinho)}
+.c-capa{background:radial-gradient(70% 80% at 76% 44%,#22365c 0,#101d35 46%,#0A1322 100%)}
+.c-folhas{background:radial-gradient(70% 90% at 74% 60%,#3d3428 0,#1d1c22 48%,#0d1220 100%)}
+.c-leitura{background:radial-gradient(70% 90% at 76% 40%,#1f3f63 0,#0f2440 48%,#0A1322 100%)}
+.c-sigilo{background:radial-gradient(64% 80% at 74% 54%,#4a3a1c 0,#221d1a 46%,#0b1120 100%)}
+.c-assina{background:radial-gradient(70% 90% at 74% 40%,#2a3a5c 0,#131f38 50%,#0A1322 100%)}
+.txt{grid-column:1;grid-row:1;position:relative;z-index:2;max-width:760px}.obj{grid-column:2;grid-row:1;position:relative;aspect-ratio:1;width:min(100%,86svh);justify-self:center}
+.obj img,.obj canvas{position:absolute;inset:0;width:100%;height:100%}.obj canvas{display:none}
+.c-folhas .obj{width:min(124%,104svh);justify-self:center;margin-left:-12%}
+.c-folhas .obj,.c-assina .obj{-webkit-mask:radial-gradient(closest-side,#000 74%,transparent 100%);mask:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.tit{position:relative;font:600 clamp(46px,6.9vw,118px)/.96 "Clausa Titulo",Georgia,serif;letter-spacing:-.022em;text-wrap:balance}
+.tit span span{display:block;white-space:nowrap}.fio{display:none}
+.apoio{margin-top:28px;max-width:44ch;font-size:clamp(17px,1.25vw,20px);color:#D3D4D6}.acoes{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px}.nota{margin-top:14px;font-size:15px;color:var(--mudo)}
+.sinais{list-style:none;padding:0;margin-top:30px;display:grid;gap:2px;max-width:470px}.sinais li{display:flex;gap:16px;padding:13px 0;border-top:1px solid var(--fio)}.sinais b{flex:0 0 104px;font-weight:600}.alto b{color:var(--alto)}.medio b{color:var(--medio)}.ok b{color:var(--ok)}
+.trilho{display:none}
+/* com JavaScript: palco preso na tela, a rolagem conduz */
+.vivo .filme{height:calc(5 * 135vh + 100vh)}.vivo .palco{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vivo .cena{position:absolute;inset:0;min-height:0;visibility:hidden}.vivo .cena.on{visibility:visible}
+.vivo .obj canvas{display:block}.vivo .obj.pronto img{visibility:hidden}
+.vivo .obj{transform:translate3d(0,var(--oy,0),0)}
+.vivo .fio{display:block;position:absolute;inset:0;color:transparent;-webkit-text-stroke:1.2px rgba(238,233,223,.75)}
+.vivo .fio,.vivo .cheio{-webkit-mask:linear-gradient(100deg,#000 calc(var(--m)*140% - 40%),transparent calc(var(--m)*140%));mask:linear-gradient(100deg,#000 calc(var(--m)*140% - 40%),transparent calc(var(--m)*140%));display:block;padding:.06em .04em .16em 0;margin-bottom:-.16em}
+.vivo .fio{--m:var(--risco,0)}.vivo .cheio{--m:var(--enche,0)}
+.vivo .apoio,.vivo .acoes,.vivo .nota{opacity:var(--ap,0);transform:translateY(calc((1 - var(--ap,0))*18px))}.vivo .sinais li{opacity:.0;transform:translateX(-10px);transition:opacity .35s,transform .35s}.vivo .sinais li.v{opacity:1;transform:none}
+.vivo .poeira{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.vivo .trilho{display:block;position:absolute;right:calc(var(--lado)*.45);top:50%;transform:translateY(-50%);z-index:7;list-style:none;padding:0}
+.trilho button{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;min-height:34px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--marfim)}.trilho button::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(238,233,223,.35);transition:.25s}.trilho span{opacity:0;transition:opacity .25s}.trilho button:hover span,.trilho .ativo span,.trilho button:focus-visible span{opacity:.85}.trilho .ativo::after{background:var(--ouro);box-shadow:0 0 0 5px rgba(201,177,131,.2)}
+/* parte clara */
+.papel{position:relative;background:var(--papel);color:var(--tinta)}.papel a{text-underline-offset:4px;text-decoration-color:#8C6F3E}
+.sec{padding:clamp(80px,11vw,160px) var(--lado)}.sec h2{font:600 clamp(38px,4.8vw,76px)/1 "Clausa Titulo",Georgia,serif;letter-spacing:-.02em;text-wrap:balance;max-width:15ch}.sec .sub{margin-top:18px;max-width:52ch;color:#4c5361}
+.prova{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:48px;align-items:start}
+textarea{width:100%;min-height:280px;padding:20px;border:1px solid #cfc8b8;border-radius:14px;background:#fffdf8;resize:vertical;line-height:1.55}textarea::placeholder,.f input::placeholder{color:#6b6f79}
+.linha{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;align-items:center}.tx{background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:#8C6F3E;text-underline-offset:5px}
+@media(min-width:861px){#teste .prova>div:first-child{position:sticky;top:104px}}#rs{min-height:280px}.apoio,.sub,.lista p,.faq p{text-wrap:pretty}.mut{color:#596070}.sum{font-weight:600}.fd{padding:18px 0;border-top:1px solid #d9d2c2;display:grid;gap:6px;margin-top:14px}.fd+.fd{margin-top:0}.fd q{color:#4c5361;font-size:15.5px}.chip{font-size:14px;font-weight:600}.chip.alto{color:#b3261e}.chip.medio{color:#7d5a06}.chip.ok{color:#1d6b48}.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.lista{margin-top:52px;border-top:1px solid #cfc8b8}.lista>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid #cfc8b8}.lista h3{font:600 clamp(25px,2.3vw,34px)/1.15 "Clausa Titulo",Georgia,serif}.lista p{color:#3f4654;max-width:58ch}
+.faq{margin-top:44px;max-width:900px}.faq details{border-top:1px solid #cfc8b8}.faq details:last-child{border-bottom:1px solid #cfc8b8}.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:18px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 28px/1 Inter;color:#8C6F3E}.faq [open] summary::after{content:"–"}.faq p{padding:0 40px 26px 0;color:#3f4654;max-width:66ch}
+.fim{position:relative;background:radial-gradient(60% 90% at 78% 20%,#22365c 0,#101d35 50%,#0A1322 100%);clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);margin-top:-7vw;padding-top:calc(7vw + clamp(70px,9vw,130px))}
+.fim .prova{margin-top:0}.fim .sub{color:#C9CDD4}.f{display:grid;gap:12px}.f input:not([type=checkbox]),.f select{width:100%;min-height:54px;padding:0 18px;border-radius:12px;border:1px solid rgba(238,233,223,.28);background:rgba(10,19,34,.55)}.f input::placeholder{color:#A9B0BD}.f select option{color:#111}.ck{display:flex;gap:12px;font-size:15px;color:#C9CDD4;padding:6px 0}.ck input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--ouro)}#msg{min-height:1.6em;color:var(--ouro)}
+footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;font-size:15px;display:flex;flex-wrap:wrap;gap:20px 44px;align-items:baseline;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{text-decoration:none;padding:8px 0}footer nav a:hover{color:var(--marfim)}footer p{flex-basis:100%;font-size:14px}.logo-r{color:var(--marfim)}
+@media(max-width:860px){.topo nav .so-pc{display:none}.topo nav{gap:16px}
+.cena{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px var(--lado) max(30px,env(safe-area-inset-bottom));align-items:end;gap:6px}.txt{grid-row:2}.obj{grid-column:1;grid-row:1;width:min(100%,50svh);align-self:center}.c-folhas .obj{width:min(118%,54svh);margin:0 -9%}
+.tit{font-size:clamp(42px,12.6vw,72px)}.apoio{margin-top:18px;font-size:17px;line-height:1.5}.acoes{margin-top:20px;gap:4px 24px}.nota{margin-top:8px}.sinais{margin-top:16px}.sinais li{padding:9px 0;font-size:16px;gap:12px}.sinais b{flex-basis:92px}.trilho span{display:none}.vivo .trilho{right:4px;top:32%}.trilho button{min-height:28px;width:28px;justify-content:center}
+.vivo .filme{height:calc(5 * 110vh + 100vh)}.prova,.lista>div{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:700px) and (max-width:860px){.obj{width:min(100%,38svh)}.tit{font-size:clamp(36px,10.5vw,56px)}}
+@media(min-width:861px) and (max-height:720px){.tit{font-size:clamp(42px,11svh,86px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1322">
@@ -211,226 +84,141 @@ footer{border-top:1px solid var(--line2);padding:56px 0 40px;color:var(--gray);f
 <script src="js/instalar.js" defer></script>
 </head>
 <body>
-<div id="bar"></div>
-<nav class="nav"><div class="wrap">
-  <a class="logo" href="#topo" aria-label="Clausa — voltar ao início">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a>
-  <div class="links"><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#escritorios">Escritórios</a><a href="#teste">Experimente</a><a href="#seguranca">Segurança</a><a href="#faq">Dúvidas</a></div>
-  <div class="nav-r">
-    <button class="icon-btn" id="theme" type="button" aria-label="Alternar tema claro e escuro"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-    <a class="btn ghost sm" href="entrar.html">Entrar</a>
-    <a class="btn sm" href="app.html">Testar grátis</a>
-  </div>
-</div></nav>
-
-<header id="topo" class="hero">
-  <div class="wrap">
-    <span class="badge reveal"><i></i>Teste grátis aberto · piloto para escritórios</span>
-    <h1>Saiba onde olhar <em>antes de assinar.</em></h1>
-    <p class="lead reveal">A Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo de cada uma. A decisão continua sendo sua, ou do seu advogado.</p>
-    <div class="ctas reveal"><a class="btn" href="app.html">Testar grátis <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn ghost" href="#como">Ver como funciona</a><button class="btn ghost" type="button" data-instalar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar app</button></div>
-    <ul class="trust reveal">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sem cadastro para testar</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Modo sigilo: o contrato não sai do seu aparelho</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Pensada para contratos brasileiros</li>
-    </ul>
-  </div>
-  <div class="shot reveal">
-    <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>mholandap.github.io/Clausa/app</span></div>
-      <img src="img/app-revisao.jpg" width="1280" height="800" alt="Tela do app Clausa: revisão de um contrato de prestação de serviços com 4 riscos altos, 13 pontos de atenção e 8 sem alerta; a multa aparece em 3 trechos, com a cláusula e o item de cada um."></div>
-    <div class="phone"><img src="img/app-celular.jpg" width="390" height="800" alt="O mesmo app no celular, mostrando a cláusula de multa com risco alto, a cláusula e o item." loading="lazy"></div>
-  </div>
-  <div class="hero-fade"></div>
+<a class="pular" href="#teste">Pular para o teste</a>
+<header class="topo">
+  <a class="logo" href="#topo" aria-label="Clausa, voltar ao início">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a>
+  <nav aria-label="Principal"><a class="so-pc" href="#escritorios">Escritórios</a><a class="so-pc" href="advogados.html">Advogados</a><a href="entrar.html">Entrar</a><a class="bt" href="app.html">Testar grátis</a></nav>
 </header>
+<main>
+<div class="filme" id="topo"><div class="palco">
+  <section class="cena c-capa" data-cena="capa" aria-label="Início">
+    <div class="obj"><img src="img/cenas/p/capa-23.webp" width="640" height="640" alt=""><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="txt"><h1 class="tit"><span class="cheio"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span><span class="fio" aria-hidden="true"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span></h1><p class="apoio">O Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo de cada uma.</p><div class="acoes"><a class="bt" href="app.html?exemplo">Ver com um exemplo</a><a class="lk" href="app.html">Usar o meu contrato</a></div><p class="nota">Grátis para quem vai assinar. Sem cadastro.</p></div>
+  </section>
+  <section class="cena c-folhas" data-cena="folhas" aria-label="O problema">
+    <div class="obj"><img src="img/cenas/p/folhas-23.webp" width="640" height="640" alt="" loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="txt"><h2 class="tit"><span class="cheio"><span>O que importa</span> <span>some no meio</span> <span>das folhas.</span></span><span class="fio" aria-hidden="true"><span>O que importa</span> <span>some no meio</span> <span>das folhas.</span></span></h2><p class="apoio">Multa, renovação automática e foro ficam espalhados entre páginas e anexos. Quem assina raramente lê tudo.</p></div>
+  </section>
+  <section class="cena c-leitura" data-cena="leitura" aria-label="A leitura">
+    <div class="obj"><img src="img/cenas/p/leitura-23.webp" width="640" height="640" alt="Contrato de exemplo com a multa em vermelho, a renovação automática em amarelo e o foro em verde." loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="txt"><h2 class="tit"><span class="cheio"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span><span class="fio" aria-hidden="true"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span></h2><p class="apoio">Cada trecho vem com o nível de risco, a cláusula, o motivo em português claro e, quando existe, o artigo da lei.</p><ul class="sinais"><li class="alto"><b>Risco alto</b> Multa de 100% do que falta</li><li class="medio"><b>Atenção</b> Renova sozinho por 36 meses</li><li class="ok"><b>Sem alerta</b> Foro no domicílio das partes</li></ul></div>
+  </section>
+  <section class="cena c-sigilo" data-cena="sigilo" aria-label="O sigilo">
+    <div class="obj"><img src="img/cenas/p/sigilo-23.webp" width="640" height="640" alt="Cadeado dourado fechado sobre um contrato." loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="txt"><h2 class="tit"><span class="cheio"><span>No modo sigilo,</span> <span>ele não sai</span> <span>do seu aparelho.</span></span><span class="fio" aria-hidden="true"><span>No modo sigilo,</span> <span>ele não sai</span> <span>do seu aparelho.</span></span></h2><p class="apoio">A leitura acontece no próprio navegador. Nada do contrato vai para a nuvem, nem com login.</p></div>
+  </section>
+  <section class="cena c-assina" data-cena="assina" aria-label="A decisão">
+    <div class="obj"><img src="img/cenas/p/assina-23.webp" width="640" height="640" alt="Caneta assinando o contrato de exemplo." loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="txt"><h2 class="tit"><span class="cheio"><span>A decisão</span> <span>continua sua.</span></span><span class="fio" aria-hidden="true"><span>A decisão</span> <span>continua sua.</span></span></h2><p class="apoio">Você confere, aprova ou rejeita cada ponto e baixa o relatório. O Clausa aponta. Quem assina é você.</p><div class="acoes"><a class="bt" href="app.html">Testar grátis</a></div></div>
+  </section>
+  <canvas class="poeira" aria-hidden="true"></canvas>
+  <ul class="trilho" aria-label="Partes da apresentação"><li><button type="button" data-ir="0"><span>Início</span></button></li><li><button type="button" data-ir="1"><span>O problema</span></button></li><li><button type="button" data-ir="2"><span>A leitura</span></button></li><li><button type="button" data-ir="3"><span>O sigilo</span></button></li><li><button type="button" data-ir="4"><span>A decisão</span></button></li></ul>
+</div></div>
 
-<section class="alt"><div class="wrap">
-  <p class="eyebrow">O problema</p>
-  <h2>Contrato longo esconde o que importa.</h2>
-  <p class="sub">Quem assina raramente lê tudo. E quem revisa gasta horas procurando a mesma meia dúzia de cláusulas.</p>
-  <div class="grid3">
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Páginas demais</h3><p>Multas, renovações e foro ficam escondidos entre dezenas de páginas e anexos.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Prazos que passam</h3><p>A janela para cancelar uma renovação automática some sem ninguém perceber.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Revisão manual</h3><p>Conferir cláusula por cláusula leva tempo que poderia ir para a negociação.</p></div>
-  </div>
-</div></section>
-
-<section id="ver"><div class="wrap split">
-  <div>
-    <p class="eyebrow">Na prática</p>
-    <h2>Cada trecho importante, explicado.</h2>
-    <p class="sub" style="margin-bottom:0">Toque nos trechos do contrato ao lado ou clique em “Analisar contrato”. É assim que a Clausa mostra o que encontrou.</p>
-    <ul class="checks">
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Nível de atenção</b>: risco alto, atenção ou sem alerta.</span></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>O motivo</b>, em português claro, sem juridiquês.</span></li>
-      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Uma sugestão</b> que você aprova ou rejeita.</span></li>
-    </ul>
-  </div>
-  <div class="doc reveal">
-    <h3><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Contrato de prestação de serviços (exemplo fictício)</h3>
-    <p><span class="cl" data-r="medio" tabindex="0" data-t="Renovação automática" data-d="O prazo renova sozinho por mais 36 meses. Anote a data limite do aviso para não perder a janela de saída.">O prazo de vigência é de 36 meses, renovado automaticamente por igual período</span>, salvo aviso em contrário com 90 dias de antecedência.</p>
-    <p><span class="cl" data-r="alto" tabindex="0" data-t="Multa rescisória elevada" data-d="A multa equivale a todo o saldo do contrato. Costuma ser ponto de negociação em contratos longos.">A rescisão antecipada sujeita a parte que a der causa a multa de 100% do valor remanescente do contrato.</span></p>
-    <p><span class="cl" data-r="ok" tabindex="0" data-t="Foro de eleição" data-d="Mesma cidade das partes: sem alerta. Se fosse em outra cidade, a defesa ficaria mais cara e difícil.">Fica eleito o foro da comarca de São Paulo/SP para dirimir quaisquer controvérsias.</span></p>
-    <div class="note" id="note" aria-live="polite">Clique em “Analisar contrato” ou toque em um trecho para ver a leitura da Clausa.</div>
-    <button class="btn" id="scan" type="button">Analisar contrato</button>
-  </div>
-</div></section>
-
-<section id="como" class="alt"><div class="wrap">
-  <div class="center"><p class="eyebrow">Como funciona</p><h2>Do texto ao alerta em três passos.</h2><p class="sub">Sem instalar nada. Funciona no navegador do computador e do celular.</p></div>
-  <div class="steps">
-    <div class="step reveal"><div class="txt"><span class="num">01</span><h3>Cole o contrato</h3><p>Cole o texto ou carregue PDF (até escaneado), Word ou .txt. Sem cadastro, ele fica só no seu aparelho.</p></div>
-      <div class="vis"><img src="img/app-inicio.jpg" width="1280" height="800" alt="Tela inicial do app com a caixa para colar o contrato." loading="lazy"></div></div>
-    <div class="step reveal"><div class="txt"><span class="num">02</span><h3>Veja o que importa</h3><p>Cada ponto aparece com o nível de atenção, o trecho, onde está (cláusula e item) e o motivo.</p></div>
-      <div class="vis"><div class="file"><span>Multa de 50% do saldo</span><span class="chip alto">Risco alto</span></div><div class="file"><span>Renovação automática</span><span class="chip medio">Atenção</span></div><div class="file"><span>Reajuste pelo IPCA</span><span class="chip medio">Atenção</span></div><div class="file"><span>Confidencialidade</span><span class="chip ok">Sem alerta</span></div></div></div>
-    <div class="step reveal"><div class="txt"><span class="num">03</span><h3>Decida e guarde</h3><p>Aprove ou rejeite cada sugestão e baixe o relatório em PDF ou Word. Com login, fica salvo na sua conta.</p></div>
-      <div class="vis"><div class="file"><span>Rever valor da multa</span><span class="chip ok">Aprovada</span></div><div class="file"><span>Aviso de 60 dias antes da renovação</span><span class="chip ok">Aprovada</span></div><div class="file"><span>Exclusividade por território</span><span class="chip medio">Pendente</span></div><div class="file"><span>Relatório em PDF ou Word</span><span class="chip ok">Baixado</span></div></div></div>
-  </div>
-</div></section>
-
-<section id="recursos"><div class="wrap">
-  <p class="eyebrow">Para onde estamos indo</p>
-  <h2>Recursos pensados para quem lida com contratos.</h2>
-  <p class="sub">A revisão de cláusulas já funciona no teste grátis. Prazos e due diligence estão em construção, com base nas conversas com quem usa.</p>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-t="0">Contratos</button>
-    <button class="tab" role="tab" aria-selected="false" data-t="1">Prazos</button>
-    <button class="tab" role="tab" aria-selected="false" data-t="2">Due diligence</button>
-  </div>
-  <div class="tp show"><div><h3>Leitura assistida</h3><ul><li>Destaque de cláusulas de risco com a justificativa</li><li>Todos os trechos de cada ponto, com cláusula e item</li><li>Sugestões que você aprova ou rejeita</li><li>Relatório em PDF ou Word, editável</li><li>Regras e modelos que você mesmo ajusta</li></ul></div>
-    <div class="mock"><div class="row"><span>Limitação de responsabilidade</span><span class="chip medio">Atenção</span></div><div class="row"><span>Exclusividade por 24 meses</span><span class="chip alto">Risco alto</span></div><div class="row"><span>Irrevogável e irretratável</span><span class="chip medio">Atenção</span></div><div class="row"><span>Cláusula de confidencialidade</span><span class="chip ok">Sem alerta</span></div></div></div>
-  <div class="tp"><div><h3>Calendário de obrigações <span class="chip medio" style="vertical-align:middle;font-size:11px">Em breve</span></h3><ul><li>Vencimentos, renovações e avisos prévios em um só lugar</li><li>Lembretes antes da data limite</li><li>Responsável definido para cada prazo</li></ul></div>
-    <div class="mock" id="deadlines"><div class="row"><span>Aviso de renovação — Contrato A</span><button type="button">Tratado</button></div><div class="row"><span>Entrega de relatório — Contrato B</span><button type="button">Tratado</button></div><div class="row"><span>Revisão de preços — Contrato D</span><button type="button">Tratado</button></div></div></div>
-  <div class="tp"><div><h3>Sala de dados organizada <span class="chip medio" style="vertical-align:middle;font-size:11px">Em breve</span></h3><ul><li>Checklist por documento e por responsável</li><li>Progresso da diligência em tempo real</li><li>Pendências visíveis para toda a equipe</li></ul></div>
-    <div class="mock" id="dd"><b id="ddp">0% concluído</b><div class="prog"><div id="ddb"></div></div>
-      <label class="row"><span>Certidões negativas</span><input type="checkbox"></label><label class="row"><span>Contratos relevantes</span><input type="checkbox"></label><label class="row"><span>Passivo trabalhista</span><input type="checkbox"></label><label class="row"><span>Propriedade intelectual</span><input type="checkbox"></label></div></div>
-</div></section>
-
-<section id="teste" class="alt"><div class="wrap">
-  <p class="eyebrow">Experimente aqui</p>
+<div class="papel">
+<section class="sec" id="teste">
   <h2>Cole um trecho e veja na hora.</h2>
-  <p class="sub">Uma versão rápida da leitura da Clausa, direto nesta página. O texto não sai do seu navegador.</p>
-  <div class="demo">
-    <div><label class="lb" for="ct">Texto do contrato</label><textarea id="ct" placeholder="Cole aqui o texto do contrato…"></textarea>
-      <div class="acts"><button class="btn" id="an" type="button">Analisar</button><button class="btn ghost" id="ex" type="button">Carregar exemplo</button><button class="btn ghost" id="cl" type="button">Limpar</button></div></div>
-    <div class="mock" id="rs" aria-live="polite"><p class="mut">O resultado aparece aqui.</p></div>
+  <p class="sub">É uma versão rápida da leitura, aqui mesmo na página. O texto não sai do seu navegador.</p>
+  <div class="prova">
+    <div><textarea id="ct" aria-label="Texto do contrato" placeholder="Cole aqui o texto do contrato…"></textarea>
+      <div class="linha"><button class="bt" id="an" type="button">Analisar</button><button class="tx" id="ex" type="button">Carregar exemplo</button><button class="tx" id="cl" type="button">Limpar</button></div></div>
+    <div id="rs" aria-live="polite"><p class="mut">O resultado aparece aqui.</p></div>
   </div>
-  <p class="mut small">A leitura é feita por regras e palavras-chave, sem inteligência artificial. Ela aponta onde olhar e não substitui a leitura do contrato por um advogado.</p>
-</div></section>
+  <p class="sub">A leitura é feita por regras, sem inteligência artificial. Ela mostra onde olhar e não substitui um advogado. No <a href="app.html">app completo</a> você carrega PDF, Word ou foto do papel.</p>
+</section>
 
-<section id="calc"><div class="wrap calc">
-  <div>
-    <p class="eyebrow">Para escritórios</p>
-    <h2>Quanto tempo vai para revisão?</h2>
-    <p class="sub" style="margin-bottom:8px">Ajuste os valores. A estimativa é ilustrativa e supõe 40% menos tempo de revisão.</p>
-    <label for="n">Contratos por mês <b id="nv">30</b></label><input type="range" id="n" min="5" max="200" value="30">
-    <label for="h">Horas por contrato <b id="hv">3</b></label><input type="range" id="h" min="1" max="10" value="3">
-    <label for="v">Valor da hora (R$) <b id="vv">300</b></label><input type="range" id="v" min="100" max="1000" step="50" value="300">
+<section class="sec" id="escritorios" style="padding-top:0">
+  <h2>Para escritórios, a equipe revisa do mesmo jeito.</h2>
+  <div class="lista" id="seguranca">
+    <div><h3>Conta de equipe</h3><p>O escritório define as regras e todos usam a mesma versão. Os contratos de cada advogado continuam individuais.</p></div>
+    <div><h3>Modo sigilo</h3><p>Com um clique, o contrato não vai para a nuvem. A leitura é feita no próprio aparelho.</p></div>
+    <div><h3>Contratos longos e escaneados</h3><p>Todos os trechos de cada ponto, com a cláusula e o item. O relatório sai em PDF ou em Word, pronto para editar.</p></div>
+    <div><h3>Piloto grátis de 30 dias</h3><p>Sem custo e com acompanhamento direto do fundador. <a href="marketing/proposta/proposta-clausa-escritorios.pdf" target="_blank" rel="noopener">Ver a proposta em PDF</a> ou <a href="#lista">pedir o piloto</a>.</p></div>
   </div>
-  <div class="out reveal"><small>Valor estimado liberado</small><strong id="res">R$ 0</strong><small id="hrs"></small></div>
-</div></section>
+</section>
 
-<section id="escritorios"><div class="wrap">
-  <div class="center"><p class="eyebrow">Para escritórios</p><h2>A equipe inteira revisando do mesmo jeito.</h2><p class="sub">Tudo o que um escritório precisa para começar um piloto, já disponível no app.</p></div>
-  <div class="grid2">
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg></div><h3>Conta de equipe</h3><p>O escritório define as regras de revisão e todos os advogados usam a mesma versão. Convite por link. Os contratos de cada advogado continuam individuais.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Modo sigilo</h3><p>Com um clique, o contrato não vai para a nuvem. A leitura é feita no próprio navegador, por regras, sem enviar o texto a serviços de inteligência artificial.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div><h3>Contratos longos e escaneados</h3><p>Todos os trechos de cada ponto, com a cláusula e o item. PDF escaneado é lido no próprio aparelho. Relatório em Word, pronto para editar e enviar ao cliente.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div><h3>Piloto grátis de 30 dias</h3><p>Sem contrato e sem custo. Acompanhamento direto com o fundador e regras ajustadas à prática do escritório. <a href="marketing/proposta/proposta-clausa-escritorios.pdf" target="_blank" rel="noopener">Ver a proposta (PDF)</a> ou <a href="#lista">pedir o piloto</a>.</p></div>
-  </div>
-</div></section>
-
-<section id="seguranca" class="alt"><div class="wrap">
-  <div class="center"><p class="eyebrow">Segurança</p><h2>Confidencialidade como requisito.</h2><p class="sub">Contrato é documento sensível. Estes são os princípios que guiam o produto.</p></div>
-  <div class="grid2">
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Seu texto, seu controle</h3><p>Sem login, o contrato fica só no seu navegador. Com login, fica salvo na sua conta. No modo sigilo, nada vai para a nuvem, mesmo com login.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div><h3>Apague quando quiser</h3><p>Cada contrato pode ser apagado do aparelho e da conta, junto com as aprovações.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><h3>Revisão humana</h3><p>A Clausa sugere. Você, ou o seu advogado, confirma antes de qualquer conclusão.</p></div>
-    <div class="card reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Privacidade e LGPD</h3><p>Usamos os dados só para o que está na <a href="privacidade.html">política de privacidade</a>.</p></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <div class="center"><p class="eyebrow">Dúvidas</p><h2>Perguntas frequentes</h2><p class="sub"></p></div>
+<section class="sec" id="faq" style="padding-top:0;padding-bottom:calc(7vw + clamp(80px,11vw,150px))">
+  <h2>Dúvidas comuns</h2>
   <div class="faq">
-    <details><summary>A Clausa substitui o advogado?</summary><p>Não. Ela aponta onde olhar e explica o motivo. A análise e a decisão continuam com você ou com o seu advogado.</p></details>
+    <details><summary>O Clausa substitui o advogado?</summary><p>Não. Ele aponta onde olhar e explica o motivo. A análise e a decisão continuam com você ou com o seu advogado.</p></details>
     <details><summary>Usa inteligência artificial?</summary><p>Ainda não. Hoje a leitura é feita por regras escritas para cláusulas comuns em contratos brasileiros. Isso deixa o resultado previsível e fácil de conferir.</p></details>
     <details><summary>Quanto custa?</summary><p>Para quem vai assinar um contrato, a análise básica é grátis e não pede cadastro. Advogados usam tudo grátis até 31/01/2027; depois, há um plano pago para eles. <a href="advogados.html">Veja o plano para advogados</a>.</p></details>
-    <details><summary>Quais formatos posso usar?</summary><p>Texto colado, PDF, Word (.docx) ou arquivo .txt. PDF escaneado (foto do papel) também: a leitura da imagem é feita no seu próprio aparelho.</p></details>
-    <details><summary>Sou de um escritório. Posso participar?</summary><p>Sim. Há um piloto grátis de 30 dias, com conta de equipe e regras do escritório. <a href="marketing/proposta/proposta-clausa-escritorios.pdf" target="_blank" rel="noopener">Veja a proposta</a> e deixe seu contato abaixo.</p></details>
+    <details><summary>Quais formatos posso usar?</summary><p>Texto colado, PDF, Word (.docx) ou arquivo .txt. PDF escaneado também: a leitura da imagem é feita no seu próprio aparelho.</p></details>
+    <details><summary>O que acontece com o meu contrato?</summary><p>Sem login, ele fica só no seu navegador. Com login, fica salvo na sua conta e você apaga quando quiser. No modo sigilo, nada vai para a nuvem. Veja a página de <a href="seguranca.html">segurança</a>.</p></details>
   </div>
+</section>
+</div>
+
+<section class="sec fim" id="lista"><div class="prova">
+  <div><h2>Construa o Clausa com a gente.</h2><p class="sub">Uma demonstração de 15 minutos e 30 dias de piloto grátis com a sua equipe. Sem compromisso.</p></div>
+  <form class="f" id="f" novalidate>
+    <input type="text" name="nome" id="nm" placeholder="Seu nome" aria-label="Nome" autocomplete="name" required>
+    <input type="text" name="escritorio" placeholder="Escritório ou empresa" aria-label="Escritório ou empresa" autocomplete="organization">
+    <input type="email" name="email" id="e" placeholder="seu@email.com.br" aria-label="E-mail" autocomplete="email" required>
+    <select name="interesse" aria-label="O que você procura"><option>Quero uma demonstração</option><option>Quero testar uma versão inicial</option><option>Quero entrar na lista de espera</option><option>Quero participar de uma conversa sobre a rotina</option></select>
+    <label class="ck"><input type="checkbox" id="ok" name="consentimento" value="sim"><span>Concordo com o uso dos meus dados para esse contato, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <input type="hidden" name="_subject" value="Clausa — novo contato da lista de espera">
+    <div><button class="bt" type="submit">Quero participar</button></div>
+    <div id="msg" role="status"></div>
+  </form>
 </div></section>
-
-<section id="lista" style="padding-top:0"><div class="wrap">
-  <div class="cta-box">
-    <div>
-      <p class="eyebrow">Piloto com escritórios</p>
-      <h2>Construa a Clausa com a gente.</h2>
-      <p class="sub" style="margin-bottom:24px">Uma demonstração de 15 minutos, 30 dias de piloto grátis com a sua equipe e acompanhamento direto. Sem compromisso.</p>
-      <a class="btn ghost" href="app.html">Ou teste agora, grátis</a>
-    </div>
-    <form id="f" novalidate>
-      <input type="text" name="nome" id="nm" placeholder="Seu nome" aria-label="Nome" required>
-      <input type="text" name="escritorio" placeholder="Escritório ou empresa" aria-label="Escritório ou empresa">
-      <input type="email" name="email" id="e" placeholder="seu@email.com.br" aria-label="E-mail" required>
-      <select name="interesse" aria-label="O que você procura"><option>Quero uma demonstração</option><option>Quero testar uma versão inicial</option><option>Quero entrar na lista de espera</option><option>Quero participar de uma conversa sobre a rotina</option></select>
-      <label class="ck"><input type="checkbox" id="ok" name="consentimento" value="sim"><span>Concordo com o uso dos meus dados para esse contato, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
-      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <input type="hidden" name="_subject" value="Clausa — novo contato da lista de espera">
-      <button class="btn" type="submit">Quero participar</button>
-      <div id="msg" role="status"></div>
-    </form>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <div class="fgrid">
-    <div><a class="logo" href="#topo" style="margin:0">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a><p>Revise antes de assinar. Projeto em desenvolvimento, feito no Brasil.</p></div>
-    <div><h4>Produto</h4><a href="app.html">Testar grátis</a><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#escritorios">Escritórios</a><a href="entrar.html">Entrar</a><a href="#" data-instalar hidden>Instalar app</a></div>
-    <div><h4>Contato</h4><a href="advogados.html">Advogado fundador</a><a href="#lista">Piloto com escritórios</a><a href="https://clausa-fawn.vercel.app/" target="_blank" rel="noopener">Questionário ↗</a><a href="https://www.instagram.com/pedrom.holanda/" target="_blank" rel="noopener">Instagram ↗</a></div>
-    <div><h4>Legal</h4><a href="seguranca.html">Segurança</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos de uso</a></div>
-  </div>
-  <div class="fbot"><span>© 2026 Clausa</span><span>Os contratos mostrados são exemplos fictícios. A Clausa não presta consultoria jurídica.</span></div>
-</div></footer>
-
+</main>
+<footer>
+  <span class="logo logo-r">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></span>
+  <nav aria-label="Rodapé"><a href="app.html">Testar grátis</a><a href="advogados.html">Advogados</a><a href="seguranca.html">Segurança</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="https://clausa-fawn.vercel.app/" target="_blank" rel="noopener">Questionário</a><a href="https://www.instagram.com/clausa.app/" target="_blank" rel="noopener">Instagram</a><a href="#" data-instalar hidden>Instalar app</a></nav>
+  <p>© 2026 Clausa. Os contratos mostrados são exemplos fictícios. O Clausa não presta consultoria jurídica.</p>
+</footer>
 <script>
 (function(){
-  var root=document.documentElement,$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-  try{var s=localStorage.getItem("clausa-theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
-  /* entrada suave ao rolar */
-  var rev=$(".reveal");
-  if("IntersectionObserver" in window&&matchMedia("(prefers-reduced-motion: no-preference)").matches){
-    var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}})},{rootMargin:"0px 0px -6% 0px"});
-    rev.forEach(function(x){ro.observe(x)});
-  }else rev.forEach(function(x){x.classList.add("in")});
-  document.getElementById("theme").onclick=function(){
-    var n=root.getAttribute("data-theme")==="light"?"dark":"light";
-    root.setAttribute("data-theme",n);try{localStorage.setItem("clausa-theme",n)}catch(e){}};
-  var bar=document.getElementById("bar");
-  addEventListener("scroll",function(){var h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
-  var logo=document.querySelector(".logo");
-  if(logo)logo.addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})});
+  var raiz=document.documentElement,q=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+  var topo=document.querySelector(".topo"),papel=document.querySelector(".papel"),fim=document.querySelector(".fim");
+  function cor(){topo.classList.toggle("claro",papel.getBoundingClientRect().top<40&&fim.getBoundingClientRect().top>60)}
+  addEventListener("scroll",cor,{passive:true});cor();
+  document.querySelector(".logo").addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})});
 
-  var cls=$(".cl"),note=document.getElementById("note"),tm=[];
-  function show(c){cls.forEach(function(x){x.classList.remove("on")});c.classList.add("on");
-    note.innerHTML="<b>"+c.dataset.t+"</b> ("+({alto:"risco alto",medio:"atenção",ok:"sem alerta"})[c.dataset.r]+"). "+c.dataset.d}
-  cls.forEach(function(c){c.onclick=function(){show(c)};c.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(c)}}});
-  document.getElementById("scan").onclick=function(){tm.forEach(clearTimeout);tm=[];cls.forEach(function(x){x.classList.remove("on")});note.textContent="Analisando…";
-    cls.forEach(function(c,i){tm.push(setTimeout(function(){c.classList.add("on");if(i===cls.length-1)note.innerHTML="<b>Leitura concluída.</b> 1 risco alto, 1 ponto de atenção e 1 cláusula sem alerta. Toque em cada trecho para ver o motivo."},700*(i+1)))})};
-
-  var secs=$("section[id],#topo"),links=$(".links a");
-  var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-40% 0px -55% 0px"});
-  secs.forEach(function(x){no.observe(x)});
-
-  var tabs=$(".tab"),tps=$(".tp");
-  tabs.forEach(function(t,i){t.onclick=function(){tabs.forEach(function(x,k){x.setAttribute("aria-selected",k===i)});tps.forEach(function(x,k){x.classList.toggle("show",k===i)})}});
-  $("#deadlines button").forEach(function(b){b.onclick=function(){var r=b.parentNode;r.classList.toggle("done");b.textContent=r.classList.contains("done")?"Desfazer":"Tratado"}});
-  var cbs=$("#dd input");cbs.forEach(function(c){c.onchange=function(){var k=cbs.filter(function(x){return x.checked}).length,p=Math.round(k/cbs.length*100);
-    document.getElementById("ddb").style.width=p+"%";document.getElementById("ddp").textContent=p+"% concluído"}});
-
-  var n=document.getElementById("n"),h=document.getElementById("h"),v=document.getElementById("v");
-  function calc(){document.getElementById("nv").textContent=n.value;document.getElementById("hv").textContent=h.value;document.getElementById("vv").textContent=v.value;
-    var hr=n.value*h.value*0.4;document.getElementById("res").textContent="R$ "+Math.round(hr*v.value).toLocaleString("pt-BR")+"/mês";
-    document.getElementById("hrs").textContent="Cerca de "+Math.round(hr)+" horas liberadas por mês"}
-  [n,h,v].forEach(function(x){x.oninput=calc});calc();
+  /* ---- filme conduzido pela rolagem ---- */
+  var calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!calmo&&window.CSS&&CSS.supports("clip-path","polygon(0 0,1px 1px,0 1px)")){
+    raiz.classList.add("vivo");
+    var filme=document.querySelector(".filme"),cenas=q(".cena"),pts=q(".trilho button"),NQ=24,K=cenas.length;
+    var pequeno=Math.min(innerWidth,innerHeight)<700||(navigator.connection&&navigator.connection.saveData),pasta="img/cenas/"+(pequeno?"p/":"");
+    var D=cenas.map(function(c){var cv=c.querySelector("canvas");cv.width=cv.height=pequeno?640:1000;return{el:c,cx:cv.getContext("2d"),cv:cv,ob:c.querySelector(".obj"),im:[],ult:-1,ped:false,si:q(".sinais li",c)}});
+    var lim=function(x){return x<0?0:x>1?1:x},sv=function(x){x=lim(x);return x*x*(3-2*x)};
+    function carrega(i){var d=D[i];if(!d||d.ped)return;d.ped=true;var ord=[];for(var p=8;p>=1;p=p>>1)for(var k=0;k<NQ;k+=p)if(ord.indexOf(k)<0)ord.push(k);
+      ord.forEach(function(k){var m=new Image();m.decoding="async";m.onload=function(){d.im[k]=m;d.ult=-1;pede()};m.src=pasta+d.el.dataset.cena+"-"+(k<10?"0":"")+k+".webp"})}
+    function desenha(d,u){var a=Math.round(lim(u)*(NQ-1)),k=-1;for(var s=0;s<NQ&&k<0;s++){if(d.im[a-s])k=a-s;else if(d.im[a+s])k=a+s}
+      if(k<0||k===d.ult)return;d.ult=k;d.cx.clearRect(0,0,d.cv.width,d.cv.height);d.cx.drawImage(d.im[k],0,0,d.cv.width,d.cv.height);d.ob.classList.add("pronto")}
+    var alvo=0,pos=-1,nasc=performance.now(),rodando=false,visivel=true;
+    function le(){var r=filme.getBoundingClientRect(),h=r.height-innerHeight;alvo=lim(-r.top/h)*K;visivel=r.bottom>0}
+    /* cada cena vale 1; os 28% finais são o corte diagonal para a próxima */
+    var CORTE=.28;
+    function quadro(t){
+      rodando=false;le();if(pos<0)pos=alvo;pos+=(alvo-pos)*.16;if(Math.abs(alvo-pos)<.0006)pos=alvo;
+      var at=Math.min(K-1,Math.floor(pos)),lo=pos-at,cs=at<K-1?sv((lo-(1-CORTE))/CORTE):0;
+      carrega(at);if(lo>.05||t-nasc>1200)carrega(at+1);
+      D.forEach(function(d,i){
+        var on=i===at||(i===at+1&&cs>0);d.el.classList.toggle("on",on);if(!on)return;
+        var u,ent;if(i===at){u=(lo+CORTE*.6)/(1+CORTE*.6);ent=i===0?(t-nasc)/1500:(lo+CORTE*.5)/.42;d.el.style.clipPath="none";d.el.style.zIndex=1}
+        else{u=(cs*CORTE*.6)/(1+CORTE*.6);ent=(lo-(1-CORTE*.5))/.42;var y=118-cs*136;d.el.style.clipPath="polygon(0 "+(y+18)+"%,100% "+y+"%,100% 100%,0 100%)";d.el.style.zIndex=2}
+        if(i===0)u=lim(lo/.95*.75+Math.min(1,(t-nasc)/1800)*.25);
+        desenha(d,sv(u)*.5+lim(u)*.5);
+        var s=d.el.style;s.setProperty("--risco",lim(ent*1.7).toFixed(3));s.setProperty("--enche",lim(ent*1.7-.62).toFixed(3));s.setProperty("--ap",sv(ent*2-1).toFixed(3));s.setProperty("--oy",(Math.sin(t/1700+i)*9).toFixed(1)+"px");
+        d.si.forEach(function(l,k){l.classList.toggle("v",u>[.60,.36,.80][k])})
+      });
+      var ativo=cs>.5?at+1:at;pts.forEach(function(b,i){b.classList.toggle("ativo",i===ativo);if(i===ativo)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+      po(t);if(visivel&&!document.hidden)pede()
+    }
+    function pede(){if(!rodando){rodando=true;requestAnimationFrame(quadro)}}
+    /* poeira dourada na luz */
+    var pc=document.querySelector(".poeira"),px=pc.getContext("2d"),G=[],W,H;
+    function mede(){var e=Math.min(devicePixelRatio||1,1.5);W=pc.width=pc.clientWidth*e;H=pc.height=pc.clientHeight*e}
+    for(var g=0;g<(pequeno?26:54);g++)G.push([Math.random(),Math.random(),.4+Math.random()*1.5,Math.random()*6.3,.2+Math.random()*.8]);
+    function po(t){px.clearRect(0,0,W,H);px.fillStyle="#E8D3A2";G.forEach(function(p){var y=((p[1]-t/90000*p[4]-pos*.22*p[4])%1+1)%1,x=p[0]+Math.sin(t/5200+p[3])*.012;px.globalAlpha=(.10+.32*p[4])*(.6+.4*Math.sin(t/1300+p[3]));px.beginPath();px.arc(x*W,y*H,p[2]*W/1500+.5,0,6.3);px.fill()});px.globalAlpha=1}
+    mede();addEventListener("resize",function(){mede();pede()});addEventListener("scroll",pede,{passive:true});document.addEventListener("visibilitychange",pede);
+    pts.forEach(function(b,i){b.onclick=function(){var r=filme.getBoundingClientRect();scrollTo({top:scrollY+r.top+(r.height-innerHeight)*(i===0?0:(i+.42)/K),behavior:"smooth"})}});
+    pede();
+  }
 
   var EX="CLÁUSULA 1. O prazo de vigência é de 24 meses, renovado automaticamente por iguais períodos, salvo aviso prévio de 60 dias.\nCLÁUSULA 2. O valor mensal é de R$ 12.500,00, reajustado anualmente pelo IPCA.\nCLÁUSULA 3. A CONTRATADA prestará os serviços com exclusividade à CONTRATANTE durante a vigência.\nCLÁUSULA 4. A rescisão antecipada sujeita a parte que lhe der causa ao pagamento de multa de 50% do valor remanescente.\nCLÁUSULA 5. A responsabilidade da CONTRATADA fica limitada ao valor pago nos últimos 12 meses.\nCLÁUSULA 6. As partes mantêm sigilo sobre as informações trocadas.\nCLÁUSULA 7. Fica eleito o foro da comarca de São Paulo/SP.";
   var RULES=[
@@ -465,12 +253,7 @@ footer{border-top:1px solid var(--line2);padding:56px 0 40px;color:var(--gray);f
   document.getElementById("ex").onclick=function(){document.getElementById("ct").value=EX;analyze()};
   document.getElementById("cl").onclick=function(){document.getElementById("ct").value="";var r=document.getElementById("rs");r.textContent="";r.appendChild(el("p","mut","O resultado aparece aqui."))};
 
-  /* === FORMULÁRIO DA LISTA DE ESPERA ===
-     Para começar a receber os envios de verdade, crie um formulário gratuito em
-     https://formspree.io (confirme o e-mail maiaholandap2@gmail.com) e cole abaixo
-     o endereço que a Formspree gerar, no lugar do "". Exemplo:
-       var ENDPOINT="https://formspree.io/f/abcdwxyz";
-     Enquanto estiver vazio, a página só mostra uma confirmação e NÃO guarda dados. */
+  /* pedido de contato (Formspree) */
   var ENDPOINT="https://formspree.io/f/xnppqyve";
   var fm=document.getElementById("f");
   fm.onsubmit=function(ev){ev.preventDefault();var m=document.getElementById("msg"),val=document.getElementById("e").value.trim();

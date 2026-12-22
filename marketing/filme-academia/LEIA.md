@@ -18,3 +18,5 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 `segs.json` (cortes da fala) → `ext.py` (HDR para SDR) → `matte.py` (recorte) → `tl.py` (tempos e legendas) → `monta.py` (quarto atrás, luz do mês no Pedro, neve, cartões reais do app) → `som.py` (voz e efeitos próprios) → `junta.sh`. O fim volta para o quarto vazio de janeiro e emenda com o começo.
 
 **Versão 2 (`tl2.py`, `monta2.py`, `som2.py`, `junta2.sh`):** a versão 1 (Pedro recortado dentro do quarto) foi reprovada: parecia falsa, ele grande demais, ritmo parado, texto e som ruins. Na 2, o Pedro aparece na gravação real, sem recorte, e o quarto se monta em tela cheia com a voz dele por cima.
+
+**Versão 3 (`monta3.py`, `som3.py`, `junta3.sh`, `objetos/`):** formato da referência que o Pedro mandou em 22/12: ele na câmera, título grande atrás da cabeça, objetos 3D flutuando sobre o que ele fala, tela dividida e páginas claras. Objetos em Blender (`obj.py`); `site.py` faz as cenas da página inicial. Tênis 3D: Shopify, CC BY 4.0 (dar crédito na legenda).
