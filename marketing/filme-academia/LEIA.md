@@ -8,3 +8,6 @@ Vídeo bruto nunca entra aqui.
 ## Versão aprovada pelo Pedro (22/12): quarto 3D realista
 As cenas de linha foram recusadas ("não gostei muito"). Vale `quarto-3d/`: Blender 4.5, `ph.py` baixa modelos e texturas do Poly Haven (CC0), `sala.py` + `meses.py` montam o mesmo quarto em janeiro, março e dezembro. `PISCA=0/1` gera os dois estados do pisca-pisca; `dez:PALAVRA` troca o letreiro (só o topo do quadro).
 Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos materiais, foco de lente, árvore cheia, luz quente e `pos.py` (brilho, vinheta e grão de câmera). `ph2.py` baixa o que faltava. O Pedro grava sentado, do peito para cima.
+
+### O cenário se monta a cada fala (pedido do Pedro)
+`sala_a.py` + `meses_a.py` + `anim.py`: quarto quase vazio no início de cada mês e as peças chegam (caem, voam, encaixam, crescem, acendem) em cerca de 1,5 s. `ANIM=0-56` escolhe os quadros. Rodar um render por vez: dezembro usa cerca de 4 GB de memória. No fim da montagem, passar para a foto em 1080×1920 feita por `sala.py`.
