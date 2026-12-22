@@ -1,1 +1,1 @@
-cd ~/b3d; IFS='|' read m p n <<< "$1"; PISCA=$p bl/blender -b --python-exit-code 1 -P sala.py -- "$m" 100 40 ~/b3d/fim/$n.png > fim/$n.log 2>&1 && echo "ok $n" || { echo "FALHOU $n"; tail -3 fim/$n.log; }
+cd ~/b3d; IFS='|' read m p n <<< "$1"; PISCA=$p bl/blender -b --python-exit-code 1 -P sala.py -- "$m" 100 36 ~/b3d/fim/$n.png > fim/$n.log 2>&1 && echo "ok $n" || { echo "FALHOU $n"; tail -3 fim/$n.log; }
