@@ -189,7 +189,7 @@ def pinheiro(x,y,alt,sem,t=0):
     G(t+.55,'pop',sep=.45,ordem='-z');top=max(P,key=lambda p:p.z);V=[];n=5
     for i in range(10):
         q=.078 if i%2==0 else .034;a=math.pi/2+i*math.pi/5;V.append((q*math.cos(a),0,q*math.sin(a)))
-    V+=[(0,-.03,0),(0,.03,0)];F=[(i,(i+1)%10,10) for i in range(10)]+[((i+1)%10,i,11) for i in range(10)];me=bpy.data.meshes.new('e');me.from_pydata(V,[],F);e=bpy.data.objects.new('e',me);S.collection.objects.link(e);e.location=top+Vector((0,-.01,.05));me.materials.append(mat('estrela','#ffb04a',.25,.6,em=.9));e.lightgroup='a';ponto(top+Vector((0,-.1,.06)),2.2,'#ffc873',.05,'a');G(t+1.0,'cai')
+    V+=[(0,-.03,0),(0,.03,0)];F=[(i,(i+1)%10,10) for i in range(10)]+[((i+1)%10,i,11) for i in range(10)];me=bpy.data.meshes.new('e');me.from_pydata(V,[],F);e=bpy.data.objects.new('e',me);S.collection.objects.link(e);e.location=top+Vector((0,-.01,.05));me.materials.append(mat('estrela','#ffb04a',.25,.6,em=.9));e.lightgroup='a';ponto(top+Vector((0,-.1,.06)),2.2,'#ffc873',.05,'a');G(t+.70,'cai')
 def varal(a,b,n,cai,sem=0,k=1):
     a,b=Vector(a),Vector(b);P=[a.lerp(b,i/40)+Vector((0,0,-cai*math.sin(math.pi*i/40))) for i in range(41)];tubo(P,.0028,mat('fio','#12301f',.5))
     for i in range(n):

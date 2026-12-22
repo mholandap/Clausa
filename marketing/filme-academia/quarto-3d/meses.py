@@ -6,11 +6,16 @@ elif MES=='mar':
     pano(-.28,BY,BZ+.012,.40,.62,.4,mat('toalha1',tex='terry_cloth',esc=2.5,tinta='#e6dcc8',sheen=.4,rel=1),1.3);pano(.26,BY,BZ+.012,.34,.46,.5,mat('toalha2',tex='terry_cloth',esc=2.5,tinta='#a43a46',sheen=.4,rel=1),4.1)
     SO=modelo('sofa_02',(0,-.05,0),larg=1.95)
     for o in SO:
+        while o.parent:o=o.parent
+        o.matrix_world=Matrix.Diagonal((1,1,1.42,1))@o.matrix_world
+        break
+    C.view_layer.update()
+    for o in SO:
         for sl in o.material_slots:
             t=sl.material.node_tree;b=next(n for n in t.nodes if n.type=='BSDF_PRINCIPLED');L=b.inputs['Base Color'].links;print('@mat',sl.material.name)
             if L:
                 f=L[0].from_socket;x=t.nodes.new('ShaderNodeMix');x.data_type='RGBA';x.blend_type='ADD';x.inputs[0].default_value=1;x.inputs[7].default_value=srgb('#4a2712');t.links.new(f,x.inputs[6]);t.links.new(x.outputs[2],b.inputs['Base Color'])
-    modelo('throw_pillows_01',(-.62,-.12,.40),larg=.5,rz=.3)
+    modelo('throw_pillows_01',(-.60,-.02,.66),larg=.62,rz=.3)
     kr=mat('papelao','#b98d5a',.8);caixa((-.50,-.62,.022),(.36,.36,.042),kr,.003,.35);caixa((-.50,-.62,.045),(.365,.365,.006),kr,.002,.35);cil((-.50,-.62,.0485),.11,.0012,mat('selo','#a3262f',.6),'z',0)
     cil((.47,-.60,.061),.033,.122,mat('lata','#b8bcc4',.25,1),'z',.006);cil((.58,-.55,.033),.033,.122,mat('lata','#b8bcc4',.25,1),'x',.006)
     area((-1.4,-2.2,1.0),(.1,.2,.9),(1.1,.7),30,'#8fb0ff');area((1.3,.1,2.3),(.8,.6,.8),(.5,.5),15,'#ffb46b');area((0,-1.6,2.6),(0,.3,.6),(1.6,1),10,'#b9c8ea')
