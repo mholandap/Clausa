@@ -11,3 +11,5 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 
 ### O cenário se monta a cada fala (pedido do Pedro)
 `sala_a.py` + `meses_a.py` + `anim.py`: quarto quase vazio no início de cada mês e as peças chegam (caem, voam, encaixam, crescem, acendem) em cerca de 1,5 s. `ANIM=0-56` escolhe os quadros. Rodar um render por vez: dezembro usa cerca de 4 GB de memória. No fim da montagem, passar para a foto em 1080×1920 feita por `sala.py`.
+
+**60 quadros por segundo (pedido do Pedro):** `sala_60.py` + `anim60.py` com `QPS=60` e `PASSO=2` renderizam só os quadros ímpares; os de 30 q/s (`an/`, quadro n) entram como o quadro 2n, com o mesmo desfoque.
