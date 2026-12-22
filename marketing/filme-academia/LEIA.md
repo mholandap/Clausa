@@ -4,3 +4,6 @@ Camada de luz (fundo preto) para somar ATRÁS do Pedro na gravação. Série "Va
 2. Trocar `TEMPOS` pelos tempos reais das falas e renderizar com `ferramentas/render.mjs --filme academia` (30 s em cerca de 3 min).
 3. Recortar o Pedro (matte), escurecer a parede, somar a luz (screen) atrás dele e pôr os cartões reais do app na frente em Fidelidade, Multa e Renovação (contrato fictício).
 Vídeo bruto nunca entra aqui.
+
+## Versão aprovada pelo Pedro (22/12): quarto 3D realista
+As cenas de linha foram recusadas ("não gostei muito"). Vale `quarto-3d/`: Blender 4.5, `ph.py` baixa modelos e texturas do Poly Haven (CC0), `sala.py` + `meses.py` montam o mesmo quarto em janeiro, março e dezembro. `PISCA=0/1` gera os dois estados do pisca-pisca; `dez:PALAVRA` troca o letreiro (só o topo do quadro).
