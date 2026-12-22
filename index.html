@@ -71,7 +71,8 @@ footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;fon
 .cena{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px var(--lado) max(30px,env(safe-area-inset-bottom));align-items:end;gap:6px}.txt{grid-row:2}.obj{grid-column:1;grid-row:1;width:min(100%,50svh);align-self:center}.c-folhas .obj{width:min(118%,54svh);margin:0 -9%}
 .tit{font-size:clamp(42px,12.6vw,72px)}.apoio{margin-top:18px;font-size:17px;line-height:1.5}.acoes{margin-top:20px;gap:4px 24px}.nota{margin-top:8px}.sinais{margin-top:16px}.sinais li{padding:9px 0;font-size:16px;gap:12px}.sinais b{flex-basis:92px}.trilho span{display:none}.vivo .trilho{right:4px;top:32%}.trilho button{min-height:28px;width:28px;justify-content:center}
 .vivo .filme{height:calc(5 * 110vh + 100vh)}.prova,.lista>div{grid-template-columns:minmax(0,1fr)}}
-@media(max-height:700px) and (max-width:860px){.obj{width:min(100%,38svh)}.tit{font-size:clamp(36px,10.5vw,56px)}}
+html:not(.vivo) .topo{position:absolute}
+@media(max-height:700px) and (max-width:860px){.obj,.c-folhas .obj{width:min(100%,36svh);margin:0}.c-leitura .obj{width:32svh}.c-leitura .apoio{display:none}.sinais li{font-size:15px}.tit{font-size:clamp(36px,10.5vw,56px)}}
 @media(min-width:861px) and (max-height:720px){.tit{font-size:clamp(42px,11svh,86px)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -101,7 +102,7 @@ footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;fon
   </section>
   <section class="cena c-leitura" data-cena="leitura" aria-label="A leitura">
     <div class="obj"><img src="img/cenas/p/leitura-23.webp" width="640" height="640" alt="Contrato de exemplo com a multa em vermelho, a renovação automática em amarelo e o foro em verde." loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
-    <div class="txt"><h2 class="tit"><span class="cheio"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span><span class="fio" aria-hidden="true"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span></h2><p class="apoio">Cada trecho vem com o nível de risco, a cláusula, o motivo em português claro e, quando existe, o artigo da lei.</p><ul class="sinais"><li class="alto"><b>Risco alto</b> Multa de 100% do que falta</li><li class="medio"><b>Atenção</b> Renova sozinho por 36 meses</li><li class="ok"><b>Sem alerta</b> Foro no domicílio das partes</li></ul></div>
+    <div class="txt"><h2 class="tit"><span class="cheio"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span><span class="fio" aria-hidden="true"><span>O Clausa acende</span> <span>o que pede</span> <span>atenção.</span></span></h2><p class="apoio">Cada trecho vem com o nível de risco, a cláusula, o motivo em português claro e, quando existe, o artigo da lei.</p><ul class="sinais"><li class="alto"><b>Risco alto</b> Multa de 100% do que falta</li><li class="medio"><b>Atenção</b> Renova sozinho por 36 meses</li><li class="ok"><b>Sem alerta</b> Foro na cidade das partes</li></ul></div>
   </section>
   <section class="cena c-sigilo" data-cena="sigilo" aria-label="O sigilo">
     <div class="obj"><img src="img/cenas/p/sigilo-23.webp" width="640" height="640" alt="Cadeado dourado fechado sobre um contrato." loading="lazy"><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
@@ -204,7 +205,7 @@ footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;fon
         if(i===0)u=lim(lo/.95*.75+Math.min(1,(t-nasc)/1800)*.25);
         desenha(d,sv(u)*.5+lim(u)*.5);
         var s=d.el.style;s.setProperty("--risco",lim(ent*1.7).toFixed(3));s.setProperty("--enche",lim(ent*1.7-.62).toFixed(3));s.setProperty("--ap",sv(ent*2-1).toFixed(3));s.setProperty("--oy",(Math.sin(t/1700+i)*9).toFixed(1)+"px");
-        d.si.forEach(function(l,k){l.classList.toggle("v",u>[.60,.36,.80][k])})
+        d.si.forEach(function(l,k){l.classList.toggle("v",u>[.46,.26,.62][k])})
       });
       var ativo=cs>.5?at+1:at;pts.forEach(function(b,i){b.classList.toggle("ativo",i===ativo);if(i===ativo)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
       po(t);if(visivel&&!document.hidden)pede()
