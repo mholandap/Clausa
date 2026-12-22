@@ -87,13 +87,12 @@ MS=['MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ']
 def fone(t):
     q=2;w,h=430*q,880*q;im=Image.new('RGBA',(w,h));d=ImageDraw.Draw(im);d.rounded_rectangle([0,0,w-1,h-1],70*q,fill=(18,19,23,255));d.rounded_rectangle([3*q,3*q,w-1-3*q,h-1-3*q],67*q,outline=(120,122,130,255),width=2*q)
     g=np.mgrid[0:h,0:w][0]/h;bg=(np.stack([18+20*g,34+30*g,68+44*g],2)).astype('u1');m=Image.new('L',(w,h));ImageDraw.Draw(m).rounded_rectangle([13*q,13*q,w-13*q,h-13*q],58*q,fill=255);im.paste(Image.fromarray(bg),(0,0),m);d=ImageDraw.Draw(im);d.rounded_rectangle([w/2-58*q,28*q,w/2+58*q,58*q],15*q,fill=(6,6,8,255))
-    d.text((w/2,142*q),'Fatura do cartão',font=FN(25*q,'SemiBold'),fill=(214,205,185),anchor='mm');n=max(1,min(10,int(t/.105)+1));d.text((w/2,196*q),f'{n} cobranças',font=FN(50*q),fill=(255,250,240),anchor='mm')
+    d.text((w/2,142*q),'Fatura do cartão · exemplo fictício',font=FN(20*q,'SemiBold'),fill=(214,205,185),anchor='mm');n=max(1,min(10,int(t/.105)+1));d.text((w/2,196*q),f'{n} cobranças',font=FN(50*q),fill=(255,250,240),anchor='mm')
     for i in range(n):
         idade=t-i*.105;e=min(1.03,mola(idade,20,.7)) if i else 1;y=(240+(n-1-i)*86-(1-(min(1,mola((t-(n-1)*.105),20,.8)) if n>1 else 1))*86*(1 if i<n-1 else 0))*q
-        if y>830*q:continue
+        if y>775*q:continue
         c=Image.new('RGBA',(int(376*q),76*q));cd=ImageDraw.Draw(c);cd.rounded_rectangle([0,0,376*q-1,76*q-1],20*q,fill=(248,244,235,245));cd.rounded_rectangle([12*q,14*q,60*q,62*q],13*q,fill=(124,31,42,255) if i==n-1 else (22,41,77,255));cd.text((36*q,38*q),MS[i],font=FN(17*q),fill=(255,250,240),anchor='mm');cd.text((74*q,28*q),'Academia',font=FN(20*q),fill=(16,26,46),anchor='lm');cd.text((74*q,52*q),'Plano anual',font=FN(16*q,'Medium'),fill=(110,106,98),anchor='lm');cd.text((362*q,38*q),'R$ 99,90',font=FN(21*q),fill=(124,31,42),anchor='rm')
         im.alpha_composite(c,(27*q,int(y)))
-    d.text((w/2,846*q),'exemplo fictício',font=FN(16*q,'Medium'),fill=(170,172,182),anchor='mm')
     a=np.asarray(im).astype('f4')/255;return a
 def poe_fone(v,cx,cy,alt,t,f,tc):
     a=fone(tc);h,w=a.shape[:2];e=mola(t,11,.7);o=min(1,t/.08);L=int(alt*1.2);k=.045*np.sin(f/48);z=alt/h*(.8+.2*e);ww,hh=w*z/2,h*z/2;cy=cy+90*(1-e)+8*np.sin(f/28)
