@@ -22,6 +22,7 @@ async function pagina(opc={},logado=false){
   const c=await nav.newContext({viewport:{width:1300,height:900},acceptDownloads:true,...opc});
   await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mock(logado)}));
   await c.route('**/*cloudflareinsights.com/**',r=>r.abort()); // testes não contam como visita
+  await c.route('**/rpc/contar_analise**',r=>r.abort()); // nem como uso
   const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p;
 }
 async function analisa(p,texto){
@@ -317,7 +318,7 @@ test('link 1 toque: teste.html abre o app já analisando o exemplo, sem contar c
   await p.waitForURL(/app\.html/,{timeout:8000});
   await p.waitForSelector('#rest.show',{timeout:20000});
   assert.ok((await achados(p)).length>=4,'o exemplo mostra cartões');
-  assert.match(await p.textContent('.exfaixa'),/exemplo[\s\S]*grátis até 31\/01/);
+  assert.match(await p.textContent('.exfaixa'),/exemplo[\s\S]*é grátis, sem cadastro/);
   assert.ok(!(await p.url()).includes('exemplo'),'o endereço fica limpo');
   assert.equal((await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_analise'))).length,0,'exemplo não conta como análise');
   await p.click('#exmeu');await p.waitForTimeout(300);
@@ -335,3 +336,171 @@ test('link 1 toque: teste.html abre o app já analisando o exemplo, sem contar c
   await p.context().close();
 });
 
+// ---------- "Não perca o prazo": lembrete no calendário (.ics) ----------
+const VIG='CLÁUSULA 1. O presente contrato vigorará pelo prazo de 12 (doze) meses, com início em 15/01/2027.\n';
+const REN='CLÁUSULA 2. Findo o prazo, o contrato será renovado automaticamente por iguais períodos, salvo manifestação em contrário com antecedência mínima de 90 (noventa) dias.\n';
+async function abrePrazo(texto,{hoje='2026-12-22T12:00:00',opc={}}={}){
+  const p=await pagina({timezoneId:'America/Sao_Paulo',...opc});await p.clock.setFixedTime(new Date(hoje+'-03:00'));
+  await analisa(p,texto);if(await p.$('#pzabre'))await p.click('#pzabre');return p;
+}
+const valores=p=>p.evaluate(()=>Object.fromEntries(['pzini','pzdur','pzun','pzfim','pzav','pznome'].map(i=>[i,document.getElementById(i).value])));
+const resultado=p=>p.$eval('#pzres',x=>x.innerText.replace(/\s+/g,' ').trim());
+async function preenche(p,o){for(const [k,v] of Object.entries(o))k==='pzun'?await p.selectOption('#'+k,v):await p.fill('#'+k,v)}
+async function baixaIcs(p){const [d]=await Promise.all([p.waitForEvent('download'),p.click('#pzgera')]);return {nome:d.suggestedFilename(),txt:fs.readFileSync(await d.path(),'utf8')}}
+
+test('prazo: preenche início, duração e aviso de 90 dias e faz a conta em português claro',async()=>{
+  const p=await abrePrazo(VIG+REN);
+  assert.deepEqual(await valores(p),{pzini:'2027-01-15',pzdur:'12',pzun:'meses',pzfim:'',pzav:'90',pznome:'Contrato: último dia para avisar que não quer renovar'});
+  const r=await resultado(p);
+  assert.match(r,/O contrato vai até 14\/01\/2028\. Para não renovar, avise até 16\/10\/2027\./);
+  assert.match(r,/Confira no contrato: a contagem pode mudar \(dias úteis, forma do aviso\)/);
+  assert.match(r,/16\/09\/2027, 09\/10\/2027, 15\/10\/2027/);
+  assert.doesNotMatch(await p.$eval('#pz',x=>x.innerText),/notifica[çc][ãa]o do Clausa|\bIA\b/i);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo: sem data clara o início fica em branco; vazio, inválido e aviso maior que a vigência avisam',async()=>{
+  let p=await abrePrazo(LONGO); // conta da assinatura e tem a linha "Brasília/DF, 27 de novembro de 2026."
+  assert.equal((await valores(p)).pzini,'2026-11-27');assert.match(await p.textContent('#pzd1'),/data de assinatura/);await p.context().close();
+  p=await abrePrazo(LONGO.replace(/^.*27 de novembro de 2026.*$/m,'Local e data: ____/____/______'));
+  assert.deepEqual(await valores(p),{pzini:'',pzdur:'36',pzun:'meses',pzfim:'',pzav:'90',pznome:'Contrato: último dia para avisar que não quer renovar'});
+  await p.click('#pzgera');
+  assert.match(await resultado(p),/Preencha a data de início/);
+  assert.equal(await p.evaluate(()=>document.activeElement.id),'pzini');
+  assert.equal(await p.getAttribute('#pzini','aria-invalid'),'true');
+  await preenche(p,{pzini:'2027-01-15',pzdur:'2',pzav:'90'});assert.match(await resultado(p),/maior que a duração do contrato/);
+  await preenche(p,{pzdur:'abc'});assert.match(await resultado(p),/número inteiro/);
+  await preenche(p,{pzdur:'0'});assert.match(await resultado(p),/número inteiro/);
+  await preenche(p,{pzdur:'12',pzav:''});assert.match(await resultado(p),/Preencha com quantos dias/);
+  await preenche(p,{pzav:'90',pznome:' '});await p.click('#pzgera');assert.match(await resultado(p),/Dê um nome/);
+  await preenche(p,{pznome:'x',pzini:'0202-01-15'});assert.match(await resultado(p),/Data inválida/);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo: o que o contrato diz é lido com cuidado (e o que não diz não é chutado)',async()=>{
+  const p=await pagina();
+  const casos=[
+    ['datas por extenso e fim escrito','CLÁUSULA 1. A vigência deste contrato será de 1º de março de 2027 a 28 de fevereiro de 2028.\n'+REN,{pzini:'2027-03-01',pzfim:'2028-02-28',pzdur:'',pzav:'90'}],
+    ['conta da assinatura','CLÁUSULA 1. O contrato terá vigência de 1 (um) ano, contado da data de sua assinatura.\nBrasília/DF, 27 de novembro de 2026.',{pzini:'2026-11-27',pzdur:'1',pzun:'anos',pzav:''}],
+    ['data de assinatura solta não vira início','CLÁUSULA 1. O contrato terá vigência de 12 meses.\nBrasília/DF, 27 de novembro de 2026.',{pzini:'',pzdur:'12'}],
+    ['duas datas de início = dúvida','CLÁUSULA 1. Vigência com início em 01/02/2027.\nCLÁUSULA 2. O prazo de vigência tem início em 01/03/2027.\n'+REN,{pzini:'',pzav:'90'}],
+    ['data que não existe','CLÁUSULA 1. O contrato vigorará por 12 meses, com início em 31/02/2027.',{pzini:'',pzdur:'12'}],
+    ['pagamento não é início nem duração','CLÁUSULA 1. O contrato terá vigência de 24 meses.\nCLÁUSULA 2. O prazo de pagamento é de 30 dias, com início em 10/02/2027.',{pzini:'',pzdur:'24',pzav:''}],
+    ['aviso para encerrar não é aviso para não renovar',VIG+'CLÁUSULA 2. O contrato renova automaticamente por períodos de 6 meses.\nCLÁUSULA 3. O cancelamento depende de aviso prévio de 60 dias.',{pzdur:'12',pzav:''}],
+    ['aviso em meses não é convertido',VIG+'CLÁUSULA 2. O contrato será renovado automaticamente, salvo aviso com 3 meses de antecedência.',{pzdur:'12',pzav:''}],
+    ['dias úteis não são convertidos',VIG+'CLÁUSULA 2. O contrato será renovado automaticamente, salvo aviso com 30 (trinta) dias úteis de antecedência.',{pzdur:'12',pzav:''}],
+    ['exemplo do app','CLÁUSULA 1. O prazo de vigência é de 24 meses, renovado automaticamente por iguais períodos, salvo aviso prévio de 60 dias.',{pzini:'',pzdur:'24',pzav:'60'}],
+  ];
+  for(const [nome,texto,esp] of casos){
+    await analisa(p,texto);await p.click('#pzabre');const v=await valores(p);
+    for(const k in esp)assert.equal(v[k],esp[k],nome+': '+k);
+    if(/úteis/.test(nome))assert.match(await p.textContent('#pzd4'),/30 dias úteis.*não converte dias úteis/);
+    if(/encerrar/.test(nome))assert.match(await p.textContent('#pzd4'),/60 dias de aviso para encerrar/);
+    await p.evaluate(()=>document.getElementById('new').click());
+  }
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo: a área não aparece quando não há prazo que faça sentido lembrar',async()=>{
+  const p=await pagina();
+  for(const t of ['CLÁUSULA 1. A multa por rescisão antecipada será de 50% do valor total do contrato, devida em 30 dias pela parte que der causa.',
+    'CLÁUSULA 1. O contrato vigorará por prazo indeterminado.\nCLÁUSULA 2. A multa é de 10% do valor, com pagamento no prazo de 5 dias.',
+    'CLÁUSULA 1. O sigilo permanece pelo prazo de 5 (cinco) anos após a vigência deste contrato.\nCLÁUSULA 2. A garantia terá vigência de 12 meses.\nCLÁUSULA 3. A multa é de 10%.',
+    'CLÁUSULA 1. A renovação de licenças e alvarás cabe à CONTRATADA, com 30 dias de antecedência.\nCLÁUSULA 2. Não haverá renovação automática. A multa é de 10%.']){
+    await analisa(p,t);assert.equal(await p.$('#pz'),null,t);await p.evaluate(()=>document.getElementById('new').click())}
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo: fim de mês, ano bissexto e fusos diferentes dão a mesma conta',async()=>{
+  for(const fuso of ['America/Sao_Paulo','Pacific/Kiritimati','Pacific/Pago_Pago']){
+    const p=await abrePrazo(VIG+REN,{opc:{timezoneId:fuso}});
+    // início, duração, unidade, aviso → fim, limite. O fim é a véspera do dia "cheio" (31/01 + 1 mês = 28 ou 29/02)
+    for(const [ini,n,un,av,fim,lim] of [
+      ['2027-01-31','1','meses','0','27/02/2027','27/02/2027'],['2028-01-31','1','meses','0','28/02/2028','28/02/2028'],
+      ['2027-01-31','3','meses','10','29/04/2027','19/04/2027'],['2028-02-29','12','meses','30','27/02/2029','28/01/2029'],
+      ['2027-03-01','1','anos','1','29/02/2028','28/02/2028'],['2027-01-01','90','dias','30','31/03/2027','01/03/2027'],
+      ['2026-12-31','2','meses','0','27/02/2027','27/02/2027']]){
+      await preenche(p,{pzini:ini,pzdur:n,pzun:un,pzav:av});
+      const r=await resultado(p);assert.ok(r.includes(`O contrato vai até ${fim}. Para não renovar, avise até ${lim}.`),`${fuso} ${ini}+${n} ${un}: ${r}`)}
+    await p.context().close();
+  }
+});
+
+test('prazo: data-limite já passada avisa e calcula o próximo ciclo; sem renovação não oferece',async()=>{
+  let p=await abrePrazo(VIG+REN,{hoje:'2027-11-01T10:00:00'});
+  assert.match(await resultado(p),/já passou: era 16\/10\/2027.*vai até 14\/01\/2028.*pode renovar por mais 12 meses/);
+  await p.click('#pzprox');
+  assert.match(await resultado(p),/renovou 1 vez, por 12 meses: O contrato vai até 14\/01\/2029\. Para não renovar, avise até 16\/10\/2028\./);
+  await preenche(p,{pzini:'2020-01-31'});assert.match(await resultado(p),/já passou/,'mexer na data volta para o 1º ciclo');
+  await p.click('#pzprox');assert.match(await resultado(p),/renovou 7 vezes.*vai até 30\/01\/2028\. Para não renovar, avise até 01\/11\/2027\. É hoje/);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+  // no próprio dia ainda dá tempo: evento sem alarme
+  p=await abrePrazo(VIG+REN,{hoje:'2027-10-16T23:30:00'});assert.match(await resultado(p),/avise até 16\/10\/2027\. É hoje\..*sem alarme/);
+  assert.ok(!(await baixaIcs(p)).txt.includes('VALARM'));await p.context().close();
+  p=await abrePrazo(VIG,{hoje:'2029-01-01T10:00:00'});await preenche(p,{pzav:'0'});
+  assert.match(await resultado(p),/já passou: era 14\/01\/2028/);assert.equal(await p.$('#pzprox'),null);
+  let baixou=false;p.on('download',()=>{baixou=true});await p.click('#pzgera');await p.waitForTimeout(300);assert.equal(baixou,false);
+  await p.context().close();
+});
+
+test('prazo: .ics válido (RFC 5545), sem trecho do contrato, com alarmes que ainda não passaram',async()=>{
+  const p=await abrePrazo(VIG+REN+'CLÁUSULA 3. A CONTRATADA Empresa Fictícia XYZ prestará os serviços.');
+  let {nome,txt}=await baixaIcs(p);
+  assert.equal(nome,'lembrete-contrato.ics');assert.match(await resultado(p),/Arquivo criado: lembrete-contrato\.ics/);
+  assert.equal(await p.isVisible('#pzbaixa'),false,'sem compartilhar, um botão só');
+  assert.ok(txt.endsWith('END:VCALENDAR\r\n'));assert.ok(!/[^\r]\n|\r[^\n]/.test(txt),'só CRLF');
+  assert.ok(txt.split('\r\n').every(l=>Buffer.byteLength(l)<=75),'linhas de até 75 octetos');
+  let u=txt.replace(/\r\n /g,'');
+  for(const l of ['VERSION:2.0','DTSTART;VALUE=DATE:20271016','DTEND;VALUE=DATE:20271017','SUMMARY:Contrato: último dia para avisar que não quer renovar'])assert.ok(u.includes('\r\n'+l+'\r\n'),l);
+  assert.match(u,/\r\nUID:[^\r]+@clausa\r\n/);assert.match(u,/\r\nDTSTAMP:20261222T150000Z\r\n/);
+  assert.deepEqual(u.match(/TRIGGER:\S+/g),['TRIGGER:-P29DT15H','TRIGGER:-P6DT15H','TRIGGER:-PT15H']); // 9h, 30, 7 e 1 dia antes
+  assert.equal(u.match(/BEGIN:VEVENT/g).length,1);assert.equal(u.match(/BEGIN:VALARM/g).length,u.match(/END:VALARM/g).length);
+  assert.ok(!/XYZ|CONTRATADA|CLÁUSULA|noventa/.test(u),'nada do contrato no arquivo');
+  // caracteres especiais no nome, linha longa e alarme de 30 dias que já passou
+  await p.clock.setFixedTime(new Date('2027-10-01T12:00:00-03:00'));
+  await p.fill('#pznome','Aviso; locação, sala 2 \\ '+'ção'.repeat(25));
+  txt=(await baixaIcs(p)).txt;u=txt.replace(/\r\n /g,'');
+  assert.ok(u.includes('SUMMARY:Aviso\\; locação\\, sala 2 \\\\ '+'ção'.repeat(25)));
+  assert.ok(txt.split('\r\n').every(l=>Buffer.byteLength(l)<=75));assert.ok(!txt.includes('\ufffd'));
+  assert.deepEqual(u.match(/TRIGGER:\S+/g),['TRIGGER:-P6DT15H','TRIGGER:-PT15H']);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo: no modo sigilo, com login, cria o lembrete sem nenhuma requisição de rede',async()=>{
+  const p=await pagina({},true);await p.goto(srv.url+'/app.html');await p.evaluate(()=>localStorage.setItem('clausa-sigilo','true'));
+  // o app confere sozinho se há versão nova 4 s depois de abrir (só busca o app.html): espera isso passar antes de medir
+  const versao=p.waitForRequest(/app\.html\?v=/);await analisa(p,VIG+REN);await versao;await p.waitForTimeout(500);
+  const reqs=[];p.on('request',r=>{if(!r.url().startsWith('blob:'))reqs.push(r.url())});const chamadas=await p.evaluate(()=>window.__rpc.length);
+  await p.context().setOffline(true);
+  await p.click('#pzabre');await p.fill('#pzini','2030-01-15');
+  assert.match((await baixaIcs(p)).txt,/DTSTART;VALUE=DATE:20301016/);await p.waitForTimeout(900);
+  assert.deepEqual(reqs,[]);assert.equal(await p.evaluate(()=>window.__rpc.length),chamadas);
+  assert.deepEqual(await p.evaluate(()=>[window.__salvos,window.__eventos]),[[],[]]);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo no celular: compartilha o arquivo; cancelar não baixa, falha baixa; cabe em 390 px e funciona no teclado',async()=>{
+  const p=await pagina({...devices['iPhone 13'],viewport:{width:390,height:844}});
+  await p.addInitScript(()=>{window.__comp=[];window.__erro='';navigator.canShare=d=>!!d.files;
+    navigator.share=async d=>{window.__comp.push([Object.keys(d).join(),d.files[0].name,d.files[0].type,await d.files[0].text()]);if(window.__erro)throw new DOMException('x',window.__erro)}});
+  await analisa(p,VIG+REN);
+  assert.equal(await p.getAttribute('#pzabre','aria-expanded'),'false');
+  await p.focus('#pzabre');await p.keyboard.press('Enter');assert.equal(await p.getAttribute('#pzabre','aria-expanded'),'true');
+  await p.fill('#pzini','2030-01-15');
+  const fora=await p.$$eval('#pz *',es=>es.filter(e=>e.offsetParent&&e.getBoundingClientRect().right>innerWidth).map(e=>e.id||e.className));assert.deepEqual(fora,[]);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await p.isVisible('#pzbaixa'),true);
+  let n=0;p.on('download',()=>n++);
+  await p.focus('#pznome');await p.keyboard.press('Enter');await p.waitForTimeout(300);
+  const c=await p.evaluate(()=>window.__comp[0]);assert.deepEqual(c.slice(0,3),['files','lembrete-contrato.ics','text/calendar']);assert.match(c[3],/^BEGIN:VCALENDAR\r\n/);
+  await p.evaluate(()=>{window.__erro='AbortError'});await p.click('#pzgera');await p.waitForTimeout(400);assert.equal(n,0);
+  await p.evaluate(()=>{window.__erro='NotAllowedError'});await p.click('#pzgera');await p.waitForTimeout(600);assert.equal(n,1);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('prazo não muda a demonstração: 1 alto, 12 atenção, 6 sem alerta',async()=>{
+  const p=await abrePrazo(fs.readFileSync(path.join(EXEMPLOS,'relatorios','contrato-tecnologia-lgpd.txt'),'utf8'));
+  assert.deepEqual(await p.$$eval('.sumbar .stat b',b=>b.slice(0,3).map(x=>x.textContent)),['1','12','6']);
+  const v=await valores(p);assert.equal(v.pzdur,'12');assert.equal(v.pzini,'');assert.equal(v.pzav,'');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
