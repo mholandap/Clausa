@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612212330">
+<meta name="clausa-versao" content="202612221437">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -147,6 +147,21 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 .resumo .rt,.lgpd summary{font:600 11px "Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
 .rl{display:flex;gap:10px;margin:9px 0 0;font-size:13.5px;line-height:1.45}.rl .ri{flex:none;width:20px;text-align:center}
 .rl p{margin:2px 0 0;color:var(--gray)}
+.pz{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:12px 14px;margin:0 0 12px}
+.pz .rt{font:600 11px "Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.pz p{margin:6px 0 10px;font-size:13.5px;line-height:1.5}
+.pz [hidden]{display:none!important}.pz .btn{min-height:40px}.pz :focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.pzgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}.pzgrid .larga{grid-column:1/-1}
+.pz .field input,.pz .field select{min-width:0;min-height:42px;font-size:16px}
+.pz .field input[type=date]{-webkit-appearance:none;appearance:none}
+.pz .field [aria-invalid=true]{border-color:var(--alto)}
+.pzdupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+.pzlink{background:none;border:0;color:var(--orange);font:500 13px "Inter";cursor:pointer;padding:8px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
+.pzres{margin:10px 0;padding:11px 12px;border-radius:8px;border:1px solid var(--line);background:var(--paper);font-size:14px;line-height:1.5}
+.pzres p{margin:0 0 6px;font-size:inherit}.pzres p:last-child{margin:0}.pzres .btn{margin-top:4px}
+.pzres.vazio,.pzres .obs{color:var(--gray)}.pzres .obs{font-size:12.5px}.pzres.erro{border-color:var(--alto)}
+.pzacoes{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:520px){.pzgrid{grid-template-columns:minmax(0,1fr)}.pzacoes .btn{flex:1 1 100%}}
 .lgpd{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin:0 0 14px}
 .lgpd summary{cursor:pointer;list-style:none}.lgpd summary::-webkit-details-marker{display:none}
 .lgpd summary b{color:var(--ink);font-weight:600;letter-spacing:0;text-transform:none;margin-left:6px}
@@ -694,6 +709,219 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var listas=[{titulo:"Checklist de LGPD",c:lg},{titulo:"O que pode estar faltando · prestação de serviço",c:sv}].filter(function(x){return x.c.aplica});
     return {linhas:L,lgpd:lg,servico:sv,listas:listas};
   }
+  // ---------- "Não perca o prazo": lê início, duração e aviso para montar um lembrete de calendário ----------
+  // Tudo acontece neste aparelho. Só preenche o que o contrato diz com clareza; na dúvida, deixa em branco para a pessoa.
+  var MESES=["janeiro","fevereiro","mar[çc]o","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var RX_DATA="(\\d{1,2})\\s*[º°o]?\\s*(?:de\\s+("+MESES.join("|")+")\\s+de\\s+|[\\/.-]\\s*(\\d{1,2})\\s*[\\/.-]\\s*)(\\d{4})(?!\\d)";
+  var RX_NUM="(\\d{1,4})\\s*(?:\\([^)]*\\)\\s*)?(dias?|m[êe]s(?:es)?|anos?)(?![a-zà-ÿ])(\\s+[úu]teis)?";
+  var DIA=864e5,PZ_MIN=Date.UTC(1950,0,1),PZ_MAX=Date.UTC(2150,0,1);
+  // datas são sempre "dias em UTC" (número): sem hora e sem fuso, a conta não escorrega um dia
+  function diaUTC(a,m,d){var t=Date.UTC(a,m-1,d),x=new Date(t);return x.getUTCFullYear()===a&&x.getUTCMonth()===m-1&&x.getUTCDate()===d&&t>=PZ_MIN&&t<PZ_MAX?t:null}
+  function hojeUTC(){var h=new Date();return Date.UTC(h.getFullYear(),h.getMonth(),h.getDate())}
+  function somaMeses(t,n){  // 31/01 + 1 mês = 28/02 (ou 29/02 em ano bissexto)
+    var x=new Date(t),m=x.getUTCMonth()+n,a=x.getUTCFullYear(),ult=new Date(Date.UTC(a,m+1,0)).getUTCDate();
+    return Date.UTC(a,m,Math.min(x.getUTCDate(),ult));
+  }
+  function somaPrazo(t,n,un){return un==="dias"?t+n*DIA:somaMeses(t,un==="anos"?n*12:n)}
+  function dd(n){return String(n).padStart(2,"0")}
+  function dataBR(t){var x=new Date(t);return dd(x.getUTCDate())+"/"+dd(x.getUTCMonth()+1)+"/"+x.getUTCFullYear()}
+  function dataISO(t){return new Date(t).toISOString().slice(0,10)}
+  function lerData(v){
+    var m=String(v||"").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return diaUTC(+m[1],+m[2],+m[3]);
+    m=String(v||"").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?diaUTC(+m[3],+m[2],+m[1]):null;
+  }
+  function dataDe(m,i){  // m = resultado de uma busca com RX_DATA; i = posição do dia
+    var mes=+m[i+2];if(m[i+1])MESES.forEach(function(x,k){if(new RegExp("^"+x+"$","i").test(m[i+1]))mes=k+1});
+    return diaUTC(+m[i+3],mes,+m[i]);
+  }
+  function unidade(u){return /^d/i.test(u)?"dias":/^m/i.test(u)?"meses":"anos"}
+  function rotPrazo(p){return pl(p.n,{dias:"dia",meses:"mês",anos:"ano"}[p.un],p.un)}
+  function prazosDe(text){
+    if(contratoSocial(text))return null;
+    var P={renova:false,indet:false,inicio:null,fim:null,dur:null,ciclo:null,aviso:null,encerrar:null},ini={},fins={},assin=false,fidel=null;
+    // assuntos que têm "vigência", "prazo" ou data próprios e não são o prazo do contrato
+    var OUTRO=/pag(ar|amento)|parcela|reajust|mensalidade|entrega|\bobras?\b|garantia|seguro|ap[óo]lice|proposta|multa|sigilo|confiden|medi[çc]|certificad|rescis|rescindi|licen[çc]a sanit|alvar/i;
+    var rDur=new RegExp("(vig[êe]ncia|vigorar[áa]?|vigente|dura[çc][ãa]o|durar[áa]|(?:contrato|loca[çc][ãa]o|instrumento)[^;]{0,50}?(?:prazo|v[áa]lid[oa]|validade)|prazo (?:determinado|contratual|total|d[eoa] (?:contrato|loca[çc][ãa]o|presente)))([^;]{0,90}?)(?:^|[^\\d.,\\/])"+RX_NUM,"i");
+    segmentos(text).forEach(function(g){
+      var t=g.s.trim(),m;if(g.head&&!/\d/.test(t)||t.length<8)return;
+      // renovação automática
+      var ren=/renov|prorrog/i.test(t)&&!/(renov|prorrog)\S*\s+(peri[óo]dica\s+)?d[aeo]s?\s+(licen[çc]|alvar|certid|certific|seguro|ap[óo]lice|cadastro|registro|documento)/i.test(t);
+      var auto=ren&&/autom[áa]tic|t[áa]cit/i.test(t)||/(renov|prorrog)[^;]{0,120}(salvo|exceto|a n[ãa]o ser)/i.test(t)&&!/poder[áa]|mediante (acordo|termo|aditivo)/i.test(t);
+      var nega=/(n[ãa]o|sem|vedad[ao]|proibid[ao])\s+(haver[áa]\s+|ser[áa]\s+|se\s+|a\s+|qualquer\s+|admite\s+)*(renov|prorrog|(automatic|tacit)amente\s+(renov|prorrog))/i.test(t);
+      if(ren&&auto&&!nega){
+        P.renova=true;
+        if((m=t.match(new RegExp("(?:renov|prorrog)([^;]{0,90}?)(?:^|[^\\d])"+RX_NUM,"i")))&&!/salvo|exceto|aviso|anteced|contr[áa]rio/i.test(m[1])&&!m[4]&&!P.ciclo&&/per[íi]odo|\bpor\b|prazo|mais/i.test(m[1]))P.ciclo={n:+m[2],un:unidade(m[3])};
+        else if(/(renov|prorrog)[^;]{0,60}indeterminad/i.test(t))P.indet=true;
+      }
+      // aviso para NÃO renovar (aviso para encerrar no meio é outra coisa e não preenche o campo)
+      var naoQuer=/n[ãa]o\s+(\S+\s+){0,6}?(renov|prorrog)|desinteresse|n[ãa]o\s+(haja|houver|tenha|tiver)\s+(mais\s+)?interesse/i.test(t);
+      var a=t.match(new RegExp("anteced[^;\\d]{0,40}"+RX_NUM,"i"))||t.match(new RegExp(RX_NUM+"(?:\\s+corridos)?\\s+(?:de\\s+anteced|antes)","i"))||t.match(new RegExp("(?:aviso|notific|comunic|manifest)[^;\\d]{0,60}"+RX_NUM,"i"));
+      if(a){
+        var av={n:+a[1],un:unidade(a[2]),uteis:!!a[3],ref:g.ref};
+        if((auto&&!nega||naoQuer)&&!(/denunciar|rescindir|resilir/i.test(t)&&/ap[óo]s a (renov|prorrog)/i.test(t))){if(!P.aviso)P.aviso=av}
+        else if(!P.encerrar&&tipoPrazo(t)==="aviso para encerrar o contrato")P.encerrar=av;
+      }
+      // duração
+      if((m=t.match(rDur))&&!P.dur){
+        var antes=t.slice(0,m.index),meio=m[1]+m[2];
+        if(!m[5]&&!OUTRO.test(antes+meio)&&!/durante|no curso|ap[óo]s|findo|finda|t[ée]rmino|ao final|respons|comunic|notific|anteced|aviso|renov|prorrog|fidelidade|perman[êe]ncia|car[êe]ncia/i.test(antes+meio))P.dur={n:+m[3],un:unidade(m[4]),ref:g.ref};
+      }
+      if(!fidel&&(m=t.match(new RegExp("(?:fidelidade|perman[êe]ncia)[^;\\d]{0,40}"+RX_NUM,"i"))))fidel={n:+m[1],un:unidade(m[2]),ref:g.ref};
+      // datas: só em frase que fala do prazo do contrato
+      if(/vig[êe]ncia|vigorar|vigente|prazo|(contrato|loca[çc][ãa]o)[^;]{0,60}(in[íi]cio|inicia)/i.test(t)&&!OUTRO.test(t)){
+        if(/(contad|a partir|a contar|in[íi]cio|vig[êe]ncia|vigorar)[^;]{0,50}assinatura/i.test(t)&&!/ap[óo]s/i.test(t))assin=true;
+        if((m=t.match(new RegExp("(?:in[íi]cio|inicia\\S*|a partir|a contar|contad[oa]s?|vigorar[áa]?|vigente|vig[êe]ncia)([^;\\d]{0,30})"+RX_DATA,"i")))&&!/at[ée]|t[ée]rmino|fim|encerr|final/i.test(m[1])){var d=dataDe(m,2);if(d!==null)ini[d]=g.ref}
+        m=t.match(new RegExp("(?:t[ée]rmino|encerra\\S*|finda\\S*|termina\\S*|expira\\S*|at[ée])([^;\\d]{0,25})"+RX_DATA,"i"))||t.match(new RegExp("\\d{4}(\\s+a\\s+)(?:o dia\\s+)?"+RX_DATA,"i"));
+        if(m&&(d=dataDe(m,2))!==null)fins[d]=g.ref;
+      }
+    });
+    var k=Object.keys(ini),f=Object.keys(fins);
+    // contrato que conta da assinatura: vale a data escrita na linha de assinatura ("Cidade, 27 de novembro de 2026"), se houver uma só
+    if(!k.length&&assin){var ls={},r=new RegExp("^\\s*[A-ZÀ-Ý][^\\n,;:\\d]{1,50}(?:,\\s*[A-Za-zÀ-ÿ ]{2,20})?,\\s*(?:em\\s+)?"+RX_DATA+"\\s*\\.?\\s*$","i");
+      text.split("\n").forEach(function(l){var m=l.match(r),d=m&&dataDe(m,1);if(m&&d!==null)ls[d]=1});
+      var q=Object.keys(ls);if(q.length===1)P.inicio={t:+q[0],assinatura:true}}
+    if(k.length===1)P.inicio={t:+k[0],ref:ini[k[0]]};         // duas datas diferentes = dúvida: deixa em branco
+    if(f.length===1&&!(P.inicio&&+f[0]<=P.inicio.t))P.fim={t:+f[0],ref:fins[f[0]]};
+    if(!P.dur&&!P.fim&&P.renova&&fidel)P.dur=fidel;           // "fidelidade de 12 meses... renovado por igual período"
+    if(P.renova&&!P.ciclo&&!P.indet&&P.dur)P.ciclo={n:P.dur.n,un:P.dur.un};
+    return P.dur||P.fim||P.renova||P.aviso?P:null;
+  }
+  // faz a conta. Contrato de 12 meses que começa em 15/01/2027 vai até 14/01/2028; data-limite = fim menos N dias corridos.
+  // e = {modo,inicio,dur,fim,aviso,ciclo,k}: k é quantas renovações já aconteceram
+  function contaPrazo(e){
+    var fimDe=function(k){
+      var base=e.modo==="fim"?e.fim+DIA:e.inicio,n=e.modo==="fim"?0:e.dur.n,un=e.modo==="fim"?"dias":e.dur.un;
+      if(!k)return somaPrazo(base,n,un)-DIA;
+      // renovações em meses contam sempre a partir do dia original, para 31/01 não virar 28 para sempre
+      if(un!=="dias"&&e.ciclo.un!=="dias")return somaMeses(base,n*(un==="anos"?12:1)+k*e.ciclo.n*(e.ciclo.un==="anos"?12:1))-DIA;
+      return somaPrazo(somaPrazo(base,n,un),k*e.ciclo.n,e.ciclo.un)-DIA;
+    };
+    var fim=fimDe(e.k),comeco=e.k?fimDe(e.k-1)+DIA:(e.modo==="fim"?null:e.inicio),limite=fim-e.aviso*DIA;
+    return {fim:fim,limite:limite,cabe:comeco===null||limite>=comeco};
+  }
+  // ---------- Arquivo de calendário (.ics, RFC 5545) ----------
+  function icsTexto(v){return String(v).replace(/\r\n?|\n/g,"\n").replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g," ").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+  function icsDobra(l){  // no máximo 75 octetos por linha, sem partir letra acentuada
+    var out="",n=0;Array.from(l).forEach(function(ch){var b=new TextEncoder().encode(ch).length;if(n+b>75){out+="\r\n ";n=1}out+=ch;n+=b});return out;
+  }
+  // alarmes às 9h do dia (evento de dia inteiro começa à meia-noite); os que já passaram ficam de fora
+  function alarmesDe(limite){
+    var x=new Date(limite),agora=Date.now();
+    return [30,7,1].filter(function(n){return new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()-n,9).getTime()>agora});
+  }
+  function montaIcs(nome,limite){
+    var so=function(t){return dataISO(t).replace(/-/g,"")};
+    var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Clausa//Lembrete de prazo//PT-BR","CALSCALE:GREGORIAN","BEGIN:VEVENT",
+      "UID:"+uid()+"@clausa","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),
+      "DTSTART;VALUE=DATE:"+so(limite),"DTEND;VALUE=DATE:"+so(limite+DIA),"SUMMARY:"+icsTexto(nome),
+      "DESCRIPTION:"+icsTexto("Data calculada com o que foi preenchido no Clausa. Confira no contrato: a contagem pode mudar (dias úteis, forma do aviso)."),"TRANSP:TRANSPARENT"];
+    alarmesDe(limite).forEach(function(n){L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsTexto(nome),"TRIGGER:-P"+(n>1?(n-1)+"D":"")+"T15H","END:VALARM")});
+    L.push("END:VEVENT","END:VCALENDAR");
+    return L.map(icsDobra).join("\r\n")+"\r\n";
+  }
+  function montaPrazo(box,P){
+    var modo=P.fim?"fim":"dur",k=0;
+    var ond=function(x){return x.ref?"No contrato: "+x.ref+".":"Está no contrato."};
+    var dAviso=function(){
+      var a=P.aviso;
+      if(a&&a.uteis)return "O contrato fala em "+a.n+" dias úteis"+(a.ref?" ("+a.ref+")":"")+". O Clausa não converte dias úteis: conte no calendário, sem fins de semana e feriados, e escreva aqui quantos dias corridos dá.";
+      if(a&&a.un!=="dias")return "O contrato fala em "+rotPrazo(a)+(a.ref?" ("+a.ref+")":"")+". Escreva aqui em dias corridos.";
+      if(a)return ond(a);
+      if(P.encerrar)return "Não achei o prazo para não renovar. O contrato fala em "+rotPrazo(P.encerrar)+(P.encerrar.uteis?" úteis":"")+" de aviso para encerrar"+(P.encerrar.ref?" ("+P.encerrar.ref+")":"")+": veja se é o mesmo.";
+      return "Não achei no contrato. Se ele não pede aviso, escreva 0.";
+    };
+    var nomePadrao=P.renova||P.aviso?"Contrato: último dia para avisar que não quer renovar":"Contrato: fim da vigência";
+    var dur=P.dur||{n:"",un:"meses"},op=function(v){return '<option value="'+v+'"'+(dur.un===v?" selected":"")+'>'+v+'</option>'};
+    box.innerHTML='<div class="rt" id="pzt">Não perca o prazo</div>'+
+      '<p>'+(P.renova?"Este contrato pode renovar sozinho. Ponha no seu calendário o último dia para avisar que não quer.":"Ponha no seu calendário o último dia do prazo deste contrato.")+'</p>'+
+      '<button class="btn sm" id="pzabre" type="button" aria-expanded="false" aria-controls="pzform">Me avisar antes</button>'+
+      '<form id="pzform" novalidate hidden><div class="pzgrid">'+
+        '<div class="field" data-m="dur"><label for="pzini">Data de início do contrato</label><input id="pzini" type="date" aria-describedby="pzd1" value="'+(P.inicio?dataISO(P.inicio.t):"")+'"><div class="dica" id="pzd1">'+esc(!P.inicio?"Não achei uma data clara no contrato. Preencha você.":P.inicio.assinatura?"É a data de assinatura escrita no contrato. Confira.":ond(P.inicio))+'</div></div>'+
+        '<div class="field" data-m="dur"><label for="pzdur">Duração</label><div class="pzdupla"><input id="pzdur" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pzd2" value="'+dur.n+'"><select id="pzun" aria-label="Unidade da duração">'+op("meses")+op("anos")+op("dias")+'</select></div><div class="dica" id="pzd2">'+esc(P.dur?ond(P.dur):"Não achei no contrato. Ex.: 12 meses.")+'</div></div>'+
+        '<div class="field" data-m="fim"><label for="pzfim">Último dia do contrato</label><input id="pzfim" type="date" aria-describedby="pzd3" value="'+(P.fim?dataISO(P.fim.t):"")+'"><div class="dica" id="pzd3">'+esc(P.fim?ond(P.fim):"A data do fim que está no contrato.")+'</div></div>'+
+        '<div class="field larga"><button class="pzlink" id="pzmodo" type="button"></button></div>'+
+        '<div class="field"><label for="pzav">Antecedência do aviso (dias corridos)</label><input id="pzav" type="text" inputmode="numeric" maxlength="4" autocomplete="off" aria-describedby="pzd4" value="'+(P.aviso&&!P.aviso.uteis&&P.aviso.un==="dias"?P.aviso.n:"")+'"><div class="dica" id="pzd4">'+esc(dAviso())+'</div></div>'+
+        '<div class="field larga"><label for="pznome">Nome do lembrete</label><input id="pznome" type="text" maxlength="120" autocomplete="off" aria-describedby="pzd5" value="'+esc(nomePadrao)+'"><div class="dica" id="pzd5">Aparece no calendário. Evite pôr nome de cliente.</div></div>'+
+      '</div><div class="pzres vazio" id="pzres" role="status"></div>'+
+      '<div class="pzacoes"><button class="btn" id="pzgera" type="submit">Pôr no calendário</button><button class="btn ghost" id="pzbaixa" type="button" hidden>Baixar o arquivo</button></div>'+
+      '<div class="dica" style="font-size:12.5px;color:var(--gray);margin-top:10px;line-height:1.5">O arquivo é criado neste aparelho e nada vai para a internet. Abra o arquivo e salve o evento. Quem avisa é o seu calendário: depois de salvar, confira se os alarmes apareceram, porque alguns calendários usam os alertas próprios.</div></form>';
+    var abre=byId("pzabre"),form=byId("pzform"),res=byId("pzres");
+    var arquivo=function(txt){try{return new File([txt],"lembrete-contrato.ics",{type:"text/calendar"})}catch(e){return null}};
+    var podeCompartilhar=function(){try{var f=arquivo("x");return !!(f&&matchMedia("(pointer:coarse)").matches&&navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+    var mostraModo=function(){
+      $("[data-m]",form).forEach(function(x){x.hidden=x.dataset.m!==modo});
+      byId("pzmodo").textContent=modo==="dur"?"Prefiro informar o último dia do contrato":"Prefiro informar o início e a duração";
+    };
+    // lê os campos: devolve {erro,campo,vazio} ou os valores prontos para a conta
+    var le=function(){
+      var data=function(id,nome){var i=byId(id),v=i.value;if(!v)return i.validity&&i.validity.badInput?{erro:"Essa data não existe. Confira "+nome+".",campo:id}:{erro:"Preencha "+nome+".",campo:id,vazio:true};
+        var t=lerData(v);return t===null?{erro:"Data inválida. Confira "+nome+".",campo:id}:{t:t}};
+      var num=function(id,min,max,falta,ruim){var v=byId(id).value.trim();if(!v)return {erro:falta,campo:id,vazio:true};if(!/^\d+$/.test(v)||+v<min||+v>max)return {erro:ruim,campo:id};return {n:+v}};
+      var o={modo:modo,k:k,ciclo:P.ciclo},x;
+      if(modo==="fim"){x=data("pzfim","o último dia do contrato");if(x.erro)return x;o.fim=x.t}
+      else{
+        x=data("pzini","a data de início do contrato");if(x.erro)return x;o.inicio=x.t;
+        var un=byId("pzun").value,mx=un==="anos"?99:un==="meses"?1188:9999;
+        x=num("pzdur",1,mx,"Preencha a duração do contrato.","A duração precisa ser um número inteiro, de 1 a "+mx+" "+un+".");if(x.erro)return x;o.dur={n:x.n,un:un};
+        if(P.renova&&!P.indet&&(!P.ciclo||P.dur&&P.ciclo.n===P.dur.n&&P.ciclo.un===P.dur.un))o.ciclo=o.dur;  // renova por igual período: acompanha a duração corrigida
+      }
+      x=num("pzav",0,9999,"Preencha com quantos dias de antecedência é preciso avisar. Se o contrato não pede aviso, escreva 0.","A antecedência precisa ser um número inteiro de dias.");if(x.erro)return x;o.aviso=x.n;
+      var c=contaPrazo(o);if(!c.cabe)return {erro:"O aviso ("+pl(o.aviso,"dia","dias")+") é maior que a duração do contrato. Confira os dois números.",campo:"pzav"};
+      o.fim_=c.fim;o.limite=c.limite;
+      o.nome=byId("pznome").value.trim();if(!o.nome)return {erro:"Dê um nome para o lembrete.",campo:"pznome",vazio:true};
+      return o;
+    };
+    var marca=function(id){$("input",form).forEach(function(i){if(i.id===id)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")})};
+    // devolve os dados se dá para criar o lembrete; "cobra" mostra o erro em destaque e leva ao campo
+    var atualiza=function(cobra){
+      var o=le(),h="",hoje=hojeUTC();res.className="pzres";
+      if(o.erro){
+        res.className="pzres "+(o.vazio&&!cobra?"vazio":"erro");res.textContent=o.erro;marca(o.vazio&&!cobra?"":o.campo);
+        if(cobra)byId(o.campo).focus();return null}
+      marca("");
+      var B=function(t){return "<b>"+dataBR(t)+"</b>"},passou=o.limite<hoje;
+      if(passou){
+        res.className="pzres erro";
+        h="<p>O último dia "+(o.aviso?"para avisar":"do contrato")+" já passou: era "+B(o.limite)+".</p>";
+        if(P.renova&&o.ciclo)h+="<p>"+(o.fim_>=hoje?"O contrato vai até "+B(o.fim_)+". Se ninguém avisou, ele pode renovar por mais "+rotPrazo(o.ciclo)+".":"Se ninguém avisou, o contrato pode ter renovado por mais "+rotPrazo(o.ciclo)+".")+' Confira no contrato.</p><button class="btn ghost sm" id="pzprox" type="button">Calcular o próximo ciclo</button>';
+        else h+="<p>Não dá para criar lembrete em data que já passou. Confira as datas acima."+(P.indet?" O contrato pode ter seguido por prazo indeterminado: veja nele como encerrar.":"")+"</p>";
+      }else{
+        if(k)h+="<p>Contando que o contrato renovou "+pl(k,"vez","vezes")+", por "+rotPrazo(o.ciclo)+(k>1?" cada vez":"")+":</p>";
+        h+="<p>O contrato vai até "+B(o.fim_)+". "+(P.renova||P.aviso?"Para não renovar, avise até "+B(o.limite)+".":o.aviso?"O último dia para avisar é "+B(o.limite)+".":"")+(o.limite===hoje?" <b>É hoje.</b>":"")+"</p>";
+        var al=alarmesDe(o.limite);
+        h+='<p class="obs">'+(al.length?"Alarmes às 9h: "+al.map(function(n){return dataBR(o.limite-n*DIA)}).join(", ")+".":"Está em cima da hora: o evento vai sem alarme antes. Avise logo.")+"</p>"+
+          '<p class="obs">Confira no contrato: a contagem pode mudar (dias úteis, forma do aviso).</p>';
+      }
+      res.innerHTML=h;
+      var px=byId("pzprox");if(px)px.onclick=function(){
+        for(var i=0;i<1200;i++){o.k=++k;if(contaPrazo(o).limite>=hoje)break}
+        atualiza(true);if(byId("pzgera"))byId("pzgera").focus()};
+      if(passou&&cobra&&px)px.focus();
+      return passou?null:o;
+    };
+    var baixa=function(txt){
+      var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));a.download="lembrete-contrato.ics";
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+      if(!byId("pzfeito")){var f=el("p","","Arquivo criado: lembrete-contrato.ics. Abra o arquivo para salvar no seu calendário.");f.id="pzfeito";f.style.color="var(--ok)";res.appendChild(f)}
+    };
+    abre.onclick=function(){
+      form.hidden=!form.hidden;abre.setAttribute("aria-expanded",form.hidden?"false":"true");abre.textContent=form.hidden?"Me avisar antes":"Fechar";abre.classList.toggle("ghost",!form.hidden);
+      if(!form.hidden){byId("pzbaixa").hidden=!podeCompartilhar();atualiza();box.scrollIntoView({block:"start"});
+        // no computador já deixa no primeiro campo vazio; no celular não abre o teclado sozinho
+        if(matchMedia("(pointer:fine)").matches){var v=$("input",form).filter(function(i){return i.offsetParent&&!i.value})[0];if(v)v.focus({preventScroll:true})}}
+    };
+    byId("pzmodo").onclick=function(){modo=modo==="dur"?"fim":"dur";k=0;mostraModo();atualiza();byId(modo==="dur"?"pzini":"pzfim").focus()};
+    var mudou=function(e){if(e.target.id!=="pznome")k=0;atualiza()};
+    form.addEventListener("input",mudou);
+    form.addEventListener("submit",function(e){
+      e.preventDefault();var o=atualiza(true);if(!o)return;
+      var txt=montaIcs(o.nome,o.limite),f=arquivo(txt);
+      if(!podeCompartilhar()){baixa(txt);return}
+      navigator.share({files:[f]}).catch(function(er){if(!er||er.name!=="AbortError")baixa(txt)});  // fechou a janela de compartilhar: não insiste
+    });
+    byId("pzbaixa").onclick=function(){var o=atualiza(true);if(o)baixa(montaIcs(o.nome,o.limite))};
+    mostraModo();
+  }
   // ---------- Regras do advogado: palavras simples viram padrão de busca ----------
   // sem acento importa ("clausula" acha "cláusula"); "*" no fim aceita variações ("influenci*")
   function termoRe(t){
@@ -1021,8 +1249,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var head='<div class="ava ai">'+aiScales()+'</div>';
     // sem nenhuma regra disparada, mas com checklist (LGPD, prestação de serviço): mostra o resultado mesmo assim,
     // porque o que falta no contrato é justamente o mais importante nesse caso
-    var temLista=resumoDe(found,c.text).listas.length>0;
-    if(!found.length&&!temLista){
+    var temLista=resumoDe(found,c.text).listas.length>0,PZ=prazosDe(c.text);
+    if(!found.length&&!temLista&&!PZ){
       var ativas=rules.filter(function(r){return r.on}).length;
       var msg=(ativas===0)
         ? "As regras de revisão não estão carregadas. Abra “Regras & modelos” e clique em “Restaurar regras padrão”, depois envie o contrato novamente."
@@ -1036,6 +1264,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var rest='<div class="aireveal" id="rest"><div class="sumbar"><div class="stat alto"><b>'+cnt.alto+'</b><span>Risco alto</span></div><div class="stat medio"><b>'+cnt.medio+'</b><span>Atenção</span></div><div class="stat ok"><b>'+cnt.ok+'</b><span>Sem alerta</span></div><div class="stat apr"><b id="aprn">0</b><span>Aprovadas</span></div></div>';
     var RS=resumoDe(found,c.text);
     rest+='<div class="resumo"><div class="rt">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<div class="rl"><span class="ri">'+l.ic+'</span><div><b>'+esc(l.t)+'</b><p>'+esc(l.d)+'</p></div></div>'}).join("")+'</div>';
+    if(PZ)rest+='<section class="pz" id="pz" aria-labelledby="pzt"></section>';
     RS.listas.forEach(function(L){rest+='<details class="lgpd"><summary>'+esc(L.titulo)+'<b>'+L.c.ok+' de '+L.c.itens.length+' itens encontrados ▾</b></summary>'+
       L.c.itens.map(function(x){return '<div class="li"><span class="st '+(x.ok?"s":"n")+'">'+(x.ok?"✓":"✕")+'</span><div><b style="font-weight:600">'+esc(x.nome)+'</b>'+(x.ok&&x.ref?'<div class="fref">'+esc(x.ref)+'</div>':'')+'<p>'+(x.ok?"":"Não encontrado. ")+esc(x.porque)+(x.art?' ('+esc(x.art)+')':'')+'</p></div></div>'}).join("")+'</details>'});
     found.forEach(function(f,i){
@@ -1063,10 +1292,10 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     byId("rep").onclick=function(){copyReport(c,found)};
     var dlb=byId("dl");if(dlb)dlb.onclick=function(){relatorioPdf(c,found)};
     var dlw=byId("dlw");if(dlw)dlw.onclick=function(){relatorioWord(c,found,dlw)};
-    updateApr(c,found);
-    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo o que pode estar faltando:",typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}byId("scroll").scrollTop=byId("scroll").scrollHeight});
+    updateApr(c,found);if(PZ)montaPrazo(byId("pz"),PZ);
+    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo "+(temLista?"o que pode estar faltando:":"o prazo do contrato:"),typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}byId("scroll").scrollTop=byId("scroll").scrollHeight});
     if(c.exemplo){var r=byId("rest");if(r){var bx=el("div","exfaixa");
-      bx.innerHTML='<div><b>Esse foi um contrato de exemplo.</b><br>Agora teste com um contrato seu: grátis até 31/01, sem cadastro.</div><button class="btn" id="exmeu">Testar com o meu</button>';
+      bx.innerHTML='<div><b>Esse foi um contrato de exemplo.</b><br>Agora teste com um contrato seu: é grátis, sem cadastro.</div><button class="btn" id="exmeu">Testar com o meu</button>';
       r.appendChild(bx);byId("exmeu").onclick=function(){newConvo();setTimeout(function(){byId("input").focus()},50)}}}
   }
   function typeWords(elm,text,typeIt,done){
