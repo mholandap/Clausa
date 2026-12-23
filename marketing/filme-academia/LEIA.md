@@ -25,3 +25,5 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 Pedido do Pedro: fala mais devagar (velocidade 1,06 → 0,94) e o Rocky Balboa. Cena do filme tem direito autoral, então entrou a estátua da Filadélfia (foto "Estatua Rocky", Wikimedia Commons, CC BY 3.0; crédito obrigatório na legenda), recortada e animada em camadas: comemora em janeiro, cai no sofá em março, levanta no final.
 
 v5: a fala final "Começa tudo de novo" é um áudio gravado depois pelo Pedro, com timbre e volume igualados ao resto em `montagem/som3.py`.
+
+v6: o Pedro achou a fala final da v5 "embutida" (seca, colada no microfone). Lição: áudio gravado depois precisa entrar na mesma sala do vídeo; `montagem/sala_voz.py` mede eco, timbre e chiado do vídeo e aplica na fala nova. Não basta igualar volume e equalização.

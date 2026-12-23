@@ -43,7 +43,7 @@ poe(I[12]/60+.02,ferro(700,.35,1.4),-22);poe((I[13]+30)/60,corte(),-25);F_((I[13
 for i in range(3):poe(I[14]/60+.05+.07*i,ferro(1500+210*i,.4,1.3),-23,.3*(i-1))
 c=I[15]+20;F_((c+3,340,-20,0),(c+10,420,-22,-.4),(c+18,480,-22,.4))
 poe(I[17]/60,passa(.7,250,2200),-24);F_((I[17]+4,380,-21,-.4),(I[17]+11,430,-21,.4),(I[18]+6,380,-20,.4),(I[18]+22,440,-21,.4))
-poe(FALA/60,passa(1.2,200,1900),-27);poe(FALA/60+.5,pop(300),-15);F_(*((FALA+60*x,f,-20,p) for x,f,p in((.75,360,-.4),(.9,410,.4),(1.0,330,.4),(1.1,470,-.4))))
+poe(FALA/60,passa(1.2,200,1900),-30);poe(FALA/60+.5,pop(300),-21);F_(*((FALA+60*x,f,-24,p) for x,f,p in((.75,360,-.4),(.9,410,.4),(1.0,330,.4),(1.1,470,-.4))))
 M=M[:int(T*SR)];w=wave.open('sfx3.wav','w');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(M,-1,1)*32767).astype('<i2').tobytes())
 import os
 V=np.zeros(int(T*SR))
@@ -51,15 +51,12 @@ for k,(n,a,b,_,_) in enumerate(P):
     ss,tt=a-.02,b-a+.05
     y=np.frombuffer(sp.run(['ffmpeg','-nostdin','-v','error','-ss',f'{ss:.3f}','-t',f'{tt:.3f}','-i',n+'.wav','-af',f'atempo={VEL}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,'<i2').astype(float)/32768
     y=y[:int(D[k]/60*SR)+1400].copy();e=700;y[:e]*=np.linspace(0,1,e);y[-e:]*=np.linspace(1,0,e);i=max(0,int(I[k]/60*SR)-int(.02/VEL*SR));y=y[:len(V)-i];V[i:i+len(y)]+=y
-# fala final (áudio do WhatsApp do Pedro): timbre e volume iguais aos do resto
-y=np.frombuffer(sp.run(['ffmpeg','-nostdin','-v','error','-ss','0.93','-t','1.12','-i','../audio/a.wav','-af',f'afftdn=nr=10:nf=-45,atempo={VEL}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,'<i2').astype(float)/32768
-ref=V[int(I[12]/60*SR):int(FALA/60*SR)]
-def esp(x):
-    q=4096;fr=np.array([np.abs(np.fft.rfft(x[i:i+q]*np.hanning(q)))**2 for i in range(0,len(x)-q,q//2)]);e=fr.sum(1);return fr[e>np.quantile(e,.45)].mean(0)
-fq=np.fft.rfftfreq(4096,1/SR);bd=np.geomspace(90,7500,16);lv=lambda S:np.array([10*np.log10(S[(fq>=b/1.25)&(fq<=b*1.25)].mean()+1e-12) for b in bd])
-g=lv(esp(ref))-lv(esp(y));med=g.mean();g=np.clip(np.convolve(np.pad(g-med,1,'edge'),[.25,.5,.25],'valid'),-7,7);print('EQ',g.round(1),'ganho',round(med,1))
-Y=np.fft.rfft(y);f=np.fft.rfftfreq(len(y),1/SR);y=np.fft.irfft(Y*10**(np.interp(np.log(np.maximum(f,1)),np.log(bd),g)/20),len(y))
-vz=lambda x:np.sqrt(np.mean(np.sort(x**2)[int(len(x)*.5):]));y*=vz(ref)/vz(y);e=900;y[:e]*=np.linspace(0,1,e);y[-e:]*=np.linspace(1,0,e);i=int((FALA/60+.16)*SR);V[i:i+len(y)]+=y
+# fala final (áudio do WhatsApp do Pedro): colocada na mesma sala do vídeo (eco, timbre e ruído de fundo medidos)
+import sala_voz as SV
+y=np.frombuffer(sp.run(['ffmpeg','-nostdin','-v','error','-ss','0.93','-t','1.12','-i','../audio/a.wav','-af',f'atempo={VEL}','-f','s16le','-ac','1','-ar',str(SR),'-'],capture_output=True).stdout,'<i2').astype(float)/32768
+e=900;y[:e]*=np.linspace(0,1,e);y[-e:]*=np.linspace(1,0,e);ref=V[int(I[12]/60*SR):int(FALA/60*SR)];ref=ref[np.abs(ref)>0] if 0 else ref
+y,_=SV.ambiente(y,ref,float(os.environ.get('ECO','.65')));f_=np.fft.rfftfreq(len(y),1/SR);y=np.fft.irfft(np.fft.rfft(y)*10**(4.5/(1+(2600/np.maximum(f_,1))**4)/20),len(y));i=int((FALA/60+.16)*SR);y=y[:len(V)-i];V[i:i+len(y)]+=y
+i=int(FALA/60*SR)-600;nz=SV.ruido(ref,len(V)-i);nz[:1200]*=np.linspace(0,1,1200);V[i:]+=nz;k=int(.18*SR);V[-k:]*=np.linspace(1,0,k)
 w=wave.open('voz_2.wav','w');w.setnchannels(1);w.setsampwidth(2);w.setframerate(SR);w.writeframes((np.clip(V,-1,1)*32767).astype('<i2').tobytes())
 sp.run(['ffmpeg','-nostdin','-v','error','-y','-i','voz_2.wav','-af','highpass=f=70,afftdn=nr=8:nf=-42:tn=1,equalizer=f=180:t=q:w=1:g=1.5,equalizer=f=420:t=q:w=1.2:g=-2,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=140:makeup=2,loudnorm=I=-14.6:TP=-2:LRA=7,aresample=48000','voz_2b.wav'],check=True)
 sp.run(['ffmpeg','-nostdin','-v','error','-y','-i','voz_2b.wav','-i','sfx3.wav','-filter_complex','[0]pan=stereo|c0=c0|c1=c0,asplit[v][k];[1][k]sidechaincompress=threshold=0.06:ratio=2:attack=5:release=160[s];[v][s]amix=inputs=2:normalize=0,volume=-1.8dB,alimiter=limit=0.82:level=0[o]','-map','[o]','mix3.wav'],check=True)
