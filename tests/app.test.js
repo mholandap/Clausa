@@ -122,6 +122,20 @@ test('contrato social: aviso no resumo, fiança só como restrição e renúncia
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
+test('regras v15: proibir cancelamento avisa com o CDC; multa do aluguel cita a Lei do Inquilinato',async()=>{
+  const p=await pagina();
+  await analisa(p,['CLÁUSULA 1. Contratado por telefone. Não há cancelamento após a assinatura.',
+    'CLÁUSULA 2. O LOCATÁRIO pagará 3 aluguéis de multa, seja qual for o tempo restante.'].join('\n'));
+  let nomes=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  assert.ok(nomes.includes('Cancelamento proibido'));assert.ok(nomes.includes('Multa e cláusula penal'));
+  const t=await p.textContent('body');assert.match(t,/art\. 49 \(7 dias/);assert.match(t,/Lei 8\.245\/1991, art\. 4º/);
+  await analisa(p,['CLÁUSULA 1. O cancelamento poderá ser pedido a qualquer momento, sem multa.',
+    'CLÁUSULA 2. O CLIENTE poderá cancelar o plano com aviso de 30 dias.',
+    'CLÁUSULA 3. O VENDEDOR providenciará a baixa e o cancelamento da hipoteca.',
+    'CLÁUSULA 4. Fica eleito o foro da comarca de Manaus.'].join('\n'));
+  nomes=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  assert.ok(!nomes.includes('Cancelamento proibido'));
+});
 test('revisão de falsos positivos (v14): a palavra aparece, mas o sentido é outro',async()=>{
   const p=await pagina();
   await analisa(p,['CLÁUSULA 1. A LOCATÁRIA poderá devolver o imóvel após 12 meses sem qualquer multa.',
