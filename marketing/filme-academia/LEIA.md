@@ -20,3 +20,6 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 **Versão 2 (`tl2.py`, `monta2.py`, `som2.py`, `junta2.sh`):** a versão 1 (Pedro recortado dentro do quarto) foi reprovada: parecia falsa, ele grande demais, ritmo parado, texto e som ruins. Na 2, o Pedro aparece na gravação real, sem recorte, e o quarto se monta em tela cheia com a voz dele por cima.
 
 **Versão 3 (`monta3.py`, `som3.py`, `junta3.sh`, `objetos/`):** formato da referência que o Pedro mandou em 22/12: ele na câmera, título grande atrás da cabeça, objetos 3D flutuando sobre o que ele fala, tela dividida e páginas claras. Objetos em Blender (`obj.py`); `site.py` faz as cenas da página inicial. Tênis 3D: Shopify, CC BY 4.0 (dar crédito na legenda).
+
+## v4 (22/12, à noite)
+Pedido do Pedro: fala mais devagar (velocidade 1,06 → 0,94) e o Rocky Balboa. Cena do filme tem direito autoral, então entrou a estátua da Filadélfia (foto "Estatua Rocky", Wikimedia Commons, CC BY 3.0; crédito obrigatório na legenda), recortada e animada em camadas: comemora em janeiro, cai no sofá em março, levanta no final.

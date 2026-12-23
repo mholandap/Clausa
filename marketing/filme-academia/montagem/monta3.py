@@ -107,17 +107,32 @@ def rotulo(v,t_,y,t,tam=150,cor=(16,28,52)):   # palavra grande na página
     if k not in T_:
         m=Image.new('L',(W,tam*2));ImageDraw.Draw(m).text((W/2,tam),t_,font=FN(tam),fill=255,anchor='mm');T_[k]=np.asarray(m).astype('f4')/255
     e=mola(t,14,.8);sobre(v,np.zeros((tam*2,W,3),'f4')+np.array(cor,'f4')/255,T_[k]*min(1,t/.08),0,y-tam+40*(1-e))
+# ---- Rocky: foto livre da estátua, em camadas (fundo e figura andam em ritmos diferentes)
+RK={}
+def rocky(f,f0,f1):
+    if not RK:
+        z=np.load('../rocky/r.npz');gr=lambda x:np.clip((x.astype('f4')/255),0,1);RK.update(s=gr(z['s']),a=z['a'].astype('f4'),b=gr(z['b']))
+    t=(f-f0)/60;u=t/((f1-f0)/60);e=1-np.exp(-5.5*t);k=.70+.10*e+.05*u;zb=.80+.05*u;tr=6*np.exp(-9*t)*np.sin(75*t)
+    M=np.float32([[zb,0,540-960*zb+22*(1-u)],[0,zb,-60-70*u+tr*.5]]);b=cv2.warpAffine(RK['b'],M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    S=np.float32([[k,0,540-1066*k-16*(1-u)],[0,k,560-430*k+330*(1-e)-40*u+tr]]);g=cv2.warpAffine(RK['s'],S,(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REPLICATE);al=cv2.warpAffine(RK['a'],S,(W,H),flags=cv2.INTER_LINEAR)[...,None]
+    b=b**1.35*np.array([1.05,.90,.74],'f4')*.88;lz=np.exp(-(((xx-540)/560)**2+((yy-560)/620)**2))[...,None];b=b*(.62+.5*lz)
+    g=np.clip(g*1.12,0,1)**1.06*np.array([1.16,.99,.82],'f4');v=b*(1-al)+g*al;v=v*LAT;return np.clip(v+(v-.45)*.14*(1-np.abs(2*v-1)),0,1).astype('f4')
 # ---- cenas
 def junta(v0,v,a):k=np.clip((cv2.GaussianBlur(a,(0,0),1.2)-.3)/.62,0,1)[...,None];return v*(1-k)+v0*k
 s=lambda f,a:(f-a)/60
 def cena(f):
+    if I[2]<=f<I[3]:return rocky(f,I[2],I[3])
     if f<I[3]:                      # janeiro
         v,a=pessoa(f);v0=v.copy();v=poe_titulo(v,a,('Antes de assinar','Academia','procura 3 palavras'),1 if f<I[1]*0+1 else 1);c1=I[1]+16
         objeto(v,'jan',900,770,320,1 if f<c1 else 1,f,0,vidro=0,sai=s(f,c1));objeto(v,'halter',160,775,340,s(f,c1),f,1);objeto(v,'kettle',915,790,300,s(f,c1+16),f,2.1);objeto(v,'bola',930,1090,210,s(f,I[2]+8),f,3.3);objeto(v,'cartao',150,1080,270,s(f,I[2]+20),f,.7);return junta(v0,v,a)
     if f<I[6]:                      # março
         v=pagina(f);a=I[3];c=I[4]+6
-        objeto(v,'sofa',540,560,800,s(f,c),f,0,som=.28);objeto(v,'mar',540 if f<c else 540-330*min(1,mola(s(f,c),10,.8)),560 if f<c else 560-260*min(1,mola(s(f,c),10,.8)),500 if f<c else 500-230*min(1,mola(s(f,c),10,.8)),s(f,a)+.10,f,1);objeto(v,'halter',850,300,270,s(f,c+14),f,2,cai=0 if f<I[5]+8 else 0,sai=s(f,I[5]+14))
-        if f>=I[5]+14:u=s(f,I[5]+14);objeto(v,'halter',850+80*u,300+2600*u*u,270,1,f,2,gira=-260*u)
+        objeto(v,'sofa',540,560,800,s(f,c),f,0,som=.28);objeto(v,'mar',540 if f<c else 540-330*min(1,mola(s(f,c),10,.8)),560 if f<c else 560-260*min(1,mola(s(f,c),10,.8)),500 if f<c else 500-230*min(1,mola(s(f,c),10,.8)),s(f,a)+.10,f,1);
+        d=s(f,I[5]+8);w=0 if d<0 else min(1,(d/.55)**2.2);w=w-(.05*np.sin((d-.55)*22)*np.exp(-(d-.55)*7) if d>.55 else 0)
+        rk=lambda:objeto(v,'rocky',560-15*w,372+163*w,460+150*w,s(f,c+14),f,2,gira=-84*w,som=.30)
+        if w<.45:   # atrás do sofá: redesenha o sofá por cima
+            rk();objeto(v,'sofa',540,560,800,s(f,c),f,0,som=0)
+        else:rk()
         cartaz(v,f);return v
     if f<I[7]:                      # dezembro
         v=pagina(f);a=I[6];c=q(6,2.86);u=s(f,c)
@@ -146,8 +161,9 @@ def cena(f):
         v=pagina(f);u=s(f,I[17]);objeto(v,'ciclo',540,545,560,u+.06,f,0,gira=-150*u);objeto(v,'dez',185,560,270,u-.05,f,1);objeto(v,'jan',895,560,270,u-.18,f,2);cartaz(v,f);return v
     if f<FALA:
         v,a=pessoa(f);v0=v.copy();objeto(v,'dez',885,770,320,s(f,I[18]+6),f,0);objeto(v,'cartao',925,1100,290,s(f,I[18]+22),f,1.5);return junta(v0,v,a)
-    v=pagina(f);u=s(f,FALA);objeto(v,'ciclo',540,820,900,u+.06,f,0,gira=-210*s_(u/1.5));objeto(v,'dez',540,820,400,1,f,1,sai=u-.45);objeto(v,'jan',540,820,430,u-.5,f,1);objeto(v,'halter',215,400,300,u-.75,f,2);objeto(v,'cartao',870,400,300,u-.9,f,3);objeto(v,'kettle',880,1220,260,u-1.0,f,1);objeto(v,'tenis',205,1230,320,u-1.1,f,4);return v# ---- legenda: 1 a 3 palavras, no tempo da fala
+    v=pagina(f);u=s(f,FALA);objeto(v,'ciclo',540,820,900,u+.06,f,0,gira=-210*s_(u/1.5));objeto(v,'dez',540,820,400,1,f,1,sai=u-.45);objeto(v,'jan',540,820,430,u-.5,f,1);objeto(v,'halter',215,400,300,u-.75,f,2);objeto(v,'cartao',870,400,300,u-.9,f,3);objeto(v,'rocky',870,1190,470,u-1.0,f,1,gira=-80*(1-min(1.06,mola(u-1.0,9,.6))));objeto(v,'tenis',205,1230,320,u-1.1,f,4);return v# ---- legenda: 1 a 3 palavras, no tempo da fala
 G=[(0,'Em janeiro'),(1.0,'você tá'),(1.32,'entrando'),(1.6,'na academia'),(2.0,'prometendo'),(2.8,'tudo'),(3.2,'em março'),(3.8,'já parou'),(4.2,'de ir'),(4.8,'já acabou'),(5.1,'tudo'),(5.4,'Aí chega'),(5.7,'dezembro'),(6.2,'você ainda'),(6.9,'tá pagando'),(7.7,'Acontece que'),(8.3,'lá no contrato'),(8.8,'tava escrito'),(9.35,'só que você'),(9.9,'já assinou'),(10.3,'tudo'),(10.5,'com o tênis'),(10.9,'no pé'),(11.2,'O problema'),(11.8,'foi que'),(12.25,'você não viu'),(12.9,'Antes de'),(13.2,'assinar'),(13.5,'o contrato'),(13.8,'vai procurar'),(14.2,'três palavras'),(14.76,'Fidelidade'),(15.3,'significa'),(15.8,'quantos meses'),(16.4,'você vai'),(16.65,'ficar preso'),(17.2,'Multa'),(17.8,'quanto custa'),(18.6,'pra você sair'),(19.1,'antes do prazo'),(19.85,'E a renovação'),(20.6,'Se você'),(20.95,'não avisar...'),(FALA/60+.25,'começa tudo'),(FALA/60+.9,'de novo')]
+G=[(g*1.06/VEL if g<FALA/60*VEL/1.06 else g,x) for g,x in G[:-2]]+G[-2:]   # tempos medidos na velocidade 1,06
 def leg(v,f):
     i=max(j for j,g in enumerate(G) if g[0]*60<=f+.01);t0,tx=G[i];t=f/60-t0;k=('l',tx)
     if FALA<=f<FALA+15:return
