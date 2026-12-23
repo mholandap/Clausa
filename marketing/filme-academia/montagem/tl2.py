@@ -1,4 +1,4 @@
-VEL=1.06;FPS=60
+VEL=.94;FPS=60
 # (bruto, entra, sai, imagem, zoom)
 P=[('0430',9.10,10.22,'jan',0),('0430',10.60,11.95,'jan',0),('0430',12.82,13.78,'eu',1.06),
 ('0430',14.18,14.80,'mar',0),('0430',15.12,16.10,'mar',0),('0430',16.28,16.95,'mar',0),
@@ -6,7 +6,7 @@ P=[('0430',9.10,10.22,'jan',0),('0430',10.60,11.95,'jan',0),('0430',12.82,13.78,
 ('0432',3.64,4.62,'eu',1.0),('0432',5.66,6.72,'eu',1.22),
 ('0432',7.56,8.30,'fidelidade',0),('0432',8.38,10.22,'fidelidade',0),('0432',10.74,11.28,'multa',0),('0432',11.44,12.28,'multa',0),('0432',12.40,13.82,'multa',0),
 ('0432',14.22,15.04,'renovacao',0),('0432',15.20,16.66,'eu',1.12)]
-D=[round((b-a)/VEL*FPS) for _,a,b,_,_ in P];I=[sum(D[:k]) for k in range(len(D))];FALA=sum(D);CAUDA=108;N=FALA+CAUDA
+D=[round((b-a)/VEL*FPS) for _,a,b,_,_ in P];I=[sum(D[:k]) for k in range(len(D))];FALA=sum(D);CAUDA=126;N=FALA+CAUDA
 def q(k,t):return I[k]+round((t-P[k][1])/VEL*FPS)
 PL=[]   # planos: imagem, início, fim
 for k,p in enumerate(P):

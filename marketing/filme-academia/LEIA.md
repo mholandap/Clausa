@@ -20,3 +20,14 @@ Segunda rodada ("bem mais realista"): sol pela persiana, marcas de uso nos mater
 **Versão 2 (`tl2.py`, `monta2.py`, `som2.py`, `junta2.sh`):** a versão 1 (Pedro recortado dentro do quarto) foi reprovada: parecia falsa, ele grande demais, ritmo parado, texto e som ruins. Na 2, o Pedro aparece na gravação real, sem recorte, e o quarto se monta em tela cheia com a voz dele por cima.
 
 **Versão 3 (`monta3.py`, `som3.py`, `junta3.sh`, `objetos/`):** formato da referência que o Pedro mandou em 22/12: ele na câmera, título grande atrás da cabeça, objetos 3D flutuando sobre o que ele fala, tela dividida e páginas claras. Objetos em Blender (`obj.py`); `site.py` faz as cenas da página inicial. Tênis 3D: Shopify, CC BY 4.0 (dar crédito na legenda).
+
+## v4 (22/12, à noite)
+Pedido do Pedro: fala mais devagar (velocidade 1,06 → 0,94) e o Rocky Balboa. Cena do filme tem direito autoral, então entrou a estátua da Filadélfia (foto "Estatua Rocky", Wikimedia Commons, CC BY 3.0; crédito obrigatório na legenda), recortada e animada em camadas: comemora em janeiro, cai no sofá em março, levanta no final.
+
+v5: a fala final "Começa tudo de novo" é um áudio gravado depois pelo Pedro, com timbre e volume igualados ao resto em `montagem/som3.py`.
+
+v6: o Pedro achou a fala final da v5 "embutida" (seca, colada no microfone). Lição: áudio gravado depois precisa entrar na mesma sala do vídeo; `montagem/sala_voz.py` mede eco, timbre e chiado do vídeo e aplica na fala nova. Não basta igualar volume e equalização.
+
+v7: eco artificial também não agradou. O Pedro regravou a fala final em vídeo (mesma camisa) e entrou imagem e som reais: `fala_final` em `monta3.py` troca o fundo pela cortina e iguala a cor. Lição: para fala que falta, pedir vídeo de novo, não áudio de WhatsApp.
+
+**Final: v4.** O Pedro preferiu o fim sem fala (só o texto "começa tudo de novo" e os efeitos). O código da v7 está no histórico do git.
