@@ -1,23 +1,23 @@
-# Vai assinar? #2: Aluguel (~27 s)
+# Vai assinar? #2: Aluguel (~28 s)
 
-Situação: proposta, esperando o ok do Pedro. Lei conferida no Planalto em 23/12/2026 (Lei 8.245/91).
+Situação: proposta com humor (ideia do Pedro, 23/12: Seu Madruga e Seu Barriga, um cobrando o outro). Falta o ok dele e a gravação. Lei conferida no Planalto em 23/12/2026 (Lei 8.245/91).
 
 | Fala | O que aparece |
 |---|---|
-| Você achou o apê perfeito e assinou no mesmo dia. | Título "Aluguel" atrás da cabeça, chave e prédio 3D |
-| Seis meses depois, precisou sair. | Calendário virando, caixas de mudança |
-| Aí chega a conta: multa cheia, pintura, e um furo na parede que já tava lá. | Contas empilhando no celular (exemplo fictício); parede com o furo |
-| E você não tem uma foto. | Rosto dele; galeria vazia |
-| Antes de assinar o aluguel, procura três palavras. | "3 palavras" atrás da cabeça |
-| Garantia: só pode uma. Fiador e caução juntos, a lei proíbe. | Dois cadeados, um cai |
+| O Seu Madruga devia catorze meses de aluguel. E continuava na vila. | Título "14 meses" atrás da cabeça; barril e cobranças caindo |
+| Você não é o Seu Madruga. | Corte seco no rosto, tudo some |
+| No teu contrato, o Seu Barriga cobra. Cobra multa, pintura, e um furo na parede que já tava lá. | Porta batendo, maleta abre e as contas saem (exemplo fictício) |
+| Então, antes de assinar, procura três palavras. | "3 palavras" atrás da cabeça |
 | Multa: tem que diminuir com o tempo que você já cumpriu. | Pilha de moedas encolhendo |
-| E a vistoria: pede por escrito, com foto, no dia que você entrar. | Sherlock Holmes com a lupa examina o furo |
-| Senão, você paga o furo do inquilino antigo. | Sherlock aponta para ele; volta para a chave do começo |
+| Vistoria: pede por escrito, com foto, no dia que você entrar. | Lupa no furo da parede |
+| E caução em dinheiro: no máximo três aluguéis. Saiu sem dever nada? Ela volta pra você, com o rendimento. | Moedas voltando para a mão dele |
+| Aí quem bate na porta é você: "Seu Barriga, cadê o meu dinheiro?" | A mesma porta, agora do outro lado; emenda no começo |
 
 ## Fontes
-- Garantia: art. 37, parágrafo único: "É vedada, sob pena de nulidade, mais de uma das modalidades de garantia num mesmo contrato de locação."
-- Multa: art. 4º: multa pactuada "proporcional ao período de cumprimento do contrato".
-- Vistoria: art. 22, V: o locador fornece descrição minuciosa do estado do imóvel, se o locatário pedir; art. 23, III: devolver no estado em que recebeu, salvo o desgaste do uso normal. A foto é dica prática, não exigência da lei.
+- Multa: art. 4º, "proporcional ao período de cumprimento do contrato".
+- Vistoria: art. 22, V: descrição minuciosa do estado do imóvel, se o locatário pedir. A foto é dica prática, não exigência da lei.
+- Caução: art. 38, § 2º: em dinheiro, até três meses de aluguel, em poupança, com o rendimento para o locatário no levantamento.
+- Na legenda: falta de pagamento desfaz a locação (art. 9º, III). A piada não é conselho para atrasar.
 
-## Convidado
-Sherlock Holmes: usar ilustração de Sidney Paget (domínio público), não ator de filme ou série.
+## Personagens
+Só citar os nomes na fala. Nada de cena, foto, voz ou música do seriado, nem boneco parecido: as imagens têm dono. A piada é contada com objetos nossos (barril, porta, maleta, cobranças).
