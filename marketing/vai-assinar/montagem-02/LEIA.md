@@ -6,3 +6,4 @@
 - Estátua: escultura nossa, estilizada, sem o rosto dos atores.
 - Fora do repositório: gravações, foto do seriado e os efeitos do pack do Matheus (licença pessoal).
 - Cuidado: vídeo de iPhone pode vir deitado; conferir a rotação antes de recortar.
+- Não cortar fala do Pedro sem avisar: em 23/12 um trecho saiu por ritmo e ele pediu de volta.

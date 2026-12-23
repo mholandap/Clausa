@@ -2,7 +2,7 @@ import os,sys;AQ=os.path.dirname(os.path.abspath(__file__));ar=sys.argv[:];sys.a
 import monta3 as M;from monta3 import *
 os.chdir(AQ);sys.path.insert(0,AQ);import tl;from tl import *
 TV=os.environ.get('TV','tv');PL_=np.load(AQ+'/../bruto-academia/cortina.npy').astype('f4')
-qs=lambda t:int(round(t*60))+(SEG if t>=5.21 else 0)      # segundo da montagem -> quadro
+qs=lambda t:int(round(t*60))+(SEG if t>=5.21 else 0)+(SEG2 if t>=11.61 else 0)      # segundo da montagem -> quadro
 VD={};AL={};EL=[cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k)) for k in(23,11)]
 def bruto(k,t):
     n,a,_=P[k];i=int(round((a-S0[n])*60+t*VEL))
@@ -91,7 +91,7 @@ def cena(f):
     if f<I[4]:v=pagina(f);objeto(v,'balde',540,500,900,s(f,I[3])+.06,f,0);poe_papel(v,'Pintura',190,480,230,8,s(f,qs(7.8)));cart(v,f);return v
     if f<I[5]:v=pagina(f);objeto(v,'chave',400,480,760,s(f,I[4])+.06,f,0);poe_papel(v,'Moradia',810,430,280,-7,s(f,qs(9.0)));cart(v,f);return v
     if f<I[6]:                       # o furo
-        v=pagina(f);u=s(f,I[5]);objeto(v,'furo',540,740,1130*(1+.05*u),u+.10,f,0,som=.4);w=s(f,qs(10.4));objeto(v,'lupa',900-300*s_(w/.8),1330-330*s_(w/.8),620,w,f,1,gira=-14,som=.4);return v
+        v=pagina(f);u=s(f,I[5]);objeto(v,'furo',540,740,1130*(1+.022*u),u+.10,f,0,som=.4);w=s(f,qs(10.4));objeto(v,'lupa',900-300*s_(w/.8),1330-330*s_(w/.8),620,w,f,1,gira=-14,som=.4);objeto(v,'caixa',215,1240,400,s(f,I[5]+115),f,2);objeto(v,'chave',880,285,360,s(f,I[5]+154),f,1);return v
     if f<I[7]:                       # três palavras
         v,a=ped(f);v0=v.copy();c=qs(13.10)
         if f>=c:v=poe_titulo(v,a,('procura','3 palavras',''),s(f,c),y=150)
@@ -123,8 +123,8 @@ def cena(f):
         v=pagina(f);objeto(v,TV,540,505,1010,s(f,TVF[0])+.12,f,0,som=.3);cart(v,f);return v
     if f<TVF[0]:return ped(f)[0]
     v,a=ped(f,z=1.10);return poe_titulo(v,a,('','você','',330),s(f,TVF[1]),y=140)
-G=[(0,'O Seu Madruga'),(.74,'devia'),(1.02,'14 meses'),(1.84,'de aluguel'),(2.38,'e continuava'),(3.2,'morando'),(3.5,'na vila'),(I[1]/60,'Você não é'),(4.82,'o Seu Madruga'),(I[2]/60,'No teu contrato'),(6.24,'o Seu Barriga'),(6.74,'vai cobrar'),(I[3]/60,'Vai cobrar'),(7.84,'pintura'),(I[4]/60,'vai cobrar'),(9.02,'moradia'),(I[5]/60,'vai cobrar'),(10.14,'até um furo'),(10.66,'na parede'),(11.14,'que já tava lá'),(I[6]/60,'Então'),(11.86,'antes de assinar'),(12.42,'faz o seguinte'),(13.16,'procura'),(13.62,'três palavras'),(I[7]/60,'Multa'),(14.92,'tem que diminuir'),(15.48,'com o tempo'),(15.82,'que você'),(16.16,'já cumpriu'),(I[8]/60,'Vistoria'),(17.4,'você vai pedir'),(17.86,'por escrito'),(18.62,'com foto'),(19.22,'no dia que'),(19.56,'você entrar'),(I[10]/60,'E caução'),(20.86,'em dinheiro'),(21.66,'no máximo'),(21.96,'três aluguéis'),(I[12]/60,'Você saiu'),(23.26,'sem dever nada'),(I[13]/60,'vai voltar'),(24.42,'pra você'),(24.94,'e com'),(25.4,'rendimento'),(I[14]/60,'E aí, meu filho'),(26.7,'quem vai passar'),(27.2,'a cobrar'),(27.44,'o Seu Barriga'),(TVF[1]/60,'é você')]
-G=[(t+(SEG/60 if t>=5.21 and t not in [i/60 for i in I]+[TVF[1]/60] else 0),x) for t,x in G]
+G=[(0,'O Seu Madruga'),(.74,'devia'),(1.02,'14 meses'),(1.84,'de aluguel'),(2.38,'e continuava'),(3.2,'morando'),(3.5,'na vila'),(I[1]/60,'Você não é'),(4.82,'o Seu Madruga'),(I[2]/60,'No teu contrato'),(6.24,'o Seu Barriga'),(6.74,'vai cobrar'),(I[3]/60,'Vai cobrar'),(7.84,'pintura'),(I[4]/60,'vai cobrar'),(9.02,'moradia'),(I[5]/60,'vai cobrar'),(10.14,'até um furo'),(10.66,'na parede'),(11.14,'que já estava lá'),(I[6]/60,'Então'),(11.86,'antes de assinar'),(12.42,'faz o seguinte'),(13.16,'procura'),(13.62,'três palavras'),(I[7]/60,'Multa'),(14.92,'tem que diminuir'),(15.48,'com o tempo'),(15.82,'que você'),(16.16,'já cumpriu'),(I[8]/60,'Vistoria'),(17.4,'você vai pedir'),(17.86,'por escrito'),(18.62,'com foto'),(19.22,'no dia que'),(19.56,'você entrar'),(I[10]/60,'E caução'),(20.86,'em dinheiro'),(21.66,'no máximo'),(21.96,'três aluguéis'),(I[12]/60,'Você saiu'),(23.26,'sem dever nada'),(I[13]/60,'vai voltar'),(24.42,'pra você'),(24.94,'e com'),(25.4,'rendimento'),(I[14]/60,'E aí, meu filho'),(26.7,'quem vai passar'),(27.2,'a cobrar'),(27.44,'o Seu Barriga'),(TVF[1]/60,'é você')]
+IX=[i/60 for i in I]+[TVF[1]/60];G=[(t if t in IX else t+(SEG/60 if t>=5.21 else 0)+(SEG2/60 if t>=11.61 else 0),x) for t,x in G];G=sorted(G+[(I[5]/60+1.95,'antes de você'),(I[5]/60+2.72,'habitar'),(I[5]/60+3.02,'a residência')])
 def leg(v,f):
     i=max(j for j,g in enumerate(G) if g[0]*60<=f+.01);t0,tx=G[i];t=f/60-t0;k=('l',tx)
     if k not in T_:

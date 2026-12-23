@@ -1,4 +1,4 @@
-# Vai assinar? #2: Aluguel (29,5 s)
+# Vai assinar? #2: Aluguel (31,2 s)
 
 Situação: gravado em 23/12/2026 e montado (receita em `montagem-02/`). Lei conferida no Planalto em 23/12/2026 (Lei 8.245/91).
 
@@ -7,7 +7,7 @@ Situação: gravado em 23/12/2026 e montado (receita em `montagem-02/`). Lei con
 | O Seu Madruga devia 14 meses de aluguel e continuava morando na vila. | Capa "Aluguel"; TV antiga com a foto; "14 meses"; prédio |
 | Você não é o Seu Madruga. | A tela se aproxima do rosto e entra a batida de surpresa |
 | No teu contrato, o Seu Barriga vai cobrar. | Estátua de bronze em tela cheia, cobranças saindo |
-| Ele vai cobrar pintura, moradia, até um furo na parede que já estava lá. | Balde de tinta, chave, parede com furo e lupa (exemplo fictício) |
+| Ele vai cobrar pintura, moradia, até um furo na parede que já estava lá antes de você habitar a residência. | Balde de tinta, chave, parede com furo e lupa (exemplo fictício) |
 | Então, antes de assinar, faz o seguinte: procura três palavras. | "3 palavras" atrás da cabeça |
 | Multa: tem que diminuir com o tempo que você já cumpriu. | Moedas diminuindo; art. 4º |
 | Vistoria: pede por escrito, com foto, no dia que você entrar. | Laudo e foto do furo |
