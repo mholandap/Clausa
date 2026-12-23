@@ -12,6 +12,15 @@ Responda sempre em português do Brasil, simples. Roteiro, legenda e texto na te
 - Referências: olhe a pasta do Drive "0 - Referências" (`1Z3R6faQYulOxUd5hLZnkYVdgJV9ORtot`) e os vídeos passados em `marketing/hyperframes/`. Siga a referência à risca.
 - Se o material bruto for fraco (tudo na mão, tremido, sem fala), diga isso ANTES de gastar horas, e sugira regravar com o celular apoiado.
 
+## 1a. FORMATO PADRÃO desde 23/12: "Vai assinar?" (o Pedro: "vamos seguir esse formato")
+Reel "Academia" (22/12, à noite): quase 100 curtidas e 3.100 visualizações na primeira noite, segundo ele. Código em `marketing/filme-academia/montagem/` (tl2.py = tempos, monta3.py = imagem, som3.py = som, junta3.sh = render) e objetos prontos em `marketing/filme-academia/objetos/png3d/` (webp transparente, 25 quadros de giro; converter para png em `~/b3d/obj/`).
+- **História:** situação que todo mundo viveu, contada em 3 tempos, piada visual, virada ("tava escrito, você que não viu"), 3 palavras para procurar no contrato, final que emenda no começo. ~27 s.
+- **Imagem:** Pedro na câmera com a parede escurecida; título grande em degradê ATRÁS da cabeça; objetos 3D flutuando sobre o que ele fala, nunca na frente do rosto; tela dividida (objeto em cima, ele num cartão arredondado embaixo); páginas claras e uma escura; contrato com marca-texto; cartão real do app. Troca a cada 1 ou 2 s, só corte simples, 60 quadros.
+- **Convidado famoso:** um personagem que vira piada e VOLTA (Rocky comemora, cai no sofá, levanta). Só foto livre (Wikimedia, CC BY ou domínio público, com crédito na legenda); cena de filme não.
+- **Legenda:** 1 a 3 palavras, Inter Display Bold, no tempo da fala. **Fala:** velocidade 0,94 (1,06 ele achou rápido).
+- **Reprovado:** recortar o Pedro dentro de cenário 3D; áudio de WhatsApp colado (mesmo com eco); fala regravada em outra sala. Fala que faltar vira texto na tela. Gravar tudo de uma vez, incluindo o final.
+- Roteiros da série em `marketing/vai-assinar/`.
+
 ## 1b. Formato "painéis" (aprovado em 20/12: "ficou bem melhor")
 Padrão para Reel com o Pedro falando e uma história em etapas. Modelo pronto: `marketing/hyperframes/reel-critica-2/` (index.html + tempo.js + render.js + sfx.py).
 - Metade de baixo: o Pedro (recorte 1080×900 do take vertical). Metade de cima: um fundo marinho contínuo com 4 painéis numerados ("01 …" em dourado + título em marfim), ligados por linhas douradas que brilham.
