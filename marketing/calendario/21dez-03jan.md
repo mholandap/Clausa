@@ -34,7 +34,7 @@
 | Data | Formato | Post | Trabalho |
 |---|---|---|---|
 | Seg 21/12 10h | Reel (rosto) | "Seu contrato de serviço provavelmente não tem isso" | Salvar + testar |
-| Qua 23/12 10h | Carrossel | "5 cláusulas para conferir antes de assinar em 2027" | Salvar |
+| Qua 23/12 18h | Carrossel | "5 cláusulas para conferir antes de assinar em 2027" | Salvar |
 | Sáb 26/12 10h | Reel | "30 dias construindo o Clausa" (v6, a terminar no PC) | Seguir |
 | Seg 28/12 10h | Reel (rosto) | "O Clausa não usa IA. De propósito." | Comentar |
 | Qua 30/12 10h | Carrossel | "Buffet, fotógrafo, reforma: o que falta no contrato" | Salvar + compartilhar |
