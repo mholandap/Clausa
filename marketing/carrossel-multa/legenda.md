@@ -1,4 +1,4 @@
-# Carrossel "A sua multa pode ser ilegal" (qua 23/12, 18h, aprovado pelo Pedro em 23/12)
+# Carrossel "A sua multa pode ser ilegal" (qua 23/12, 10h, aprovado pelo Pedro em 23/12)
 
 Slides: `slide-1.jpg` a `slide-7.jpg` (1080×1350), no visual do Reel "Vai assinar?". `python3 gera.py` monta o `carrossel.html`, `node exporta.js` gera as imagens.
 Textos de lei conferidos no Planalto em 17/12/2026. O app aponta as 5 cláusulas (regras v15, teste em `tests/app.test.js`).
