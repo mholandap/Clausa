@@ -48,14 +48,39 @@ LAT=(1-.30*s_((yy-1350)/500))[...,None];ZO={9:1.10,11:1.08,2:1.05,18:1.07}
 def pessoa(f,desce=96):
     k=max(i for i in range(len(P)) if I[i]<=f);t=f-I[k]
     if k not in M2.EU:M2.EU.clear();M2.EU[k]=M2.Eu(k)
-    r=M2.EU[k].q(t).astype('f4')/255;a=np.clip(alfa(k,t),0,1)
+    r=M2.EU[k].q(t).astype('f4')/255;a=np.clip(alfa(k,t),0,1);return luz(r,a,ZO.get(k,1.0)*(1+.00025*t),desce)
+def luz(r,a,z,desce):
     # luz de estúdio: o fundo escurece por uma máscara MUITO macia (sem contorno)
     m=cv2.resize(cv2.GaussianBlur(cv2.resize(a,(270,480),interpolation=cv2.INTER_AREA),(0,0),11),(W,H));a2=np.clip((cv2.GaussianBlur(a,(0,0),1.6)-.38)/.56,0,1)[...,None]
     l=r**2.2;Y=(l@np.array([.21,.72,.07],'f4'))[...,None];p=np.maximum(0,Y+(l-Y)*.93)*np.array([1.03,.96,.86],'f4')*.86;q4=lambda z:cv2.resize(z,(270,480),interpolation=cv2.INTER_AREA);nn=q4(np.clip((cv2.erode(a,np.ones((11,11)))-.97)/.03,0,1))[...,None];nu=cv2.GaussianBlur(q4(p)*nn,(0,0),3);de=cv2.GaussianBlur(nn,(0,0),3).reshape(480,270,1);dn=cv2.resize(nu/np.maximum(de,1e-3),(W,H));bo=(1-np.clip((cv2.GaussianBlur(cv2.erode(a,np.ones((9,9))),(0,0),2)-.3)/.6,0,1))[...,None]*cv2.resize(np.clip(de[...,0]*8,0,1),(W,H))[...,None];p=p*(1-bo)+np.minimum(p,dn*1.05)*bo;lz=np.exp(-(((xx-540)/620)**2+((yy-520)/640)**2))[...,None];Yb=cv2.resize(cv2.GaussianBlur(cv2.resize(Y[...,0]*(1-a),(270,480),interpolation=cv2.INTER_AREA),(0,0),7)/np.maximum(cv2.GaussianBlur(cv2.resize(1-a,(270,480),interpolation=cv2.INTER_AREA),(0,0),7),.02),(W,H))[...,None];pr=np.clip(m*3,0,1)[...,None];Y=Y*(1-pr)+np.minimum(Y,Yb)*pr;bg=Y**.95*np.array([.62,.40,.235],'f4')*(.12+.42*lz)
     l=(bg*(1-a2)+p*a2)*LAT;v=np.clip(l,0,1)**(1/2.2);v=np.clip(v+(v-.45)*.10*(1-np.abs(2*v-1)),0,1).astype('f4')
-    z=ZO.get(k,1.0)*(1+.00025*t)
     if desce is None:return v,a
     Mx=np.array([[z,0,540*(1-z)],[0,z,desce+700*(1-z)]],'f4');return cv2.warpAffine(v,Mx,(W,H),borderMode=cv2.BORDER_REFLECT),cv2.warpAffine(a,Mx,(W,H),borderMode=cv2.BORDER_CONSTANT)
+# ---- fala final, gravada depois (outra sala): mesma cortina atrás e mesma cor do resto
+FI={};VIRA=72
+def fala_final(t):
+    if not FI:
+        k=len(P)-1;M2.EU.clear();r0=M2.Eu(k).q(4).astype('f4')/255;a0=np.clip(alfa(k,4),0,1);m=(cv2.dilate(a0,np.ones((41,41)))<.02).astype('f4')[...,None];pl=r0*m;w=m.copy()
+        for sx,sy in((3,60),(8,240),(60,500)):
+            q=lambda x:cv2.resize(x,(270,480),interpolation=cv2.INTER_AREA).reshape(480,270,-1);b=lambda x:cv2.GaussianBlur(x,(0,0),sigmaX=sx/4,sigmaY=sy/4).reshape(480,270,-1);d=b(q(m));g=cv2.resize(b(q(r0*m))/np.maximum(d,1e-5),(W,H));kk=np.clip(cv2.resize(d,(W,H))*30,0,1)[...,None];pl+=g*kk*(1-w);w=w+(1-w)*kk
+        FI['pl']=pl.astype('f4');c=cv2.VideoCapture('seg/40.mp4');FI['v']=[]
+        while True:
+            ok,im=c.read()
+            if not ok:break
+            FI['v'].append(im[...,::-1].copy())
+        FI['a']=np.load('seg/40.npz')['a'];ps=[]
+        for a in FI['a'][:38]:
+            l=np.where((a>128).sum(1)>60)[0][0];li=a[l+60:l+200]>128;ps.append((np.mean(np.where(li)[1])*1.5,l*1.5))
+        ps=np.array(ps);u=np.arange(len(ps));FI['p']=[np.polyfit(u,ps[:,i],4) for i in(0,1)]
+        lab=lambda x:cv2.cvtColor(x.astype('f4'),cv2.COLOR_RGB2LAB)
+        def est(x,al,y0,y1):z=lab(x)[y0:y1][al[y0:y1]>.98];z=z[z[:,1]<34];return z.mean(0),z.std(0)
+        A=cv2.resize(FI['a'][5].astype('f4')/255,(W,H));FI['c']=(est(FI['v'][10].astype('f4')/255,A,345,1010),est(r0,a0,520,1330))
+    i=min(len(FI['v'])-1,int(t*VEL+2.5));v=FI['v'][i].astype('f4')/255;j=min(i/2,37);j0=int(j);w=j-j0;a=FI['a'][j0]*(1-w)+FI['a'][min(j0+1,43)]*w;a=cv2.resize(a.astype('f4')/255,(W,H),interpolation=cv2.INTER_CUBIC)
+    a=np.clip((a-.22)/.70,0,1);(m1,s1),(m2,s2)=FI['c'];L=cv2.cvtColor(v,cv2.COLOR_RGB2LAB)
+    q=cv2.GaussianBlur(L[685:910,690:775],(0,0),1.2);d=((q[...,0]<27)&(q[...,2]>7.5));d=cv2.morphologyEx(d.astype('u1'),cv2.MORPH_OPEN,np.ones((9,3),'u1'));d=(np.cumsum(d,1)>0).astype('f4')   # moldura da porta atrás da orelha
+    m=np.zeros((H,W),'f4');m[685:910,690:775]=d;m[685:910,775:]=1;a=a*(1-np.clip(cv2.GaussianBlur(cv2.dilate(m,np.ones((3,5))),(0,0),1.3),0,1));L[...,0]-=9*np.exp(-(L[...,0]/17)**2)*np.clip(L[...,0]/9,0,1);L=(L-m1)*np.clip(s2/s1,.8,1.25)+m2;v=np.clip(cv2.cvtColor(L.astype('f4'),cv2.COLOR_LAB2RGB),0,1)
+    z=1.13;px,py=np.polyval(FI['p'][0],j),np.polyval(FI['p'][1],j);X=np.float32([[z,0,545-px*z],[0,z,520-py*z]]);v=cv2.warpAffine(v,X,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE);a=np.clip(cv2.warpAffine(a,X,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),0,1)
+    k=a[...,None];return luz((FI['pl']*(1-k)+np.clip(v,0,1)*k).astype('f4'),a,1.0+.00025*t,None)
 # ---- título grande com degradê, atrás da cabeça
 T_={}
 def titulo(peq,gr,sub,tam=250):
@@ -76,8 +101,9 @@ def pagina(f,esc=False):
     x,y=540+300*np.sin(f/75),620+260*np.cos(f/62);g=np.exp(-(((xx-x)/430)**2+((yy-y)/430)**2))[...,None]
     if esc:return (np.array([.043,.078,.137],'f4')*(1-.25*yy/H)[...,None]+g*np.array([.055,.065,.085],'f4')).astype('f4')
     return (np.array([.965,.95,.92],'f4')*(1-.05*(yy/H))[...,None]*(1-g*.55)+np.array([.965,.875,.70],'f4')*g*.55).astype('f4')
-def cartaz(v,f,topo=900):   # Pedro num cartão arredondado embaixo
-    r,_=pessoa(f,None);k=max(i for i in range(len(P)) if I[i]<=f);w=940;z=w/W;y0=430;c=cv2.resize(r[y0:y0+int((H-topo)/z)+2],(w,int(((H-topo)/z+2)*z)),interpolation=cv2.INTER_AREA);h=c.shape[0]
+def cartaz(v,f,topo=900,r=None):   # Pedro num cartão arredondado embaixo
+    if r is None:r,_=pessoa(f,None)
+    w=940;z=w/W;y0=430;c=cv2.resize(r[y0:y0+int((H-topo)/z)+2],(w,int(((H-topo)/z+2)*z)),interpolation=cv2.INTER_AREA);h=c.shape[0]
     if 'mc' not in T_:
         m=Image.new('L',(w*2,h*2));ImageDraw.Draw(m).rounded_rectangle([0,0,w*2,h*2+200],110,fill=255);T_['mc']=np.asarray(m.resize((w,h),1)).astype('f4')/255
         s=np.zeros((H//4,W//4),'f4');s[(topo+10)//4:,70//4:1010//4]=1;T_['ms']=cv2.resize(cv2.GaussianBlur(s,(0,0),9),(W,H))*.35
@@ -161,15 +187,19 @@ def cena(f):
         v=pagina(f);u=s(f,I[17]);objeto(v,'ciclo',540,545,560,u+.06,f,0,gira=-150*u);objeto(v,'dez',185,560,270,u-.05,f,1);objeto(v,'jan',895,560,270,u-.18,f,2);cartaz(v,f);return v
     if f<FALA:
         v,a=pessoa(f);v0=v.copy();objeto(v,'dez',885,770,320,s(f,I[18]+6),f,0);objeto(v,'cartao',925,1100,290,s(f,I[18]+22),f,1.5);return junta(v0,v,a)
-    v=pagina(f);u=s(f,FALA);objeto(v,'ciclo',540,820,900,u+.06,f,0,gira=-210*s_(u/1.5));objeto(v,'dez',540,820,400,1,f,1,sai=u-.45);objeto(v,'jan',540,820,430,u-.5,f,1);objeto(v,'halter',215,400,300,u-.75,f,2);objeto(v,'cartao',870,400,300,u-.9,f,3);objeto(v,'rocky',870,1190,470,u-1.0,f,1,gira=-80*(1-min(1.06,mola(u-1.0,9,.6))));objeto(v,'tenis',205,1230,320,u-1.1,f,4);return v# ---- legenda: 1 a 3 palavras, no tempo da fala
-G=[(0,'Em janeiro'),(1.0,'você tá'),(1.32,'entrando'),(1.6,'na academia'),(2.0,'prometendo'),(2.8,'tudo'),(3.2,'em março'),(3.8,'já parou'),(4.2,'de ir'),(4.8,'já acabou'),(5.1,'tudo'),(5.4,'Aí chega'),(5.7,'dezembro'),(6.2,'você ainda'),(6.9,'tá pagando'),(7.7,'Acontece que'),(8.3,'lá no contrato'),(8.8,'tava escrito'),(9.35,'só que você'),(9.9,'já assinou'),(10.3,'tudo'),(10.5,'com o tênis'),(10.9,'no pé'),(11.2,'O problema'),(11.8,'foi que'),(12.25,'você não viu'),(12.9,'Antes de'),(13.2,'assinar'),(13.5,'o contrato'),(13.8,'vai procurar'),(14.2,'três palavras'),(14.76,'Fidelidade'),(15.3,'significa'),(15.8,'quantos meses'),(16.4,'você vai'),(16.65,'ficar preso'),(17.2,'Multa'),(17.8,'quanto custa'),(18.6,'pra você sair'),(19.1,'antes do prazo'),(19.85,'E a renovação'),(20.6,'Se você'),(20.95,'não avisar...'),(FALA/60+.22,'começa tudo'),(FALA/60+.84,'de novo')]
+    v=pagina(f);u=s(f,FALA)
+    if f<FALA+VIRA:                 # ele fala o final, com o ciclo girando em cima
+        objeto(v,'ciclo',540,545,600,u+.06,f,0,gira=-190*s_(u/1.2));objeto(v,'dez',540,545,270,1,f,1,sai=u-.42);objeto(v,'jan',540,545,290,u-.47,f,1);objeto(v,'halter',175,420,270,u-.62,f,2);objeto(v,'cartao',905,420,270,u-.78,f,3);cartaz(v,f,r=fala_final(f-FALA)[0]);return v
+    u=s(f,FALA+VIRA);objeto(v,'ciclo',540,820,900,u+.10,f,0,gira=-190-40*u);objeto(v,'jan',540,820,430,u+.2,f,1);objeto(v,'halter',215,400,300,u+.05,f,2);objeto(v,'cartao',870,400,300,u+.0,f,3);objeto(v,'tenis',205,1230,320,u-.06,f,4);objeto(v,'rocky',870,1190,470,u-.02,f,1,gira=-80*(1-min(1.06,mola(u-.02,9,.6))));return v
+# ---- legenda: 1 a 3 palavras, no tempo da fala
+G=[(0,'Em janeiro'),(1.0,'você tá'),(1.32,'entrando'),(1.6,'na academia'),(2.0,'prometendo'),(2.8,'tudo'),(3.2,'em março'),(3.8,'já parou'),(4.2,'de ir'),(4.8,'já acabou'),(5.1,'tudo'),(5.4,'Aí chega'),(5.7,'dezembro'),(6.2,'você ainda'),(6.9,'tá pagando'),(7.7,'Acontece que'),(8.3,'lá no contrato'),(8.8,'tava escrito'),(9.35,'só que você'),(9.9,'já assinou'),(10.3,'tudo'),(10.5,'com o tênis'),(10.9,'no pé'),(11.2,'O problema'),(11.8,'foi que'),(12.25,'você não viu'),(12.9,'Antes de'),(13.2,'assinar'),(13.5,'o contrato'),(13.8,'vai procurar'),(14.2,'três palavras'),(14.76,'Fidelidade'),(15.3,'significa'),(15.8,'quantos meses'),(16.4,'você vai'),(16.65,'ficar preso'),(17.2,'Multa'),(17.8,'quanto custa'),(18.6,'pra você sair'),(19.1,'antes do prazo'),(19.85,'E a renovação'),(20.6,'Se você'),(20.95,'não avisar...'),(FALA/60+.10,'começa tudo'),(FALA/60+.86,'de novo')]
 G=[(g*1.06/VEL if g<FALA/60*VEL/1.06 else g,x) for g,x in G[:-2]]+G[-2:]   # tempos medidos na velocidade 1,06
 def leg(v,f):
     i=max(j for j,g in enumerate(G) if g[0]*60<=f+.01);t0,tx=G[i];t=f/60-t0;k=('l',tx)
-    if FALA<=f<FALA+13:return
+    if FALA<=f<FALA+6:return
     if k not in T_:
         F=FN(76);m=Image.new('L',(W,190));d=ImageDraw.Draw(m);d.text((W/2,95),tx,font=F,fill=255,anchor='mm');w=d.textlength(tx,font=F);p=Image.new('L',(W,190));ImageDraw.Draw(p).rounded_rectangle([W/2-w/2-30,36,W/2+w/2+30,156],26,fill=255);T_[k]=(np.asarray(m).astype('f4')/255,np.asarray(p).astype('f4')/255)
-    a,p=T_[k];pg=I[3]<=f<I[7] or I[12]<=f<I[18] or f>=FALA;papel=I[7]<=f<I[8];sp_=I[3]<=f<I[6] or I[12]<=f<I[14] or I[17]<=f<I[18];y=(900 if sp_ else 1445)-95;e=1-np.exp(-20*t);o=min(1,.4+t/.05);y=y+int(16*(1-e))
+    a,p=T_[k];pg=I[3]<=f<I[7] or I[12]<=f<I[18] or f>=FALA;papel=I[7]<=f<I[8];sp_=I[3]<=f<I[6] or I[12]<=f<I[14] or I[17]<=f<I[18] or FALA<=f<FALA+VIRA;y=(900 if sp_ else 1445)-95;e=1-np.exp(-20*t);o=min(1,.4+t/.05);y=y+int(16*(1-e))
     if pg or papel:
         R=v[y:y+190];g=cv2.GaussianBlur(R,(0,0),16)*.35+np.array([.045,.08,.15],'f4')*.65;A=(p*.86*o)[...,None];v[y:y+190]=R*(1-A)+g*A
     else:sobre(v,np.zeros((190,W,3),'f4'),np.clip(cv2.GaussianBlur(a,(0,0),13)*1.1,0,.6)*o,0,y+5)
