@@ -29,3 +29,5 @@ v5: a fala final "Começa tudo de novo" é um áudio gravado depois pelo Pedro, 
 v6: o Pedro achou a fala final da v5 "embutida" (seca, colada no microfone). Lição: áudio gravado depois precisa entrar na mesma sala do vídeo; `montagem/sala_voz.py` mede eco, timbre e chiado do vídeo e aplica na fala nova. Não basta igualar volume e equalização.
 
 v7: eco artificial também não agradou. O Pedro regravou a fala final em vídeo (mesma camisa) e entrou imagem e som reais: `fala_final` em `monta3.py` troca o fundo pela cortina e iguala a cor. Lição: para fala que falta, pedir vídeo de novo, não áudio de WhatsApp.
+
+**Final: v4.** O Pedro preferiu o fim sem fala (só o texto "começa tudo de novo" e os efeitos). O código da v7 está no histórico do git.
