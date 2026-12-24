@@ -1,6 +1,6 @@
 # Calendário de conteúdo: 21/12 a 03/01
 
-**Aprovado em lote pelo Pedro em 17/12:** o que está aqui pode ser produzido e publicado sem novo "pode publicar". Mudanças: o carrossel de 23/12 virou "A multa do seu contrato pode ser ilegal" (já agendado); o Reel "30 dias" foi postado pelo Pedro em 17/12, então o sábado 26/12 ficou livre (o Pedro decide se usa).
+**Aprovado em lote pelo Pedro em 17/12:** o que está aqui pode ser produzido e publicado sem novo "pode publicar". Mudanças: o carrossel de 23/12 virou "A multa do seu contrato pode ser ilegal" (já agendado); o Reel "30 dias" foi postado pelo Pedro em 17/12, e o sábado 26/12 ficou com o "Vai assinar? #3: Carro usado".
 
 ## A estratégia em 5 linhas
 1. **O problema dos números (17/11 a 17/12):** cerca de 50 mil visualizações renderam só 47 seguidores novos (+81 ganhos, −34 perdidos), e quase ninguém salvou nada.
@@ -35,7 +35,6 @@
 |---|---|---|---|
 | Seg 21/12 10h | Reel (rosto) | "Seu contrato de serviço provavelmente não tem isso" | Salvar + testar |
 | Qua 23/12 10h | Carrossel | "5 cláusulas para conferir antes de assinar em 2027" | Salvar |
-| Sáb 26/12 10h | Reel | "30 dias construindo o Clausa" (v6, a terminar no PC) | Seguir |
 | Sáb 26/12 10h | Reel (rosto) | "Vai assinar? #3: Carro usado" (o Pedro posta; aprovado em 24/12, data mudada por ele) | Compartilhar |
 | Seg 28/12 | Sem post | O Reel foi adiantado para sábado. "O Clausa não usa IA" fica para janeiro, sem data | - |
 | Qua 30/12 10h | Carrossel | "Buffet, fotógrafo, reforma: o que falta no contrato" | Salvar + compartilhar |
@@ -94,7 +93,7 @@ Este post é feito para ser **salvo**: lista curta, com artigo de lei, que a pes
 >
 > Fontes: Código Civil arts. 412, 413 e 473; Lei 8.245/91 art. 4º; CPC art. 63 § 3º; CDC art. 49. Conteúdo informativo, não é aconselhamento jurídico.
 
-### 3. Sáb 26/12: Reel "30 dias construindo o Clausa" (v6)
+### 3. (já postado em 17/12) Reel "30 dias construindo o Clausa" (v6)
 - O Reel que ficou pela metade no PC. Terminar com o prompt já combinado: "O PC desligou no meio. Termina o MP4 final da v6 a partir do que está em D:\Clausa-v6 e sobe no Drive."
 - **Gancho sugerido para a 1ª frase da legenda:** "Tenho 17 anos e passei 30 dias construindo um app que lê contratos. Isso foi o que deu errado."
 - **Por que agora:** bastidor + rosto é o formato que mais trouxe seguidores. Fim de ano favorece "retrospectiva".
