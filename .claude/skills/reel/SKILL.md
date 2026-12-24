@@ -12,7 +12,7 @@ Responda sempre em português do Brasil, simples. Roteiro, legenda e texto na te
 - Referências: olhe a pasta do Drive "0 - Referências" (`1Z3R6faQYulOxUd5hLZnkYVdgJV9ORtot`) e os vídeos passados em `marketing/hyperframes/`. Siga a referência à risca.
 - Se o material bruto for fraco (tudo na mão, tremido, sem fala), diga isso ANTES de gastar horas, e sugira regravar com o celular apoiado.
 
-## 1a. FORMATO PADRÃO desde 24/12: rosto real + mundo preto (o Pedro: "a partir de hoje a gente usa essa referência")
+## 1a. FORMATO PADRÃO desde 24/12: rosto real + mundo preto (o Pedro: "a partir de hoje a gente usa essa referência"; ao ver o #3 pronto: "lindo, perfeito, use sempre esse formato nas edições")
 Referência: Reel "episódio 1, fitness" do @gabeberaldo, mandado pelo Pedro. Copiar o jeito de editar, nunca os objetos, textos ou a trilha dele. Primeiro uso: `marketing/vai-assinar/03-carro-usado.md`.
 - **Estrutura:** abertura com o Pedro entrando perto da câmera e o nome do episódio, 1 s de amostra do que vem, rosto contando o problema, mergulho no mundo preto (a melhor parte, uns 50% do vídeo), volta ao rosto, final que emenda no começo. Alvo: 30 s (a referência passa de 1 min; a nossa não).
 - **Rosto:** no cenário REAL dele, sem trocar o fundo. Segura um objeto do tema na mão, como se fosse microfone. Aproximação rápida com borrão quando ele muda de ideia.
@@ -22,6 +22,9 @@ Referência: Reel "episódio 1, fitness" do @gabeberaldo, mandado pelo Pedro. Co
 - **Cores:** as nossas (marinho quase preto, marfim, dourado aceso). Nada do verde neon dele nem laranja.
 - **Som:** cada entrada de letra, impacto e partícula com seu efeito.
 - **Continua valendo da série "Vai assinar?":** história, humor, verdade, legenda e reprovados (abaixo). A escolha é visual; a legenda no tempo da palavra e só corte simples entre falas continuam.
+- **Entrada do personagem (aprovada no #3):** no nome dele (uns 0,4 s), corte seco de 1 s para o mundo preto: a pessoa recortada em foto livre, contorno e luz dourados por trás, nome gigante inclinado no peito, batida e som do tema; volta para o rosto na frase seguinte. Foto só com licença conferida na página do autor (o Flickr serve quando o Wikimedia limita) e crédito na legenda, com "Sem vínculo com o ator ou com o filme". Pôster e cena de filme não entram, mesmo que ele peça ou que o site diga "grátis": oferecer a foto livre na hora.
+- **O que muda a cada episódio:** personagem, objeto 3D do tema, som do tema e as 3 palavras do contrato. **O que fica:** estrutura, letras, partículas, cores, 25 a 30 s, 60 quadros. Partir de `marketing/vai-assinar/montagem-03/`.
+- **Gravação:** nas partes do mundo preto só entra a voz, então ele pode ler; no começo, no problema e no final ele olha para a câmera. O bruto do #3 em 720p serviu.
 - **Avaliar com número:** comparar curtidas, retenção e salvamentos com o #1 (Academia) antes de mudar de novo.
 
 ## 1a-2. Formato anterior: "Vai assinar?" #1 e #2 (22 a 24/12); as regras de história e humor continuam valendo

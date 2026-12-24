@@ -36,7 +36,7 @@
 | Seg 21/12 10h | Reel (rosto) | "Seu contrato de serviço provavelmente não tem isso" | Salvar + testar |
 | Qua 23/12 10h | Carrossel | "5 cláusulas para conferir antes de assinar em 2027" | Salvar |
 | Sáb 26/12 10h | Reel | "30 dias construindo o Clausa" (v6, a terminar no PC) | Seguir |
-| Seg 28/12 10h | Reel (rosto) | "O Clausa não usa IA. De propósito." | Comentar |
+| Seg 28/12 10h | Reel (rosto) | "Vai assinar? #3: Carro usado" (o Pedro posta; aprovado em 24/12). "O Clausa não usa IA" fica para janeiro, sem data | Compartilhar |
 | Qua 30/12 10h | Carrossel | "Buffet, fotógrafo, reforma: o que falta no contrato" | Salvar + compartilhar |
 | Sáb 02/01 10h | Reel (rosto + tela) | "Meta de 2027: não assinar nada sem ler" | Testar |
 
