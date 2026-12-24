@@ -1,6 +1,6 @@
 # Vai assinar? #3: Carro usado (~30 s)
 
-Situação: proposta de 24/12/2026 (ideia do Pedro: Velozes e Furiosos). Falta o ok dele e a gravação. Lei conferida no Planalto em 24/12/2026.
+Situação: gravado e montado em 24/12/2026 (25,6 s, `montagem-03/`). Falta o "pode publicar" do Pedro.
 
 | Fala | O que aparece |
 |---|---|
