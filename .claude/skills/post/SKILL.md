@@ -27,3 +27,6 @@ Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro
    - Música de terceiros não dá pelo Metricool: o Pedro posta pelo celular.
    - Voz sintética → marcar `isAiGenerated`.
 7. **Registrar** a data e o post na "Agenda do Instagram" do `CLAUDE.md`.
+
+## Humor (pedido do Pedro em 23/12)
+Assunto forte com uma pitada de humor: referência conhecida no gancho, virada para o contrato, lei certa com fonte. Regras completas na seção 1a da skill `/reel`.
