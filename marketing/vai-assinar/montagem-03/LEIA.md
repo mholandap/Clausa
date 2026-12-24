@@ -7,3 +7,4 @@ Primeiro Reel no visual padrão de 24/12 (rosto real + mundo preto).
 - Pedro leu no computador as três partes técnicas: ali só entra a voz.
 - Lições: esconder da câmera as placas de luz (`visible_camera`); quadros com luz piscando não passam pelo fluxo óptico; inversão de cor só em marfim e marinho; deslocar o rosto com borda repetida, nunca espelhada (aparece outra cabeça).
 - Vídeo bruto e modelo 3D ficam fora do repositório.
+- "Toretto" (0,4 a 1,4 s): foto real do ator na Comic-Con de 2013, de Gage Skidmore, [CC BY-SA 2.0](https://www.flickr.com/photos/gageskidmore/9347087083/), fundo trocado e cor ajustada (`recorte-foto.py`). Crédito obrigatório na legenda. O Pedro escolheu a foto do ator; pôster e cena do filme (Universal) ficaram de fora por não terem licença.

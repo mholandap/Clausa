@@ -179,14 +179,28 @@ def luzes(v,n,verde,t):         # semáforo de largada
 # ---------- tempos (s)
 FL0,FL1=3.94,4.72;AN=4.90;CA0=6.92;MG=8.28;TA=9.12;S=lambda t0,f:f/60-t0
 EST=('"NO ESTADO','EM QUE SE','ENCONTRA"')
+TO0,TO1=.40,1.40
+TK=[]
+def toretto(u):
+    if not TK:
+        q=cv2.imread('com/corte.png',-1).astype('f4')/255;a=q[...,3];im=q[...,2::-1]**1.18;Y=(im@np.array([.3,.59,.11],'f4'))[...,None];im=np.clip(Y+(im-Y)*.82,0,1)*np.array([1.04,.97,.88],'f4')
+        b=cv2.GaussianBlur(a,(0,0),9);gx=np.clip(a-np.roll(b,14,1),0,1)+np.clip(a-np.roll(b,-14,1),0,1);im=im+cv2.GaussianBlur(gx,(0,0),2)[...,None]*DO*.55;TK.extend([im*a[...,None],a])
+    im,a=TK;h,w=a.shape;e=out(u,9);z=.80-.10*e+.03*u;dx=(1-e)*160
+    M=np.float32([[z,0,545-w*.538*z+dx],[0,z,1345-h*z]]);I_=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_AREA);A=cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_AREA)
+    v=preto();g=np.exp(-(((xx-540)/430)**2+((yy-760)/520)**2))[...,None];v+=DO*g*(.20+.05*np.sin(u*9));ruido_=cv2.resize(NV[int(u*60)%4],(W,H),interpolation=cv2.INTER_CUBIC)[...,None];v*=.75+.5*ruido_
+    fd=np.clip((1335-yy)/330,0,1)[...,None]**.9;v=v*(1-A[...,None]*np.clip(fd*3,0,1))+I_*fd
+    linha(v,'TORETTO',1360,u+.05,cor=DO,larg=930,mx=330,brilho=.3)
+    return v*(1+.8*np.exp(-u*24))
+_r=np.random.default_rng(5);NV=[cv2.GaussianBlur(_r.random((40,24)).astype('f4'),(0,0),4) for _ in range(1)]*4;NV=[(n-n.min())/(n.max()-n.min()) for n in NV]
 def cena(f):
     t=f/60;s=lambda a:t-a
     if FL0<=t<FL1:                      # amostra do mundo preto
         u=s(FL0);v=carro('A',1.5+u*1.25,242);v=cam(v,1.20-.10*out(u,6),540,1080);linha(v,'CARRO',540,u+.05,cor=MF,larg=820);linha(v,'USADO',860,s(4.12)+.06,cor=DO,larg=820,lado=-1,brilho=.25);return v*(1+2.2*np.exp(-u*26))
+    if TO0<=t<TO1:return toretto(t-TO0)
     if t<I[2]/60:
         if t<I[1]/60:
             e=out(t,7);v=ped(f,z=1.34-.30*e if t<.7 else 1.04);v=v if t>.35 else cam(v,1,borr=9*np.exp(-9*t))
-            frase(v,[(.0,'o Dominic','lt',74,1210,92),(.40,'Toretto','bd',158,1340,86)],t,s(1.40));frase(v,[(1.42,'dizia que','lt',74,1200,92),(1.80,'família','is',190,1345,88),(2.0,'é tudo.','bd',112,1462,92)],t);return v
+            frase(v,[(.0,'o Dominic','lt',74,1210,92)],t,s(TO0));frase(v,[(1.42,'dizia que','lt',74,1200,92),(1.80,'família','is',190,1345,88),(2.0,'é tudo.','bd',112,1462,92)],t);return v
         if t<AN:
             v=ped(f,z=1.10);frase(v,[(2.62,'deve ser','lt',74,1210,92),(2.92,'exatamente','is',128,1318,90),(3.35,'por isso','bd',112,1430,92)],t,s(3.74));frase(v,[(3.74,'que','lt',74,1210,92)],t);return v
         e=mola(s(AN),11,.85);v=ped(f,z=1.0,esc=0);v=cam(v,1,dy=410*e);poe(v,car('an',920,660,c_anuncio),540,455-900*(1-e),.96,-1.5+1.2*np.sin(t),1)
