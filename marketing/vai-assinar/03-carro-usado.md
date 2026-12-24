@@ -1,6 +1,6 @@
 # Vai assinar? #3: Carro usado (~30 s)
 
-Situação: aprovado pelo Pedro em 24/12/2026 (25,6 s, `montagem-03/`). Ele posta na segunda, 28/12, 10h.
+Situação: aprovado pelo Pedro em 24/12/2026 (25,6 s, `montagem-03/`). Ele posta no sábado, 26/12 (sugestão: 10h).
 
 | Fala | O que aparece |
 |---|---|
