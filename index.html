@@ -12,21 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
 <link rel="preload" href="img/fontes/cormorant-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
 <style>
-@font-face{font-family:"Clausa Titulo";src:url(img/fontes/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--marinho:#0A1322;--marfim:#EEE9DF;--ouro:#C9B183;--papel:#F4F1EA;--tinta:#131C2E;--mudo:#A3ABB9;--fio:rgba(238,233,223,.16);--alto:#FF7A70;--medio:#F0C264;--ok:#7CD0A6;--lado:clamp(22px,5.2vw,84px)}
-*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--marfim);background:var(--marinho);-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit}img{max-width:100%;height:auto;display:block}button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:4px;border-radius:4px}
-.pular{position:absolute;left:-999px}.pular:focus{left:16px;top:16px;z-index:50;background:var(--marfim);color:var(--tinta);padding:10px 16px}
-.topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px var(--lado);transition:background .3s,color .3s}
-.topo.claro{background:rgba(244,241,234,.92);color:var(--tinta);backdrop-filter:blur(10px)}
-.logo{display:inline-flex;align-items:center;gap:9px;font:600 27px/1 "Clausa Titulo",Georgia,serif;text-decoration:none}.logo svg{width:25px;height:25px;color:var(--ouro)}.topo.claro .logo svg,.papel .logo svg{color:#8C6F3E}
-.topo nav{display:flex;align-items:center;gap:26px;font-size:15px}.topo nav a{text-decoration:none}.topo nav a:hover{text-decoration:underline;text-underline-offset:5px}
-.bt{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--marfim);color:var(--tinta);font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
-.bt:hover{background:var(--ouro)}.bt:active{transform:scale(.98)}.topo .bt{min-height:42px;padding:0 20px;font-size:15px}.topo nav .bt:hover{text-decoration:none}.topo.claro .bt,.papel .bt{background:var(--tinta);color:var(--papel)}.topo.claro .bt:hover,.papel .bt:hover{background:#8C6F3E}
-.lk{display:inline-flex;align-items:center;min-height:52px;text-underline-offset:6px;text-decoration-color:var(--ouro);text-decoration-thickness:1px}
+:root{--fio:rgba(238,233,223,.16);--alto:#FF7A70;--medio:#F0C264;--ok:#7CD0A6}body{background:var(--marinho);color:var(--marfim)}
 /* cenas: sem JavaScript (ou com movimento reduzido) viram blocos normais */
 .cena{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;padding:96px var(--lado) 64px;overflow:hidden;background:var(--marinho)}
 .c-capa{background:radial-gradient(70% 80% at 76% 44%,#22365c 0,#101d35 46%,#0A1322 100%)}
@@ -55,18 +43,10 @@ a{color:inherit}img{max-width:100%;height:auto;display:block}button,input,select
 .vivo .poeira{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
 .vivo .trilho{display:block;position:absolute;right:calc(var(--lado)*.45);top:50%;transform:translateY(-50%);z-index:7;list-style:none;padding:0}
 .trilho button{display:flex;align-items:center;justify-content:flex-end;gap:12px;width:100%;min-height:34px;background:none;border:0;cursor:pointer;font-size:13px;color:var(--marfim)}.trilho button::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(238,233,223,.35);transition:.25s}.trilho span{opacity:0;transition:opacity .25s}.trilho button:hover span,.trilho .ativo span,.trilho button:focus-visible span{opacity:.85}.trilho .ativo::after{background:var(--ouro);box-shadow:0 0 0 5px rgba(201,177,131,.2)}
-/* parte clara */
-.papel{position:relative;background:var(--papel);color:var(--tinta)}.papel a{text-underline-offset:4px;text-decoration-color:#8C6F3E}
-.sec{padding:clamp(80px,11vw,160px) var(--lado)}.sec h2{font:600 clamp(38px,4.8vw,76px)/1 "Clausa Titulo",Georgia,serif;letter-spacing:-.02em;text-wrap:balance;max-width:15ch}.sec .sub{margin-top:18px;max-width:52ch;color:#4c5361}
 .prova{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin-top:48px;align-items:start}
 textarea{width:100%;min-height:280px;padding:20px;border:1px solid #cfc8b8;border-radius:14px;background:#fffdf8;resize:vertical;line-height:1.55}textarea::placeholder,.f input::placeholder{color:#6b6f79}
 .linha{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;align-items:center}.tx{background:none;border:0;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-color:#8C6F3E;text-underline-offset:5px}
 @media(min-width:861px){#teste .prova>div:first-child{position:sticky;top:104px}}#rs{min-height:280px}.apoio,.sub,.lista p,.faq p{text-wrap:pretty}.mut{color:#596070}.sum{font-weight:600}.fd{padding:18px 0;border-top:1px solid #d9d2c2;display:grid;gap:6px;margin-top:14px}.fd+.fd{margin-top:0}.fd q{color:#4c5361;font-size:15.5px}.chip{font-size:14px;font-weight:600}.chip.alto{color:#b3261e}.chip.medio{color:#7d5a06}.chip.ok{color:#1d6b48}.tags{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
-.lista{margin-top:52px;border-top:1px solid #cfc8b8}.lista>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 40px;padding:28px 0;border-bottom:1px solid #cfc8b8}.lista h3{font:600 clamp(25px,2.3vw,34px)/1.15 "Clausa Titulo",Georgia,serif}.lista p{color:#3f4654;max-width:58ch}
-.faq{margin-top:44px;max-width:900px}.faq details{border-top:1px solid #cfc8b8}.faq details:last-child{border-bottom:1px solid #cfc8b8}.faq summary{cursor:pointer;list-style:none;padding:22px 44px 22px 0;font-weight:600;font-size:18px;position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font:400 28px/1 Inter;color:#8C6F3E}.faq [open] summary::after{content:"–"}.faq p{padding:0 40px 26px 0;color:#3f4654;max-width:66ch}
-.fim{position:relative;background:radial-gradient(60% 90% at 78% 20%,#22365c 0,#101d35 50%,#0A1322 100%);clip-path:polygon(0 7vw,100% 0,100% 100%,0 100%);margin-top:-7vw;padding-top:calc(7vw + clamp(70px,9vw,130px))}
-.fim .prova{margin-top:0}.fim .sub{color:#C9CDD4}.f{display:grid;gap:12px}.f input:not([type=checkbox]),.f select{width:100%;min-height:54px;padding:0 18px;border-radius:12px;border:1px solid rgba(238,233,223,.28);background:rgba(10,19,34,.55)}.f input::placeholder{color:#A9B0BD}.f select option{color:#111}.ck{display:flex;gap:12px;font-size:15px;color:#C9CDD4;padding:6px 0}.ck input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--ouro)}#msg{min-height:1.6em;color:var(--ouro)}
-footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;font-size:15px;display:flex;flex-wrap:wrap;gap:20px 44px;align-items:baseline;justify-content:space-between}footer nav{display:flex;flex-wrap:wrap;gap:4px 24px}footer nav a{text-decoration:none;padding:8px 0}footer nav a:hover{color:var(--marfim)}footer p{flex-basis:100%;font-size:14px}.logo-r{color:var(--marfim)}
 @media(max-width:860px){.topo nav .so-pc{display:none}.topo nav{gap:16px}
 .cena{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:70px var(--lado) max(30px,env(safe-area-inset-bottom));align-items:end;gap:6px}.txt{grid-row:2}.obj{grid-column:1;grid-row:1;width:min(100%,50svh);align-self:center}.c-folhas .obj{width:min(118%,54svh);margin:0 -9%}
 .tit{font-size:clamp(42px,12.6vw,72px)}.apoio{margin-top:18px;font-size:17px;line-height:1.5}.acoes{margin-top:20px;gap:4px 24px}.nota{margin-top:8px}.sinais{margin-top:16px}.sinais li{padding:9px 0;font-size:16px;gap:12px}.sinais b{flex-basis:92px}.trilho span{display:none}.vivo .trilho{right:4px;top:32%}.trilho button{min-height:28px;width:28px;justify-content:center}
@@ -74,6 +54,11 @@ footer{padding:36px var(--lado) 40px;background:var(--marinho);color:#A9B0BD;fon
 html:not(.vivo) .topo{position:absolute}
 @media(max-height:700px) and (max-width:860px){.obj,.c-folhas .obj{width:min(100%,36svh);margin:0}.c-leitura .obj{width:32svh}.c-leitura .apoio{display:none}.sinais li{font-size:15px}.tit{font-size:clamp(36px,10.5vw,56px)}}
 @media(min-width:861px) and (max-height:720px){.tit{font-size:clamp(42px,11svh,86px)}}
+
+@media(min-width:861px){.cena{padding-left:max(var(--lado),calc((100vw - 1360px)/2 + var(--lado)))}}@media(max-width:860px){#rs{min-height:0}}
+.papel{position:relative;z-index:3;background:var(--papel);color:var(--tinta);border-radius:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0;margin-top:-44px;padding-bottom:1px}.testa{background:var(--branco);border-radius:var(--raio);padding:clamp(20px,2.8vw,40px);box-shadow:0 30px 70px -34px rgba(10,19,34,.35)}.testa .prova{margin-top:0}.testa textarea{background:var(--papel);font-family:inherit}@media(min-width:861px){.testa #rs{max-height:520px;overflow:auto;padding-right:14px}}.nota-t{margin-top:18px;color:var(--texto)}
+.papel>.fim{border-radius:0}.fim .prova{margin:0}.papel .acoes{margin-top:0}.mut,.fd q{color:var(--texto)}
+.bl.b1 .grande{margin-top:auto;padding-top:40px;font:600 clamp(30px,3vw,44px)/1.06 "Clausa Titulo",Georgia,serif;color:var(--ouro)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1322">
@@ -88,10 +73,10 @@ html:not(.vivo) .topo{position:absolute}
 <a class="pular" href="#teste">Pular para o teste</a>
 <header class="topo">
   <a class="logo" href="#topo" aria-label="Clausa, voltar ao início">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a>
-  <nav aria-label="Principal"><a class="so-pc" href="#escritorios">Escritórios</a><a class="so-pc" href="advogados.html">Advogados</a><a href="entrar.html">Entrar</a><a class="bt" href="app.html">Testar grátis</a></nav>
+  <nav aria-label="Principal"><a href="#escritorios">Escritórios</a><a href="advogados.html">Advogados</a><a class="fixo" href="entrar.html">Entrar</a><a class="bt" href="app.html">Testar grátis</a></nav>
 </header>
 <main>
-<div class="filme" id="topo"><div class="palco">
+<div class="filme noite" id="topo"><div class="palco">
   <section class="cena c-capa" data-cena="capa" aria-label="Início">
     <div class="obj"><img src="img/cenas/p/capa-23.webp" width="640" height="640" alt=""><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
     <div class="txt"><h1 class="tit"><span class="cheio"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span><span class="fio" aria-hidden="true"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span></h1><p class="apoio">O Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo de cada uma.</p><div class="acoes"><a class="bt" href="app.html?exemplo">Ver com um exemplo</a><a class="lk" href="app.html">Usar o meu contrato</a></div><p class="nota">Grátis para quem vai assinar. Sem cadastro.</p></div>
@@ -118,45 +103,44 @@ html:not(.vivo) .topo{position:absolute}
 
 <div class="papel">
 <section class="sec" id="teste">
-  <h2>Cole um trecho e veja na hora.</h2>
-  <p class="sub">É uma versão rápida da leitura, aqui mesmo na página. O texto não sai do seu navegador.</p>
-  <div class="prova">
+  <div class="cab sobe"><h2>Cole um trecho e veja <em>na hora</em>.</h2><p>É uma versão rápida da leitura, aqui mesmo na página. O texto não sai do seu navegador.</p></div>
+  <div class="testa sobe"><div class="prova">
     <div><textarea id="ct" aria-label="Texto do contrato" placeholder="Cole aqui o texto do contrato…"></textarea>
       <div class="linha"><button class="bt" id="an" type="button">Analisar</button><button class="tx" id="ex" type="button">Carregar exemplo</button><button class="tx" id="cl" type="button">Limpar</button></div></div>
     <div id="rs" aria-live="polite"><p class="mut">O resultado aparece aqui.</p></div>
-  </div>
-  <p class="sub">A leitura é feita por regras, sem inteligência artificial. Ela mostra onde olhar e não substitui um advogado. No <a href="app.html">app completo</a> você carrega PDF, Word ou foto do papel.</p>
+  </div></div>
+  <p class="nota-t">A leitura é feita por regras, sem inteligência artificial. Ela mostra onde olhar e não substitui um advogado. No <a href="app.html">app completo</a> você carrega PDF, Word ou foto do papel.</p>
 </section>
 
-<section class="sec" id="escritorios" style="padding-top:0">
-  <h2>Para escritórios, a equipe revisa do mesmo jeito.</h2>
-  <div class="lista" id="seguranca">
-    <div><h3>Conta de equipe</h3><p>O escritório define as regras e todos usam a mesma versão. Os contratos de cada advogado continuam individuais.</p></div>
-    <div><h3>Modo sigilo</h3><p>Com um clique, o contrato não vai para a nuvem. A leitura é feita no próprio aparelho.</p></div>
-    <div><h3>Contratos longos e escaneados</h3><p>Todos os trechos de cada ponto, com a cláusula e o item. O relatório sai em PDF ou em Word, pronto para editar.</p></div>
-    <div><h3>Piloto grátis de 30 dias</h3><p>Sem custo e com acompanhamento direto do fundador. <a href="marketing/proposta/proposta-clausa-escritorios.pdf" target="_blank" rel="noopener">Ver a proposta em PDF</a> ou <a href="#lista">pedir o piloto</a>.</p></div>
+<section class="sec" id="na-pratica"><div class="painel noite sobe">
+  <div class="cab"><h2>Escolha um contrato e veja o que ele <em>aponta</em>.</h2><p>Estes são apontamentos do próprio app, em trechos de exemplo. O artigo de lei aparece quando existe um.</p></div>
+  <div class="abas" role="tablist" aria-label="Tipo de contrato"><button class="aba" role="tab" id="t-aluguel" aria-controls="p-aluguel" aria-selected="true">Aluguel</button><button class="aba" role="tab" id="t-servico" aria-controls="p-servico" aria-selected="false" tabindex=-1>Prestação de serviço</button><button class="aba" role="tab" id="t-venda" aria-controls="p-venda" aria-selected="false" tabindex=-1>Compra e venda</button></div>
+  <div class="pain" role="tabpanel" id="p-aluguel" aria-labelledby="t-aluguel"><article class="ac"><span class="niv alto">Risco alto</span><h3>Multa</h3><q>Se devolver o imóvel antes do prazo, o LOCATÁRIO pagará multa de 3 aluguéis.</q><p>Confira o percentual, a base de cálculo e a proporcionalidade.</p><p class="lei">Lei 8.245/1991, art. 4º, e Código Civil, arts. 412 e 413</p></article><article class="ac"><span class="niv alto">Risco alto</span><h3>Renúncia ao benefício de ordem</h3><q>O FIADOR renuncia ao benefício de ordem.</q><p>O fiador pode ser cobrado diretamente, antes do próprio devedor.</p><p class="lei">Código Civil, arts. 827 e 828, I</p></article><article class="ac"><span class="niv ">Atenção</span><h3>Benfeitorias</h3><q>As benfeitorias não serão indenizadas.</q><p>Define quem paga pelas melhorias no imóvel e se elas serão indenizadas.</p><p class="lei">Lei 8.245/1991, art. 35, e Súmula 335 do STJ</p></article></div><div class="pain" role="tabpanel" id="p-servico" aria-labelledby="t-servico" hidden><article class="ac"><span class="niv alto">Risco alto</span><h3>Exclusividade</h3><q>A CONTRATADA atuará com exclusividade para a CONTRATANTE.</q><p>Restringe a atuação de uma das partes. Confira duração, alcance e exceções.</p></article><article class="ac"><span class="niv ">Atenção</span><h3>Renovação automática</h3><q>O contrato será renovado automaticamente por mais 12 meses.</q><p>O contrato se estende sozinho. Controle a data de aviso.</p></article><article class="ac"><span class="niv ">Atenção</span><h3>Resolução automática</h3><q>O contrato será extinto de pleno direito, independentemente de notificação.</q><p>O contrato pode terminar sozinho, sem processo nem aviso.</p><p class="lei">Código Civil, art. 474</p></article></div><div class="pain" role="tabpanel" id="p-venda" aria-labelledby="t-venda" hidden><article class="ac"><span class="niv ">Atenção</span><h3>Arras (sinal)</h3><q>O COMPRADOR paga R$ 5.000,00 a título de sinal.</q><p>Se quem deu o sinal desistir, perde o valor. Se quem recebeu desistir, devolve com o equivalente.</p><p class="lei">Código Civil, arts. 417 a 420</p></article><article class="ac"><span class="niv ">Atenção</span><h3>Irrevogável e irretratável</h3><q>Este negócio é irrevogável e irretratável.</q><p>Impede que as partes voltem atrás por conta própria. O descumprimento ainda permite rescindir.</p><p class="lei">Código Civil, arts. 473 e 475</p></article><article class="ac"><span class="niv ">Atenção</span><h3>Vícios ocultos</h3><q>O bem é vendido no estado em que se encontra.</q><p>Para defeito oculto, a lei dá 30 dias para reclamar se o bem for móvel e 1 ano se for imóvel, contados da entrega.</p><p class="lei">Código Civil, arts. 441 a 446</p></article></div>
+  <p class="pe">Trechos fictícios e textos resumidos. No app, cada ponto vem com a cláusula, o motivo e uma sugestão, e você aprova ou rejeita.</p>
+</div></section>
+
+<section class="sec" id="escritorios">
+  <div class="cab sobe"><h2>A equipe revisa <em>do mesmo jeito</em>.</h2><p>Para escritórios que querem um critério só em todos os contratos.</p></div>
+  <div class="blocos" id="seguranca">
+    <article class="bl noite b1 sobe"><h3>Conta de equipe</h3><p>O escritório define as regras e todos usam a mesma versão. Os contratos de cada advogado continuam individuais.</p><p class="grande">Uma regra nova vale para todo mundo.</p></article>
+    <article class="bl b2 sobe"><h3>Modo sigilo</h3><p>Com um clique, o contrato não vai para a nuvem. A leitura é feita no próprio aparelho. <a href="seguranca.html">Veja a segurança</a>.</p></article>
+    <article class="bl b3 sobe"><h3>Relatório em PDF ou Word</h3><p>Pronto para entregar em PDF ou editar em Word.</p></article>
+    <article class="bl b4 sobe"><h3>Contratos longos e escaneados</h3><p>Todos os trechos de cada ponto, com a cláusula e o item.</p></article>
+    <article class="bl b5 sobe"><h3>Piloto grátis de 30 dias</h3><p>Sem custo e com acompanhamento direto do fundador. <a href="marketing/proposta/proposta-clausa-escritorios.pdf" target="_blank" rel="noopener">Ver a proposta em PDF</a> ou <a href="#lista">pedir o piloto</a>.</p></article>
   </div>
 </section>
 
-<section class="sec" id="faq" style="padding-top:0;padding-bottom:calc(7vw + clamp(80px,11vw,150px))">
-  <h2>Dúvidas comuns</h2>
-  <div class="faq">
-    <details><summary>O Clausa substitui o advogado?</summary><p>Não. Ele aponta onde olhar e explica o motivo. A análise e a decisão continuam com você ou com o seu advogado.</p></details>
-    <details><summary>Usa inteligência artificial?</summary><p>Ainda não. Hoje a leitura é feita por regras escritas para cláusulas comuns em contratos brasileiros. Isso deixa o resultado previsível e fácil de conferir.</p></details>
-    <details><summary>Quanto custa?</summary><p>A análise do contrato é grátis e não pede cadastro. Para advogados, tudo é grátis até 31/01/2027. Depois, a análise, o modo sigilo, o lembrete de prazo e o relatório em PDF continuam grátis, e o plano fundador, com as regras do próprio escritório, custa R$ 49,90 por mês para cada advogado no primeiro ano. <a href="advogados.html">Veja o plano para advogados</a>.</p></details>
-    <details><summary>Quais formatos posso usar?</summary><p>Texto colado, PDF, Word (.docx) ou arquivo .txt. PDF escaneado também: a leitura da imagem é feita no seu próprio aparelho.</p></details>
-    <details><summary>O que acontece com o meu contrato?</summary><p>Sem login, ele fica só no seu navegador. Com login, fica salvo na sua conta e você apaga quando quiser. No modo sigilo, nada vai para a nuvem. Veja a página de <a href="seguranca.html">segurança</a>.</p></details>
-  </div>
-</section>
-</div>
+<section class="sec"><div class="chamada noite sobe"><div><h2>É advogado? Ponha as <em>suas regras</em>.</h2><p>No plano fundador, o Clausa revisa contrato do jeito do seu escritório. São 10 vagas, uma por escritório.</p><a class="bt" href="advogados.html">Conhecer o plano fundador</a></div><div class="themis" aria-hidden="true"><div class="mesa"><img src="img/themis/base.webp" width="1920" height="1080" alt="" loading="lazy"><img class="pe-e" src="img/themis/prato-e.webp" width="262" height="528" alt=""><img class="pe-d" src="img/themis/prato-d.webp" width="308" height="664" alt=""></div></div></div></section>
 
-<section class="sec fim" id="lista"><div class="prova">
-  <div><h2>Construa o Clausa com a gente.</h2><p class="sub">Uma demonstração de 15 minutos e 30 dias de piloto grátis com a sua equipe. Sem compromisso.</p></div>
-  <form class="f" id="f" novalidate>
-    <input type="text" name="nome" id="nm" placeholder="Seu nome" aria-label="Nome" autocomplete="name" required>
-    <input type="text" name="escritorio" placeholder="Escritório ou empresa" aria-label="Escritório ou empresa" autocomplete="organization">
-    <input type="email" name="email" id="e" placeholder="seu@email.com.br" aria-label="E-mail" autocomplete="email" required>
-    <select name="interesse" aria-label="O que você procura"><option>Quero uma demonstração</option><option>Quero testar uma versão inicial</option><option>Quero entrar na lista de espera</option><option>Quero participar de uma conversa sobre a rotina</option></select>
+<section class="sec duas" id="faq"><h2>Dúvidas <em>comuns</em>.</h2><div><details><summary>O Clausa substitui o advogado?</summary><p>Não. Ele aponta onde olhar e explica o motivo. A análise e a decisão continuam com você ou com o seu advogado.</p></details><details><summary>Usa inteligência artificial?</summary><p>Ainda não. Hoje a leitura é feita por regras escritas para cláusulas comuns em contratos brasileiros. Isso deixa o resultado previsível e fácil de conferir.</p></details><details><summary>Quanto custa?</summary><p>A análise do contrato é grátis e não pede cadastro. Para advogados, tudo é grátis até 31/01/2027. Depois, a análise, o modo sigilo, o lembrete de prazo e o relatório em PDF continuam grátis, e o plano fundador, com as regras do próprio escritório, custa R$ 49,90 por mês para cada advogado no primeiro ano. <a href="advogados.html">Veja o plano para advogados</a>.</p></details><details><summary>Quais formatos posso usar?</summary><p>Texto colado, PDF, Word (.docx) ou arquivo .txt. PDF escaneado também: a leitura da imagem é feita no seu próprio aparelho.</p></details><details><summary>O que acontece com o meu contrato?</summary><p>Sem login, ele fica só no seu navegador. Com login, fica salvo na sua conta e você apaga quando quiser. No modo sigilo, nada vai para a nuvem. Veja a página de <a href="seguranca.html">segurança</a>.</p></details></div></section>
+
+<section class="fim noite" id="lista"><div class="sec">
+  <div><h2>Construa o Clausa <em>com a gente</em>.</h2><p class="sub">Uma demonstração de 15 minutos e 30 dias de piloto grátis com a sua equipe. Sem compromisso.</p></div>
+  <form id="f" novalidate>
+    <label class="t">Nome<input type="text" name="nome" id="nm" autocomplete="name" required></label>
+    <label class="t">Escritório ou empresa<input type="text" name="escritorio" autocomplete="organization"></label>
+    <label class="t">E-mail<input type="email" name="email" id="e" placeholder="seu@email.com.br" autocomplete="email" required></label>
+    <label class="t">O que você procura<select name="interesse"><option>Quero uma demonstração</option><option>Quero testar uma versão inicial</option><option>Quero entrar na lista de espera</option><option>Quero participar de uma conversa sobre a rotina</option></select></label>
     <label class="ck"><input type="checkbox" id="ok" name="consentimento" value="sim"><span>Concordo com o uso dos meus dados para esse contato, conforme a <a href="privacidade.html">política de privacidade</a>.</span></label>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <input type="hidden" name="_subject" value="Clausa — novo contato da lista de espera">
@@ -164,18 +148,12 @@ html:not(.vivo) .topo{position:absolute}
     <div id="msg" role="status"></div>
   </form>
 </div></section>
+</div>
 </main>
-<footer>
-  <span class="logo logo-r">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></span>
-  <nav aria-label="Rodapé"><a href="app.html">Testar grátis</a><a href="advogados.html">Advogados</a><a href="seguranca.html">Segurança</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="https://clausa-fawn.vercel.app/" target="_blank" rel="noopener">Questionário</a><a href="https://www.instagram.com/clausa.app/" target="_blank" rel="noopener">Instagram</a><a href="#" data-instalar hidden>Instalar app</a></nav>
-  <p>© 2026 Clausa. Os contratos mostrados são exemplos fictícios. O Clausa não presta consultoria jurídica.</p>
-</footer>
+<footer><div><span>© 2026 Clausa</span><a href="app.html">Testar grátis</a><a href="advogados.html">Advogados</a><a href="seguranca.html">Segurança</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a><a href="https://clausa-fawn.vercel.app/" target="_blank" rel="noopener">Questionário</a><a href="https://www.instagram.com/clausa.app/" target="_blank" rel="noopener">Instagram</a><a href="#" data-instalar hidden>Instalar app</a><small>Os contratos mostrados são exemplos fictícios. O Clausa não presta consultoria jurídica.</small><small>Estátua: modelo 3D <a href="https://sketchfab.com/3d-models/lady-justice-67b91f4d07ee423b9c5c53a08d8aa454" rel="noopener" style="text-decoration:underline">Lady Justice</a>, de Kenny Maguire Studio, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener" style="text-decoration:underline">CC BY 4.0</a>, com cores alteradas.</small></div></footer>
 <script>
 (function(){
   var raiz=document.documentElement,q=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
-  var topo=document.querySelector(".topo"),papel=document.querySelector(".papel"),fim=document.querySelector(".fim");
-  function cor(){topo.classList.toggle("claro",papel.getBoundingClientRect().top<40&&fim.getBoundingClientRect().top>60)}
-  addEventListener("scroll",cor,{passive:true});cor();
   document.querySelector(".logo").addEventListener("click",function(e){e.preventDefault();scrollTo({top:0,behavior:"smooth"})});
 
   /* ---- filme conduzido pela rolagem ---- */
@@ -266,6 +244,7 @@ html:not(.vivo) .topo{position:absolute}
     fetch(ENDPOINT,{method:"POST",headers:{"Accept":"application/json"},body:new FormData(fm)}).then(function(r){if(!r.ok)throw 0;m.textContent="Recebemos o seu pedido. Entraremos em contato por e-mail.";fm.reset()}).catch(function(){m.textContent="Não foi possível enviar agora. Tente novamente em instantes."})};
 })();
 </script>
+<script src="js/site.js"></script>
 <!-- Contagem de visitas sem cookies (Cloudflare Web Analytics) -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7350fce00844458a021bb36e7585a6b"}'></script>
 </body>

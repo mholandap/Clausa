@@ -1,9 +1,9 @@
 // Service worker do Clausa: deixa o app abrir mesmo sem internet.
 // Páginas: tenta a rede primeiro, sempre conferindo com o servidor (nunca a cópia velha do navegador) e cai no cache se estiver offline.
 // Nunca guarda chamadas ao Supabase nem a outros sites: só arquivos do próprio Clausa.
-const VERSAO = 'clausa-v5';
+const VERSAO = 'clausa-v6';
 const BASE = ['./', 'index.html', 'app.html', 'entrar.html', 'privacidade.html', 'termos.html',
-  'favicon.png', 'manifest.webmanifest', 'js/clausa-config.js', 'img/icones/icone-192.png', 'img/icones/icone-512.png'];
+  'css/site.css', 'js/site.js', 'favicon.png', 'manifest.webmanifest', 'js/clausa-config.js', 'img/icones/icone-192.png', 'img/icones/icone-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(BASE)).then(() => self.skipWaiting()));

@@ -67,6 +67,14 @@ form{display:flex;flex-direction:column;gap:12px}
 .vem{animation:vem .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes vem{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.vem{animation:none}}
+
+/* visual novo: estátua de um lado, formulário claro do outro */
+@font-face{font-family:"Clausa Titulo";src:url(img/fontes/cormorant-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Clausa Titulo";src:url(img/fontes/cormorant-600-italico.woff2) format("woff2");font-weight:600;font-style:italic;font-display:swap}
+:root{--bg:#F4F1EA;--campo:#fff;--ink:#131C2E;--gray:#5A6374;--line:#DDD6C7;--line2:#BDB6A6;--orange:#80632F;--orange-deep:#131C2E;--alto:#B3261E;--ok:#26734D;color-scheme:light}
+body::before{display:none}h1,.done h2{font-family:"Clausa Titulo",Georgia,serif;font-size:44px;text-align:left}.logo{font-family:"Clausa Titulo",Georgia,serif;font-size:27px}.sub{text-align:left;font-size:16px}.card{max-width:400px}.btn,.alink{color:#F4F1EA}.gbtn:hover{background:#FFFDF8}.seg,.regras,.pe{color:var(--gray)}.regras,.ck,.err{font-size:14px}.seg,.pe{font-size:14px}.done{text-align:center}.done h2{text-align:center}
+.lado{display:none}
+@media(min-width:961px){body{padding-left:50%}.topo{position:absolute;left:0;top:0;z-index:2;padding:26px 40px}.topo .logo{color:#EEE9DF}.topo .logo svg{color:#C9B183}
+.lado{display:block;position:fixed;inset:0 50% 0 0;overflow:hidden;background:#0A1322;color:#EEE9DF}.lado img{position:absolute;height:86%;width:auto;max-width:none;top:7%;left:50%;transform:translateX(-46%);-webkit-mask:linear-gradient(transparent,#000 16%,#000 62%,transparent 94%);mask:linear-gradient(transparent,#000 16%,#000 62%,transparent 94%)}.lado p{position:absolute;left:40px;right:40px;bottom:44px;font:600 clamp(36px,3.5vw,56px)/1.02 "Clausa Titulo",Georgia,serif;letter-spacing:-.018em;margin:0}.lado em{color:#C9B183}.lado small{position:absolute;right:16px;bottom:12px;font-size:12px;color:#8f97a6}.lado small a{color:inherit}}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -79,6 +87,7 @@ form{display:flex;flex-direction:column;gap:12px}
 <script src="js/instalar.js" defer></script>
 </head>
 <body>
+<div class="lado"><img src="img/themis/inteira.webp" width="1920" height="1080" alt=""><p>Saiba onde olhar <em>antes de assinar</em>.</p><small>Estátua: <a href="https://sketchfab.com/3d-models/lady-justice-67b91f4d07ee423b9c5c53a08d8aa454" rel="noopener">Kenny Maguire Studio</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener">CC BY 4.0</a>, cores alteradas</small></div>
 <header class="topo"><a class="logo" href="index.html">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17 37.5 H31"/></svg></a></header>
 <main><div class="card" id="card">
 
@@ -243,7 +252,7 @@ form{display:flex;flex-direction:column;gap:12px}
     lista.innerHTML=REGRAS.map(function(r){return "<li>"+r[0]+"</li>"}).join("");
     var atual=function(){var p=inp.value,ok=0;[].forEach.call(lista.children,function(li,k){var b=REGRAS[k][1](p);li.classList.toggle("ok",b);if(b)ok++});
       var pct=Math.min(100,ok*20+(p.length>=14?10:0)-(faltando(p,extras()).length>REGRAS.length-ok?20:0));barra.style.width=Math.max(0,pct)+"%";
-      barra.style.background=ok<=2?"var(--alto)":ok<5?"#E0B65C":"var(--ok)"};
+      barra.style.background=ok<=2?"var(--alto)":ok<5?"#B98A1E":"var(--ok)"};
     inp.addEventListener("input",atual);atual();return atual;
   }
   function gerarSenha(){ // 16 caracteres aleatórios, com todos os tipos
