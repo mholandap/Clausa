@@ -77,3 +77,9 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: teste
         run: psql -c 'create database eventos' && psql -d eventos -v ON_ERROR_STOP=1 -f tests/eventos.sql
+      - name: Passos do app (só somas por dia, sem ninguém identificado)
+        env:
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: teste
+        run: psql -c 'create database passos' && psql -d passos -v ON_ERROR_STOP=1 -f tests/passos.sql

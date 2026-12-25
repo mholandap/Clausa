@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612230850">
+<meta name="clausa-versao" content="202612251740">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -32,6 +32,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 .btn.sm{padding:7px 12px;font-size:13px}
 .sumbar{scroll-margin-top:14px}
 .exfaixa{margin-top:18px;padding:16px 18px;border:1px solid var(--orange);border-radius:14px;background:rgba(201,177,131,.08);display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14.5px}.exfaixa b{color:var(--orange);font-weight:600}
+.fimres{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:14px;font-size:14px}.fimres>div{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}.fimres p{margin:0;flex:1 1 260px}.fimres .btn{min-height:40px;text-decoration:none;display:inline-flex;align-items:center}@media(max-width:560px){.fimres p{flex-basis:100%}}
 .btn.tiny{padding:5px 10px;font-size:12px;border-radius:8px}
 .mut{color:var(--gray)}.small{font-size:13px}
 
@@ -903,6 +904,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       return passou?null:o;
     };
     var baixa=function(txt){
+      passo("criou_lembrete");
       var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/calendar;charset=utf-8"}));a.download="lembrete-contrato.ics";
       document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
       if(!byId("pzfeito")){var f=el("p","","Arquivo criado: lembrete-contrato.ics. Abra o arquivo para salvar no seu calendário.");f.id="pzfeito";f.style.color="var(--ok)";res.appendChild(f)}
@@ -920,7 +922,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       e.preventDefault();var o=atualiza(true);if(!o)return;
       var txt=montaIcs(o.nome,o.limite),f=arquivo(txt);
       if(!podeCompartilhar()){baixa(txt);return}
-      navigator.share({files:[f]}).catch(function(er){if(!er||er.name!=="AbortError")baixa(txt)});  // fechou a janela de compartilhar: não insiste
+      navigator.share({files:[f]}).then(function(){passo("criou_lembrete")},function(er){throw er}).catch(function(er){if(!er||er.name!=="AbortError")baixa(txt)});  // fechou a janela de compartilhar: não insiste
     });
     byId("pzbaixa").onclick=function(){var o=atualiza(true);if(o)baixa(montaIcs(o.nome,o.limite))};
     mostraModo();
@@ -1245,6 +1247,25 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     if(!sb)return;
     try{sb.rpc("contar_analise",{apontamentos:Math.min(n,500)}).then(function(){},function(){})}catch(e){}
   }
+  // em que passo as pessoas param: só o nome do passo, sem ninguém identificado (supabase/passos.sql).
+  // Cada passo conta no máximo uma vez por abertura do app; sem a função no banco, falha em silêncio.
+  var passosFeitos={};
+  function passo(n){
+    var c=current&&getConvo(current);if(!sb||passosFeitos[n]||(c?c.sigilo:sigiloPadrao))return;  // no sigilo, nada é contado
+    passosFeitos[n]=1;
+    try{sb.rpc("contar_passo",{passo:n}).then(function(){},function(){})}catch(e){}
+  }
+  // depois do resultado de um contrato de verdade: "ajudou?" e o plano fundador (só aviso, nada é bloqueado)
+  function fimResultado(novo){
+    var r=byId("rest");if(!r)return;
+    var h='<div id="ajudou"><p>Esse resultado te ajudou?</p><button type="button" class="btn ghost sm" data-aj="ajudou_sim">Ajudou</button><button type="button" class="btn ghost sm" data-aj="ajudou_nao">Não ajudou</button></div>';
+    if(Date.now()<new Date(2027,1,1).getTime())h+='<div id="plano"><p><b>É advogado?</b> Tudo grátis até 31/01/2027. Depois, fundador paga R$ 49,90 por mês no primeiro ano.</p><a class="btn sm" href="advogados.html#inscricao" target="_blank" rel="noopener">Quero ser fundador</a></div>';
+    var bx=el("div","fimres");bx.innerHTML=h;r.appendChild(bx);
+    $("[data-aj]",bx).forEach(function(b){b.onclick=function(){
+      passo(b.dataset.aj);
+      byId("ajudou").innerHTML='<p role="status">'+(b.dataset.aj==="ajudou_sim"?"Que bom! Obrigado por avisar.":"Obrigado por avisar. Se puder, conte o que faltou (sem colar o contrato):")+'</p>'+(b.dataset.aj==="ajudou_nao"?'<a class="btn ghost sm" href="mailto:maiaholandap2@gmail.com?subject=Clausa%3A%20o%20que%20faltou">Contar o que faltou</a>':'')}});
+    var pl=byId("plano");if(pl){if(novo)passo("viu_plano");pl.querySelector("a").addEventListener("click",function(){passo("clicou_plano")})}
+  }
   function appendAssistant(inner,c,typeIt){
     var found=computeFindings(c.text);
     if(typeIt&&!c.exemplo)registraAnalise(found.length); // o contrato de exemplo não conta como análise
@@ -1299,7 +1320,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo "+(temLista?"o que pode estar faltando:":"o prazo do contrato:"),typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}byId("scroll").scrollTop=byId("scroll").scrollHeight});
     if(c.exemplo){var r=byId("rest");if(r){var bx=el("div","exfaixa");
       bx.innerHTML='<div><b>Esse foi um contrato de exemplo.</b><br>Agora teste com um contrato seu: é grátis, sem cadastro.</div><button class="btn" id="exmeu">Testar com o meu</button>';
-      r.appendChild(bx);byId("exmeu").onclick=function(){newConvo();setTimeout(function(){byId("input").focus()},50)}}}
+      r.appendChild(bx);byId("exmeu").onclick=function(){passo("testar_meu");newConvo();setTimeout(function(){byId("input").focus()},50)}}}
+    else fimResultado(typeIt);
   }
   function typeWords(elm,text,typeIt,done){
     if(!elm){if(done)done();return}
@@ -1345,6 +1367,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   }
   // ---------- Relatório em PDF: abre uma página formatada e o navegador salva como PDF ----------
   function relatorioPdf(c,found){
+    if(!c.exemplo)passo("baixou_relatorio");
     var cores={alto:"#D9483F",medio:"#C7921E",ok:"#3E9A6E"},rot={alto:"Risco alto",medio:"Atenção",ok:"Sem alerta"};
     var cnt={alto:0,medio:0,ok:0},apr=0;found.forEach(function(f){cnt[f.sev]++;if(c.decisions[f.id]==="apr")apr++});
     var data=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
@@ -1405,6 +1428,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   // ---------- Relatório em Word (.docx), montado aqui mesmo no navegador ----------
   var JSZIP="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
   function relatorioWord(c,found,botao){
+    if(!c.exemplo)passo("baixou_relatorio");
     var orig=botao&&botao.textContent;if(botao){botao.disabled=true;botao.textContent="Gerando…"}
     var fim=function(){if(botao){botao.disabled=false;botao.textContent=orig}};
     carregaScript(JSZIP).then(function(){
@@ -1473,7 +1497,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var v=byId("input").value.trim();if(!v)return;if(v.length<40){dialog({title:"Texto muito curto",text:"Cole o texto do contrato (pelo menos uma cláusula inteira) para a Clausa analisar.",ok:"Entendi",noCancel:true});return}
     var c=current?getConvo(current):null;
     if(!c){c={id:uid(),title:"",text:"",decisions:{},pinned:false,label:null,created:Date.now(),sigilo:sigiloPadrao};convos.unshift(c);current=c.id}
-    c.text=v;c.decisions={};c.exemplo=(v===EX);
+    c.text=v;c.decisions={};c.exemplo=(v===EX);passo(c.exemplo?"viu_exemplo":"analisou");
     c.title=tituloDe(v);
     byId("input").value="";sizeInput();persistConvos();renderSidebar();renderMain(true);
   }
@@ -1714,11 +1738,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   // start
   // ao abrir o app, começa sempre na tela de novo contrato (as conversas antigas ficam no menu)
   current=null;
-  renderSidebar();renderMain();sizeInput();
+  renderSidebar();renderMain();sizeInput();passo("abriu_app");
   // link "1 toque" (teste.html → app.html?exemplo): abre já analisando o contrato de exemplo
   (function(){if(!/[?&]exemplo(=|&|$)/.test(location.search))return;history.replaceState(null,"",location.pathname);
     var ja=convos.filter(function(x){return x.exemplo&&x.text===EX})[0];
-    if(ja){current=ja.id;renderSidebar();renderMain(true)}else{current=null;byId("input").value=EX;send()}})();
+    if(ja){current=ja.id;passo("viu_exemplo");renderSidebar();renderMain(true)}else{current=null;byId("input").value=EX;send()}})();
 
   // conta / nuvem: se estiver logado, carrega os contratos da nuvem
   if(sb){
