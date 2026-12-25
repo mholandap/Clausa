@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clausa — Advogado fundador</title>
-<meta name="description" content="Programa Advogado Fundador do Clausa: use grátis até 31/01/2027 e ajude a construir a ferramenta que aponta as cláusulas de atenção em contratos.">
-<meta property="og:title" content="Clausa — Advogado fundador">
-<meta property="og:description" content="Use grátis até 31/01/2027. Depois, preço de fundador: R$ 49,90/mês no primeiro ano (preço normal: R$ 99,90/mês).">
+<title>O Clausa revisa contrato do jeito do seu escritório.</title>
+<meta name="description" content="Crie as regras do seu escritório e o Clausa confere cada contrato com elas. Plano fundador para 10 escritórios: grátis até 31/01/2027, depois R$ 49,90/mês por advogado no primeiro ano.">
+<meta property="og:title" content="O Clausa revisa contrato do jeito do seu escritório.">
+<meta property="og:description" content="A análise do contrato é grátis. No plano fundador, você põe as regras do seu escritório: 10 vagas, grátis até 31/01/2027, depois R$ 49,90/mês por advogado no primeiro ano.">
 <meta property="og:image" content="https://mholandap.github.io/Clausa/marketing/logo.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ a{color:var(--teal)}
 .logo svg{width:22px;height:22px;color:var(--teal)}
 .nav .ir{margin-left:auto}
 .btn{font:600 15px "Inter",sans-serif;border:0;border-radius:10px;padding:13px 22px;background:var(--seal);color:#0A1322;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s,background .2s}
-.btn:hover{background:#F06A1C;transform:translateY(-1px)}
+.btn:hover{background:var(--teal);transform:translateY(-1px)}
 .btn.sm{padding:9px 15px;font-size:14px;border-radius:9px}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .hero{padding:56px 0 30px;text-align:center}
@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
 .lista{list-style:none;margin:0;padding:0}
 .lista li{display:flex;gap:10px;margin:10px 0;color:#D6D6D9;font-size:15.5px}
 .lista li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(95,181,140,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235FB58C' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
-.lista.voce li::before{background:rgba(201,177,131,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF8A33' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
+.lista.voce li::before{background:rgba(201,177,131,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9B183' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
 .aviso{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;padding:14px 18px;color:#C9C9CC;font-size:15px}
 .aviso b{color:var(--ink)}
 form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:12px}
@@ -71,6 +71,36 @@ details p{color:#C9C9CC;margin:10px 0 0;font-size:15px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:26px 0 40px;color:var(--gray);font-size:14px}
 footer .wrap{display:flex;gap:16px;flex-wrap:wrap}
 footer a{color:var(--gray);text-decoration:none}footer a:hover{color:var(--ink)}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.comp{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.comp th,.comp td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:15.5px;line-height:1.45;vertical-align:middle}
+.comp tr:last-child>*{border-bottom:0}
+.comp tbody th{font-weight:500;color:var(--ink)}
+.comp tbody th small{display:block;font-weight:400;font-size:14px;color:var(--gray)}
+.comp thead th{font:600 14px "Inter",sans-serif;color:var(--gray)}
+.comp th:not(:first-child),.comp td{width:112px;text-align:center}
+.comp .f{background:rgba(201,177,131,.08)}
+.comp thead .f{color:var(--teal)}
+.comp svg{width:20px;height:20px;color:var(--ok);display:inline-block;vertical-align:middle}
+.comp .nao{color:var(--gray)}
+@media (max-width:640px){.comp th,.comp td{padding:12px 10px;font-size:15px}.comp th:first-child{padding-left:14px}.comp thead th{font-size:13px}.comp th:not(:first-child),.comp td{width:76px}}
+.precos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:640px){.precos{grid-template-columns:1fr}}
+.precos .card.f{border-color:rgba(201,177,131,.45)}
+.precos .v{font:600 30px/1.15 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--ink);margin:0 0 6px}
+.precos .btn{margin-top:16px}
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:760px){.passos{grid-template-columns:1fr}}
+.passos .n{font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--teal);display:block;margin-bottom:10px}
+.ex dl{margin:0}
+.ex dt{font:600 13px "Inter",sans-serif;color:var(--gray);margin-top:12px}
+.ex dt:first-child{margin-top:0}
+.ex dd{margin:2px 0 0;font-size:15.5px;color:var(--ink)}
+.ex .topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-weight:600}
+.ex .nivel{font:600 12.5px "Inter",sans-serif;color:#E0B65C;border:1px solid rgba(224,182,92,.4);border-radius:20px;padding:3px 10px}
+.ex .sua{font:600 12.5px "Inter",sans-serif;color:var(--teal);border:1px solid rgba(201,177,131,.4);border-radius:20px;padding:3px 10px}
+.ex .card h3{margin-bottom:14px}
+.ex .card p+p{margin-top:10px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A1322">
@@ -79,53 +109,98 @@ footer a{color:var(--gray);text-decoration:none}footer a:hover{color:var(--ink)}
 
 <header class="nav"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Clausa — página inicial">Clausa<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6.4" r="1.9" fill="currentColor" stroke="none"/><path d="M24 7.5 V37.5"/><path d="M9.5 14 H38.5"/><path d="M9.5 14 V17"/><path d="M4.8 17 Q9.5 23.6 14.2 17"/><path d="M38.5 14 V17"/><path d="M33.8 17 Q38.5 23.6 43.2 17"/><path d="M17.5 37.5 H30.5"/></svg></a>
-  <a class="btn sm ir" href="#inscricao">Quero participar</a>
+  <a class="btn sm ir" href="#inscricao">Quero uma vaga</a>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
-  <span class="selo">Programa Advogado Fundador</span>
-  <h1>Ajude a construir o Clausa e <em>use grátis</em>.</h1>
-  <p class="lead">O Clausa lê o contrato e aponta as cláusulas que merecem atenção: multa, renovação automática, foro, fiança, LGPD e outras. Estamos reunindo um grupo pequeno de advogados para usar no dia a dia e dizer, com sinceridade, o que falta.</p>
-  <div class="ctas"><a class="btn" href="#inscricao">Quero ser fundador</a><a class="btn ghost" href="app.html">Testar agora</a></div>
+  <span class="selo">Plano fundador · 10 vagas, uma por escritório</span>
+  <h1>O Clausa revisa contrato <em>do jeito do seu escritório</em>.</h1>
+  <p class="lead">Você diz o que o seu escritório sempre confere, e o Clausa procura isso em cada contrato, junto com as regras que ele já tem: multa, renovação automática, foro, fiança, LGPD e outras. Eu monto as 5 primeiras regras com você, numa chamada de 30 minutos.</p>
+  <div class="ctas"><a class="btn" href="#inscricao">Quero uma das 10 vagas</a><a class="btn ghost" href="app.html">Testar agora</a></div>
+</div></section>
+
+<section id="planos"><div class="wrap">
+  <p class="eyebrow">Grátis e Fundador</p>
+  <h2>O que entra em cada um.</h2>
+  <p class="sub">O que está no Grátis continua grátis depois de 31/01/2027.</p>
+  <table class="comp">
+    <caption class="so-leitor">Comparação entre o Grátis e o plano Fundador</caption>
+    <thead><tr><th scope="col"><span class="so-leitor">Recurso</span></th><th scope="col">Grátis</th><th scope="col" class="f">Fundador</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Análise do contrato</th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Base legal<small>Nos alertas em que existe artigo de lei</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Modo sigilo<small>O contrato não vai para a nuvem</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Lembrete de prazo<small>No seu calendário</small></th><td><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Regras do próprio escritório<small>“Suas regras”</small></th><td><span class="nao" aria-hidden="true">–</span><span class="so-leitor">Não</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Conta de equipe<small>Todos usam as mesmas regras</small></th><td><span class="nao" aria-hidden="true">–</span><span class="so-leitor">Não</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Relatório em Word</th><td><span class="nao" aria-hidden="true">–</span><span class="so-leitor">Não</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+      <tr><th scope="row">Chamada de 30 minutos comigo<small>Uma por escritório, para montar as 5 primeiras regras</small></th><td><span class="nao" aria-hidden="true">–</span><span class="so-leitor">Não</span></td><td class="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="so-leitor">Sim</span></td></tr>
+    </tbody>
+  </table>
+  <div class="precos">
+    <div class="card"><h3>Grátis</h3><p class="v">R$ 0</p><p>Para todo mundo, também depois de 31/01/2027.</p></div>
+    <div class="card f"><h3>Fundador</h3><p class="v">Grátis até 31/01/2027</p><p>Depois, <b>R$ 49,90 por mês para cada advogado</b>, no primeiro ano. O preço normal é R$ 99,90 por mês para cada advogado.</p><p style="margin-top:10px">São <b>10 vagas, uma por escritório</b>, porque eu atendo um por um. Sem fidelidade, e ninguém é cobrado sem aceitar.</p><a class="btn" href="#inscricao">Quero uma das 10 vagas</a></div>
+  </div>
+</div></section>
+
+<section id="como-funciona"><div class="wrap">
+  <p class="eyebrow">Como funciona</p>
+  <h2>Três passos até as suas regras.</h2>
+  <ol class="passos">
+    <li class="card"><span class="n" aria-hidden="true">1</span><h3>Você se inscreve</h3><p>Preenche o formulário desta página. Leva um minuto.</p></li>
+    <li class="card"><span class="n" aria-hidden="true">2</span><h3>A gente faz a chamada</h3><p>São 30 minutos comigo, uma chamada por escritório, para montar as 5 primeiras regras.</p></li>
+    <li class="card"><span class="n" aria-hidden="true">3</span><h3>Você usa com as suas regras</h3><p>O Clausa confere cada contrato com elas. Você muda, desliga ou cria outras quando quiser.</p></li>
+  </ol>
+</div></section>
+
+<section id="exemplo"><div class="wrap ex">
+  <p class="eyebrow">Exemplo de regra</p>
+  <h2>Como fica uma regra do escritório.</h2>
+  <p class="sub">Exemplo inventado para mostrar o recurso. Você escreve as palavras, e o Clausa avisa quando elas aparecem no contrato ou quando estão faltando.</p>
+  <div class="troca">
+    <div class="card"><h3>O que você preenche</h3><dl>
+      <dt>Nome</dt><dd>Critério de aceite</dd>
+      <dt>Quando avisar</dt><dd>Quando o contrato NÃO tiver nenhuma destas palavras</dd>
+      <dt>Palavras ou frases</dt><dd>critério de aceite, critérios de aceite, termo de aceite</dd>
+      <dt>Só verificar em contratos que mencionem</dt><dd>software, sistema</dd>
+      <dt>Nível</dt><dd>Atenção</dd>
+    </dl></div>
+    <div class="card"><h3>O que aparece na análise</h3>
+      <div class="topo"><span class="nivel">Atenção</span><span>Critério de aceite</span><span class="sua">Sua regra</span></div>
+      <p>Não encontrado no contrato (procurei: critério de aceite, critérios de aceite, termo de aceite).</p>
+      <p>Sem isso, ninguém sabe quando a entrega foi aceita.</p>
+      <p><b>Sugestão de melhoria:</b> Pedir uma cláusula com prazo e critério para aceitar a entrega.</p>
+    </div>
+  </div>
+  <p class="aviso" style="margin-top:16px">O motivo e a sugestão também são escritos por você. Antes de salvar, dá para testar a regra no contrato que estiver aberto.</p>
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">O que o Clausa faz hoje</p>
-  <h2>Do contrato ao relatório, em minutos.</h2>
+  <p class="eyebrow">Na análise</p>
+  <h2>O que o Clausa já faz em cada contrato.</h2>
   <div class="grid">
-    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Aponta o que importa</h3><p>Verifica 28 tipos de cláusula e mostra cada ponto por gravidade, com o trecho e a localização ("Cláusula X · item Y"), inclusive em contratos longos.</p></div>
+    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Aponta o que importa</h3><p>Mostra cada ponto por gravidade, com o trecho e a localização (“Cláusula X · item Y”), inclusive em contratos longos.</p></div>
     <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Lê PDF, Word e escaneado</h3><p>Cole o texto ou envie o arquivo. PDF escaneado é lido no próprio aparelho.</p></div>
     <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Resumo e checklist de LGPD</h3><p>Resumo em linguagem simples e um checklist de LGPD com o artigo da lei em cada item.</p></div>
-    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></div><h3>Relatório em Word e PDF</h3><p>Pronto para anexar, ajustar e enviar ao cliente.</p></div>
-    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>Modo sigilo</h3><p>O contrato não vai para a nuvem: a análise acontece no seu navegador. Ideal para documentos de clientes.</p></div>
-    <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.2 1.4-4 3-4s3 1.8 3 4"/></svg></div><h3>Conta de equipe</h3><p>Para escritórios: todos revisando do mesmo jeito.</p></div>
   </div>
 </div></section>
 
 <section><div class="wrap">
-  <p class="eyebrow">A proposta</p>
-  <h2>Uma troca simples.</h2>
-  <div class="troca">
-    <div class="card"><h3>Você recebe</h3><ul class="lista">
-      <li>Uso gratuito e completo até 31/01/2027.</li>
-      <li>Depois, preço de fundador: <b>R$ 49,90/mês</b> no primeiro ano, metade do preço normal (R$ 99,90/mês).</li>
-      <li>Contato direto com quem constrói: o que você pedir entra na fila de prioridades.</li>
-      <li>Seu nome entre os fundadores, só se você autorizar.</li>
-    </ul></div>
-    <div class="card"><h3>Pedimos em troca</h3><ul class="lista voce">
-      <li>Usar o Clausa nos contratos do dia a dia por duas semanas (com o modo sigilo para dados de clientes).</li>
-      <li>Uma conversa de 15 minutos, por vídeo ou telefone, contando o que funcionou e o que não funcionou.</li>
-      <li>Sinceridade: crítica ajuda mais do que elogio.</li>
-    </ul></div>
-  </div>
+  <p class="eyebrow">O que eu peço em troca</p>
+  <h2>Use por duas semanas e me conte.</h2>
+  <div class="card"><ul class="lista voce">
+    <li><span>Usar o Clausa nos contratos do dia a dia por duas semanas (com o modo sigilo para dados de clientes).</span></li>
+    <li><span>Depois dessas duas semanas, uma conversa de 15 minutos, por vídeo ou telefone, sobre o que funcionou e o que não funcionou. <b>É outra conversa</b>, separada da chamada de 30 minutos do começo.</span></li>
+    <li><span>Sinceridade: crítica ajuda mais do que elogio.</span></li>
+  </ul></div>
   <p class="aviso" style="margin-top:16px"><b>Importante:</b> o Clausa aponta pontos de atenção para a sua revisão. Ele não substitui a análise do advogado nem presta consultoria jurídica. Hoje funciona por regras definidas, sem inteligência artificial.</p>
 </div></section>
 
 <section id="inscricao"><div class="wrap">
   <p class="eyebrow">Inscrição</p>
-  <h2>Quero ser advogado fundador.</h2>
-  <p class="sub">Leva um minuto. Respondemos pessoalmente, por e-mail ou WhatsApp.</p>
+  <h2>Quero uma das 10 vagas.</h2>
+  <p class="sub">Leva um minuto. Eu respondo pessoalmente, por e-mail ou WhatsApp, para marcar a chamada de 30 minutos. Basta uma inscrição por escritório.</p>
   <form id="f" novalidate>
     <label class="t">Nome<input type="text" name="nome" id="nm" autocomplete="name" required></label>
     <label class="t">E-mail<input type="email" name="email" id="e" autocomplete="email" placeholder="nome@escritorio.com.br" required></label>
@@ -146,10 +221,14 @@ footer a{color:var(--gray);text-decoration:none}footer a:hover{color:var(--ink)}
   <p class="eyebrow">Perguntas</p>
   <h2>Antes de entrar.</h2>
   <details><summary>Posso usar com contratos reais de clientes?</summary><p>Sim. Para documentos de clientes, recomendamos o modo sigilo: a análise acontece no seu navegador e o contrato não é enviado para a nuvem. Veja a página de <a href="seguranca.html">segurança</a>.</p></details>
-  <details><summary>O Clausa usa inteligência artificial?</summary><p>Ainda não. Hoje ele funciona por regras definidas. Se um dia houver IA, ela será opcional e desligada no modo sigilo.</p></details>
-  <details><summary>Quanto vai custar depois?</summary><p>Até 31/01/2027 o uso é gratuito. Depois, os fundadores pagam <b>R$ 49,90 por mês no primeiro ano</b>, metade do preço normal de R$ 99,90 por mês. Ninguém é cobrado sem aceitar um plano, e dá para sair quando quiser.</p></details>
+  <details><summary>O que continua grátis depois de 31/01/2027?</summary><p>A análise do contrato, a base legal nos alertas em que existe artigo de lei, o modo sigilo e o lembrete de prazo no calendário. Isso vale para todo mundo.</p></details>
+  <details><summary>Quanto custa o plano fundador?</summary><p>Nada até 31/01/2027. Depois, <b>R$ 49,90 por mês para cada advogado</b>, no primeiro ano. O preço normal é R$ 99,90 por mês para cada advogado. Num escritório com 3 advogados, por exemplo, são 3 × R$ 49,90 = R$ 149,70 por mês.</p></details>
+  <details><summary>As 10 vagas são por advogado ou por escritório?</summary><p>Por escritório. Cada escritório ocupa uma vaga, com um ou com vários advogados. São só 10 porque eu atendo um por um.</p></details>
+  <details><summary>Como é a chamada de 30 minutos?</summary><p>É uma por escritório, comigo. Você me conta o que o escritório sempre confere nos contratos, e a gente monta as 5 primeiras regras juntos. Depois, você cria e muda as regras sozinho.</p></details>
+  <details><summary>A conversa de 15 minutos é a mesma coisa?</summary><p>Não. A chamada de 30 minutos é no começo, para montar as regras. A de 15 minutos vem depois de duas semanas de uso, para você me contar o que funcionou e o que não funcionou.</p></details>
+  <details><summary>Vou ser cobrado automaticamente?</summary><p>Não. Ninguém é cobrado sem aceitar. Também não há fidelidade: dá para sair quando quiser.</p></details>
+  <details><summary>O Clausa usa inteligência artificial?</summary><p>Não. Hoje ele funciona por regras definidas. Se um dia houver IA, ela será opcional e desligada no modo sigilo.</p></details>
   <details><summary>Preciso instalar alguma coisa?</summary><p>Não. Funciona no navegador do computador ou do celular, e também pode ser instalado como app.</p></details>
-  <details><summary>Posso sair quando quiser?</summary><p>Pode. Não há fidelidade nem compromisso.</p></details>
 </div></section>
 </main>
 
