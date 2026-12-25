@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612251740">
+<meta name="clausa-versao" content="202612252040">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -1259,7 +1259,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
   function fimResultado(novo){
     var r=byId("rest");if(!r)return;
     var h='<div id="ajudou"><p>Esse resultado te ajudou?</p><button type="button" class="btn ghost sm" data-aj="ajudou_sim">Ajudou</button><button type="button" class="btn ghost sm" data-aj="ajudou_nao">Não ajudou</button></div>';
-    if(Date.now()<new Date(2027,1,1).getTime())h+='<div id="plano"><p><b>É advogado?</b> Tudo grátis até 31/01/2027. Depois, fundador paga R$ 49,90 por mês no primeiro ano.</p><a class="btn sm" href="advogados.html#inscricao" target="_blank" rel="noopener">Quero ser fundador</a></div>';
+    if(Date.now()<new Date(2027,1,1).getTime())h+='<div id="plano"><p><b>É advogado?</b> Tudo grátis até 31/01/2027. Depois, a análise continua grátis, e o plano fundador custa R$ 49,90 por mês para cada advogado no primeiro ano.</p><a class="btn sm" href="advogados.html#inscricao" target="_blank" rel="noopener">Quero ser fundador</a></div>';
     var bx=el("div","fimres");bx.innerHTML=h;r.appendChild(bx);
     $("[data-aj]",bx).forEach(function(b){b.onclick=function(){
       passo(b.dataset.aj);
