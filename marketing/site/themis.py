@@ -17,3 +17,4 @@ m=np.clip(poly(E,2.5)+poly(D,2.5),0,1)[...,None];base=rgb*(1-m)+fundo*m
 cv2.imwrite(O+'base.webp',base.round().astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,86])
 for n,mm,(x0,y0,x1,y1) in(('prato-e',mE,(250,392,512,920)),('prato-d',mD,(494,288,802,952))):
     a=np.dstack([rgb,mm*255])[y0:y1,x0:x1].round().clip(0,255).astype(np.uint8);cv2.imwrite(O+n+'.webp',a,[cv2.IMWRITE_WEBP_QUALITY,88]);print(n,[round(100*v,3) for v in(x0/W,y0/H,(x1-x0)/W)])
+cv2.imwrite(O+'inteira.webp',rgb.round().astype(np.uint8),[cv2.IMWRITE_WEBP_QUALITY,84])
