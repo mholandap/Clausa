@@ -23,6 +23,7 @@ async function pagina(opc={},logado=false){
   await c.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',body:mock(logado)}));
   await c.route('**/*cloudflareinsights.com/**',r=>r.abort()); // testes não contam como visita
   await c.route('**/rpc/contar_analise**',r=>r.abort()); // nem como uso
+  await c.route('**/rpc/contar_passo**',r=>r.abort());
   const p=await c.newPage();p.erros=[];p.on('pageerror',e=>p.erros.push(e.message));return p;
 }
 async function analisa(p,texto){
@@ -254,7 +255,8 @@ test('modo sigilo: contrato não vai para a nuvem',async()=>{
   await p.click('#fmbtn');await p.click('#sigilo');await p.click('#mok');await p.waitForTimeout(200);
   await p.evaluate(t=>{document.getElementById('input').value=t},LONGO);await p.click('#send');await p.waitForSelector('#rest.show');await p.waitForTimeout(900);
   assert.deepEqual(await p.evaluate(()=>window.__salvos),[]);
-  assert.equal(await p.isVisible('#selosig'),true);await p.context().close();
+  assert.equal(await p.isVisible('#selosig'),true);
+  assert.deepEqual(await p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_passo').map(x=>x.a.passo)),['abriu_app'],'depois de ligar o sigilo nenhum passo é contado');await p.context().close();
 });
 
 test('contagem de uso: registra a análise sem nenhum conteúdo do contrato',async()=>{
@@ -517,4 +519,25 @@ test('prazo não muda a demonstração: 1 alto, 12 atenção, 6 sem alerta',asyn
   assert.deepEqual(await p.$$eval('.sumbar .stat b',b=>b.slice(0,3).map(x=>x.textContent)),['1','12','6']);
   const v=await valores(p);assert.equal(v.pzdur,'12');assert.equal(v.pzini,'');assert.equal(v.pzav,'');
   assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('passos do app: manda só o nome do passo, uma vez, e o plano não bloqueia nada',async()=>{
+  const p=await pagina({viewport:{width:390,height:844}});const passos=()=>p.evaluate(()=>window.__rpc.filter(x=>x.n==='contar_passo').map(x=>x.a));
+  await p.goto(srv.url+'/app.html?exemplo');await p.waitForSelector('#rest.show',{timeout:20000});
+  assert.ok(!(await p.$('.fimres')),'no exemplo só aparece o convite para testar');
+  await p.click('#exmeu');await p.waitForTimeout(200);
+  await p.evaluate(t=>{document.getElementById('input').value=t},LONGO);await p.click('#send');await p.waitForSelector('#rest.show',{timeout:20000});
+  assert.match(await p.textContent('#plano'),/grátis até 31\/01\/2027[\s\S]*49,90/);
+  assert.equal(await p.getAttribute('#plano a','href'),'advogados.html#inscricao');
+  await p.click('[data-aj=ajudou_nao]');assert.match(await p.textContent('#ajudou'),/Obrigado/);
+  const a=await passos();
+  assert.deepEqual(a.map(x=>x.passo),['abriu_app','viu_exemplo','testar_meu','analisou','viu_plano','ajudou_nao']);
+  assert.ok(a.every(x=>Object.keys(x).length===1),'só o nome do passo');
+  const [w,iw]=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w<=iw);
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('plano fundador: o aviso some depois de 31/01/2027',async()=>{
+  const p=await pagina();await p.clock.install({time:new Date('2027-02-02T12:00:00-03:00')});await analisa(p,LONGO);
+  assert.ok(await p.$('#ajudou'));assert.ok(!(await p.$('#plano')));await p.context().close();
 });

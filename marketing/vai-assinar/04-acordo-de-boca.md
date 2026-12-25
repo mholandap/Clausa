@@ -9,12 +9,15 @@ Situação: roteiro escrito em 25/12/2026, esperando o ok do Pedro. Sem data (ja
 | 3 | Primeira: o quê. O que ele vai fazer, e o que não tá incluso. | Mundo preto: palavras faladas viram areia e o vento leva; o que é escrito fica em dourado. Cordel 3D abre na página "O QUÊ" |
 | 4 | Segunda: quanto. O valor, e o dia de pagar. | Página vira: "QUANTO"; números de painel, moedas em partículas |
 | 5 | Terceira: até quando. E o que acontece se atrasar. | Página vira: "ATÉ QUANDO"; calendário caindo folha por folha |
-| 6 | Pode ser no zap mesmo. Manda o combinado e pede pra ele responder: "fechado". | Conversa fictícia, desenho nosso; o balão "Fechado" carimba |
+| 6 | Pode ser no zap mesmo. Deixei a mensagem pronta aqui na legenda. Copia, manda, e pede pra ele responder: "fechado". | Conversa fictícia, desenho nosso, com a mensagem pronta; o balão "Fechado" carimba |
 | 7 | Porque na hora do problema, ele vai dizer o quê? Não sei... | Rosto; corta no "não sei" e emenda em "O Chicó nunca sabe explicar" |
 
 ## Gravação
 - Falas 1, 2 e 7 olhando para a câmera; 3 a 6 pode ler (só entra a voz).
 - Na 7, encolher os ombros no "não sei..." e parar ali.
+
+## Mensagem pronta (vai na legenda; é o motivo para salvar)
+> Oi! Só confirmando o nosso combinado: você faz [o quê], por R$ [valor], pago em [dia]. Fica pronto até [data]. Não inclui [o que fica de fora]. Se atrasar, [o que acontece]. Fechado?
 
 ## Fontes (texto lido no Planalto em 25/12/2026)
 - Acordo de boca vale: Código Civil, art. 107 (só precisa de forma especial quando a lei exige).

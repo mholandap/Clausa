@@ -12,7 +12,7 @@ Português do Brasil, curto. Nunca invente número: o que não deu para medir, d
 2. **App no ar:** `curl` em `https://mholandap.github.io/Clausa/` e `/app.html` (200) e a `clausa-versao` publicada. Se der, teste rápido com Playwright no app publicado (colar `exemplos/relatorios/contrato-tecnologia-lgpd.txt`, conferir apontamentos e zero erros), bloqueando a rota `**/rpc/contar_analise**` para o teste não contar como uso.
 3. **Banco (Supabase `vrmsbxdwuanfvkuyqqzv`, chave pública do `js/clausa-config.js`):** `auth/v1/health` = 200 e `rpc/manter_ativo` = 200.
 4. **GitHub:** últimas execuções de "Testes" e "manter-banco-ativo" (`gh api repos/mholandap/Clausa/actions/runs`) e issues abertas ("Banco do Clausa fora do ar").
-5. **Uso do app:** não temos acesso direto aos dados. Mande ao Pedro a consulta semanal (fim de `supabase/eventos-anonimos.sql`) e peça o resultado. Lembre: análises sem login não dizem quantas pessoas foram.
+5. **Uso do app:** não temos acesso direto aos dados. Mande ao Pedro a consulta semanal (fim de `supabase/eventos-anonimos.sql`) e a dos passos (fim de `supabase/passos.sql`, que mostra onde as pessoas param) e peça o resultado. Lembre: análises sem login não dizem quantas pessoas foram.
 6. **Visitas do site:** o Pedro vê em dash.cloudflare.com → Web Analytics (peça o número se ele quiser incluir).
 
 ## Comparar com as metas (ver "Plano de dezembro" no `CLAUDE.md`)
