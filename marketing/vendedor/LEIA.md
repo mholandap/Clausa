@@ -26,7 +26,7 @@ O Gmail conectado é o **e-mail pessoal do Pedro**.
   - anexar arquivo;
   - pedir ou aceitar senha;
   - dar parecer jurídico sobre um caso (o Clausa aponta, quem decide é o advogado);
-  - prometer recurso, data ou preço que não estejam publicados (preço: grátis até 31/01/2027, depois plano fundador R$ 49,90/mês no 1º ano, normal R$ 99,90);
+  - prometer recurso, data ou preço que não estejam publicados (preço: grátis até 31/01/2027, depois plano fundador R$ 49,90/mês por advogado no 1º ano, normal R$ 99,90 por advogado; a análise continua grátis);
   - dizer que o Clausa usa IA.
 - **Só deixa RASCUNHO e avisa o Pedro quando for:** reclamação, pagamento, contrato ou dado de cliente, imprensa, parceria, escritório querendo piloto, ou qualquer dúvida.
 

@@ -10,7 +10,7 @@ Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro
 ## Fatos (use só estes)
 - Clausa aponta cláusulas de atenção (multa, renovação automática, foro, rescisão, limitação de responsabilidade, exclusividade, LGPD). Por regras, SEM IA: mesmo contrato, mesmo resultado.
 - Modo sigilo (o contrato não sai do computador), relatório Word/PDF, checklist de LGPD com artigos, resumo em linguagem simples, PDF escaneado, conta de equipe.
-- Preço fundador: grátis até 31/01/2027, depois R$ 49,90/mês no 1º ano (normal R$ 99,90). Página: `mholandap.github.io/Clausa/advogados.html`.
+- Preço fundador: grátis até 31/01/2027, depois R$ 49,90/mês por advogado no 1º ano (normal R$ 99,90 por advogado); 10 vagas, uma por escritório; a análise continua grátis. Página: `mholandap.github.io/Clausa/advogados.html`.
 - Base: regras escritas pelo Pedro a partir da legislação (CC, CDC, LGPD), ajustadas com retorno de advogados. Não dizer que um jurista validou.
 - Ainda não há cliente pagante. Nunca dizer o contrário.
 
