@@ -35,9 +35,8 @@ O envio padrão do Supabase **só entrega para a equipe do projeto** (2 por hora
 
 ### 5. Preço ✅ (proposta do Pedro em 27/11; validar no piloto)
 **Oferta fechada em 25/12/2026** (vale a que está em `advogados.html` e no `CLAUDE.md`, "Modelo de cobrança"):
-- **Grátis para todos, também depois de 31/01/2027:** análise do contrato, base legal nos alertas, modo sigilo e lembrete de prazo.
+- **Grátis para todos, também depois de 31/01/2027:** análise do contrato, base legal nos alertas, modo sigilo, lembrete de prazo e relatório em PDF.
 - **Plano fundador:** regras do escritório, conta de equipe, relatório em Word e uma chamada de 30 minutos para montar as 5 primeiras regras. São 10 vagas, uma por escritório. Grátis até 31/01/2027; depois, **R$ 49,90/mês por advogado** no primeiro ano (preço normal: R$ 99,90/mês por advogado). Sem fidelidade.
-- **Falta decidir:** em qual plano fica o relatório em PDF.
 - Na demonstração, perguntar à chefe quanto faria sentido pagar antes de dizer os valores.
 
 ### 6. Receber pagamento ⏳ depois dos passos 4 e 5
