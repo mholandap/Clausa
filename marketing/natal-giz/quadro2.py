@@ -1,7 +1,7 @@
 # monta o quadro inteiro: tinta (A), tempo de cada pixel (T), cor (C), fundo e os caminhos do giz
 import numpy as np,cv2,pickle
 from PIL import Image,ImageDraw,ImageFont
-K=1.5;X0,Y0,X1,Y1=-1000,-1700,2760,4400;W,H=int((X1-X0)*K),int((Y1-Y0)*K)
+K=1.5;X0,Y0,X1,Y1=-1000,-1700,5100,1750;W,H=int((X1-X0)*K),int((Y1-Y0)*K)
 A=np.zeros((H,W),'u1');T=np.full((H,W),99,'f4');C=np.zeros((H,W),'u1');CAM=[];rg=np.random.default_rng(3)
 def ruido(h,w,s,o=1):
     r=np.zeros((h,w),'f4')
@@ -107,7 +107,7 @@ if __name__=='__main__':
     escreve([curva([(x-28,y-118),(x+45,y-40),(x+122,y+34)]),curva([(x+124,y-124),(x+40,y-40),(x-34,y+40)])],12.5,12.78,20,1)
     # C: a árvore (centro 1500,2500): o texto do contrato
     L='contrato multa de 50% renovação automática por igual período sem aviso prévio foro da comarca do contratante fidelidade de 24 meses reajuste anual a critério da contratada juros e correção vencimento antecipado das parcelas rescisão unilateral sem direito a reembolso cessão a terceiros sem consentimento garantia excluída limitação de responsabilidade '.split()*4
-    cx,cy=1500,2500;NL=17;LIN=[];j=0
+    cx,cy=3700,-500;NL=17;LIN=[];j=0
     for i in range(NL):
         lw=90+i*47;y=cy-600+i*74;s=''
         while 1:
@@ -117,8 +117,8 @@ if __name__=='__main__':
         tam=max(26,min(74,54*lw/larg(s,FK,54)));t0=15.75+i*.095
         escreve(letras(s,FK,tam,cx-larg(s,FK,tam)/2,y),t0,t0+.34,4.2,0,giz=i%4==1,forca=1.1);LIN.append((y,lw,t0))
     # D: o recado
-    txt('Em 2027,',cx,cy+905,165,21.35,21.95,10);txt('leia antes',cx,cy+1085,190,22.0,22.6,12,1);txt('de assinar.',cx,cy+1265,190,22.62,23.25,12,1)
-    txt('Feliz Natal,  @clausa.app',cx,cy+1420,84,23.4,24.1,6)
+    txt('leia antes',cx,cy+1215,180,21.85,22.45,12,1);txt('de assinar.',cx,cy+1385,180,22.5,23.15,12,1)
+    txt('Feliz Natal,  @clausa.app',cx,cy+1505,84,23.25,23.95,6)
     # fundo do quadro
     h,w=H//2,W//2;b=.5*ruido(h,w,700,3)+.5*ruido(h,w,120,3)
     r=rg.random((h,w)).astype('f4');esf=0
@@ -130,5 +130,5 @@ if __name__=='__main__':
     gh=cv2.GaussianBlur(np.asarray(ft).astype('f4')/255,(0,0),2.2)*ruido(h,w,60)
     lum=.115+.055*b+.085*esf+.10*gh;lum=cv2.resize(lum,(W,H),interpolation=cv2.INTER_LINEAR)+grao*.0065
     F=np.clip(lum[...,None]*np.array([.92,1.0,1.10],'f4')*255,0,255).astype('u1')
-    np.savez('quadro.npz',A=A,T=T.astype('f4'),C=C,F=F);pickle.dump(dict(CAM=CAM,LIN=LIN),open('cam.pkl','wb'));print(W,H,len(CAM))
+    np.savez('quadro2.npz',A=A,T=T.astype('f4'),C=C,F=F);pickle.dump(dict(CAM=CAM,LIN=LIN),open('cam2.pkl','wb'));print(W,H,len(CAM))
     v=F.astype('f4')/255;a=(A/255.)[...,None];cc=np.array([[.95,.93,.88],[1,.74,.30],[.86,.24,.20]])[C];v=v*(1-a)+cc*a;Image.fromarray((v*255).astype('u1')).resize((W//3,H//3),1).save('o.jpg',quality=90)

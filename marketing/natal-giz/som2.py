@@ -1,10 +1,10 @@
 import numpy as np,pickle,subprocess as sp
 from scipy.signal import butter,sosfilt,fftconvolve
-SR=48000;D=26.;N=int(SR*D);L=np.zeros((N+SR*4,2));rg=np.random.default_rng(5);P=pickle.load(open('cam.pkl','rb'))
+SR=48000;D=27.7-1/3;IN=6.95;MA=1.7-1/3;N=int(SR*D);L=np.zeros((N+SR*4,2));rg=np.random.default_rng(5);P=pickle.load(open('cam2.pkl','rb'))
 bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x)
 lp=lambda x,a:sosfilt(butter(2,a,'low',fs=SR,output='sos'),x)
 def poe(x,t,g=1,pan=0):
-    i=int(t*SR);x=x[:len(L)-i];L[i:i+len(x),0]+=x*g*np.sqrt((1-pan)/2)*1.41;L[i:i+len(x),1]+=x*g*np.sqrt((1+pan)/2)*1.41
+    t=t+(MA if t>=IN-1e-6 else 0);i=int(t*SR);x=x[:len(L)-i];L[i:i+len(x),0]+=x*g*np.sqrt((1-pan)/2)*1.41;L[i:i+len(x),1]+=x*g*np.sqrt((1+pan)/2)*1.41
 # giz: o volume e o brilho seguem a velocidade real do traço; cada traço começa com um toquinho
 for c in P['CAM']:
     J=c['c'];n=int((c['t1']-c['t0'])*SR)+2400;tt=c['t0']+np.arange(n)/SR;d=np.hypot(np.diff(J[:,1]),np.diff(J[:,2]));dt=np.maximum(np.diff(J[:,0]),1e-5);v=np.r_[0,np.where(dt>.012,0,d/dt)];v=np.interp(tt,J[:,0],v,right=0)
@@ -15,7 +15,7 @@ for c in P['CAM']:
         m=int(.03*SR);e=np.exp(-np.arange(m)/SR/.005);poe((bp(rg.normal(0,1,m),900,3800)*1.1+np.sin(2*np.pi*rg.uniform(280,380)*np.arange(m)/SR)*.5)*e,J[k,0],(.10 if arv else .20)*rg.uniform(.6,1),-.1)
 def passa(t,d,g,a=250,b=2600):
     n=int(d*SR);u=np.linspace(0,1,n);x=rg.normal(0,1,n);e=np.sin(np.pi*u)**2;m=e;x=lp(x,a)*2.2*(1-m)+bp(x,300,b)*m;poe(x*e,t,g)
-passa(6.95,.85,.16);passa(12.75,.7,.09);passa(14.85,1.0,.17);passa(17.2,1.9,.14,200,1800);passa(24.6,.9,.17)
+passa(6.95,.85,.18);passa(20.3,1.5,.13);passa(12.75,.7,.09);passa(14.85,1.0,.17);passa(17.2,1.9,.14,200,1800);passa(24.6,.9,.17)
 # o giz quebra
 n=int(.25*SR);u=np.arange(n)/SR;poe(bp(rg.normal(0,1,n),700,6500)*np.exp(-u/.006)*1.3+np.sin(2*np.pi*190*u)*np.exp(-u/.03)*.5,6.46,1.0)
 # X: dois golpes graves
@@ -27,8 +27,18 @@ for i,f in enumerate((1046.5,1318.5,1568,2093)):sino(f,18.6+i*.28,.055,(-.4,.3,-
 sino(2637,19.45,.06,0);sino(1318.5,19.45,.04,.2);sino(1568,23.3,.045,-.2);sino(2093,23.45,.04,.2)
 for i in range(46):sino(rg.uniform(3800,6800),18+rg.random()*6.3,.0045*rg.uniform(.4,1),rg.uniform(-.8,.8))
 # chão grave bem baixinho na cena da árvore
+# enxame: cada giz bate no quadro quando chega; no fim, caem
+for i in range(300):
+    n=int(.04*SR);w=np.arange(n)/SR;f=rg.uniform(700,2100);poe((bp(rg.normal(0,1,n),1500,6500)*.8+np.sin(2*np.pi*f*w)*.6)*np.exp(-w/.006),20.35+.55+.62*rg.random()+.28*rg.random(),.075*rg.uniform(.3,1),rg.uniform(-.6,.6))
+passa(24.2,.7,.10)
+# plano de perto: giz cai na madeira, quica e rola (tempo já no vídeo final)
+def bate(t,g,f):
+    n=int(.22*SR);w=np.arange(n)/SR;i=int((IN+t)*SR);x=(np.sin(2*np.pi*f*w)*np.exp(-w/.022)+np.sin(2*np.pi*f*2.7*w)*np.exp(-w/.011)*.6+np.sin(2*np.pi*170*w)*np.exp(-w/.05)*.8+bp(rg.normal(0,1,n),1200,7000)*np.exp(-w/.005)*1.2)*g;L[i:i+n]+=x[:,None]
+for t,g,f in((.24,.5,620),(.29,.36,880),(.36,.22,650),(.44,.2,900),(.405,.10,660),(.50,.09,910)):bate(t,g,f)
+n=int(.55*SR);w=np.arange(n)/SR;i=int((IN+.34)*SR);L[i:i+n]+=(bp(rg.normal(0,1,n),500,2600)*(.5+.5*np.sin(2*np.pi*17*w))*np.exp(-w/.2)*.09)[:,None]
+n=int(1.0*SR);w=np.linspace(0,1,n);i=int((IN+.72)*SR);L[i:i+n]+=(lp(rg.normal(0,1,n),220)*np.sin(np.pi*w)**2*.35)[:,None]
 u=np.arange(int(7.6*SR))/SR;e=np.sin(np.pi*np.clip(u/7.6,0,1))**.7
 for f,g in((65.4,.05),(98,.034),(130.8,.024),(196,.012),(329.6,.006)):poe(np.sin(2*np.pi*f*u+.6*np.sin(2*np.pi*.21*u))*e,17.3,g*.42)
 n=int(.55*SR);ir=rg.normal(0,1,(n,2))*np.exp(-np.arange(n)/SR/.13)[:,None];ir/=np.sqrt((ir**2).sum(0));W=np.stack([fftconvolve(L[:,k],ir[:,k])[:len(L)] for k in(0,1)],1);L=L+W*.16
 L=L[:N];r=rg.normal(0,1,N);L+=(lp(r,900)*.0012)[:,None];L*=.7/np.abs(L).max()
-sp.run(['ffmpeg','-nostdin','-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-af','volume=%sdB,alimiter=limit=.78:level=0'%__import__('sys').argv[1],'-ar','48000','som.wav'],input=L.astype('f4').tobytes(),check=True)
+sp.run(['ffmpeg','-nostdin','-v','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-af','volume=%sdB,alimiter=limit=.78:level=0'%__import__('sys').argv[1],'-ar','48000','som2.wav'],input=L.astype('f4').tobytes(),check=True)
