@@ -18,6 +18,10 @@ Nosso: dois bonequinhos (você, de capacete; o vizinho, de chapéu e bigode) e a
 | Dica de ouro. Antes do primeiro tijolo: pega a matrícula no cartório, confere o número do lote e chama um topógrafo. | Papel, placa do lote e estacas com linha marcando o chão | 1, 2, 3 |
 | E o muro que entrou meio metro no vizinho? Comenta "muro" que eu conto no próximo. | Zoom num muro torto; emenda no primeiro tijolo | E O MURO? |
 
+## Voz
+A voz clonada foi reprovada pelo Pedro em 17/12: não usar. Ele grava, ou ElevenLabs (com rótulo de IA).
+Para encaixar a voz: medir quando começa cada uma das 10 falas e pôr esses tempos, mais o fim, em `window.VOZ` antes do módulo de `cena.html`. A imagem e a legenda se ajustam por bloco; `som.py` precisa dos mesmos tempos.
+
 ## Legenda (rascunho)
 Antes de construir: 1) matrícula atualizada no Registro de Imóveis; 2) lote, quadra e medidas do contrato iguais aos da matrícula; 3) topógrafo marcando o terreno.
 Salva pra antes da obra. Valores de exemplo. Cada caso tem detalhes: procure um advogado.
