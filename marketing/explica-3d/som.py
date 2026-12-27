@@ -1,5 +1,5 @@
 import numpy as np,wave
-R=48000;D=42;x=np.zeros(R*D);g=np.random.default_rng(3)
+R=48000;D=65;x=np.zeros(R*D);g=np.random.default_rng(3)
 import tempo
 def ad(t,w,v):
     i=int(tempo.real(t)*R)
