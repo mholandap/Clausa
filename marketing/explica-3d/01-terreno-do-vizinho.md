@@ -20,7 +20,7 @@ Nosso: dois bonequinhos (você, de capacete; o vizinho, de chapéu e bigode) e a
 
 ## Voz
 A voz clonada foi reprovada pelo Pedro em 17/12: não usar. Ele grava, ou ElevenLabs (com rótulo de IA).
-Para encaixar a voz: medir quando começa cada uma das 10 falas e pôr esses tempos, mais o fim, em `window.VOZ` antes do módulo de `cena.html`. A imagem e a legenda se ajustam por bloco; `som.py` precisa dos mesmos tempos.
+Em 27/12 o Pedro escolheu ElevenLabs. Para encaixar a voz: transcrever com tempos, preencher `A` (cena → voz) e `L` (legendas) em `tempo.py`, rodar `tempo.py` (gera `tempo.js`), `som.py`, `mix.sh` e o render.
 
 ## Legenda (rascunho)
 Antes de construir: 1) matrícula atualizada no Registro de Imóveis; 2) lote, quadra e medidas do contrato iguais aos da matrícula; 3) topógrafo marcando o terreno.

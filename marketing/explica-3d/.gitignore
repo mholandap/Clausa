@@ -3,3 +3,6 @@ q/
 som.wav
 *.mp4
 package-lock.json
+*.mp3
+*.wav
+tempo.js

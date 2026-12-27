@@ -1,7 +1,10 @@
 import numpy as np,wave
-R=48000;D=67;x=np.zeros(R*D);g=np.random.default_rng(3)
+R=48000;D=42;x=np.zeros(R*D);g=np.random.default_rng(3)
+import tempo
 def ad(t,w,v):
-    i=int(t*R);w=w[:len(x)-i];x[i:i+len(w)]+=w*v
+    i=int(tempo.real(t)*R)
+    if i>=len(x):return
+    w=w[:len(x)-i];x[i:i+len(w)]+=w*v
 def tq(f,d,q=60):
     t=np.arange(int(R*d))/R;return np.sin(2*np.pi*f*t)*np.exp(-t*q)
 def ru(d,a,b):
