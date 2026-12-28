@@ -17,3 +17,8 @@ Copiar a linguagem (ritmo, câmera, estrutura), nunca os desenhos, o personagem 
 - **Final:** "Parabéns", resumo em três ganhos, pedido de uma palavra no comentário e emenda no começo.
 
 Ideia para o #2: "O muro entrou no terreno do vizinho", porque a corrente "só que / então" combina com até 5% e mais de 5%.
+
+## Números do #1 (prints do Pedro, 28/12, 8h21)
+168 curtidas, 25 comentários, 18 reposts, 13 compartilhamentos, 8 salvamentos. 78,8% de não seguidores; 60,5% pela aba Reels. Pulados: 37,2% (melhor que o normal dele). 21 visitas ao perfil, 1 seguidor, 1 toque no link. 79% do público tem de 18 a 34 anos.
+- **Retenção (lida no gráfico):** ~73% aos 2 s, ~50% aos 15 s, ~46% aos 35 s, ~30% aos 43 s, ~18% perto do fim. A queda dos 36 aos 43 s vem quando a história parece resolvida ("perde a casa e não recebe nada") e começa outro caso.
+- **Para o #3:** uma história só, com a resposta final guardada para o fim; mirar 40 a 45 s; pedir para seguir; depois da manga, temas de quem tem 18 a 34 anos (aluguel, caução, emprego), que também chegam perto do Clausa.
