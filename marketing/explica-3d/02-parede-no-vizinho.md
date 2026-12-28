@@ -12,6 +12,9 @@ Regras visuais: `REFERENCIAS.md`, segunda referência (boneco conduz e reage, c�
 | 7 | Dica de ouro. Vai levantar parede na divisa? Chama um topógrafo, marca a linha com o vizinho do lado e guarda tudo por escrito. | Fim de tarde, os dois com a linha esticada, papel com duas assinaturas | ANTES DA PAREDE |
 | 8 | E a manga do vizinho que caiu no seu quintal? É sua ou é dele? Comenta "manga", que eu conto no próximo. | Manga cai e rola até o pé do boneco; os dois olham | É DE QUEM? |
 
+## Como montar
+Código em `02-parede/` (cenário novo no estilo da segunda referência: 20 planos com corte seco, personagem em quase todos, etiqueta com linha pontilhada, chuva e pôr do sol). Precisa das duas partes da narração (`v1.mp3`, `v2.mp3`, fora do repositório), transcritas com tempo em `v1.json` e `v2.json`; ligar `node_modules` da pasta de cima. Ordem: `tempo.py`, `som.py`, `mix.sh`, `tudo.sh`.
+
 ## Fontes (Código Civil, lido no Planalto em 27/12/2026)
 - Falas 2 a 4: art. 1.258. Os 5% (vigésima parte) são do terreno invadido; exige boa-fé e que a construção valha mais que a parte invadida.
 - Falas 5 e 6: art. 1.259.
