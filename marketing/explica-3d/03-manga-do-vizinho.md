@@ -1,4 +1,4 @@
-# Explica 3D #3: a manga do vizinho (~45 s)
+# Explica 3D #3: a manga do vizinho (47,7 s)
 Uma pergunta só; a resposta fica guardada para o fim (o #1 perdeu gente quando a história pareceu resolvida). Mesmos bonecos e mesma linguagem do #2.
 
 | # | Fala | Cena | Selo |
@@ -10,6 +10,9 @@ Uma pergunta só; a resposta fica guardada para o fim (o #1 perdeu gente quando 
 | 5 | E aí, de quem são? Suas. Caiu sozinha no seu terreno, é sua. Tá no Código Civil. | Pausa nos dois rostos; as mangas acendem uma a uma do lado dele | CAIU, É SUA |
 | 6 | O vizinho que volte com o balde vazio. Ou que aceite um suco. | Os dois sentados no muro, cada um com um copo | (sem selo) |
 | 7 | E se você mora de aluguel: o dono pode entrar na sua casa sem avisar? Comenta "aluguel" e me segue, que é o próximo. | Chave gira na porta pelo lado de fora; boneco no sofá arregala os olhos | PODE ENTRAR? |
+
+## Como montar
+Código em `03-manga/` (22 planos sobre o cenário do #2). A narração (`v1.mp3`, uma parte só) fica fora do repositório; transcrever com tempo por palavra em `v1.json` (`[[início, fim, "palavra"]]`) e ligar `node_modules` da pasta de cima. Os tempos da cena já são os da voz. Ordem: `tempo.py`, `som.py`, `mix.sh`, `tudo.sh`.
 
 ## Fontes (Código Civil, lido em 29/12/2026 no Planalto e na Câmara, mesmo texto)
 - Art. 1.284: "Os frutos caídos de árvore do terreno vizinho pertencem ao dono do solo onde caíram, se este for de propriedade particular."
