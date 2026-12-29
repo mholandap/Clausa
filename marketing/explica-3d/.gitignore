@@ -1,0 +1,13 @@
+node_modules/
+q/
+som.wav
+*.mp4
+package-lock.json
+*.mp3
+*.wav
+tempo.js
+*.json.tmp
+v1.json
+v2.json
+__pycache__
+**/q/

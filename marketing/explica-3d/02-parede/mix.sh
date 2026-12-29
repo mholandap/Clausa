@@ -1,0 +1,2 @@
+ffmpeg -v error -y -i v1.mp3 -i v2.mp3 -filter_complex "[0]apad=whole_dur=27.95[a];[a][1]concat=n=2:v=0:a=1" -ar 48000 voz-toda.wav
+ffmpeg -v error -y -i voz-toda.wav -i som.wav -filter_complex "[0]aresample=48000,highpass=f=70,loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,apad=whole_dur=64,asplit[v][k];[1]volume=.75[s];[s][k]sidechaincompress=threshold=.03:ratio=4:attack=8:release=220[d];[v][d]amix=2:normalize=0,alimiter=limit=.84:level=0,atrim=0:63.4,afade=t=out:st=63.1:d=0.3,aformat=channel_layouts=stereo[a]" -map "[a]" mix.wav
