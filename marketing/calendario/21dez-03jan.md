@@ -37,7 +37,7 @@
 | Qua 23/12 10h | Carrossel | "5 cláusulas para conferir antes de assinar em 2027" | Salvar |
 | Sáb 26/12 10h | Reel (rosto) | "Vai assinar? #3: Carro usado" (o Pedro posta; aprovado em 24/12, data mudada por ele) | Compartilhar |
 | Seg 28/12 | Sem post | O Reel foi adiantado para sábado. "O Clausa não usa IA" fica para janeiro, sem data | - |
-| Qua 30/12 10h | Carrossel | "Buffet, fotógrafo, reforma: o que falta no contrato" | Salvar + compartilhar |
+| ~~Qua 30/12 10h~~ | **CANCELADO pelo Pedro em 29/12: não produzir nem agendar** | ~~"Buffet, fotógrafo, reforma"~~ | (no lugar: novelinha em 3D, postada por ele) |
 | Sáb 02/01 10h | Reel (rosto + tela) | "Meta de 2027: não assinar nada sem ler" | Testar |
 
 Sexta 25/12 e sexta 01/01 são feriados, então os posts de sexta passam para o sábado.
@@ -116,7 +116,7 @@ Post de **opinião forte**, feito para gerar comentário. Tudo verdade: o app fu
 > 💬 Você confiaria um contrato de cliente a uma IA? Sim ou não, e por quê.
 > Teste com um contrato seu. Grátis até 31/01. Link na bio.
 
-### 5. Qua 30/12: Carrossel "Buffet, fotógrafo, reforma: o que falta no contrato" (7 slides)
+### 5. CANCELADO em 29/12, não produzir nem agendar. Era: Qua 30/12: Carrossel "Buffet, fotógrafo, reforma: o que falta no contrato" (7 slides)
 É época de fechar festa, casamento e obra para 2027. Feito para **compartilhar** ("manda pra quem vai casar").
 
 1. **Capa:** "Vai fechar buffet, fotógrafo ou reforma? Confere isso antes do sinal."
