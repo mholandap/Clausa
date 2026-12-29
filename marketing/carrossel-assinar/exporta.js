@@ -1,0 +1,2 @@
+// node exporta.js : gera slide-1..8.jpg (1080x1440)
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1440}});await p.goto('file://'+__dirname+'/carrossel.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);const s=await p.$$('.s');for(let i=0;i<s.length;i++)await s[i].screenshot({path:__dirname+`/slide-${i+1}.jpg`,type:'jpeg',quality:94});await b.close()})()
