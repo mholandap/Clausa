@@ -22,3 +22,7 @@ Pedido nos comentários do #3. Abre com "já que vocês pediram". Mesmos bonecos
 
 ## Próximo
 Caução. ANTES de escrever, conferir a Lei 8.245/91, arts. 37 e 38.
+
+## Como refazer
+Código em `04-aluguel/` (mesmo motor do #3). A narração não fica no repositório: gravar no ElevenLabs, salvar como `orig.mp3`, transcrever para `orig.json`, rodar `aperta.py` (encurta silêncios), `tempo.py`, `som.py`, `mix.sh` e `tudo.sh`. Os tempos das cenas em `cena.html` são desta narração (58,4 s).
+Correção de personagem: nos episódios anteriores a sobrancelha de triste e a de bravo estavam trocadas; aqui está certo.
