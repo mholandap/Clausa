@@ -62,7 +62,7 @@ Movimentos que ele usa
 
 Chamada (CTA)
 - Uma só, concreta: "Se você é advogado e quer testar com um contrato seu,
-  o link tá na bio." Padrão atual: "Teste com um contrato seu. Grátis até 31/01."
+  o link tá na bio." Padrão atual: "Teste com um contrato seu. A análise é grátis."
 - Post de opinião não precisa de CTA de produto.
 
 Canais

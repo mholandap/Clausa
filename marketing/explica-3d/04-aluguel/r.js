@@ -1,0 +1,7 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const [,,modo,out,...a]=process.argv;const srv=http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.js':'text/javascript','.woff2':'font/woff2'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0,async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERRO',e.message));p.on('console',m=>m.type()=='error'&&console.log(m.text()));
+await p.goto(`http://localhost:${srv.address().port}/cena.html`);await p.waitForFunction('window.pronto',null,{timeout:25000});const t0=Date.now();
+const L=modo=='foto'?a.map((t,i)=>[+t,`${out}${i}.jpg`]):(()=>{const[fps,dur,k,n]=a.map(Number),l=[];for(let i=k;i<fps*dur;i+=n)l.push([i/fps,`${out}/${String(i).padStart(5,'0')}.jpg`]);return l.filter(x=>!fs.existsSync(x[1]))})();
+const lim=modo=='foto'?1e9:+process.env.LIM||1e9;let c=0;for(const[t,f]of L){if(Date.now()-t0>lim)break;await p.evaluate(t=>quadro(t),t);const j=await p.screenshot({type:'jpeg',quality:95});fs.writeFileSync(f+'.p',j);fs.renameSync(f+'.p',f);c++}
+console.log(c,'quadros',((Date.now()-t0)/c/1000).toFixed(2),'s cada; faltam',L.length-c);await b.close();srv.close()});
