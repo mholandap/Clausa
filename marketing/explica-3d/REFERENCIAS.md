@@ -28,3 +28,12 @@ Print do Pedro: 468 mil curtidas, 3.248 comentários, 24,7 mil envios, 27,6 mil 
 - **O que segura:** começa no meio da briga (pai: "pra clicar no mouse"), injustiça que se entende sem som (picanha para um filho, frango para o outro), objeto que volta (a picanha), virada de sorte, dilema (cirurgia de R$ 25 mil) e corte antes da resposta: "Comente para a Parte 2".
 - **Som e texto:** sem narrador, só diálogo curto com uma voz por personagem; legenda branca maiúscula de 1 a 3 palavras; cartões na tela contam o dinheiro (Pix de R$ 50, ganhos).
 - **Para nós:** copiar a estrutura, não os personagens nem a história. História inventada sai marcada como ficção; lei sempre conferida.
+
+## Ref: "A casa mais segura do Brasil" (@construindoaqui.br, mandada pelo Pedro em 30/12: "olha esse estilo que fera")
+2min32, 3D sem rosto, narração. Copiar o mecanismo, não a casa, o texto nem os bonecos.
+- **Barra de progresso fixa no topo** (SEGURANÇA 0% → 100%, vermelho → laranja → verde): sobe a cada etapa e segura a pessoa até o fim.
+- **Promessa no 1º segundo** com o resultado pronto na tela; depois volta ao zero ("agora, do zero") e constrói.
+- **Corrente problema → solução → novo problema** ("mas se a luz da rua cair...").
+- **Um cenário só**, visto de cima e por dentro; a câmera voa de um ponto ao outro com borrão de movimento, com poucos cortes secos.
+- Vilão numa cor só (vermelho), bolinhas mostrando caminho/ar/água, cartões de esquema, título amarelo por etapa, lista com vistos perto do fim, "Parabéns!".
+- Para nós: usar a barra ligada à dúvida (caução: "SEU DINHEIRO DE VOLTA 0% → 100%"), em 50 a 60 s.
