@@ -10,7 +10,7 @@ Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro
 ## Fatos (use só estes)
 - Clausa aponta cláusulas de atenção (multa, renovação automática, foro, rescisão, limitação de responsabilidade, exclusividade, LGPD). Por regras, SEM IA: mesmo contrato, mesmo resultado.
 - Modo sigilo (o contrato não sai do computador), relatório Word/PDF, checklist de LGPD com artigos, resumo em linguagem simples, PDF escaneado, conta de equipe.
-- Preço fundador: grátis até 31/01/2027, depois R$ 49,90/mês por advogado no 1º ano (normal R$ 99,90 por advogado); 10 vagas, uma por escritório; a análise continua grátis. Página: `mholandap.github.io/Clausa/advogados.html`.
+- Preço fundador: 30 dias grátis por escritório, contados da chamada de configuração, depois R$ 49,90/mês por advogado no 1º ano (normal R$ 99,90 por advogado); 10 vagas, uma por escritório; a análise continua grátis. Página: `mholandap.github.io/Clausa/advogados.html`.
 - Base: regras escritas pelo Pedro a partir da legislação (CC, CDC, LGPD), ajustadas com retorno de advogados. Não dizer que um jurista validou.
 - Ainda não há cliente pagante. Nunca dizer o contrário.
 
@@ -32,7 +32,7 @@ Antes de escrever qualquer texto, aplique a skill `/voz` (perfil da voz do Pedro
 2. **Quando o Pedro colar uma resposta:** diga o que a pessoa realmente quis dizer, escreva a resposta (curta, honesta, termina com pergunta) e o próximo passo (demo de 15 min, teste com contrato, pergunta do preço, indicação).
 3. **Objeções comuns:**
    - "Já uso Claude/ChatGPT": não brigar. O Clausa é primeira passada rápida, previsível e sigilosa, com relatório pronto; a análise profunda continua com o advogado.
-   - "É mais um custo": concordar; grátis até 31/01, se não economizar tempo não vale pagar.
+   - "É mais um custo": concordar; 30 dias grátis, se não economizar tempo não vale pagar.
    - "Qual a base?": a frase de base acima.
 4. **Fechamento:** sempre levar para "Se resolver isso, você assinaria?" + pedir 2 indicações + data. Roteiro: `marketing/proposta/roteiro-demo-20min.pdf`.
 5. **Lembretes:** se o Pedro combinar de cobrar alguém, ofereça agendar com `send_later` (horário de São Paulo) já com a mensagem pronta.

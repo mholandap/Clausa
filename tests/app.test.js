@@ -527,7 +527,7 @@ test('passos do app: manda só o nome do passo, uma vez, e o plano não bloqueia
   assert.ok(!(await p.$('.fimres')),'no exemplo só aparece o convite para testar');
   await p.click('#exmeu');await p.waitForTimeout(200);
   await p.evaluate(t=>{document.getElementById('input').value=t},LONGO);await p.click('#send');await p.waitForSelector('#rest.show',{timeout:20000});
-  assert.match(await p.textContent('#plano'),/grátis até 31\/01\/2027[\s\S]*49,90/);
+  assert.match(await p.textContent('#plano'),/30 dias grátis[\s\S]*49,90/);
   assert.equal(await p.getAttribute('#plano a','href'),'advogados.html#inscricao');
   await p.click('[data-aj=ajudou_nao]');assert.match(await p.textContent('#ajudou'),/Obrigado/);
   const a=await passos();
@@ -537,7 +537,7 @@ test('passos do app: manda só o nome do passo, uma vez, e o plano não bloqueia
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
 
-test('plano fundador: o aviso some depois de 31/01/2027',async()=>{
+test('plano fundador: o aviso continua depois de 31/01/2027, sem a data antiga',async()=>{
   const p=await pagina();await p.clock.install({time:new Date('2027-02-02T12:00:00-03:00')});await analisa(p,LONGO);
-  assert.ok(await p.$('#ajudou'));assert.ok(!(await p.$('#plano')));await p.context().close();
+  assert.ok(await p.$('#ajudou'));assert.doesNotMatch(await p.textContent('#plano'),/31\/01/);await p.context().close();
 });

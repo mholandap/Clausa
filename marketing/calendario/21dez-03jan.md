@@ -11,7 +11,7 @@
    - ou fazer **comentar/compartilhar** (opinião forte),
    - ou fazer **testar** (demonstração).
    - Nunca os três juntos.
-4. **Uma chamada só, sempre igual:** "Teste com um contrato seu. Grátis até 31/01. Link na bio."
+4. **Uma chamada só, sempre igual:** "Teste com um contrato seu. A análise é grátis. Link na bio."
    - Repetir é o que faz grudar.
    - No dia 02/01 entra a contagem regressiva ("faltam 29 dias").
 5. **Dois públicos:**
@@ -142,7 +142,7 @@ Post de **opinião forte**, feito para gerar comentário. Tudo verdade: o app fu
 - **Cena 1 (2 a 10 s):** a tela do celular: abre o app, cola o contrato e os cartões aparecem. Gravar a tela de verdade, em tempo real, com um contrato fictício.
 - **Cena 2 (10 a 16 s):** "Em segundos ele mostra o que merece atenção, o artigo da lei e o que está faltando."
 - **Fechamento (16 a 20 s):**
-  - "Começa o ano testando com um contrato seu. Grátis até 31/01: faltam 29 dias."
+  - "Começa o ano testando com um contrato seu. A análise é grátis."
   - Na tela: o contrato usado é fictício.
 
 ---
@@ -188,7 +188,7 @@ Post de **opinião forte**, feito para gerar comentário. Tudo verdade: o app fu
 ### L4. Qui 31/12, 8h: convite direto
 > Último post do ano, então vou ser direto: estou procurando advogados que topem testar o Clausa em janeiro, com contratos reais, no modo sigilo.
 >
-> Grátis até 31/01. Depois, plano fundador de R$ 49,90/mês no 1º ano.
+> São 30 dias grátis por escritório, contados da nossa chamada. Depois, plano fundador de R$ 49,90/mês por advogado no 1º ano.
 >
 > Comenta "quero" que eu te mando o acesso.
 
