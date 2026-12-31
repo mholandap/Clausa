@@ -17,7 +17,7 @@
 :root{--fio:rgba(238,233,223,.16);--alto:#FF7A70;--medio:#F0C264;--ok:#7CD0A6}body{background:var(--marinho);color:var(--marfim)}
 /* cenas: sem JavaScript (ou com movimento reduzido) viram blocos normais */
 .cena{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;padding:96px var(--lado) 64px;overflow:hidden;background:var(--marinho)}
-.c-capa{background:radial-gradient(70% 80% at 76% 44%,#22365c 0,#101d35 46%,#0A1322 100%)}
+.c-capa{background:radial-gradient(70% 80% at 76% 44%,#22365c 0,#101d35 46%,#0A1322 100%)}.c-capa .obj{display:none}@media(min-width:861px){.c-capa .tit{font-size:clamp(46px,5.3vw,88px)}.c-capa .themis{left:calc(50% - var(--l)*.2)}}@media(max-width:860px){.c-capa .nota{max-width:66%}}
 .c-folhas{background:radial-gradient(70% 90% at 74% 60%,#3d3428 0,#1d1c22 48%,#0d1220 100%)}
 .c-leitura{background:radial-gradient(70% 90% at 76% 40%,#1f3f63 0,#0f2440 48%,#0A1322 100%)}
 .c-sigilo{background:radial-gradient(64% 80% at 74% 54%,#4a3a1c 0,#221d1a 46%,#0b1120 100%)}
@@ -68,6 +68,7 @@ html:not(.vivo) .topo{position:absolute}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="img/icones/apple-touch-icon.png">
 <script src="js/instalar.js" defer></script>
+<link rel="stylesheet" href="css/guia.css"><script src="js/guia.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#teste">Pular para o teste</a>
@@ -78,7 +79,7 @@ html:not(.vivo) .topo{position:absolute}
 <main>
 <div class="filme noite" id="topo"><div class="palco">
   <section class="cena c-capa" data-cena="capa" aria-label="Início">
-    <div class="obj"><img src="img/cenas/p/capa-23.webp" width="640" height="640" alt=""><canvas width="1000" height="1000" aria-hidden="true"></canvas></div>
+    <div class="themis" aria-hidden="true"><div class="mesa"><img src="img/themis/base.webp" width="1920" height="1080" alt="" fetchpriority="high"><img class="pe-e" src="img/themis/prato-e.webp" width="262" height="528" alt=""><img class="pe-d" src="img/themis/prato-d.webp" width="308" height="664" alt=""></div></div><div class="obj" hidden><canvas width="1000" height="1000"></canvas></div>
     <div class="txt"><h1 class="tit"><span class="cheio"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span><span class="fio" aria-hidden="true"><span>Saiba onde olhar</span> <span>antes de assinar.</span></span></h1><p class="apoio">O Clausa lê o contrato com você, aponta as cláusulas que merecem atenção e explica o motivo de cada uma.</p><div class="acoes"><a class="bt" href="app.html?exemplo">Ver com um exemplo</a><a class="lk" href="app.html">Usar o meu contrato</a></div><p class="nota">Grátis para quem vai assinar. Sem cadastro.</p></div>
   </section>
   <section class="cena c-folhas" data-cena="folhas" aria-label="O problema">
@@ -164,7 +165,7 @@ html:not(.vivo) .topo{position:absolute}
     var pequeno=Math.min(innerWidth,innerHeight)<700||(navigator.connection&&navigator.connection.saveData),pasta="img/cenas/"+(pequeno?"p/":"");
     var D=cenas.map(function(c){var cv=c.querySelector("canvas");cv.width=cv.height=pequeno?640:1000;return{el:c,cx:cv.getContext("2d"),cv:cv,ob:c.querySelector(".obj"),im:[],ult:-1,ped:false,si:q(".sinais li",c)}});
     var lim=function(x){return x<0?0:x>1?1:x},sv=function(x){x=lim(x);return x*x*(3-2*x)};
-    function carrega(i){var d=D[i];if(!d||d.ped)return;d.ped=true;var ord=[];for(var p=8;p>=1;p=p>>1)for(var k=0;k<NQ;k+=p)if(ord.indexOf(k)<0)ord.push(k);
+    function carrega(i){var d=D[i];if(!d||d.ped||!i)return; /* a cena 0 é a estátua, não tem quadros */d.ped=true;var ord=[];for(var p=8;p>=1;p=p>>1)for(var k=0;k<NQ;k+=p)if(ord.indexOf(k)<0)ord.push(k);
       ord.forEach(function(k){var m=new Image();m.decoding="async";m.onload=function(){d.im[k]=m;d.ult=-1;pede()};m.src=pasta+d.el.dataset.cena+"-"+(k<10?"0":"")+k+".webp"})}
     function desenha(d,u){var a=Math.round(lim(u)*(NQ-1)),k=-1;for(var s=0;s<NQ&&k<0;s++){if(d.im[a-s])k=a-s;else if(d.im[a+s])k=a+s}
       if(k<0||k===d.ult)return;d.ult=k;d.cx.clearRect(0,0,d.cv.width,d.cv.height);d.cx.drawImage(d.im[k],0,0,d.cv.width,d.cv.height);d.ob.classList.add("pronto")}
@@ -185,7 +186,7 @@ html:not(.vivo) .topo{position:absolute}
         var s=d.el.style;s.setProperty("--risco",lim(ent*1.7).toFixed(3));s.setProperty("--enche",lim(ent*1.7-.62).toFixed(3));s.setProperty("--ap",sv(ent*2-1).toFixed(3));s.setProperty("--oy",(Math.sin(t/1700+i)*9).toFixed(1)+"px");
         d.si.forEach(function(l,k){l.classList.toggle("v",u>[.46,.26,.62][k])})
       });
-      var ativo=cs>.5?at+1:at;pts.forEach(function(b,i){b.classList.toggle("ativo",i===ativo);if(i===ativo)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
+      var ativo=cs>.5?at+1:at;if(filme.dataset.ativa!==cenas[ativo].dataset.cena){filme.dataset.ativa=cenas[ativo].dataset.cena;dispatchEvent(new Event("cena"))}pts.forEach(function(b,i){b.classList.toggle("ativo",i===ativo);if(i===ativo)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current")});
       po(t);if(visivel&&!document.hidden)pede()
     }
     function pede(){if(!rodando){rodando=true;requestAnimationFrame(quadro)}}
@@ -214,13 +215,16 @@ html:not(.vivo) .topo{position:absolute}
   var LB={alto:"Risco alto",medio:"Atenção",ok:"Sem alerta"};
   function el(tag,cls,txt){var x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
   function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+  // o mascote (js/guia.js) reage ao resultado do teste rápido
+  function reage(cara,fala){if(window.guiaClausa)window.guiaClausa.fala(cara,fala)}
   function analyze(){
     var t=document.getElementById("ct").value.trim(),rs=document.getElementById("rs");rs.textContent="";
-    if(t.length<30){rs.appendChild(el("p","mut","Cole um trecho maior de contrato ou use o exemplo."));return}
+    if(t.length<30){rs.appendChild(el("p","mut","Cole um trecho maior de contrato ou use o exemplo."));reage("oi","Preciso de um trecho maior pra ler.");return}
     // só corta em ponto/ponto e vírgula seguido de espaço, para não partir valores como "R$ 12.500,00"
     var sents=t.replace(/([.;])\s+/g,"$1\n").split(/\n+/),done=[],found=[],cnt={alto:0,medio:0,ok:0};
     sents.forEach(function(s){s=s.trim();if(s.length<12)return;RULES.forEach(function(r,i){if(!done[i]&&r.re.test(s)){done[i]=1;found.push({r:r,s:s});cnt[r.r]++}})});
-    if(!found.length){rs.appendChild(el("p","mut","Nenhuma cláusula conhecida foi encontrada neste trecho."));return}
+    if(!found.length){rs.appendChild(el("p","mut","Nenhuma cláusula conhecida foi encontrada neste trecho."));reage("feliz","Não achei nada das minhas regras aqui. Mesmo assim, leia tudo.");return}
+    var olho=cnt.alto+cnt.medio;if(olho)reage("achou",olho===1?"Opa! Tem 1 ponto pra você olhar.":"Opa! Tem "+olho+" pontos pra você olhar.");else reage("feliz","Sem alerta neste trecho. Mesmo assim, leia tudo.");
     found.sort(function(a,b){var o={alto:0,medio:1,ok:2};return o[a.r.r]-o[b.r.r]});
     rs.appendChild(el("p","sum",found.length+" pontos encontrados: "+cnt.alto+" de risco alto, "+cnt.medio+" de atenção e "+cnt.ok+" sem alerta."));
     found.forEach(function(f){var d=el("div","fd"),c=el("span","chip "+f.r.r,LB[f.r.r]);d.appendChild(c);d.appendChild(el("b","",f.r.t));
@@ -230,7 +234,7 @@ html:not(.vivo) .topo{position:absolute}
   }
   document.getElementById("an").onclick=analyze;
   document.getElementById("ex").onclick=function(){document.getElementById("ct").value=EX;analyze()};
-  document.getElementById("cl").onclick=function(){document.getElementById("ct").value="";var r=document.getElementById("rs");r.textContent="";r.appendChild(el("p","mut","O resultado aparece aqui."))};
+  document.getElementById("cl").onclick=function(){document.getElementById("ct").value="";var r=document.getElementById("rs");r.textContent="";r.appendChild(el("p","mut","O resultado aparece aqui."));reage("oi","Cola um trecho aqui que eu leio.")};
 
   /* pedido de contato (Formspree) */
   var ENDPOINT="https://formspree.io/f/xnppqyve";
