@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202612301400">
+<meta name="clausa-versao" content="202612311530">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -112,8 +112,14 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 .inner{max-width:760px;margin:0 auto}
 
 /* saudação */
-.greet{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.greet{position:relative;min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
 .greet .scales{width:46px;height:46px}
+.mascote{display:block;height:auto;filter:drop-shadow(0 14px 18px rgba(3,7,16,.45))}.gr-tx{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px}.gr-tx .mascote{width:min(230px,56vw);margin-bottom:-8px}
+.gr-est{position:absolute;inset:0 -20px;overflow:hidden;pointer-events:none}.gr-est img{position:absolute;height:auto;max-width:none;width:max(1040px,118%);top:-10px;left:50%;transform:translateX(-46%);opacity:.2;-webkit-mask:linear-gradient(transparent,#000 14%,#000 52%,transparent 84%);mask:linear-gradient(transparent,#000 14%,#000 52%,transparent 84%)}
+.gr-cr{position:relative;z-index:2;font-size:12px;color:var(--gray);margin-top:16px}.gr-cr a{color:inherit;text-decoration:underline}
+.guia-r{display:flex;align-items:center;gap:6px;margin:2px 0 14px}.guia-r .mascote{width:132px;flex:none;margin-left:-8px}.guia-r p{position:relative;margin:0;padding:12px 16px;border-radius:18px;background:rgba(201,177,131,.12);border:1px solid rgba(201,177,131,.5);font-size:15px;line-height:1.4}
+@media(max-width:560px){.guia-r .mascote{width:104px}}
+@media(min-width:1100px){.scroll:has(.inicio){position:relative;overflow-x:hidden;background:radial-gradient(60% 80% at 78% 34%,#22365c 0,#101d35 48%,transparent 100%)}.inner.inicio{max-width:none;position:static}.inicio .greet{position:static;min-height:calc(100% - 10px);align-items:flex-start;text-align:left;padding:0 clamp(20px,4vw,64px)}.inicio .gr-tx{align-items:flex-start;max-width:410px}.inicio .gr-tx .mascote{margin-left:-30px}.inicio .greet h1{font-size:clamp(44px,4.6vw,68px);line-height:1}.inicio .chips{justify-content:flex-start}.inicio .gr-est img{width:min(1240px,98vw);left:auto;right:-350px;top:-14px;transform:none;opacity:1;-webkit-mask:linear-gradient(transparent,#000 12%,#000 72%,transparent 97%),linear-gradient(90deg,transparent 8%,#000 26%);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 12%,#000 72%,transparent 97%),linear-gradient(90deg,transparent 8%,#000 26%);mask-composite:intersect}}
 .greet h1{font-size:clamp(28px,4.5vw,40px)}
 .greet p{color:var(--gray);max-width:46ch;margin:0}
 .chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
@@ -1204,6 +1210,12 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 
   // ---------- Main ----------
   var renderSeq=0, typeTimer=null;
+  // o mascote do Clausa: imagem parada para quem pediu menos movimento
+  function mascote(cara){var p=matchMedia("(prefers-reduced-motion: reduce)").matches?"-parado":"";return '<img class="mascote" src="img/mascote/'+cara+p+'.webp" width="340" height="241" alt="Mascote do Clausa">'}
+  function guiaResultado(found){
+    var a=0,m=0;found.forEach(function(f){if(f.sev==="alto")a++;else if(f.sev!=="ok")m++});
+    var t=a?"Comece "+(a===1?"pelo ponto":"pelos "+a+" pontos")+" de risco alto. Eu explico cada um.":m?"Nada de risco alto pelas minhas regras. Olhe "+(m===1?"o ponto":"os "+m+" pontos")+" de atenção.":"Minhas regras não acharam alerta. Mesmo assim, leia tudo antes de assinar.";
+    return '<div class="guia-r">'+mascote(a?"achou":m?"pensa":"feliz")+'<p>'+t+'</p></div>'}
   function renderMain(animate){
     var seq=++renderSeq;            // cada desenho da tela tem um número; tarefas atrasadas de um desenho antigo são descartadas
     clearInterval(typeTimer);       // para o "digitando" da conversa anterior
@@ -1211,15 +1223,16 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     byId("mtitle").textContent=c&&c.text?c.title:"Clausa";
     var selo=byId("selosig"),sig=c?!!c.sigilo:sigiloPadrao;selo.hidden=!sig;
     if(sig){selo.innerHTML=CADEADO+"Sigilo";selo.onclick=explicaSigilo}
-    inner.innerHTML="";
+    inner.innerHTML="";inner.classList.remove("inicio");
     if(!c||!c.text){
       var gg=greetings();var g=gg[Math.floor(Math.random()*gg.length)];
       var w=el("div","greet");
-      w.innerHTML=SCALES.replace('class="scales"','class="scales" style="width:46px;height:46px"')+
+      w.innerHTML='<div class="gr-est" aria-hidden="true"><img src="img/themis/inteira.webp" width="1920" height="1080" alt=""></div><div class="gr-tx">'+mascote("oi")+
         '<h1>'+esc(g)+'</h1>'+
         '<p>Cole o texto de um contrato na caixa abaixo e a Clausa aponta os pontos de atenção, com sugestões para você aprovar.</p>'+
-        '<div class="chips"><button class="btn ghost sm" id="ex">Carregar exemplo</button><label class="btn ghost sm" for="file">Carregar PDF, Word ou .txt</label></div>';
-      inner.appendChild(w);
+        '<div class="chips"><button class="btn ghost sm" id="ex">Carregar exemplo</button><label class="btn ghost sm" for="file">Carregar PDF, Word ou .txt</label></div></div>'+
+        '<small class="gr-cr">Estátua: <a href="https://sketchfab.com/3d-models/lady-justice-67b91f4d07ee423b9c5c53a08d8aa454" target="_blank" rel="noopener">Kenny Maguire Studio</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, cores alteradas</small>';
+      inner.classList.add("inicio");inner.appendChild(w);
       var ex=byId("ex");if(ex)ex.onclick=function(){byId("input").value=EX;sizeInput();send()};
       byId("input").placeholder="Cole o contrato aqui…";
       return;
@@ -1309,7 +1322,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       rest+=block;
     });
     rest+='<div class="reprow" style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" id="rep">Copiar relatório</button><button class="btn sm" id="dl">Baixar relatório (PDF)</button><button class="btn ghost sm" id="dlw">Baixar em Word</button></div></div>';
-    ma.innerHTML=head+'<div class="mbody"><div class="mname">Clausa</div><p id="typ" style="margin:0 0 12px"></p>'+rest+'</div>';
+    ma.innerHTML=head+'<div class="mbody"><div class="mname">Clausa</div>'+guiaResultado(found)+'<p id="typ" style="margin:0 0 12px"></p>'+rest+'</div>';
     inner.appendChild(ma);
     $("[data-apr]",inner).forEach(function(b){b.onclick=function(){decide(found,+b.dataset.apr,"apr")}});
     $("[data-rej]",inner).forEach(function(b){b.onclick=function(){decide(found,+b.dataset.rej,"rej")}});

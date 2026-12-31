@@ -1,0 +1,13 @@
+/* Mascote do Clausa: guia fixo no canto das páginas. Comportamento em js/guia.js */
+.guia{position:fixed;z-index:40;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:2px;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+.guia button{font:inherit;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;color:inherit}
+.guia-m{display:block;filter:drop-shadow(0 14px 18px rgba(5,10,20,.35));transition:transform .25s cubic-bezier(.2,.9,.3,1.3)}.guia-m:hover{transform:translateY(-4px)}.guia-m img{display:block;width:188px;height:auto}
+.guia-b{position:relative;box-sizing:border-box;max-width:290px;margin:0 0 74px;padding:14px 42px 14px 18px;border-radius:20px;background:#0F1B31;color:#F5F1E7;border:1px solid rgba(201,177,131,.6);font-size:16px;line-height:1.4;box-shadow:0 18px 40px -18px rgba(5,10,20,.6);transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.3,1.2);transform-origin:100% 80%}
+.guia-b p{margin:0;text-wrap:pretty}.guia-b::after{content:"";position:absolute;right:-7px;bottom:22px;width:12px;height:12px;background:inherit;border:solid rgba(201,177,131,.6);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.guia .guia-x{position:absolute;right:2px;top:2px;width:38px;height:38px;font-size:20px;line-height:1;color:#C9B183;border-radius:50%}
+.guia.calado .guia-b{opacity:0;transform:scale(.86);visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+.guia.pequeno .guia-m img{width:92px}
+.guia button:focus-visible{outline:3px solid #C9B183;outline-offset:2px;border-radius:14px}
+@media(max-width:860px){.guia{right:4px;bottom:max(6px,env(safe-area-inset-bottom))}.guia-m img{width:92px}.guia.pequeno .guia-m img{width:64px}.guia-b{max-width:min(230px,58vw);margin-bottom:34px;font-size:15px;padding:11px 36px 11px 14px}.guia-b::after{bottom:16px}}
+@media(prefers-reduced-motion:reduce){.guia *{transition:none!important}}
+@media print{.guia{display:none}}
