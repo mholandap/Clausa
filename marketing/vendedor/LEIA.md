@@ -1,6 +1,6 @@
 # Vendedor diário do Clausa (liberado pelo Pedro em 17/12/2026)
 
-Roda todo dia às 7h47 (horário de Brasília) como tarefa agendada, numa sessão nova. O Pedro liberou três coisas em 17/12:
+Roda todo dia às 7h47 (horário de Brasília) como tarefa agendada, na conversa principal do Pedro (desde 01/01/2027; em sessão nova ela ficava sem Gmail e Metricool). Posts novos são feitos pela rotina de domingo (`marketing/rotina-semanal/LEIA.md`), não aqui. O Pedro liberou três coisas em 17/12:
 1. **Calendário aprovado em lote:** tudo o que está em `marketing/calendario/21dez-03jan.md` pode ser produzido, agendado e publicado sem pedir "pode publicar" de novo.
 2. **E-mail:** pode ENVIAR respostas a quem escreveu primeiro sobre o Clausa (não só rascunho).
 3. **Esta tarefa diária**, com notificação no celular.
