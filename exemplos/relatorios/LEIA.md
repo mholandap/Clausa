@@ -4,7 +4,7 @@ Contratos **fictícios** (partes, CNPJs e CPFs inventados) analisados pelo próp
 
 | Área | Contrato | Relatório |
 |---|---|---|
-| Imobiliário | `contrato-imobiliario.txt` (locação comercial) | `clausa-exemplo-imobiliario.pdf` (16 pontos) |
+| Imobiliário | `contrato-imobiliario.txt` (locação comercial) | `clausa-exemplo-imobiliario.pdf` (19 pontos) |
 | Empresarial | `contrato-empresarial.txt` (distribuição com exclusividade) | `clausa-exemplo-empresarial.pdf` (20 pontos) |
 | Direito digital / LGPD | `contrato-tecnologia-lgpd.txt` (SaaS para clínica) | `clausa-exemplo-tecnologia-lgpd.pdf` (19 pontos) |
 | Cível / consumidor | `contrato-servicos-consumidor.txt` (curso on-line) | `clausa-exemplo-servicos-consumidor.pdf` (17 pontos) |

@@ -137,6 +137,22 @@ test('regras v15: proibir cancelamento avisa com o CDC; multa do aluguel cita a 
   nomes=await p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
   assert.ok(!nomes.includes('Cancelamento proibido'));
 });
+test('regras v16: retenções, responsabilidade por tributos e reequilíbrio',async()=>{
+  const p=await pagina();const nomes=()=>p.$$eval('.find .ft',fs=>fs.map(f=>f.textContent));
+  const R='Retenções no pagamento',T='Responsabilidade por tributos',Q='Reequilíbrio econômico-financeiro';
+  await analisa(p,['CLÁUSULA 1. Do valor de cada medição será retido 5% a título de garantia.',
+    'CLÁUSULA 2. Cada parte é responsável pelos tributos que lhe couberem.',
+    'CLÁUSULA 3. Fica assegurado o reequilíbrio econômico-financeiro do contrato.'].join('\n'));
+  let n=await nomes();for(const x of [R,T,Q])assert.ok(n.includes(x),x+' precisa aparecer');
+  const t=await p.textContent('body');assert.match(t,/Código Tributário Nacional, art\. 123/);assert.match(t,/art\. 317/);assert.match(t,/8\.212\/1991, art\. 31/);
+  await analisa(p,['CLÁUSULA 1. Os dados pessoais serão retidos pelo prazo de 5 anos após o pagamento.',
+    'CLÁUSULA 2. O LOCATÁRIO não terá direito de retenção por benfeitorias, qualquer que seja o valor.',
+    'CLÁUSULA 3. As penalidades impostas correrão por conta da CONTRATADA.',
+    'CLÁUSULA 4. O preço será reajustado pelo IPCA a cada 12 meses.',
+    'CLÁUSULA 5. O pagamento será feito sem qualquer retenção.'].join('\n'));
+  n=await nomes();for(const x of [R,T,Q])assert.ok(!n.includes(x),x+' não devia aparecer');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
 test('revisão de falsos positivos (v14): a palavra aparece, mas o sentido é outro',async()=>{
   const p=await pagina();
   await analisa(p,['CLÁUSULA 1. A LOCATÁRIA poderá devolver o imóvel após 12 meses sem qualquer multa.',

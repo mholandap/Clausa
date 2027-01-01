@@ -27,5 +27,7 @@ Barulho até as 22h. ANTES de escrever, conferir Lei das Contravenções Penais 
 Código em `05-caucao/`. Todos os tempos saem de `ancora.js` (um segundo por palavra-chave): trocou a narração, troca só esse arquivo. Narração fora do repositório: `orig.mp3` + `orig.json` → `aperta.py` → `respiro.py` (0,8 s depois de "Mostra") → `tempo.py`, `som.py`, `mix.sh`, `tudo.sh`.
 Novidades do estilo (referência de 30/12): barra "SEU DINHEIRO DE VOLTA" que sobe e desce, câmera voando no mesmo cenário com borrão, sem cortes secos.
 
+**Música (01/01/2027, pedido do Pedro):** `trilha.py` compõe a trilha (pizzicato e marimba, nossa) e `mixm.sh` mistura, com a música abaixando sob a voz. Usar nos próximos episódios.
+
 ## Números (print do Pedro)
 #4 aluguel, cerca de 1h30 no ar (30/12): 1,7 mil visualizações, 98 curtidas, 22 comentários, 8 reposts.
