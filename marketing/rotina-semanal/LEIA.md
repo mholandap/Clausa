@@ -35,3 +35,8 @@ Todo domingo, às 8h43 (Brasília), na conversa principal dele. Objetivo: a sema
 - Música de terceiros só pela biblioteca do Instagram: nesse caso, é o Pedro quem posta pelo celular.
 - Narração, brutos e arquivos do pack do Matheus nunca entram no repositório.
 - Se faltar ferramenta ou acesso, dizer o que faltou e entregar o resto.
+
+## O que os números já dizem (Metricool, 22/12 a 01/01)
+- **Explica 3D é o que mais segura:** 35% a 40% pulam nos 3 primeiros segundos (manga, parede, lote) e os três ficaram entre 3.255 e 4.232 visualizações. O do aluguel foi a 51%.
+- **Os outros formatos perdem mais gente no começo:** giz de Natal 56%, Toretto 66%, mascote de ano novo 69% (medido com menos de 1 dia).
+- Então: pelo menos 1 Explica 3D por semana, e no mascote começar pela dúvida ou pelo problema, não por "Oi, eu sou o Clausa".
