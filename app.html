@@ -1687,6 +1687,17 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       return doc.getPage(i).then(function(pg){var vp=pg.getViewport({scale:2}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
         return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){return cv})})},aviso)});
   }
+  function lerDocx(f){return carregaScript(MAMMOTH).then(function(){return f.arrayBuffer()}).then(function(buf){return window.mammoth.extractRawText({arrayBuffer:buf})}).then(function(r){return r.value})}
+  function abrirArquivo(f){
+    if(!f)return;var nome=(f.name||"").toLowerCase(),tipo;
+    if(/\.pdf$/.test(nome)||f.type==="application/pdf")tipo="pdf";
+    else if(/\.docx$/.test(nome))tipo="docx";
+    else if(/\.doc$/.test(nome)){dialog({title:"Formato antigo do Word",text:"Arquivos .doc (Word antigo) não abrem aqui. No Word, use “Salvar como” → .docx ou PDF e carregue de novo.",ok:"Entendi",noCancel:true});return}
+    else tipo="txt";
+    if(tipo!=="txt"){byId("input").value="";byId("input").placeholder=tipo==="pdf"?"Lendo o PDF…":"Lendo o documento do Word…"}
+    (tipo==="pdf"?lerPdf(f):tipo==="docx"?lerDocx(f):lerTexto(f)).then(function(txt){usaTexto(txt,tipo,f)})
+    .catch(function(){byId("input").placeholder="Cole o contrato aqui…";dialog({title:"Não consegui abrir o arquivo",text:"Confira sua conexão com a internet e tente de novo. Se o problema continuar, copie o texto do contrato e cole na caixa.",ok:"Entendi",noCancel:true})});
+  }
   // foto do papel (uma ou várias, na ordem escolhida): o <img> já respeita a rotação da câmera
   function lerFotos(fs,aviso){
     return carregaScript(TESS).then(function(){return lerImagens(Math.min(fs.length,MAX_OCR),function(i){return new Promise(function(ok,erro){

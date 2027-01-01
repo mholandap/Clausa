@@ -596,3 +596,17 @@ test('mascote no celular: ao voltar para o topo, o balão não cobre o botão pr
   await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(900);
   assert.ok(await p.$eval('.guia',g=>g.classList.contains('calado')));await p.context().close();
 });
+
+test('abre PDF e Word de verdade pelo botão de arquivo',async()=>{
+  const path=require('node:path');const p=await pagina();await p.goto(srv.url+'/app.html');
+  // o botão chama o leitor certo: as funções existem e o texto do arquivo chega à análise
+  await p.route('**/pdf.min.js',r=>r.fulfill({contentType:'text/javascript',body:`window.pdfjsLib={GlobalWorkerOptions:{},getDocument:function(){return {promise:Promise.resolve({numPages:1,getPage:function(){return Promise.resolve({getTextContent:function(){return Promise.resolve({items:[{str:'CLÁUSULA 1. Todos os tributos correrão por conta exclusiva da CONTRATADA.',hasEOL:true}]})}})}})}}}`}));
+  await p.route('**/mammoth.browser.min.js',r=>r.fulfill({contentType:'text/javascript',body:`window.mammoth={extractRawText:function(){return Promise.resolve({value:'CLÁUSULA 2. O contrato será renovado automaticamente por 12 meses, sem aviso.'})}}`}));
+  await p.setInputFiles('#file',path.join(__dirname,'..','exemplos','contrato-bufe-ficticio.pdf'));
+  await p.waitForSelector('#rest.show',{timeout:15000});assert.match(await p.textContent('#rest'),/Responsabilidade por tributos/);
+  await p.click('#new');await p.setInputFiles('#file',{name:'c.docx',mimeType:'application/octet-stream',buffer:Buffer.from('x')});
+  await p.waitForFunction(()=>/Renovação automática/.test(document.querySelector('#rest.show')?.textContent||''),null,{timeout:15000});
+  await p.click('#new');await p.setInputFiles('#file',{name:'c.txt',mimeType:'text/plain',buffer:Buffer.from('CLÁUSULA 3. A parte renuncia ao direito de indenização por qualquer prejuízo sofrido.')});
+  await p.waitForFunction(()=>/enúncia/.test(document.querySelector('#rest.show')?.textContent||''),null,{timeout:15000});
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
