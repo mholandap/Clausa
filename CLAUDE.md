@@ -8,6 +8,8 @@ Projeto do Pedro (GitHub `mholandap`, Instagram pessoal `@pedrom.holanda`, perfi
 - **Site/app/repositório:** pode alterar sem perguntar. Fluxo: branch de trabalho → PR → merge em `main` (GitHub Pages publica) → contar o que mudou.
 - **Posts novos em rede social:** só com o "pode publicar" dele, com horário. Agendados já aprovados saem sozinhos. **Desde 17/12:** o calendário `marketing/calendario/21dez-03jan.md` está aprovado em lote (pode produzir, agendar e publicar o que está nele); fora dele, continua pedindo.
 - **Vendedor diário (17/12):** tarefa às 7h47 que lê o Gmail, o Metricool e o site, ENVIA resposta a quem escreveu primeiro sobre o Clausa (máx. 5/dia; casos delicados só rascunho), produz o que vence no calendário e manda notificação. Regras em `marketing/vendedor/LEIA.md`.
+- **Rotina semanal de posts (01/01/2027):** todo domingo, às 8h43, na conversa principal. 3 posts (seg, qua e sex, 10h), **quase sempre vídeo** ("não sempre carrossel, quero vídeos"), com um "pode publicar" dele por semana. Regras em `marketing/rotina-semanal/LEIA.md`.
+- **Atenção, vendedor diário sem conectores (visto em 01/01/2027):** a tarefa das 7h47 roda sem Gmail, Metricool e repositório; só confere site e testes. Falta ligar os conectores.
 - **Só verdade nos posts:** nada de "com IA" até a IA existir; nada de números, clientes ou depoimentos inventados. Conteúdo jurídico com fonte (ver `marketing/avisos/LEIA.md`).
 - **Nunca** pedir/aceitar senha ou cookie de Instagram/LinkedIn. LinkedIn só com o Claude in Chrome na máquina dele, com ele revisando e enviando (roteiro em `marketing/linkedin/abordagem.md`). Nada de envio em massa.
 - Não mudar compartilhamento de arquivos no Drive: ele mesmo coloca "Qualquer pessoa com o link".
