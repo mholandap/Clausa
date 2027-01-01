@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202701011700">
+<meta name="clausa-versao" content="202701011830">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clausa — App</title>
@@ -1252,10 +1252,12 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       inner.appendChild(tb);byId("scroll").scrollTop=byId("scroll").scrollHeight;
       setTimeout(function(){
         if(seq!==renderSeq)return;  // o usuário trocou de conversa durante a análise
-        var th=byId("thinking");if(th)th.remove();appendAssistant(inner,c,true);byId("scroll").scrollTop=byId("scroll").scrollHeight
+        var th=byId("thinking");if(th)th.remove();appendAssistant(inner,c,true);vaiAoResultado()
       },Math.min(1500,600+c.text.length*0.3));
-    }else{appendAssistant(inner,c,false);byId("scroll").scrollTop=byId("scroll").scrollHeight}
+    }else{appendAssistant(inner,c,false);vaiAoResultado()}
   }
+  // o resultado abre no começo (resumo), não no fim da página
+  function vaiAoResultado(){var r=byId("typ"),s=byId("scroll");if(!r)return;r=r.closest(".msg");s.scrollTop+=r.getBoundingClientRect().top-s.getBoundingClientRect().top-12}
   function aiScales(){return SCALES.replace('class="scales"','class="scales" style="width:18px;height:18px"')}
   // contagem de uso sem conteúdo: só "uma análise foi feita" e quantos apontamentos, com ou sem login
   // (supabase/eventos.sql + supabase/eventos-anonimos.sql). Se a função ainda não existir no banco, falha em silêncio.
@@ -1333,7 +1335,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var dlb=byId("dl");if(dlb)dlb.onclick=function(){relatorioPdf(c,found)};
     var dlw=byId("dlw");if(dlw)dlw.onclick=function(){relatorioWord(c,found,dlw)};
     updateApr(c,found);if(PZ)montaPrazo(byId("pz"),PZ);
-    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo "+(temLista?"o que pode estar faltando:":"o prazo do contrato:"),typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}byId("scroll").scrollTop=byId("scroll").scrollHeight});
+    typeWords(byId("typ"),found.length?"Revisei o contrato e encontrei "+found.length+(found.length===1?" ponto":" pontos")+" para a sua atenção:":"Revisei o contrato e as regras não apontaram cláusulas de atenção. Confira abaixo "+(temLista?"o que pode estar faltando:":"o prazo do contrato:"),typeIt,function(){var r=byId("rest");if(r)r.classList.add("show");if(c.exemplo&&typeIt){var sb_=r&&r.querySelector(".sumbar");if(sb_)sb_.scrollIntoView({block:"start"});return}vaiAoResultado()});
     if(c.exemplo){var r=byId("rest");if(r){var bx=el("div","exfaixa");
       bx.innerHTML='<div><b>Esse foi um contrato de exemplo.</b><br>Agora teste com um contrato seu: é grátis, sem cadastro.</div><button class="btn" id="exmeu">Testar com o meu</button>';
       r.appendChild(bx);byId("exmeu").onclick=function(){passo("testar_meu");newConvo();setTimeout(function(){byId("input").focus()},50)}}}
@@ -1346,7 +1348,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     clearInterval(typeTimer);
     typeTimer=setInterval(function(){
       if(!elm.isConnected){clearInterval(typeTimer);return}
-      elm.textContent+=(i?" ":"")+words[i];i++;byId("scroll").scrollTop=byId("scroll").scrollHeight;
+      elm.textContent+=(i?" ":"")+words[i];i++;
       if(i>=words.length){clearInterval(typeTimer);if(done)done()}
     },42);
   }
