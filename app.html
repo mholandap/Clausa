@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta name="clausa-versao" content="202701011830">
+<meta name="clausa-versao" content="202701012230">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Clausa — App</title>
+<title>Clausa: analisar um contrato</title>
+<meta name="description" content="Cole o contrato ou carregue PDF, Word ou foto. O Clausa aponta as cláusulas que pedem atenção e explica o motivo.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.0/dist/umd/supabase.js"></script>
 <script src="js/clausa-config.js"></script>
@@ -149,7 +150,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 .contract-txt.open{max-height:none}
 .cexpand{background:none;border:0;color:var(--orange);font:500 12px "Inter";cursor:pointer;padding:6px 0 0}
 
-.sumbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+.sumbar{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}@media(max-width:480px){.sumbar{display:grid;grid-template-columns:1fr 1fr}}
+.mact [hidden]{display:none}
 .resumo{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:12px 14px;margin:0 0 12px}
 .resumo .rt,.lgpd summary{font:600 11px "Inter";letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
 .rl{display:flex;gap:10px;margin:9px 0 0;font-size:13.5px;line-height:1.45}.rl .ri{flex:none;width:20px;text-align:center}
@@ -349,11 +351,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     <div class="scroll" id="scroll"><div class="inner" id="inner"></div></div>
     <div class="composer">
       <div class="cwrap">
-        <label id="anexo" for="file" title="Carregar PDF, Word ou .txt" aria-label="Carregar PDF, Word ou .txt"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
+        <label id="anexo" for="file" title="Carregar PDF, Word ou foto" aria-label="Carregar PDF, Word ou foto"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></label>
         <textarea id="input" rows="1" placeholder="Cole o contrato aqui…"></textarea>
         <button id="send" aria-label="Analisar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
       </div>
-      <div class="chint">A Clausa aponta os riscos; você aprova cada sugestão. · <b>Enter</b> envia, <b>Shift+Enter</b> quebra linha. 📎 carrega PDF, Word ou .txt.</div>
+      <div class="chint">O Clausa aponta os riscos; você aprova cada sugestão. · <b>Enter</b> envia, <b>Shift+Enter</b> quebra linha. 📎 carrega PDF, Word ou foto.</div>
     </div>
   </main>
 </div>
@@ -362,7 +364,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
 <aside class="drawer" id="drawer">
   <div class="dh"><h2>Regras &amp; modelos</h2><button class="btn ghost sm" id="closedrawer">Fechar</button></div>
   <div class="db">
-    <p class="mut small" style="margin:0 0 12px">Ligue, desligue, edite ou crie as regras que a Clausa procura em cada contrato.</p>
+    <p class="mut small" style="margin:0 0 12px">Ligue, desligue, edite ou crie as regras que o Clausa procura em cada contrato.</p>
     <div id="rules"></div>
     <input type="file" id="impfile" accept=".json,application/json" hidden>
     <div class="sec-ttl">Modelos reutilizáveis</div>
@@ -1232,8 +1234,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       var w=el("div","greet");
       w.innerHTML='<div class="gr-est" aria-hidden="true"><img src="img/themis/inteira.webp" width="1920" height="1080" alt=""></div><div class="gr-tx">'+mascote("oi")+
         '<h1>'+esc(g)+'</h1>'+
-        '<p>Cole o texto de um contrato na caixa abaixo e a Clausa aponta os pontos de atenção, com sugestões para você aprovar.</p>'+
-        '<div class="chips"><button class="btn ghost sm" id="ex">Carregar exemplo</button><label class="btn ghost sm" for="file">Carregar PDF, Word ou .txt</label></div></div>'+
+        '<p>Cole o texto de um contrato na caixa abaixo e o Clausa aponta os pontos de atenção, com sugestões para você aprovar.</p>'+
+        '<div class="chips"><button class="btn ghost sm" id="ex">Carregar exemplo</button><label class="btn ghost sm" for="file">Carregar PDF, Word ou foto</label></div></div>'+
         '<small class="gr-cr">Estátua: <a href="https://sketchfab.com/3d-models/lady-justice-67b91f4d07ee423b9c5c53a08d8aa454" target="_blank" rel="noopener">Kenny Maguire Studio</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>, cores alteradas</small>';
       inner.classList.add("inicio");inner.appendChild(w);
       var ex=byId("ex");if(ex)ex.onclick=function(){byId("input").value=EX;sizeInput();send()};
@@ -1380,7 +1382,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       if(f.sugg)lines.push("Sugestão: "+f.sugg+"  ->  "+(d==="apr"?"APROVADA":d==="rej"?"REJEITADA":"pendente"));
       lines.push("");
     });
-    lines.push("— A Clausa aponta os riscos; a decisão é sempre do advogado.");
+    lines.push("— O Clausa aponta os riscos; a decisão é sempre do advogado.");
     return lines.join("\n");
   }
   // ---------- Relatório em PDF: abre uma página formatada e o navegador salva como PDF ----------
@@ -1389,7 +1391,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     var cores={alto:"#D9483F",medio:"#C7921E",ok:"#3E9A6E"},rot={alto:"Risco alto",medio:"Atenção",ok:"Sem alerta"};
     var cnt={alto:0,medio:0,ok:0},apr=0;found.forEach(function(f){cnt[f.sev]++;if(c.decisions[f.id]==="apr")apr++});
     var data=new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"});
-    var ref=new Date().toISOString().slice(2,10).replace(/-/g,"")+"-"+String(found.length).padStart(2,"0");
+    var hj=new Date(),ref=[hj.getFullYear()%100,hj.getMonth()+1,hj.getDate()].map(function(x){return String(x).padStart(2,"0")}).join("")+"-"+String(found.length).padStart(2,"0");
     var itens=found.map(function(f,i){var d=c.decisions[f.id],st=d==="apr"?"Sugestão aprovada":d==="rej"?"Sugestão rejeitada":"Aguardando sua decisão";
       return '<section class="item"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i>'+
         '<div class="topo"><span class="n">'+String(i+1).padStart(2,"0")+' //</span><h3>'+esc(f.name)+'</h3><span class="sev" style="color:'+cores[f.sev]+';border-color:'+cores[f.sev]+'">'+rot[f.sev]+'</span></div>'+
@@ -1427,7 +1429,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       '.barra{display:none}@media screen{html{background:#ECECEF}body{padding:0 0 28px}.folha{width:auto;max-width:780px;margin:0 auto;background:#fff;border-radius:16px;box-shadow:0 8px 34px rgba(20,20,30,.08);padding:30px 30px 26px}.barra{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:center;gap:10px;max-width:780px;margin:0 auto;padding:12px 4px;background:rgba(236,236,239,.92);backdrop-filter:blur(8px)}.barra span{font:500 12px "JetBrains Mono";letter-spacing:.12em;color:#77777D;text-transform:uppercase}.barra div{display:flex;gap:8px}.barra button{font:600 14px Inter;border:0;border-radius:10px;padding:10px 16px;cursor:pointer}.barra .pdf{background:#0E1A2E;color:#fff}.barra .sair{background:#fff;color:#333;border:1px solid #DDD}}@media screen and (max-width:640px){body{font-size:11.5pt}.barra{padding:10px 14px}.folha{margin:0 10px;border-radius:14px;padding:22px 18px 20px}.res{grid-template-columns:repeat(2,1fr)}.lin{grid-template-columns:1fr;gap:1pt;margin:5pt 0}.topo{flex-wrap:wrap}.tag{text-align:left;margin-top:6pt}.cab .l1{flex-wrap:wrap}}@media print{.barra{display:none!important}.folha{box-shadow:none}}</style></head><body><div class="barra"><span>Relatório Clausa</span><div><button class="sair" onclick="window.close()">Fechar</button><button class="pdf" onclick="window.print()">Salvar em PDF</button></div></div><main class="folha">'+
       '<div class="cab"><div class="l1"><div class="marca"><svg viewBox="100 100 312 270"><g fill="none" stroke="#8C6F3E" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"><path d="M256 146V345"/><path d="M212 345H300"/><path d="M157 212V186H355V212"/><path d="M128 207Q160 258 192 207"/><path d="M320 207Q352 258 384 207"/></g><circle cx="256" cy="136" r="16" fill="#8C6F3E"/></svg>Clausa</div>'+
       '<div class="tag">Relatório de revisão<br>Ref. '+ref+' · '+data+'</div></div>'+
-      '<h1>'+esc(c.title||"Contrato")+'</h1><p class="sub">'+found.length+' pontos para a sua atenção</p></div>'+
+      '<h1>'+esc(c.title||"Contrato")+'</h1><p class="sub">'+pl(found.length,'ponto','pontos')+' para a sua atenção</p></div>'+
       '<div class="res"><div><b style="color:'+cores.alto+'">'+cnt.alto+'</b><span>Risco alto</span></div><div><b style="color:'+cores.medio+'">'+cnt.medio+'</b><span>Atenção</span></div><div><b style="color:'+cores.ok+'">'+cnt.ok+'</b><span>Sem alerta</span></div><div><b>'+apr+'</b><span>Aprovadas</span></div></div>'+
       (function(){var RS=resumoDe(found,c.text);
         var h='<section class="resu"><div class="k">Resumo em linguagem simples</div>'+RS.linhas.map(function(l){return '<p><b>'+esc(l.t)+':</b> '+esc(l.d)+'</p>'}).join("")+'</section>';
@@ -1435,7 +1437,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
         return h})()+
       itens.join("")+
       '<h2>Anexo · contrato com os trechos marcados</h2><div class="contrato">'+corpo+'</div>'+
-      '<div class="rod"><span>A Clausa aponta pontos de atenção por regras de leitura; não é parecer jurídico. A decisão é sempre do advogado.</span><span>mholandap.github.io/Clausa</span></div>'+
+      '<div class="rod"><span>O Clausa aponta pontos de atenção por regras de leitura; não é parecer jurídico. A decisão é sempre do advogado.</span><span>mholandap.github.io/Clausa</span></div>'+
       '</main><script>if(!matchMedia("(pointer:coarse)").matches)document.fonts.ready.then(function(){setTimeout(function(){window.print()},300)})<\/script></body></html>';
     var w=window.open("","_blank");
     if(w){w.document.open();w.document.write(html);w.document.close();return}
@@ -1459,7 +1461,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       var corpo=[];
       corpo.push(par([run("Clausa",{b:true,tam:32,cor:"8C6F3E"}),run("   Relatório de revisão",{tam:20,cor:"77777D"})],{linha:true,depois:200}));
       corpo.push(par(run(c.title||"Contrato",{b:true,tam:32}),{depois:40}));
-      corpo.push(par(run("Gerado em "+new Date().toLocaleString("pt-BR")+" · "+found.length+" pontos para a sua atenção",{tam:18,cor:"77777D"}),{depois:200}));
+      corpo.push(par(run("Gerado em "+new Date().toLocaleString("pt-BR")+" · "+pl(found.length,"ponto","pontos")+" para a sua atenção",{tam:18,cor:"77777D"}),{depois:200}));
       corpo.push(par([run(cnt.alto+" risco alto",{b:true,cor:cores.alto}),run("   ·   "),run(cnt.medio+" atenção",{b:true,cor:cores.medio}),run("   ·   "),run(cnt.ok+" sem alerta",{b:true,cor:cores.ok}),run("   ·   "),run(apr+" aprovadas",{b:true})],{depois:300}));
       var RS=resumoDe(found,c.text);
       corpo.push(par(run("RESUMO EM LINGUAGEM SIMPLES",{b:true,tam:16,cor:"8C6F3E"}),{depois:60}));
@@ -1480,7 +1482,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       });
       corpo.push(par(run("Anexo · texto do contrato",{b:true,tam:26}),{linha:true,quebra:true,depois:200}));
       c.text.split(/\n/).forEach(function(l){corpo.push(par(run(l,{tam:20}),{depois:60}))});
-      corpo.push(par(run("A Clausa aponta pontos de atenção por regras de leitura; não é parecer jurídico. A decisão é sempre do advogado. · mholandap.github.io/Clausa",{tam:16,cor:"8A8A90"}),{antes:300}));
+      corpo.push(par(run("O Clausa aponta pontos de atenção por regras de leitura; não é parecer jurídico. A decisão é sempre do advogado. · mholandap.github.io/Clausa",{tam:16,cor:"8A8A90"}),{antes:300}));
       var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+corpo.join("")+
         '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
       var z=new JSZip();
@@ -1491,7 +1493,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     }).then(function(blob){
       var nm=(c.title||"revisao").replace(/[^\wÀ-ſ ·-]/g,"").replace(/·/g,"-").trim().slice(0,50)||"revisao";
       var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Clausa - "+nm+".docx";
-      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);fim();
+      document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);fim();
     }).catch(function(){fim();dialog({title:"Não consegui gerar o Word",text:"Confira sua conexão com a internet e tente de novo. O relatório em PDF continua disponível.",ok:"Entendi",noCancel:true})});
   }
   function copyReport(c,found){
@@ -1508,11 +1510,11 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},120);
   }
-  function toast(m){var t=byId("rep");if(!t)return;var o=t.textContent;t.textContent=m;setTimeout(function(){t.textContent=o},2000)}
+  function toast(m){var t=byId("rep");if(!t)return;var o=t.dataset.rotulo||(t.dataset.rotulo=t.textContent);t.textContent=m;clearTimeout(toast.fim);toast.fim=setTimeout(function(){t.textContent=o},2000)}
 
   // ---------- Enviar ----------
   function send(){
-    var v=byId("input").value.trim();if(!v)return;if(v.length<40){dialog({title:"Texto muito curto",text:"Cole o texto do contrato (pelo menos uma cláusula inteira) para a Clausa analisar.",ok:"Entendi",noCancel:true});return}
+    var v=byId("input").value.trim();if(!v)return;if(v.length<40){dialog({title:"Texto muito curto",text:"Cole o texto do contrato (pelo menos uma cláusula inteira) para o Clausa analisar.",ok:"Entendi",noCancel:true});return}
     var c=current?getConvo(current):null;
     if(!c){c={id:uid(),title:"",text:"",decisions:{},pinned:false,label:null,created:Date.now(),sigilo:sigiloPadrao};convos.unshift(c);current=c.id}
     c.text=v;c.decisions={};c.exemplo=(v===EX);passo(c.exemplo?"viu_exemplo":"analisou");
@@ -1587,7 +1589,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       var x={id:r.id,on:r.on!==false,minha:!!r.minha,name:byId("f-name").value.trim()||"Regra",sev:byId("f-sev").value,reason:byId("f-reason").value.trim(),sugg:byId("f-sugg").value.trim(),base:byId("f-base").value.trim()};
       if(simples){
         x.tipo=byId("f-tipo").value;x.termos=linhasDe(byId("f-termos").value);x.exceto=linhasDe(byId("f-exceto").value);x.quando=linhasDe(byId("f-quando").value);
-        if(!x.termos.length){dialog({title:"Faltam as palavras",text:"Escreva pelo menos uma palavra ou frase para a Clausa procurar.",ok:"Entendi",noCancel:true}).then(function(){byId("f-termos").focus()});return null}
+        if(!x.termos.length){dialog({title:"Faltam as palavras",text:"Escreva pelo menos uma palavra ou frase para o Clausa procurar.",ok:"Entendi",noCancel:true}).then(function(){byId("f-termos").focus()});return null}
         montaRegra(x);
       }else{
         x.pat=byId("f-pat").value.trim();if(r.excl)x.excl=r.excl;if(r.cond)x.cond=r.cond;
@@ -1622,7 +1624,7 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
     if(!m.length){dialog({title:"Nenhuma regra sua ainda",text:"Crie uma regra em “+ Nova regra” para poder exportar.",ok:"Entendi",noCancel:true});return}
     var blob=new Blob([JSON.stringify({clausa:"regras",versao:1,exportado:new Date().toISOString(),regras:m},null,2)],{type:"application/json"});
     var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Clausa - minhas regras.json";
-    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
   }
   function importaRegras(arq){
     var rd=new FileReader();
@@ -1664,34 +1666,48 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
         return Promise.all(pags).then(function(ts){return ts.join("\n\n")})})})}
   // PDF escaneado (foto do papel): lê a imagem de cada página aqui mesmo no aparelho (Tesseract), sem enviar a lugar nenhum
   var TESS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",MAX_OCR=40;
+  // lê n imagens, uma por vez; pagina(i) devolve a imagem da página i num <canvas>
+  function lerImagens(n,pagina,aviso){
+    var pag=1;aviso(0,n,0);
+    return window.Tesseract.createWorker("por",1,{logger:function(m){if(m.status==="recognizing text")aviso(pag,n,m.progress||0)}}).then(function(w){
+      var textos=[];
+      function prox(){
+        if(pag>n)return textos.join("\n\n");
+        return pagina(pag).then(function(cv){return w.recognize(cv)}).then(function(r){textos.push(r.data.text||"");pag++;return prox()});
+      }
+      function fim(){return Promise.resolve(w.terminate()).catch(function(){})}
+      return Promise.resolve(prox()).then(function(t){return fim().then(function(){return t})},function(e){return fim().then(function(){throw e})});
+    });
+  }
   function lerPdfImagem(f,aviso){
-    var doc,n,pag=1;
     return Promise.all([carregaScript(PDFJS+"pdf.min.js"),carregaScript(TESS)]).then(function(){
       var lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";
       return f.arrayBuffer().then(function(buf){return lib.getDocument({data:buf}).promise});
-    }).then(function(d){doc=d;n=Math.min(doc.numPages,MAX_OCR);aviso(0,n,0);
-      return window.Tesseract.createWorker("por",1,{logger:function(m){if(m.status==="recognizing text")aviso(pag,n,m.progress||0)}});
-    }).then(function(w){
-      var textos=[];
-      function prox(){
-        if(pag>n)return w.terminate().then(function(){return textos.join("\n\n")});
-        return doc.getPage(pag).then(function(pg){var vp=pg.getViewport({scale:2});var cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
-          return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){return w.recognize(cv)})})
-        .then(function(r){textos.push(r.data.text||"");pag++;return prox()});
-      }
-      return prox();
-    });
+    }).then(function(doc){return lerImagens(Math.min(doc.numPages,MAX_OCR),function(i){
+      return doc.getPage(i).then(function(pg){var vp=pg.getViewport({scale:2}),cv=document.createElement("canvas");cv.width=vp.width;cv.height=vp.height;
+        return pg.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise.then(function(){return cv})})},aviso)});
   }
-  function lerDocx(f){return carregaScript(MAMMOTH).then(function(){return f.arrayBuffer()}).then(function(buf){return window.mammoth.extractRawText({arrayBuffer:buf})}).then(function(r){return r.value})}
-  function abrirArquivo(f){
-    if(!f)return;var nome=(f.name||"").toLowerCase(),tipo;
-    if(/\.pdf$/.test(nome)||f.type==="application/pdf")tipo="pdf";
-    else if(/\.docx$/.test(nome))tipo="docx";
-    else if(/\.doc$/.test(nome)){dialog({title:"Formato antigo do Word",text:"Arquivos .doc (Word antigo) não abrem aqui. No Word, use “Salvar como” → .docx ou PDF e carregue de novo.",ok:"Entendi",noCancel:true});return}
-    else tipo="txt";
-    if(tipo!=="txt"){byId("input").value="";byId("input").placeholder=tipo==="pdf"?"Lendo o PDF…":"Lendo o documento do Word…"}
-    (tipo==="pdf"?lerPdf(f):tipo==="docx"?lerDocx(f):lerTexto(f)).then(function(txt){usaTexto(txt,tipo,f)})
-    .catch(function(){byId("input").placeholder="Cole o contrato aqui…";dialog({title:"Não consegui abrir o arquivo",text:"Confira sua conexão com a internet e tente de novo. Se o problema continuar, copie o texto do contrato e cole na caixa.",ok:"Entendi",noCancel:true})});
+  // foto do papel (uma ou várias, na ordem escolhida): o <img> já respeita a rotação da câmera
+  function lerFotos(fs,aviso){
+    return carregaScript(TESS).then(function(){return lerImagens(Math.min(fs.length,MAX_OCR),function(i){return new Promise(function(ok,erro){
+      var u=URL.createObjectURL(fs[i-1]),im=new Image();
+      im.onload=function(){var k=Math.min(1,2600/Math.max(im.naturalWidth,im.naturalHeight)),cv=document.createElement("canvas");cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);
+        cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv)};
+      im.onerror=function(){URL.revokeObjectURL(u);erro(new Error("foto"))};im.src=u})},aviso)});
+  }
+  function lendoImagem(p){
+    var inp=byId("input");inp.value="";
+    p(function(p,n,pr){inp.placeholder=p?"Lendo a imagem: página "+p+" de "+n+" ("+Math.round(pr*100)+"%)…":"Preparando a leitura da imagem…"})
+    .then(function(t){usaTexto(t,"ocr",null)})
+    .catch(function(e){inp.placeholder="Cole o contrato aqui…";var foto=e&&e.message==="foto";dialog({title:"Não consegui ler a imagem",text:foto?"O navegador não abriu esse tipo de foto. Tire um print dela ou use JPG ou PNG.":"Confira sua conexão com a internet (a primeira leitura baixa o leitor de imagens) e tente de novo.",ok:"Entendi",noCancel:true})});
+  }
+  var EH_FOTO=/\.(jpe?g|png|webp|heic|heif)$/i;
+  function ehFoto(f){return /^image\//.test(f.type||"")||EH_FOTO.test(f.name||"")}
+  function abrirArquivos(lista){
+    var fs=[].slice.call(lista||[]),fotos=fs.filter(ehFoto);
+    if(!fs.length)return;if(!fotos.length)return abrirArquivo(fs[0]);
+    dialog({title:fotos.length===1?"Ler a foto do contrato?":"Ler as "+fotos.length+" fotos do contrato?",html:"O Clausa <b>lê a imagem</b> aqui mesmo, no seu aparelho (nada é enviado). Leva alguns segundos por foto e pode trocar uma letra ou outra: confira os trechos. Foto reta e bem iluminada ajuda.",ok:"Ler a imagem",cancel:"Agora não"})
+      .then(function(ok){if(ok)lendoImagem(function(av){return lerFotos(fotos,av)})});
   }
   function usaTexto(txt,tipo,f){
       txt=(txt||"").replace(/\r/g,"");
@@ -1709,26 +1725,23 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       if(txt.replace(/\s/g,"").length<40){
         byId("input").placeholder="Cole o contrato aqui…";
         if(tipo==="pdf"&&f){
-          dialog({title:"Parece um PDF escaneado",html:"É uma foto do papel, sem texto selecionável. A Clausa pode <b>ler a imagem</b> de cada página aqui mesmo, no seu aparelho (nada é enviado). Leva alguns segundos por página e pode trocar uma letra ou outra: confira os trechos.",ok:"Ler a imagem",cancel:"Agora não"})
+          dialog({title:"Parece um PDF escaneado",html:"É uma foto do papel, sem texto selecionável. O Clausa pode <b>ler a imagem</b> de cada página aqui mesmo, no seu aparelho (nada é enviado). Leva alguns segundos por página e pode trocar uma letra ou outra: confira os trechos.",ok:"Ler a imagem",cancel:"Agora não"})
           .then(function(ok){if(!ok)return;
-            var inp=byId("input");inp.value="";
-            lerPdfImagem(f,function(p,n,pr){inp.placeholder=p?"Lendo a imagem: página "+p+" de "+n+" ("+Math.round(pr*100)+"%)…":"Preparando a leitura da imagem…"})
-            .then(function(t){usaTexto(t,"ocr",null)})
-            .catch(function(){inp.placeholder="Cole o contrato aqui…";dialog({title:"Não consegui ler a imagem",text:"Confira sua conexão com a internet (a primeira leitura baixa o leitor de imagens) e tente de novo.",ok:"Entendi",noCancel:true})});
+            lendoImagem(function(av){return lerPdfImagem(f,av)});
           });
           return;
         }
-        dialog({title:"Não encontrei texto nesse arquivo",text:tipo==="ocr"?"Não consegui reconhecer texto nas páginas. Se tiver o arquivo original (Word ou PDF gerado pelo computador), carregue ele.":"O arquivo parece vazio. Confira e tente de novo.",ok:"Entendi",noCancel:true});return}
+        dialog({title:"Não encontrei texto nesse arquivo",text:tipo==="ocr"?"Não consegui reconhecer texto na imagem. Tente uma foto mais reta e com mais luz. Se tiver o arquivo original (Word ou PDF gerado pelo computador), carregue ele.":"O arquivo parece vazio. Confira e tente de novo.",ok:"Entendi",noCancel:true});return}
       var atual=current?getConvo(current):null;if(atual&&atual.text){newConvo()}
       byId("input").value=txt;sizeInput();send();
   }
   document.addEventListener("change",function(e){
     if(!e.target||e.target.id!=="file")return;
-    var inp=e.target;abrirArquivo(inp.files[0]);inp.value="";  // permite carregar o mesmo arquivo de novo
+    var inp=e.target;abrirArquivos(inp.files);inp.value="";  // permite carregar o mesmo arquivo de novo
   });
   // arrastar e soltar o arquivo em qualquer lugar da tela
   document.addEventListener("dragover",function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types||[],"Files")>=0)e.preventDefault()});
-  document.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();abrirArquivo(e.dataTransfer.files[0])}});
+  document.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();abrirArquivos(e.dataTransfer.files)}});
   byId("menu").onclick=function(){byId("app").classList.toggle("nav-open")};
   function closeNav(){byId("app").classList.remove("nav-open")}
   byId("navshade").onclick=closeNav;  // tocar fora do menu lateral fecha
@@ -1750,8 +1763,8 @@ h1,h2,h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;font-weight:700;
       .then(function(ok){if(!ok)return;var m=rules.filter(function(r){return r.minha});rules=clone(DEFAULTS).concat(m);persistRules();renderRules();if(current)renderMain()});
   };
 
-  // adiciona input de arquivo oculto (reaproveitado pelo botão "Carregar PDF, Word ou .txt")
-  var fi=el("input");fi.type="file";fi.id="file";fi.accept=".pdf,.docx,.doc,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";fi.style.display="none";document.body.appendChild(fi);
+  // adiciona input de arquivo oculto (reaproveitado pelo botão "Carregar PDF, Word ou foto")
+  var fi=el("input");fi.type="file";fi.id="file";fi.multiple=true;fi.accept=".pdf,.docx,.doc,.txt,.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain";fi.style.display="none";document.body.appendChild(fi);
 
   // start
   // ao abrir o app, começa sempre na tela de novo contrato (as conversas antigas ficam no menu)

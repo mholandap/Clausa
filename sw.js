@@ -1,7 +1,7 @@
 // Service worker do Clausa: deixa o app abrir mesmo sem internet.
 // Páginas: tenta a rede primeiro, sempre conferindo com o servidor (nunca a cópia velha do navegador) e cai no cache se estiver offline.
 // Nunca guarda chamadas ao Supabase nem a outros sites: só arquivos do próprio Clausa.
-const VERSAO = 'clausa-v7';
+const VERSAO = 'clausa-v8';
 const BASE = ['./', 'index.html', 'app.html', 'entrar.html', 'privacidade.html', 'termos.html',
   'css/site.css', 'css/guia.css', 'js/site.js', 'js/guia.js', 'img/mascote/oi.webp', 'img/themis/inteira.webp', 'favicon.png', 'manifest.webmanifest', 'js/clausa-config.js', 'img/icones/icone-192.png', 'img/icones/icone-512.png'];
 
