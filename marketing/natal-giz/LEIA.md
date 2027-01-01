@@ -16,3 +16,6 @@ Quadro de giz em 3D, sem gravação e sem voz. Feito a partir de uma referência
 ## O que aprendi
 - "Igual à referência" pede sala com profundidade (madeira, parede), giz girando com sombra e um plano de perto; só o quadro escrevendo parece chapado.
 - Pedaço caindo que reaparece depois do close quebra a continuidade: conferir sempre a volta do corte.
+
+## Versão final
+`filme3.py`, `som3.py` e `ritmo.py` são a última versão (a que foi entregue): mesma ordem de passos, trocando `filme2.py` por `filme3.py` e `som2.py` por `som3.py`.
