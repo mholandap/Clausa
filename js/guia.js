@@ -26,7 +26,7 @@
     var filme=document.querySelector(".filme"),meio=innerHeight*.55,achou=L[0];
     if(filme&&filme.getBoundingClientRect().bottom>meio){var c=filme.dataset.ativa;if(!c)[].forEach.call(document.querySelectorAll(".cena"),function(s){if(s.getBoundingClientRect().top<meio)c=s.dataset.cena});return L.filter(function(x){return x[0]===c})[0]||achou}
     L.forEach(function(x){if(!/^[a-z-]+$/.test(x[0])||x[0]==="main"||x[0]==="body"){var e=document.querySelector(x[0]);if(e&&e.getBoundingClientRect().top<meio)achou=x}});return achou}
-  function olha(){var x=onde();if(x[0]===atual)return;var primeira=!atual;atual=x[0];if(Date.now()<livre)return;if(primeira&&estreito.matches){cara(x[1]);fala.textContent=x[2];return}/* no celular o balão não abre em cima do botão principal */diz(x[1],x[2])}
+  function olha(){var x=onde();if(x[0]===atual)return;var primeira=!atual;atual=x[0];if(Date.now()<livre)return;if(estreito.matches&&(primeira||x===L[0])){mostra(false);cara(x[1]);fala.textContent=x[2];return}/* no celular o balão não abre em cima do botão principal */diz(x[1],x[2])}
   var pd=0;function pede(){if(!pd){pd=1;requestAnimationFrame(function(){pd=0;olha()})}}
   bt.onclick=function(){if(g.classList.contains("pequeno")){g.classList.remove("pequeno");guarda("aberto");mostra(true)}else mostra(g.classList.contains("calado"))};
   g.querySelector(".guia-x").onclick=function(){g.classList.add("pequeno");guarda("pequeno");mostra(false);bt.focus({preventScroll:true})};

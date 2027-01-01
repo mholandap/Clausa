@@ -565,3 +565,48 @@ test('plano fundador: o aviso continua depois de 31/01/2027, sem a data antiga',
   const p=await pagina();await p.clock.install({time:new Date('2027-02-02T12:00:00-03:00')});await analisa(p,LONGO);
   assert.ok(await p.$('#ajudou'));assert.doesNotMatch(await p.textContent('#plano'),/31\/01/);await p.context().close();
 });
+
+test('foto do contrato: lê várias páginas na ordem, no aparelho, e avisa sem botão Cancelar sobrando',async()=>{
+  const p=await pagina({viewport:{width:360,height:740}});
+  await p.route('**/tesseract.min.js',r=>r.fulfill({contentType:'text/javascript',body:`window.Tesseract={createWorker:function(){var i=0;return Promise.resolve({recognize:function(cv){if(!(cv instanceof HTMLCanvasElement))throw new Error('canvas');i++;return Promise.resolve({data:{text:i===1?'CLÁUSULA 1. Todos os tributos correrão por conta exclusiva da CONTRATADA.':'CLÁUSULA 2. O contrato será renovado automaticamente por 12 meses.'}})},terminate:function(){return Promise.resolve()}})}}`}));
+  await p.goto(srv.url+'/app.html');
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==','base64');
+  await p.setInputFiles('#file',[{name:'p1.png',mimeType:'image/png',buffer:png},{name:'p2.png',mimeType:'image/png',buffer:png}]);
+  await p.waitForSelector('.modal.open');assert.match(await p.textContent('.modal'),/2 fotos/);assert.ok(await p.isVisible('#mcancel'));
+  await p.click('#mok');await p.waitForSelector('#rest.show',{timeout:20000});
+  const t=await p.textContent('#rest');assert.match(t,/Responsabilidade por tributos/);assert.match(t,/Renovação automática/);
+  // foto que o navegador não abre: explica o que fazer
+  await p.setInputFiles('#file',{name:'x.heic',mimeType:'image/heic',buffer:Buffer.from('nada')});
+  await p.waitForSelector('.modal.open');await p.click('#mok');
+  await p.waitForFunction(()=>/JPG ou PNG/.test(document.querySelector('.modal.open')?.textContent||''));
+  assert.ok(!(await p.isVisible('#mcancel')),'aviso com um botão só');
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
+
+test('copiar duas vezes seguidas: o botão volta ao nome certo',async()=>{
+  const p=await pagina();await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.resolve()}}));
+  await analisa(p,LONGO);await p.click('#rep');await p.waitForTimeout(500);await p.click('#rep');
+  assert.equal(await p.textContent('#rep'),'Relatório copiado!');await p.waitForTimeout(2300);
+  assert.equal(await p.textContent('#rep'),'Copiar relatório');await p.context().close();
+});
+
+test('mascote no celular: ao voltar para o topo, o balão não cobre o botão principal',async()=>{
+  const p=await pagina({viewport:{width:390,height:780}});await p.goto(srv.url+'/advogados.html');await p.waitForSelector('.guia');
+  await p.evaluate(()=>scrollTo(0,document.querySelector('#planos').offsetTop));await p.waitForFunction(()=>!document.querySelector('.guia').classList.contains('calado'));
+  await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(900);
+  assert.ok(await p.$eval('.guia',g=>g.classList.contains('calado')));await p.context().close();
+});
+
+test('abre PDF e Word de verdade pelo botão de arquivo',async()=>{
+  const path=require('node:path');const p=await pagina();await p.goto(srv.url+'/app.html');
+  // o botão chama o leitor certo: as funções existem e o texto do arquivo chega à análise
+  await p.route('**/pdf.min.js',r=>r.fulfill({contentType:'text/javascript',body:`window.pdfjsLib={GlobalWorkerOptions:{},getDocument:function(){return {promise:Promise.resolve({numPages:1,getPage:function(){return Promise.resolve({getTextContent:function(){return Promise.resolve({items:[{str:'CLÁUSULA 1. Todos os tributos correrão por conta exclusiva da CONTRATADA.',hasEOL:true}]})}})}})}}}`}));
+  await p.route('**/mammoth.browser.min.js',r=>r.fulfill({contentType:'text/javascript',body:`window.mammoth={extractRawText:function(){return Promise.resolve({value:'CLÁUSULA 2. O contrato será renovado automaticamente por 12 meses, sem aviso.'})}}`}));
+  await p.setInputFiles('#file',path.join(__dirname,'..','exemplos','contrato-bufe-ficticio.pdf'));
+  await p.waitForSelector('#rest.show',{timeout:15000});assert.match(await p.textContent('#rest'),/Responsabilidade por tributos/);
+  await p.click('#new');await p.setInputFiles('#file',{name:'c.docx',mimeType:'application/octet-stream',buffer:Buffer.from('x')});
+  await p.waitForFunction(()=>/Renovação automática/.test(document.querySelector('#rest.show')?.textContent||''),null,{timeout:15000});
+  await p.click('#new');await p.setInputFiles('#file',{name:'c.txt',mimeType:'text/plain',buffer:Buffer.from('CLÁUSULA 3. A parte renuncia ao direito de indenização por qualquer prejuízo sofrido.')});
+  await p.waitForFunction(()=>/enúncia/.test(document.querySelector('#rest.show')?.textContent||''),null,{timeout:15000});
+  assert.deepEqual(p.erros,[]);await p.context().close();
+});
