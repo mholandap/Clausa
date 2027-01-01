@@ -153,6 +153,14 @@ test('regras v16: retenções, responsabilidade por tributos e reequilíbrio',as
   n=await nomes();for(const x of [R,T,Q])assert.ok(!n.includes(x),x+' não devia aparecer');
   assert.deepEqual(p.erros,[]);await p.context().close();
 });
+test('o resultado abre no começo, não no fim da página',async()=>{
+  for(const opc of [{},{viewport:{width:390,height:740}}]){
+    const p=await pagina(opc);await analisa(p,LONGO);await p.waitForTimeout(900);
+    const d=await p.evaluate(()=>{const s=document.getElementById('scroll');return {topo:document.getElementById('typ').getBoundingClientRect().top-s.getBoundingClientRect().top,alt:s.clientHeight,fim:s.scrollHeight-s.scrollTop-s.clientHeight}});
+    assert.ok(d.topo>=0&&d.topo<d.alt,'a frase de abertura precisa estar na tela: '+JSON.stringify(d));assert.ok(d.fim>500);
+    assert.deepEqual(p.erros,[]);await p.context().close();
+  }
+});
 test('revisão de falsos positivos (v14): a palavra aparece, mas o sentido é outro',async()=>{
   const p=await pagina();
   await analisa(p,['CLÁUSULA 1. A LOCATÁRIA poderá devolver o imóvel após 12 meses sem qualquer multa.',
