@@ -19,3 +19,5 @@ Regras e gosto na skill `/palitinho`. Aqui fica só como rodar.
 Precisa de Blender 4.5, Node com Playwright, ffmpeg e Python com numpy, scipy e Pillow. Fontes Inter 600, 800 e 900 (`I6.otf`, `I8.otf`, `I9.otf`), Permanent Marker (`P.ttf`) e Patrick Hand (`M.ttf`) ficam na pasta, fora do repositório.
 
 **Fontes da lei (caução):** Lei 8.245/91, art. 22 (deveres do dono), art. 23, III (devolver como recebeu, "salvo as deteriorações decorrentes do seu uso normal") e art. 38, § 2º (caução em dinheiro até 3 meses, em poupança, com o rendimento para o inquilino). A lei não dá prazo em dias para devolver a caução: não inventar.
+
+**Cuidado:** nunca rodar `prep.py` ou `meio.py` com o `foto.js` ligado: a imagem entra pela metade (o saco de dinheiro já sumiu assim).
