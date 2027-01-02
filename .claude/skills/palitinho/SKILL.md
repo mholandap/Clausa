@@ -13,11 +13,13 @@ Padrão dos vídeos narrados sem rosto desde 02/01/2027. O Pedro, depois do víd
 - **Aula:** muita explicação, 57 s num cômodo só.
 
 ## Roteiro
-- **25 a 40 s.** Aprovar o texto antes; o Pedro gera a voz no ElevenLabs e manda o mp3.
+- **Uns 25 s** (no máximo 30). Aprovar o texto antes; o Pedro gera a voz no ElevenLabs e manda o mp3.
 - **Primeiro quadro já é o conflito**, com os dois rostos visíveis e em movimento (dono fugindo com o saco de dinheiro). Tem que dar para entender sem som.
 - Em primeira pessoa, frase curta, uma pessoa contra a outra. Uma virada no meio ("e tem uma parte que ele não me contou").
 - Uma coisa útil no final (filma tudo no dia de entrar) e o gancho do próximo episódio.
 - Lei só conferida na fonte oficial. Valor inventado leva "(valor de exemplo)". História inventada: dizer que é ficção na legenda. Voz sintética: rótulo de IA.
+
+**Números da caução (02/01, cerca de 1 h no ar):** 1.363 visualizações, 61 curtidas, 13 comentários, 89,5% de não seguidores. Pulos: 24,1%, o menor da série até agora (manga 35,6%, parede 36,1%, dono pode entrar 51,5%). Mas a média assistida foi 9 s de 34, com queda de uns 19% para 11% aos 17 s, quando a dúvida já estava respondida, e nenhum salvamento. Lição: abertura em perseguição funciona; encurtar e guardar uma dúvida aberta até o fim.
 
 ## Imagem
 - **Cenário:** Blender (Cycles) com modelos e texturas do Poly Haven (CC0). 3 ou 4 lugares por vídeo, com luzes diferentes: rua no fim da tarde, sala, planta azul, noite de festa. Trocar de lugar ou de enquadramento a cada 2 a 4 s.
