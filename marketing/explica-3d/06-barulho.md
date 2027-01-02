@@ -1,4 +1,21 @@
-# Explica 3D #6: barulho até as 22h é permitido? (uns 55 s)
+# Explica 3D #6: barulho até as 22h é permitido?
+
+## Versão curta no estilo `/palitinho` (02/01/2027, uns 32 s) · usar esta
+Espera o ok do Pedro e o mp3.
+
+1. Abaixa esse som! A minha janela tá tremendo!
+2. O vizinho riu e falou: até as dez, eu posso.
+3. Pode nada. Essa lei que libera tudo até as dez não existe.
+4. A que pune perturbar o sossego não fala em horário nenhum.
+5. O dez da noite vem da regra da cidade ou do condomínio. E de dia também tem limite.
+6. Até o cachorro dele conta, se ele nem tenta resolver.
+7. Então anota o dia e a hora, e reclama no condomínio ou na prefeitura.
+8. Aí o som parou. Silêncio total. E quem começou a latir? O meu cachorro.
+9. Assinou um contrato sem ler: vale? Comenta ASSINEI, que é o próximo.
+
+Cenas: janela tremendo com luz de festa → vizinho de óculos escuros dançando na porta → placa "LIBERADO ATÉ 22H" quebrando → planta azul com o relógio sem ponteiros → cachorro em cima da caixa de som → bloco de anotações → quarto escuro, olho arregalado, o próprio cachorro.
+
+## Versão longa (55 s), antiga
 Pedido nos comentários pelo fim do #5 (caução), que precisa sair antes deste.
 
 | # | Fala | Cena | Selo |
