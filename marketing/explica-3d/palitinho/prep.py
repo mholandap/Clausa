@@ -36,3 +36,11 @@ os.makedirs('i/e',exist_ok=True)
 for k in range(54):
     p=f'pl/e/{k:03d}.png'
     if os.path.exists(p) and not os.path.exists(f'i/e/{k:03d}.jpg'):Image.open(p).convert('RGB').resize((1166,2073),Image.LANCZOS).save(f'i/e/{k:03d}.jpg',quality=92)
+# apaga a faixa desbotada que sobra acima do quadro no dia da mudança
+a=np.asarray(Image.open('i/manha.jpg')).astype(float);r=a[500:960,480:900];m=(r[...,0]-r[...,2]>r.mean((0,1))[0]-r.mean((0,1))[2]+38)&(r[...,0]>150)
+ys=np.where(m.sum(1)>120)[0]
+if len(ys):
+    xs=np.where(m[ys[0]:ys[-1]+1].sum(0)>len(ys)*.4)[0];y0,y1,x0,x1=500+ys[0]-5,500+ys[-1]+3,480+xs[0]-7,480+xs[-1]+8;print('faixa',y0,y1,x0,x1)
+    k=np.linspace(0,1,x1-x0)[None,:,None];L=a[y0:y1,x0-14:x0].mean(1,keepdims=True);R=a[y0:y1,x1:x1+14].mean(1,keepdims=True);a[y0:y1,x0:x1]=L*(1-k)+R*k
+    a=255*(1-(1-a/255)**1.28)  # manhã mais clara
+    Image.fromarray(a.clip(0,255).astype('uint8')).save('i/manha.jpg',quality=94)
